@@ -525,7 +525,7 @@
 
   function rewriteReleaseLinksOnline() {
     if (window.location.protocol === "file:") return;
-    const base = "https://github.com/RoyD-30325/Lessons-In-Industrial-Instrumentation-VI/releases/download/v1.0/";
+    const base = "https://github.com/RoyEngineer/Lessons-In-Industrial-Instrumentation-VI/releases/download/v1.0/";
     document.querySelectorAll('a[href$="Lessons_In_Industrial_Instrumentation_VI.epub"]').forEach((a) => {
       a.href = base + "Lessons_In_Industrial_Instrumentation_VI.epub";
     });
