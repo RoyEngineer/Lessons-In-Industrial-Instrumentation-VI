@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 10: Phần tử Điều khiển Rời rạc — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch10" data-unit-file="ch10.html" data-unit-title="Chương 10: Phần tử Điều khiển Rời rạc">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-10">Chương 10: Các phần tử điều khiển rời rạc (Discrete control elements)</a></li>
+<li class="lvl-3"><a href="#s-10-1">10.1 Van đóng/mở (On/off valves)</a></li>
+<li class="lvl-3"><a href="#s-10-2">10.2 Hệ thống truyền động chất lưu (Fluid power systems)</a></li>
+<li class="lvl-2"><a href="#s-10-3">10.3 Van điện từ (Solenoid valves)</a></li>
+<li class="lvl-3"><a href="#s-10-3-1">10.3.1 Van điện từ 2 ngả (2-way solenoid valves)</a></li>
+<li class="lvl-3"><a href="#s-10-3-2">10.3.2 Van điện từ 3 ngả (3-way solenoid valves)</a></li>
+<li class="lvl-3"><a href="#s-10-3-3">10.3.3 Van điện từ 4 ngả (4-way solenoid valves)</a></li>
+<li class="lvl-3"><a href="#s-10-3-4">10.3.4 Trạng thái cấp điện bình thường (Normal energization states)</a></li>
+<li class="lvl-2"><a href="#s-10-4">10.4 Mạch điều khiển động cơ điện đóng/ngắt (On/off electric motor control circuits)</a></li>
+<li class="lvl-3"><a href="#s-10-4-1">10.4.1 Động cơ cảm ứng xoay chiều (AC induction motors)</a></li>
+<li class="lvl-3"><a href="#s-10-4-2">10.4.2 Công tắc tơ động cơ (Motor contactors)</a></li>
+<li class="lvl-3"><a href="#s-10-4-3">10.4.3 Bảo vệ động cơ (Motor protection)</a></li>
+<li class="lvl-3"><a href="#s-10-4-4">10.4.4 Đấu dây mạch điều khiển động cơ (Motor control circuit wiring)</a></li>
+<li class="lvl-2"><a href="#s-10-5">10.5 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 691–748 (PDF 718–775)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=718" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.718)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 10: Phần tử Điều khiển Rời rạc</h1>  <p class="chapter-subtitle">Discrete control elements</p></div><div class="reader-content"><a class="page-marker" id="p691" href="../liii.pdf#page=718" target="_blank" rel="noopener" title="Mở trang gốc PDF 718 (Trang sách 691) trong liii.pdf">Trang 691 ↗ PDF</a>
+<h2 id="ch-10">Chương 10: Các phần tử điều khiển rời rạc (Discrete control elements)</h2>
+<p>Từ “rời rạc” (discrete) có nghĩa là riêng lẻ hoặc tách biệt. Trong kỹ thuật, một biến số hoặc phép đo “rời rạc” đề cập đến một điều kiện đúng-hoặc-sai (true-or-false). Do đó, một phần tử điều khiển rời rạc (discrete control element) là phần tử chỉ có một số lượng trạng thái hữu hạn (thường là hai: bật/đóng và tắt/mở — on và off). Trong trường hợp của van, điều này có nghĩa là một van được thiết kế để vận hành ở chế độ “mở” (open) hoặc chế độ “đóng” (closed), chứ không hoạt động ở các vị trí trung gian.</p>
+
+<a class="page-marker" id="p692" href="../liii.pdf#page=719" target="_blank" rel="noopener" title="Mở trang gốc PDF 719 (Trang sách 692) trong liii.pdf">Trang 692 ↗ PDF</a>
+<h3 id="s-10-1">10.1 Van đóng/mở (On/off valves)</h3>
+<p>Van đóng/mở (on/off valve) là thiết bị chất lưu tương đương với công tắc điện: một thiết bị hoặc cho phép dòng chảy đi qua không bị cản trở, hoặc tác động để ngăn chặn hoàn toàn dòng chảy. Các van này thường được sử dụng để điều hướng lưu chất công nghệ đến các vị trí khác nhau, khởi động và dừng các quá trình theo mẻ (batch processes), và kích hoạt các chức năng an toàn tự động (dừng khẩn cấp — shutdown).</p>
+<p>Các kiểu van thường được sử dụng cho mục đích đóng/mở bao gồm van bi (ball valve), van nút/van côn (plug valve), van bướm hay van đĩa (butterfly/disk valve), van cổng (gate valve), và van cầu (globe valve). Các van đóng/mở kích thước lớn thường có thiết kế sao cho vị trí mở hoàn toàn tạo ra một đường dẫn gần như không gây cản trở cho lưu chất đi qua. Van bi, van nút<sup>1</sup> và van cổng mang lại đúng đặc tính này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0719_f01"><img src="../assets/images/ch10/p0719_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 692" /><figcaption>Hình minh họa — Trang sách 692</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0719_f02"><img src="../assets/images/ch10/p0719_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 692" /><figcaption>Hình minh họa — Trang sách 692</figcaption></figure>
+
+<aside class="footnote">
+<p><sup>1</sup> Van nút (plug valve) rất giống với van bi, điểm khác biệt nằm ở hình dạng của bộ phận quay. Thay vì dùng một quả cầu hình tròn, van nút sử dụng một khối hình nón cụt làm phần tử quay, với một rãnh cắt xuyên qua hình nón đóng vai trò là đường dẫn cho lưu chất. Hình dạng côn của phần tử quay ở van nút cho phép nó nêm chặt vào vị trí “đóng” (shut) để đạt độ kín khít vượt trội.</p>
+</aside>
+
+<a class="page-marker" id="p693" href="../liii.pdf#page=720" target="_blank" rel="noopener" title="Mở trang gốc PDF 720 (Trang sách 693) trong liii.pdf">Trang 693 ↗ PDF</a>
+<p>Loạt ảnh chụp mặt cắt của một van bi (vận hành bằng tay — hand-actuated) ở ba vị trí khác nhau cho thấy cấu tạo hoạt động bên trong đặc trưng chung cho mọi cơ cấu van bi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0720_f01"><img src="../assets/images/ch10/p0720_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 693" /><figcaption>Hình minh họa — Trang sách 693</figcaption></figure>
+
+<p>Hình bên trái cho thấy van đang ở vị trí đóng kín, với trục lỗ van (bore axis) hướng thẳng về phía người xem (ngăn không cho lưu chất chảy qua). Hình bên phải cho thấy van đang ở vị trí mở, với trục lỗ van nằm vuông góc với góc nhìn và cho phép dòng chảy đi qua. Hình ở giữa cho thấy van đang ở trạng thái mở một phần.</p>
+
+<a class="page-marker" id="p694" href="../liii.pdf#page=721" target="_blank" rel="noopener" title="Mở trang gốc PDF 721 (Trang sách 694) trong liii.pdf">Trang 694 ↗ PDF</a>
+<h3 id="s-10-2">10.2 Hệ thống truyền động chất lưu (Fluid power systems)</h3>
+<p>Nhờ khả năng truyền lực trên khoảng cách xa của các lưu chất có áp suất, không có gì ngạc nhiên khi nhiều “hệ thống truyền động chất lưu” (fluid power systems) thực tế đã được chế tạo sử dụng chất lưu làm môi chất truyền công suất cơ học. Các hệ thống chất lưu có thể được phân thành hai nhóm lớn là khí nén (pneumatic — dùng chất khí, thường là không khí) và thủy lực (hydraulic — dùng chất lỏng, thường là dầu<sup>2</sup>).</p>
+<p>Mặc dù không có lý do đặc biệt nào bắt buộc một hệ thống truyền động chất lưu phải hoạt động ở chế độ rời rạc thay vì liên tục, phần lớn các hệ thống truyền động chất lưu vận hành ở chế độ điều khiển đóng/mở (on/off) hơn là điều tiết (throttling), đó là lý do chủ đề này được trình bày trong chương “Các phần tử điều khiển rời rạc”.</p>
+<p>Như thường thấy ở các chuyên ngành kỹ thuật, lĩnh vực truyền động chất lưu có hệ thống ký hiệu riêng để mô tả các thành phần khác nhau và sự kết nối giữa chúng. Sơ đồ sau đây trình bày một số ký hiệu thông dụng trong sơ đồ hệ thống truyền động chất lưu. Các đường nối giữa các thành phần trong sơ đồ chất lưu biểu thị đường ống cứng, ống mềm hoặc ống dẫn nhỏ, tương tự như các đường nối giữa các linh kiện trong sơ đồ nguyên lý điện tử biểu thị dây dẫn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0721_f01"><img src="../assets/images/ch10/p0721_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 694" /><figcaption>Hình minh họa — Trang sách 694</figcaption></figure>
+
+<p>Xi-lanh tác động đơn (Single-acting cylinder / ram)<br>Xi-lanh tác động kép (Double-acting cylinder)</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0721_f02"><img src="../assets/images/ch10/p0721_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 694" /><figcaption>Hình minh họa — Trang sách 694</figcaption></figure>
+
+<aside class="footnote">
+<p><sup>2</sup> Mặc dù về mặt kỹ thuật hoàn toàn có thể sử dụng nước thay cho dầu trong hệ thống truyền động thủy lực, dầu vẫn sở hữu một số ưu điểm vượt trội. Thứ nhất, dầu là chất bôi trơn và không gây ăn mòn, trái ngược với nước. Thứ hai, dầu có dải nhiệt độ làm việc rộng hơn nước — vốn dễ bị đóng băng cũng như sôi hơn nhiều.</p>
+</aside>
+
+<a class="page-marker" id="p695" href="../liii.pdf#page=722" target="_blank" rel="noopener" title="Mở trang gốc PDF 722 (Trang sách 695) trong liii.pdf">Trang 695 ↗ PDF</a>
+<p>Nhiều ký hiệu trong số này rất dễ hiểu, đặc biệt là bơm, động cơ và xi-lanh. Thứ thường gây nhiều bối rối nhất cho những người mới làm quen với hệ thống ký hiệu này là các ký hiệu van con trượt (spool valve). “Van con trượt” là một loại van phân phối định hướng dòng chảy đặc biệt được sử dụng trong các hệ thống khí nén và thủy lực để dẫn lưu chất có áp suất đến các vị trí khác nhau. Ký hiệu của van con trượt là một tập hợp các ô vuông, mỗi ô chứa các mũi tên hoặc ký hiệu khác cho biết (các) hướng di chuyển dự kiến của lưu chất. Hãy xem xét hệ thống điều khiển xi-lanh khí nén đảo chiều (reversing cylinder) sau đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0722_f01"><img src="../assets/images/ch10/p0722_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 695" /><figcaption>Hình minh họa — Trang sách 695</figcaption></figure>
+
+<p>Cách đọc đúng ký hiệu van con trượt là tại bất kỳ thời điểm nào chỉ xem một “ô” đang ở trạng thái hoạt động. Khi bộ truyền động (actuator — trong trường hợp này là cần gạt vận hành bằng tay) được đẩy sang một phía hoặc phía kia, các ô sẽ “trượt” theo phương ngang để chuyển hướng dòng chất lưu từ nguồn đến tải.</p>
+<p>Ví dụ, khi van con trượt trong hệ thống điều khiển đảo chiều này đang ở vị trí trung tâm, các ô ở hai đầu ngoài cùng trong ký hiệu sẽ không hoạt động. Điều này được nhấn mạnh trong sơ đồ sau bằng cách tô màu xám hai ô ngoài cùng. Ở vị trí này, van con trượt không cấp khí nén vào xi-lanh mà cũng không xả khí từ xi-lanh ra ngoài. Kết quả là pít-tông (piston) bên trong xi-lanh giữ nguyên vị trí:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0722_f02"><img src="../assets/images/ch10/p0722_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 695" /><figcaption>Hình minh họa — Trang sách 695</figcaption></figure>
+
+<a class="page-marker" id="p696" href="../liii.pdf#page=723" target="_blank" rel="noopener" title="Mở trang gốc PDF 723 (Trang sách 696) trong liii.pdf">Trang 696 ↗ PDF</a>
+<p>Nếu van con trượt được tác động theo một hướng, lõi con trượt bên trong cụm van sẽ dịch chuyển, dẫn khí nén vào một phía của xi-lanh đồng thời xả khí từ phía bên kia ra ngoài. Điều này được thể hiện trong sơ đồ sau bằng cách dịch chuyển các ô sang một bên, đưa ô “đang hoạt động” thẳng hàng với các cửa nối đến xi-lanh và nguồn cấp/xả khí:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0723_f01"><img src="../assets/images/ch10/p0723_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 696" /><figcaption>Hình minh họa — Trang sách 696</figcaption></figure>
+
+<p>Nếu van con trượt được tác động theo hướng ngược lại, lõi con trượt bên trong cụm van lại dịch chuyển lần nữa, làm đảo ngược chiều dòng khí đi vào và đi ra khỏi xi-lanh. Khí nén vẫn chảy từ nguồn cấp đến cửa xả, nhưng chiều bên trong xi-lanh đã bị đảo ngược. Điều này làm cho pít-tông đảo chiều chuyển động cơ học của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0723_f02"><img src="../assets/images/ch10/p0723_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 696" /><figcaption>Hình minh họa — Trang sách 696</figcaption></figure>
+
+<p>Lưu ý rằng các ô trong ký hiệu van con trượt không bao giờ bị dịch chuyển vị trí hay tô xám màu như thế này để biểu diễn trạng thái van trong một sơ đồ truyền động chất lưu thực tế. Những hình minh họa vừa rồi chỉ được vẽ theo cách đó nhằm hỗ trợ bạn hiểu bản chất, giúp bạn biết cách diễn giải ý nghĩa của ký hiệu khi bắt gặp chúng trong các sơ đồ chất lưu thực tế. Tương tự như công tắc điện được vẽ trong sơ đồ nguyên lý, ký hiệu van con trượt luôn được vẽ với các ô căn thẳng hàng ở trạng thái “nghỉ” (resting states) và tất cả các phần đều có cùng một màu sắc như nhau.</p>
+
+<a class="page-marker" id="p697" href="../liii.pdf#page=724" target="_blank" rel="noopener" title="Mở trang gốc PDF 724 (Trang sách 697) trong liii.pdf">Trang 697 ↗ PDF</a>
+<p>Các hệ thống thủy lực đòi hỏi nhiều thành phần hơn, bao gồm bộ lọc (filters) và bộ điều áp (pressure regulators), để đảm bảo vận hành ổn định. Minh họa ở đây là một hệ thống điều khiển động cơ thủy lực một chiều (uni-directional hydraulic motor) đơn giản:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0724_f01"><img src="../assets/images/ch10/p0724_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 697" /><figcaption>Hình minh họa — Trang sách 697</figcaption></figure>
+
+<p>Lưu ý vị trí đặt của van xả áp (pressure relief valve): nó là một bộ điều áp rẽ nhánh (shunt regulator), xả phần áp suất dư thừa từ đầu đẩy của bơm thủy lực quay trở về bể chứa (reservoir)<sup>3</sup>. Một bộ điều áp “rẽ nhánh” là cần thiết bởi vì bơm thủy lực là loại bơm thể tích (positive displacement), nghĩa là chúng đẩy ra một thể tích lưu chất cố định sau mỗi vòng quay của trục bơm. Nếu đầu đẩy của một bơm thể tích bị chặn lại (như khi van con trượt đặt ở vị trí mặc định “ngắt/đóng” mà không có bộ điều áp rẽ nhánh để xả áp về bể chứa), bơm sẽ bị “kẹt cứng” (lock) về mặt cơ học và không thể quay được. Điều này sẽ làm quá tải động cơ điện ghép nối với bơm, nếu không có van điều áp tạo ra một đường dẫn thay thế cho dầu chảy ngược về bể chứa. Bộ điều áp rẽ nhánh này cho phép bơm xả ra một lưu lượng dầu không đổi (với tốc độ động cơ điện không đổi) trong mọi điều kiện vận hành thủy lực.</p>
+
+<aside class="footnote">
+<p><sup>3</sup> Cũng cần lưu ý cách các ký hiệu bể chứa (reservoir) giống hệt nhau có thể được đặt ở nhiều vị trí khác nhau trên sơ đồ mặc dù chúng biểu thị cùng một bể chứa duy nhất. Điều này tương tự như các ký hiệu “nối đất/mass” (ground) trong sơ đồ nguyên lý điện tử, trong đó mọi ký hiệu nối đất đều biểu thị một kết nối chung về cùng một điểm có điện thế bằng không.</p>
+</aside>
+
+<a class="page-marker" id="p698" href="../liii.pdf#page=725" target="_blank" rel="noopener" title="Mở trang gốc PDF 725 (Trang sách 698) trong liii.pdf">Trang 698 ↗ PDF</a>
+<p>Một giải pháp thay thế cho việc sử dụng van điều áp rẽ nhánh trong hệ thống thủy lực là sử dụng bơm lưu lượng biến thiên (variable-displacement pump). Bơm lưu lượng biến thiên vẫn đẩy ra một thể tích dầu thủy lực nhất định trên mỗi vòng quay trục, nhưng đại lượng thể tích đó có thể thay đổi được bằng cách dịch chuyển một bộ phận bên trong bơm. Nói cách khác, lưu lượng riêng trên mỗi vòng quay của bơm có thể được điều chỉnh từ bên ngoài.</p>
+<p>Nếu ta kết nối cơ cấu biến thiên lưu lượng của một bơm thủy lực như vậy với một phần tử cảm biến áp suất chẳng hạn như ống xếp (bellows), theo cách sao cho bơm tự cảm nhận áp suất đầu đẩy của chính nó và điều chỉnh lưu lượng đầu ra tương ứng, ta sẽ có một hệ thống thủy lực tự điều áp không chỉ ngăn bơm bị “kẹt cứng” khi van con trượt đóng ngắt, mà còn tiết kiệm năng lượng nhờ không phải bơm tuần hoàn dầu có áp suất liên tục mọi lúc:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0725_f01"><img src="../assets/images/ch10/p0725_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 698" /><figcaption>Hình minh họa — Trang sách 698</figcaption></figure>
+
+<p>Lưu ý vị trí lắp đặt bộ lọc (filter) tại cửa hút của bơm trong tất cả các hệ thống thủy lực. Việc lọc sạch là yêu cầu tối quan trọng đối với mọi hệ thống thủy lực, xét đến dung sai kích thước cực kỳ chặt chẽ của các chi tiết bên trong bơm, động cơ, van con trượt và xi-lanh. Ngay cả nồng độ rất nhỏ các tạp chất dạng hạt trong dầu thủy lực cũng có thể làm giảm đáng kể tuổi thọ của các chi tiết gia công chính xác này.</p>
+<p>Dầu thủy lực cũng đóng vai trò là môi chất truyền nhiệt, và do đó phải được giữ đủ mát để ngăn ngừa hư hỏng do nhiệt đối với các thiết bị. Các hệ thống thủy lực công suất lớn được trang bị bộ làm mát (coolers), thực chất là các bộ trao đổi nhiệt (heat exchangers) được thiết kế để tách nhiệt năng ra khỏi dầu và truyền sang nước làm mát hoặc không khí xung quanh. Các hệ thống thủy lực nhỏ tự tản nhiệt qua bề mặt các bộ phận đủ nhanh nên thường không cần đến bộ làm mát.</p>
+
+<a class="page-marker" id="p699" href="../liii.pdf#page=726" target="_blank" rel="noopener" title="Mở trang gốc PDF 726 (Trang sách 699) trong liii.pdf">Trang 699 ↗ PDF</a>
+<p>Hình ảnh mặt cắt bên trong của một van con trượt “2 ngả” (2-way spool valve) đơn giản tương tự loại dùng trong hệ thống động cơ thủy lực vừa khảo sát sẽ giải thích vì sao độ sạch và độ ổn định nhiệt độ lại quan trọng đến vậy. Van con trượt được minh họa ở đây trong cả hai vị trí cùng với ký hiệu nguyên lý đi kèm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0726_f01"><img src="../assets/images/ch10/p0726_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 699" /><figcaption>Hình minh họa — Trang sách 699</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0726_f02"><img src="../assets/images/ch10/p0726_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 699" /><figcaption>Hình minh họa — Trang sách 699</figcaption></figure>
+
+<p>Cả lõi con trượt (spool) và thân van (valve body) nơi nó chuyển động đều có tiết diện ngang hình tròn. Trên con trượt có các phần gờ rộng gọi là “vành trượt” (lands) có tác dụng che kín hoặc mở thông các cửa (ports) trên thân van để lưu chất đi qua. Độ lắp ghép chính xác giữa đường kính ngoài của các vành trượt và đường kính trong của lỗ thân van (bore) là yếu tố duy nhất hạn chế rò rỉ qua van con trượt khi ở trạng thái đóng. Dầu thủy lực bẩn sẽ mài mòn bề mặt lắp ghép chính xác này theo thời gian cho đến khi van không còn khả năng làm kín lưu chất ở vị trí “đóng” nữa. Các chu kỳ biến thiên nhiệt độ khắc nghiệt cũng sẽ làm suy giảm độ lắp khít chính xác giữa con trượt và thân van.</p>
+<p>Các hệ thống truyền động khí nén cũng đòi hỏi độ sạch tương tự, vì bất kỳ tạp chất dạng hạt nào trong không khí cũng sẽ gây mài mòn quá mức trong các máy nén, động cơ, van và xi-lanh có dung sai khe hở nhỏ. Không giống như dầu thủy lực, khí nén không phải là chất bôi trơn tự nhiên, nghĩa là nhiều thiết bị khí nén sẽ hoạt động tốt hơn nếu có một lượng nhỏ hơi dầu trong không khí. Các “bộ tra dầu” khí nén (pneumatic oilers) được thiết kế để đưa dầu bôi trơn vào dòng khí đang chảy thường được lắp đặt rất gần điểm sử dụng (ví dụ: gần động cơ hoặc xi-lanh) nhằm đảm bảo dầu không bị ngưng tụ và “lắng đọng” trong đường ống dẫn khí.</p>
+
+<a class="page-marker" id="p700" href="../liii.pdf#page=727" target="_blank" rel="noopener" title="Mở trang gốc PDF 727 (Trang sách 700) trong liii.pdf">Trang 700 ↗ PDF</a>
+<p>Nhìn chung, các hệ thống truyền động chất lưu thường có hiệu suất thấp, đòi hỏi năng lượng đầu vào cung cấp cho chất lưu lớn hơn nhiều so với năng lượng thu được tại các điểm sử dụng<sup>4</sup>. Khi cần truyền tải lượng năng lượng lớn trên khoảng cách xa, điện năng là môi chất thực tế hơn cho nhiệm vụ này. Tuy nhiên, hệ thống truyền động chất lưu lại có những ưu điểm nhất định so với hệ thống điện, một vài trong số đó được liệt kê dưới đây:</p>
+<ul>
+<li>Động cơ và xi-lanh chất lưu không bị quá tải ở tốc độ thấp hoặc trong điều kiện bị kẹt cứng (locked conditions).</li>
+<li>Hệ thống truyền động chất lưu ít gây nguy cơ vô tình kích nổ trong môi trường dễ cháy (tức là không phát sinh tia lửa điện).</li>
+<li>Hệ thống truyền động chất lưu ít hoặc không gây nguy cơ hỏa hoạn<sup>5</sup>.</li>
+<li>Hệ thống truyền động chất lưu không gây nguy hiểm về điện giật hay hồ quang điện (arc flash).</li>
+<li>Hệ thống truyền động chất lưu thường dễ hiểu và dễ xử lý sự cố hơn so với các hệ thống điện.</li>
+<li>Hệ thống truyền động chất lưu có thể được sử dụng an toàn trong môi trường ngập nước (dưới nước).</li>
+<li>Hệ thống khí nén tương đối dễ trang bị nguồn năng lượng dự phòng (ví dụ: nitơ hóa lỏng đóng vai trò là nguồn khí dự phòng trong trường hợp máy nén ngừng hoạt động).</li>
+<li>Hệ thống khí nén có khả năng tự làm sạch/tự thổi sạch (self-purging — tức là các tủ vỏ chứa thiết bị khí nén sẽ được thổi sạch bụi và hơi ẩm một cách tự nhiên nhờ lượng khí rò rỉ ra ngoài).</li>
+</ul>
+<p>Một yếu tố quan trọng khác cần cân nhắc đối với hệ thống truyền động chất lưu là công tác bảo trì định kỳ mà chúng đòi hỏi để vận hành tin cậy. Hệ thống thủy lực sẽ bị mài mòn nhanh chóng nếu dầu thủy lực không sạch và không ổn định về mặt hóa học. Chất lưu trong hệ thống thủy lực không chỉ truyền công suất cơ học, mà còn bôi trơn và ổn định nhiệt độ cho các bộ phận khi chúng chuyển đổi công suất qua lại giữa các dạng khác nhau. Việc thay lọc và thay dầu định kỳ (đặc biệt nếu chất lưu có nguy cơ bị nhiễm bẩn từ quá trình công nghệ) là điều cần thiết để đảm bảo tuổi thọ vận hành lâu dài cho bất kỳ hệ thống thủy lực nào.</p>
+<p>Hệ thống khí nén (khí thiết bị — instrument air) phải sạch hơi nước và tạp chất dạng hạt vì lý do tương tự. Nước có lẽ là chất gây nhiễm bẩn phổ biến nhất trong các hệ thống khí thiết bị, gây ăn mòn các chi tiết kim loại và dẫn đến tắc nghẽn các lỗ tiết lưu (orifices). Các thiết bị chuyên dụng gọi là máy sấy khí (air dryers) được lắp đặt trong hệ thống khí thiết bị sử dụng các vật liệu rắn gọi là chất hút ẩm (desiccants) để hấp thụ hơi nước lẫn trong khí nén. Vật liệu hút ẩm được “tái sinh” (regenerated) bởi cơ cấu máy sấy theo một chu kỳ đều đặn, nhưng vẫn phải được thay thế định kỳ khi khả năng hấp thụ nước của nó suy giảm.</p>
+
+<aside class="footnote">
+<p><sup>4</sup> Các hệ thống thủy lực ghép trực tiếp (close-coupled) sử dụng bơm và/hoặc động cơ lưu lượng biến thiên có thể đạt hiệu suất cao, nhưng chúng là trường hợp ngoại lệ chứ không phải quy luật chung. Một hệ thống như vậy mà tôi từng thấy được dùng để ghép nối động cơ diesel với trục dẫn động của một xe tải thương mại cỡ lớn, sử dụng bơm lưu lượng biến thiên làm hộp số vô cấp nhằm giữ động cơ diesel trong dải tốc độ tối ưu của nó. Hệ thống đó hiệu quả đến mức không cần đến bộ làm mát cho dầu thủy lực!</p>
+<p><sup>5</sup> Nhiều loại dầu thủy lực là chất dễ cháy, nên phát biểu này không hoàn toàn đúng tuyệt đối. Tuy nhiên, các loại chất lỏng chống cháy như Skydrol (được đưa vào ngành hàng không để đảm bảo an toàn) hiện đã có sẵn trên thị trường.</p>
+</aside>
+
+<a class="page-marker" id="p701" href="../liii.pdf#page=728" target="_blank" rel="noopener" title="Mở trang gốc PDF 728 (Trang sách 701) trong liii.pdf">Trang 701 ↗ PDF</a>
+<p>Bức ảnh tiếp theo dưới đây cho thấy một máy sấy khí công nghiệp công suất lớn, với hai buồng chứa lớn đựng chất hút ẩm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0728_f01"><img src="../assets/images/ch10/p0728_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 701" /><figcaption>Hình minh họa — Trang sách 701</figcaption></figure>
+
+<p>Một hệ thống van sẽ điều hướng dòng khí nén chính đi qua lần lượt từng buồng chất hút ẩm này tại một thời điểm, cho phép chất hút ẩm hấp thụ hơi nước có trong không khí. Trong khi đó, buồng không sử dụng sẽ được làm sạch lượng nước đã thu gom bằng cách thổi xả một dòng khí áp suất thấp đi qua nó ra ngoài khí quyển. Một bộ định thời điện tử (electronic timer unit) hoặc Bộ điều khiển logic khả trình (PLC) điều khiển chu trình đóng mở của hệ thống van này để đảm bảo khả năng sấy khô đạt yêu cầu và tối đa hóa tuổi thọ sử dụng của chất hút ẩm.</p>
+<p>Hàm lượng ẩm trong khí thiết bị thường được biểu thị bằng thuật ngữ điểm sương (dew point). Đây là nhiệt độ tại đó hơi nước lơ lửng trong khí thiết bị sẽ ngưng tụ thành các giọt nước ở áp suất khí quyển. Không khí càng “khô” thì nhiệt độ điểm sương càng thấp; không khí càng “ẩm” thì nhiệt độ điểm sương càng cao. Đôi khi “độ khô” của khí thiết bị được biểu thị theo điểm sương áp suất (pressure dew point - PDP), là nhiệt độ ngưng tụ của nước tại áp suất vận hành của hệ thống thay vì tại áp suất khí quyển. Điểm sương áp suất luôn có giá trị nhiệt độ cao hơn điểm sương khí quyển, vì áp suất không khí lớn hơn sẽ thúc đẩy sự ngưng tụ xảy ra dễ dàng hơn. Điểm sương áp suất là một giá trị thực tiễn hơn so với điểm sương khí quyển đối với hệ thống khí thiết bị, vì PDP trực tiếp cho biết nhiệt độ môi trường xung quanh mà tại đó nước sẽ ngưng tụ bên trong một hệ thống khí nén đang vận hành. Giá trị điểm sương thấp có nghĩa là máy sấy khí đang hoạt động đúng chức năng. Giá trị điểm sương cao đồng nghĩa với việc sự ngưng tụ có nhiều khả năng hình thành bên trong đường ống của hệ thống khí nén.</p>
+
+<a class="page-marker" id="p702" href="../liii.pdf#page=729" target="_blank" rel="noopener" title="Mở trang gốc PDF 729 (Trang sách 702) trong liii.pdf">Trang 702 ↗ PDF</a>
+
+<p>Một cách đơn giản để hỗ trợ tách nước ra khỏi hệ thống khí điều khiển (instrument air system) là sử dụng phụ kiện gọi là bộ tách nước (water trap), thường được tích hợp trên các bộ điều áp khí nén (air pressure regulator). Bức ảnh sau đây minh họa một bộ điều áp khí nén Fisher được trang bị bộ tách nước như vậy ở phần đáy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0729_f01"><img src="../assets/images/ch10/p0729_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 702" /><figcaption>Hình minh họa — Trang sách 702</figcaption></figure>
+
+<p>Một van xả kiểu “tai hồng” (wingnut drain) bằng kim loại sáng bóng nằm ở phần đáy cùng của bộ điều áp, đóng vai trò là van thủ công (manual valve) dùng để xả bỏ lượng nước đọng từ khoang chứa nơi khí nén đi vào cơ cấu điều áp. Việc mở van xả này định kỳ bởi nhân viên bảo trì hoặc vận hành giúp lượng nước tích tụ được thổi bay ra khỏi bộ điều áp.</p>
+
+<a class="page-marker" id="p703" href="../liii.pdf#page=730" target="_blank" rel="noopener" title="Mở trang gốc PDF 730 (Trang sách 703) trong liii.pdf">Trang 703 ↗ PDF</a>
+
+<p>Một cách khác để giúp giảm thiểu lượng nước đi tới các thiết bị khí nén là bố trí đúng hướng cho tất cả các nhánh nối vào đường ống khí chính (được gọi là ống góp — header). Lý tưởng nhất là mỗi nhánh trích khí điều khiển (instrument air tap) lấy từ ống góp nên được trích từ phía trên của ống góp, chứ không phải từ phía dưới. Bằng cách này, nước ngưng tụ (condensation) tích tụ bên trong ống góp sẽ không chảy trực tiếp vào các điểm sử dụng, mà thay vào đó sẽ chảy dốc xuống điểm thấp nhất trên ống góp, nơi có thể lắp đặt một van xả (drain valve).</p>
+
+<p>Bức ảnh tiếp theo cho thấy một cách lắp đặt không đúng, trong đó khí được lấy ra từ phía dưới của đường ống góp chính:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0730_f01"><img src="../assets/images/ch10/p0730_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 703" /><figcaption>Hình minh họa — Trang sách 703</figcaption></figure>
+
+<p>Kiểu lắp đặt như vậy chắc chắn sẽ gây rắc rối, vì mọi giọt nước ngưng tụ bên trong đường ống góp gần như chắc chắn sẽ theo trọng lực chảy vào các thiết bị đo lường và điều khiển (instruments) được kết nối ở mặt dưới của ống góp đó.</p>
+
+<p>Một điểm tốt của cách lắp đặt này là việc sử dụng thép không gỉ (stainless steel) làm vật liệu đường ống. Đồng (copper), đồng thau (brass), nhựa (plastic)<sup>6</sup> và thép không gỉ là những vật liệu được ưu tiên cho đường ống dẫn, ống nhỏ (tubing), van và phụ kiện nối ống (fittings) của hệ thống khí điều khiển, vì ống thép thông thường (thép đen/sắt) chắc chắn sẽ bị gỉ khi có nước ngưng tụ. Các hạt gỉ sét hình thành bên trong hệ thống khí điều khiển sẽ gây hư hại nghiêm trọng cho các cửa khí siêu nhỏ (tiny ports), vòi phun (nozzles) và lỗ tiết lưu (orifices) của các thiết bị khí nén.</p>
+
+<aside class="footnote">
+<p><sup>6</sup>Một số loại ống nhựa nhất định như PVC tuyệt đối không bao giờ được sử dụng trong hệ thống khí nén vì theo thời gian vật liệu này trở nên giòn và dễ nứt vỡ. Nếu bạn đang cân nhắc sử dụng ống nhựa cho hệ thống khí nén áp suất cao, hãy đảm bảo loại nhựa đó được thiết kế chuyên dụng cho ứng dụng khí nén có áp!</p>
+</aside>
+
+<a class="page-marker" id="p704" href="../liii.pdf#page=731" target="_blank" rel="noopener" title="Mở trang gốc PDF 731 (Trang sách 704) trong liii.pdf">Trang 704 ↗ PDF</a>
+
+<p>Cách đúng để thực hiện các kết nối khí điều khiển vào ống góp khí là như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0731_f01"><img src="../assets/images/ch10/p0731_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 704" /><figcaption>Hình minh họa — Trang sách 704</figcaption></figure>
+
+<p>Để tạo điều kiện thuận lợi cho việc thoát nước khỏi ống góp, ống góp nên được lắp hơi nghiêng một chút, với van xả được lắp tại điểm thấp nhất. Van xả này sau đó cần được mở định kỳ theo lịch trình bảo trì thường xuyên nhằm ngăn ống góp bị đầy dần lên bởi nước ngưng tụ theo thời gian.</p>
+
+<h2 id="s-10-3">10.3 Van điện từ (Solenoid valves)</h2>
+
+<p>Một dạng van đóng/mở (on/off valve) rất phổ biến được sử dụng cho cả hệ thống khí nén (pneumatic) và thủy lực (hydraulic) là van điện từ (solenoid valve). “Cuộn hút điện từ” (solenoid) thực chất là một cuộn dây được thiết kế để tạo ra từ trường khi được cấp điện (energized). Cơ cấu chấp hành điện từ (solenoid actuator) hoạt động bằng cách hút một lõi sắt từ (ferrous armature) di động vào tâm của cuộn dây điện từ khi có điện; lực hút này truyền động để đóng/mở một cơ cấu van nhỏ.</p>
+
+<p>Các van truyền động bằng cuộn hút điện từ thường được phân loại theo số lượng cửa (ports, hay còn gọi là “ngả” — ways). Một van điện từ đóng/mở đơn giản điều khiển dòng chảy đi vào một cửa và đi ra ở một cửa khác được gọi là van 2 ngả (2-way valve). Một kiểu van điện từ khác, trong đó dòng chảy được điều hướng theo một đường này hoặc chuyển sang một đường khác – rất giống với công tắc điện một cực hai vị trí (single-pole double-throw - SPDT) – được gọi là van 3 ngả (3-way valve) vì nó có ba cửa lưu chất.</p>
+
+<a class="page-marker" id="p705" href="../liii.pdf#page=732" target="_blank" rel="noopener" title="Mở trang gốc PDF 732 (Trang sách 705) trong liii.pdf">Trang 705 ↗ PDF</a>
+
+<h3 id="s-10-3-1">10.3.1 Van điện từ 2 ngả (2-way solenoid valves)</h3>
+
+<p>Van điện từ 2 ngả hoạt động theo cách tương tự như công tắc điện một cực một vị trí (single-pole single-throw - SPST): chỉ có một đường dẫn cho dòng chảy.</p>
+
+<p>Ký hiệu van điện từ thường giống hệt ký hiệu van truyền động lưu chất (fluid power valve symbols), với các “ô vuông” (boxes) biểu diễn các đường dẫn và chiều dòng chảy giữa các cửa trong từng trạng thái của van. Giống như công tắc điện, các ký hiệu van này luôn được vẽ ở trạng thái “bình thường” (normal / resting state — trạng thái nghỉ), nơi tác động của lò xo hồi vị (return spring) quyết định vị trí của van:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0732_f01"><img src="../assets/images/ch10/p0732_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 705" /><figcaption>Hình minh họa — Trang sách 705</figcaption></figure>
+
+<a class="page-marker" id="p706" href="../liii.pdf#page=733" target="_blank" rel="noopener" title="Mở trang gốc PDF 733 (Trang sách 706) trong liii.pdf">Trang 706 ↗ PDF</a>
+
+<p>Một cách hay để hiểu rõ các ký hiệu van dạng “ô vuông” này là hình dung các ô vuông trượt qua trượt lại khi các phần tử truyền động làm việc. Ví dụ, hai ô vuông trong ký hiệu van điện từ thường đóng (normally-closed solenoid valve) có thể được hình dung như bị lò xo đẩy sang trái khi mất điện (de-energized) và bị lực từ của cuộn hút đẩy sang phải khi cấp điện (energized). Ở đây, màu xám được dùng để làm mờ đi ô vuông không được chọn trong từng trạng thái trong hai trạng thái của van:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0733_f01"><img src="../assets/images/ch10/p0733_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 706" /><figcaption>Hình minh họa — Trang sách 706</figcaption></figure>
+
+<p>Tương tự như công tắc điện trong các sơ đồ nguyên lý (schematic diagrams), ký hiệu van điều khiển lưu chất luôn được vẽ ở trạng thái “bình thường” (trạng thái nghỉ). Ví dụ, một van thường đóng sẽ luôn được vẽ sao cho ô vuông có các cửa bị chặn thẳng hàng với các đường ống dẫn vào và ra khỏi van. Những gì bạn thấy trong hình minh họa trên là các ký hiệu đã được “kịch tính hóa” (dramatized), làm nổi bật hoạt động của van bằng màu sắc và bằng cách thay đổi vị trí các ô vuông, hoàn toàn nhằm mục đích giúp bạn dễ nắm bắt khái niệm hơn. Kiểu tô màu và dịch chuyển vị trí như vậy không bao giờ xuất hiện trong một sơ đồ nguyên lý thực tế. Trong một sơ đồ điều khiển lưu chất (fluid control schematic), người đọc tự hình dung các ô vuông của ký hiệu van dịch chuyển qua lại để xác định đường đi của lưu chất qua van.</p>
+
+<p>Tất nhiên, không giống như công tắc điện, các thuật ngữ mở (open) và đóng (closed) mang ý nghĩa trái ngược nhau đối với van. Một công tắc điện “hở” (open) tạo thành điểm ngắt trong mạch, đảm bảo không có dòng điện; ngược lại, một van “mở” (open) cho phép lưu chất chảy tự do qua nó. Một công tắc điện “đóng” (closed) tạo sự thông mạch, cho dòng điện chạy qua; mặt khác, một van “đóng” (closed) sẽ chặn đứng dòng lưu chất.</p>
+
+<a class="page-marker" id="p707" href="../liii.pdf#page=734" target="_blank" rel="noopener" title="Mở trang gốc PDF 734 (Trang sách 707) trong liii.pdf">Trang 707 ↗ PDF</a>
+
+<p>Mũi tên bên trong ký hiệu van điện từ thực chất biểu thị chiều dòng chảy ưu tiên (preferred direction of flow). Hầu hết các van điện từ sử dụng phần tử van kiểu “cầu” (globe) hoặc kiểu “đĩa nấm” (poppet), trong đó một nút chặn kim loại (metal plug) đậy kín lên một lỗ (gọi là “đế van” — seat). Áp suất lưu chất công nghệ (process fluid pressure) nên được đưa vào van sao cho chênh lệch áp suất có xu hướng giữ van điện từ ở vị trí “bình thường” của nó (cùng vị trí do lò xo hồi vị tác động). Nếu không<sup>7</sup>, áp suất lưu chất đủ lớn có thể thắng được lực tác động của lò xo hồi vị, ngăn không cho van trở về trạng thái “bình thường” khi mất điện. Do đó, ta thấy rằng nhãn “2 ngả” (2-way) không ám chỉ hai chiều dòng chảy như người ta có thể lầm tưởng, mà là hai cửa trên van để lưu chất đi qua.</p>
+
+<p>Một số van điện từ được thiết kế sao cho chiều dòng chảy của lưu chất đi qua chúng không quan trọng. Ở những van như vậy, ký hiệu mũi tên sẽ là mũi tên hai đầu (một đầu nhọn ở mỗi đầu, chỉ theo hai hướng ngược nhau) để thể hiện khả năng lưu thông theo cả hai chiều.</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0734_f01"><img src="../assets/images/ch10/p0734_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 707" /><figcaption>Hình minh họa — Trang sách 707</figcaption></figure>
+
+<aside class="footnote">
+<p><sup>7</sup>Người ta có thể lập luận rằng áp suất lưu chất đủ lớn cũng có thể thắng được trạng thái có điện của cuộn hút, vậy tại sao lại chọn để áp suất lưu chất tác động theo hướng hỗ trợ lò xo hồi vị? Câu trả lời cho câu hỏi (rất hay) này là lực khi được cấp điện của cuộn hút điện từ lớn hơn rất nhiều so với lực của lò xo hồi vị. Điều này hoàn toàn hiển nhiên ngay từ cái nhìn đầu tiên, vì cuộn hút phải mạnh hơn lò xo hồi vị, nếu không thì van điện từ sẽ không bao giờ tác động được! Hơn nữa, lực của cuộn hút phải mạnh hơn đáng kể so với lò xo, nếu không van sẽ mở khá chậm. Tác động van nhanh đòi hỏi lực cuộn hút vượt trội hơn nhiều so với lực lò xo. Nhận ra điều này, bây giờ ta thấy rằng lò xo là phần tử có lực yếu hơn trong hai lực, và do đó hoàn toàn hợp lý khi sử dụng van sao cho áp suất công nghệ hỗ trợ lò xo: lực của cuộn hút có cơ hội tốt nhất để thắng được lực tác dụng lên nút chặn do áp suất công nghệ tạo ra, vì vậy hai lực đó nên được đặt đối kháng nhau, trong khi lực của lò xo hồi vị nên phối hợp (chứ không chống lại) áp suất công nghệ.</p>
+</aside>
+
+<a class="page-marker" id="p708" href="../liii.pdf#page=735" target="_blank" rel="noopener" title="Mở trang gốc PDF 735 (Trang sách 708) trong liii.pdf">Trang 708 ↗ PDF</a>
+
+<h3 id="s-10-3-2">10.3.2 Van điện từ 3 ngả (3-way solenoid valves)</h3>
+
+<p>Van điện từ 3 ngả hoạt động theo cách tương tự như công tắc điện một cực hai vị trí (SPDT): với hai đường dẫn dòng chảy dùng chung một đầu nối chung (common terminal).</p>
+
+<p>Van điện từ 3 ngả có ba cửa cho lưu chất, và giống như van 2 ngả, chúng có thể được gọi là thường mở (normally-open) hoặc thường đóng (normally-closed). Các cửa trên một van 3 ngả khí nén thường được dán nhãn bằng các chữ cái “P”, “E” và “C”, lần lượt đại diện cho Áp suất nguồn (Pressure — nguồn cấp khí nén), Xả (Exhaust — xả ra khí quyển) và Xi lanh (Cylinder — cơ cấu chấp hành). Ngoài ra, bạn có thể thấy cửa xi lanh được dán nhãn là “A” (viết tắt của actuator — cơ cấu chấp hành) thay cho “C”. Nếu van điện từ được thiết kế để sử dụng trong hệ thống thủy lực (chất lỏng), chữ cái “T” thường được dùng theo thông lệ để nhận biết cửa hồi lưu thay vì “E” (tức là Tank — bồn chứa thay cho Exhaust — xả khí):</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0735_f01"><img src="../assets/images/ch10/p0735_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 708" /><figcaption>Hình minh họa — Trang sách 708</figcaption></figure>
+
+<p>Các chữ cái dùng để dán nhãn các cửa trên một van như thế này không chỉ biểu thị đích đến của các cửa đó, mà còn dùng để đánh dấu xem “ô vuông” nào trong ký hiệu của van là trạng thái bình thường (trạng thái nghỉ). Trong tất cả các sơ đồ truyền động lưu chất (fluid power diagrams), bạn sẽ thấy chỉ có một trong các ô vuông trên mỗi van con trượt (spool valve) có các đường ống nối vào và/hoặc các nhãn tại các cửa lưu chất, và ô vuông đó chính là ô sẽ thẳng hàng với đường ống khi van không được kích hoạt tác động.</p>
+
+<a class="page-marker" id="p709" href="../liii.pdf#page=736" target="_blank" rel="noopener" title="Mở trang gốc PDF 736 (Trang sách 709) trong liii.pdf">Trang 709 ↗ PDF</a>
+
+<p>Một cách khác, các chữ số 1, 2 và 3 có thể được sử dụng để đánh dấu cho cùng các cửa đó. Tuy nhiên, các con số không quy chiếu cố định vào cửa nguồn áp suất (P) và cửa xả (E), mà quy chiếu theo trạng thái “bình thường” (normal) so với trạng thái “tác động” (actuated) của van 3 ngả. Một van 3 ngả sẽ cho lưu chất đi qua giữa cửa 1 và cửa 3 ở trạng thái “bình thường” (trạng thái nghỉ), và cho lưu chất đi qua giữa cửa 1 và cửa 2 ở trạng thái có điện (energized). Bảng sau đây cho thấy sự tương ứng giữa số thứ tự cửa và chữ cái ký hiệu cửa cho cả hai kiểu van điện từ 3 ngả:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0736_f01"><img src="../assets/images/ch10/p0736_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 709" /><figcaption>Hình minh họa — Trang sách 709</figcaption></figure>
+
+<p>Một cách khác để tư duy về cách đánh nhãn này là coi cửa 1 là chân chung (common), cửa 2 là chân thường đóng (normally-closed) và cửa 3 là chân thường mở (normally-open), theo cách tương tự như các công tắc điện SPDT (dạng form-C). Một lần nữa, hãy lưu ý rằng các từ “mở” (open) và “đóng” (closed) đối với van lưu chất không mang cùng ý nghĩa như đối với công tắc điện. Một cửa “thường mở” trên van cho phép lưu chất chảy qua ở trạng thái “bình thường”, trong khi một tiếp điểm công tắc “thường mở” lại ngăn dòng điện chạy qua ở trạng thái “bình thường”.</p>
+
+<p>Giống như với van điện từ 2 ngả, các mũi tên biểu thị chiều dòng chảy ưu tiên của lưu chất. Các van 3 ngả hai chiều (bidirectional 3-way valves) sẽ được vẽ với các mũi tên hai đầu (chỉ cả hai hướng).</p>
+
+<p>Một hệ thống ký hiệu khác được sử dụng trong sơ đồ mạch vòng (loop diagrams) và sơ đồ đường ống &amp; thiết bị đo lường (P&amp;IDs) so với ký hiệu trong các sơ đồ truyền động lưu chất – hệ thống này giống với các ký hiệu van đo lường điều khiển chung (ISA valve symbols) hơn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0736_f02"><img src="../assets/images/ch10/p0736_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 709" /><figcaption>Hình minh họa — Trang sách 709</figcaption></figure>
+
+<p>Đáng tiếc là các ký hiệu này không mô tả trực quan được như các ký hiệu dùng trong sơ đồ truyền động lưu chất. Để thể hiện chiều dòng chảy (đặc biệt đối với van 3 ngả), người ta phải bổ sung các mũi tên chỉ chiều dòng chảy ở trạng thái “bình thường” (trạng thái nghỉ, DE):</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0736_f03"><img src="../assets/images/ch10/p0736_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 709" /><figcaption>Hình minh họa — Trang sách 709</figcaption></figure>
+
+<a class="page-marker" id="p710" href="../liii.pdf#page=737" target="_blank" rel="noopener" title="Mở trang gốc PDF 737 (Trang sách 710) trong liii.pdf">Trang 710 ↗ PDF</a>
+
+<p>Hoặc một cặp mũi tên thể hiện chiều dòng chảy ở cả trạng thái có điện (energized - E) và trạng thái mất điện (de-energized - D):</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0737_f01"><img src="../assets/images/ch10/p0737_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 710" /><figcaption>Hình minh họa — Trang sách 710</figcaption></figure>
+
+<p>Các bức ảnh chụp một van điện từ 3 ngả thực tế (chiếc này do hãng ASCO sản xuất) được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0737_f02"><img src="../assets/images/ch10/p0737_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 710" /><figcaption>Hình minh họa — Trang sách 710</figcaption></figure>
+
+<a class="page-marker" id="p711" href="../liii.pdf#page=738" target="_blank" rel="noopener" title="Mở trang gốc PDF 738 (Trang sách 711) trong liii.pdf">Trang 711 ↗ PDF</a>
+
+<p>Ảnh chụp cận cảnh nhãn thông số kỹ thuật (nameplate) của chiếc van điện từ này cho thấy một số giá trị định mức (ratings) và đặc tính kỹ thuật của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0738_f01"><img src="../assets/images/ch10/p0738_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 711" /><figcaption>Hình minh họa — Trang sách 711</figcaption></figure>
+
+<a class="page-marker" id="p712" href="../liii.pdf#page=739" target="_blank" rel="noopener" title="Mở trang gốc PDF 739 (Trang sách 712) trong liii.pdf">Trang 712 ↗ PDF</a>
+
+<h3 id="s-10-3-3">10.3.3 Van điện từ 4 ngả (4-way solenoid valves)</h3>
+
+<p>Khi một bộ truyền động khí nén (pneumatic actuator) yêu cầu cấp áp suất khí vào hai cổng khác nhau để di chuyển theo hai hướng khác nhau (chẳng hạn như trường hợp các xi-lanh (cylinders) không có lò xo hồi vị (return spring)), thì van điện từ (solenoid valve) cấp khí cho bộ truyền động đó phải có bốn cổng: một cổng cấp khí (P - air supply), một cổng xả (E - exhaust), và hai cổng nối tới xi-lanh (thường được ký hiệu là A và B). Sơ đồ sau đây minh họa một van điện từ 4 ngả được kết nối với bộ truyền động kiểu pít-tông (piston actuator) của một van bi công nghệ (process ball valve) cỡ lớn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0739_f01"><img src="../assets/images/ch10/p0739_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 712" /><figcaption>Hình minh họa — Trang sách 712</figcaption></figure>
+
+<p>Cùng một sơ đồ đó có thể được vẽ bằng ký hiệu van điện từ dạng “tam giác” (“triangle” symbols) thay vì ký hiệu dạng “khối” (“block” symbols) vốn phổ biến hơn trong các sơ đồ truyền động chất lỏng (fluid power diagrams):</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0739_f02"><img src="../assets/images/ch10/p0739_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 712" /><figcaption>Hình minh họa — Trang sách 712</figcaption></figure>
+
+<p>Ở đây, các chữ cái “D” và “E” chỉ rõ hướng mà dòng khí được phép đi qua lần lượt khi cuộn dây điện từ (solenoid) ở trạng thái mất điện (de-energized) và khi được cấp điện (energized).</p>
+
+<p>Trong cả hai ví dụ minh họa ở trên, van điện từ buộc ty van (valve stem) dẫn động bằng pít-tông di chuyển xuống dưới (đóng kín - shut off) khi cuộn dây điện từ mất điện. Khi cuộn dây điện từ được cấp điện, khí nén được dẫn tới phía dưới của pít-tông (đồng thời phía trên của pít-tông được xả thông ra khí quyển), làm cho ty van dẫn động bằng pít-tông di chuyển lên trên (mở hoàn toàn - open wide).</p>
+
+<a class="page-marker" id="p713" href="../liii.pdf#page=740" target="_blank" rel="noopener" title="Mở trang gốc PDF 740 (Trang sách 713) trong liii.pdf">Trang 713 ↗ PDF</a>
+
+<p>Hình ảnh mặt cắt bên trong của một van 4 ngả kiểu con trượt (spool-type 4-way valve) tiêu chuẩn, loại thường dùng cho các hệ thống điều khiển hướng thủy lực (directional hydraulic controls)<sup>8</sup>, được minh họa ở đây cùng với ký hiệu nguyên lý đi kèm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0740_f01"><img src="../assets/images/ch10/p0740_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 713" /><figcaption>Hình minh họa — Trang sách 713</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0740_f02"><img src="../assets/images/ch10/p0740_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 713" /><figcaption>Hình minh họa — Trang sách 713</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0740_f03"><img src="../assets/images/ch10/p0740_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 713" /><figcaption>Hình minh họa — Trang sách 713</figcaption></figure>
+
+<p>Lưu ý rằng bộ phận tác động (actuator, chẳng hạn như cần gạt tay (hand lever), lõi thép từ của cuộn dây điện từ (solenoid armature), v.v.) đã được lược bỏ khỏi hình minh họa này để đơn giản hóa. Chỉ có con trượt (spool) và thân van (valve body) được hiển thị.</p>
+
+<aside class="footnote">
+<p><sup>8</sup>Trong thủy lực (hydraulics), người ta thường dùng chữ cái “T” để biểu thị cổng hồi về thùng chứa hoặc bể dầu (tank or reservoir return connection) thay vì chữ “E” cho cổng xả (exhaust), đó là lý do tại sao đường cấp và đường xả trên van này được ký hiệu lần lượt là “P” và “T”.</p>
+</aside>
+
+<a class="page-marker" id="p714" href="../liii.pdf#page=741" target="_blank" rel="noopener" title="Mở trang gốc PDF 741 (Trang sách 714) trong liii.pdf">Trang 714 ↗ PDF</a>
+
+<p>Một biến thể khác dựa trên thiết kế này sử dụng con trượt ngắn hơn cho phép hai cổng điều khiển dẫn lưu chất qua lại tự do ở vị trí “bình thường” (“normal” position):</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0741_f01"><img src="../assets/images/ch10/p0741_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 714" /><figcaption>Hình minh họa — Trang sách 714</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0741_f02"><img src="../assets/images/ch10/p0741_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 714" /><figcaption>Hình minh họa — Trang sách 714</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0741_f03"><img src="../assets/images/ch10/p0741_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 714" /><figcaption>Hình minh họa — Trang sách 714</figcaption></figure>
+
+<p>Loại van 4 ngả như vậy rất hữu ích cho các ứng dụng mà phần tử điều khiển cuối (final control element: động cơ, xi-lanh) phải được phép di chuyển tự do thay vì bị khóa cứng tại chỗ khi van ở vị trí chính giữa.</p>
+
+<a class="page-marker" id="p715" href="../liii.pdf#page=742" target="_blank" rel="noopener" title="Mở trang gốc PDF 742 (Trang sách 715) trong liii.pdf">Trang 715 ↗ PDF</a>
+
+<p>Nếu không cần vị trí “ngắt” ở chính giữa (center “off” position), các gờ van (lands) có thể được làm ngắn lại sao cho chúng không thể che kín đồng thời cả ba cổng “P”, “1” và “2”, khiến van chỉ hữu dụng ở hai vị trí cực biên của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0742_f01"><img src="../assets/images/ch10/p0742_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 715" /><figcaption>Hình minh họa — Trang sách 715</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0742_f02"><img src="../assets/images/ch10/p0742_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 715" /><figcaption>Hình minh họa — Trang sách 715</figcaption></figure>
+
+<p>Không phải tất cả các van 4 ngả đều sử dụng thiết kế kiểu con trượt. Tuy nhiên, van con trượt (spool valve) sở hữu ưu điểm là có sự cân bằng áp suất (pressure balance) trên bộ phận chuyển động duy nhất của nó. Nếu bạn quan sát kỹ các hình vẽ mặt cắt này, bạn sẽ thấy hai gờ van có diện tích bề mặt tiếp xúc với hai mức áp suất (từ bơm và về bể, “P” và “T”) bằng nhau và đối xứng hoàn hảo theo phương thẳng đứng, sao cho mọi lực tác động lên hai gờ van từ áp suất lưu chất đều hướng ngược chiều nhau. Điều này có nghĩa là sẽ không có hợp lực thủy lực (net hydraulic force) tác động lên con trượt để cản trở việc định vị nó, do đó giúp việc dịch chuyển con trượt trở nên rất dễ dàng bằng cần gạt tay, cuộn dây điện từ, pít-tông, v.v.</p>
+
+<a class="page-marker" id="p716" href="../liii.pdf#page=743" target="_blank" rel="noopener" title="Mở trang gốc PDF 743 (Trang sách 716) trong liii.pdf">Trang 716 ↗ PDF</a>
+
+<p>Dưới đây là ảnh chụp một van điện từ khí nén 4 ngả của hãng Parker:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0743_f01"><img src="../assets/images/ch10/p0743_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 716" /><figcaption>Hình minh họa — Trang sách 716</figcaption></figure>
+
+<p>Van điện từ cụ thể này là loại định tâm bằng lò xo (spring-centered), với một cuộn dây điện từ ở mỗi đầu để tạo ra sự tác động theo hai hướng khác nhau. Vị trí chính giữa là vị trí mà tất cả các cổng đều bị chặn, tạo ra một trạng thái điều khiển “khóa” (“locked” control position) cho phần tử tác động khí nén được cấp khí bởi van điện từ này.</p>
+
+<a class="page-marker" id="p717" href="../liii.pdf#page=744" target="_blank" rel="noopener" title="Mở trang gốc PDF 744 (Trang sách 717) trong liii.pdf">Trang 717 ↗ PDF</a>
+
+<h3 id="s-10-3-4">10.3.4 Trạng thái cấp điện bình thường (Normal energization states)</h3>
+
+<p>Các van điện từ có thể được sử dụng theo cách sao cho chúng ở trạng thái mất điện (de-energized) trong phần lớn thời gian, chỉ được cấp điện (energized) trong những khoảng thời gian ngắn khi cần thực hiện một chức năng đặc biệt nào đó. Ngược lại, các cuộn dây điện từ cũng có thể được duy trì ở trạng thái cấp điện liên tục, và bị ngắt điện để thực hiện chức năng thiết kế của chúng. Việc lựa chọn sử dụng trạng thái cấp điện hay mất điện của cuộn dây điện từ để thực hiện một chức năng cụ thể tùy thuộc vào kỹ sư thiết kế hệ thống, nhưng dù thế nào đi nữa, mọi nhân viên bảo trì đều cần phải nắm rõ điều này để thực hiện công việc trên một hệ thống điều khiển bằng van điện từ.</p>
+
+<p>Hãy xem xét đoạn sơ đồ đường ống và thiết bị đo đạc điều khiển thực tế (P&amp;ID - Piping and Instrumentation Diagram) sau đây của một hệ thống điều khiển bơm dẫn động bằng tua-bin hơi (steam turbine-driven pump), trong đó một cặp van điện từ 3 ngả điều khiển áp suất khí nén đo lường (instrument air pressure)<sup>9</sup> tới một van hơi dẫn động bằng pít-tông để khởi động tua-bin trong trường hợp bơm dẫn động bằng động cơ điện gặp sự cố:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0744_f01"><img src="../assets/images/ch10/p0744_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 717" /><figcaption>Hình minh họa — Trang sách 717</figcaption></figure>
+
+<p>Nếu một trong hai<sup>10</sup> van điện từ bị mất điện, áp suất khí nén đo lường sẽ xả từ phía trên của bộ truyền động pít-tông ra khí quyển, khiến van hơi “chuyển về trạng thái an toàn” (“fail”) ở vị trí mở hoàn toàn và đưa hơi nước vào tua-bin. Điều này thể hiện rất rõ qua các mũi tên cong chỉ dòng khí đi tới các cổng “Xả” (“Vent”) ở điều kiện mất điện (DE - de-energized). Một van bổ sung (PY-590) đảm bảo chuyển động đi lên của bộ truyền động pít-tông bằng cách đồng thời cấp áp suất khí vào phía dưới<sup>11</sup> của bộ truyền động</p>
+
+<aside class="footnote">
+<p><sup>9</sup>Các chữ cái “IAS” viết tắt cho nguồn cấp khí nén đo lường (instrument air supply).</p>
+<p><sup>10</sup>Cấu hình van điện từ này được ký hiệu là 1oo2 (1 out of 2 - 1 trong 2) xét theo góc độ khởi động tua-bin, vì chỉ cần một trong hai van điện từ tác động cắt (trip) là đủ để kích hoạt quá trình khởi động tua-bin.</p>
+</aside>
+
+<a class="page-marker" id="p718" href="../liii.pdf#page=745" target="_blank" rel="noopener" title="Mở trang gốc PDF 745 (Trang sách 718) trong liii.pdf">Trang 718 ↗ PDF</a>
+
+<p>bất cứ khi nào khí bị xả ra từ phía trên. Như một tính năng bổ sung, van điện từ bên trái (SOV-590A) có một cần gạt “Đặt lại” thủ công (manual “Reset” lever), được ký hiệu bằng chữ cái “R” nằm bên trong một hình thoi.</p>
+
+<aside class="footnote">
+<p><sup>11</sup>Nếu bạn xem xét kỹ sơ đồ này, bạn sẽ nhận thấy một lỗi sai trong đó: nó vẽ phía trên và phía dưới của bộ truyền động pít-tông được nối thông với nhau bằng ống dẫn khí, điều mà nếu lắp đặt ngoài thực tế sẽ khiến áp suất khí không thể tạo ra bất kỳ lực nào lên ty van cả! Việc nối thông phía trên và phía dưới của bộ truyền động với nhau sẽ khiến pít-tông luôn chịu chênh áp bằng không (zero differential pressure), và do đó không bao giờ tạo ra hợp lực. Ống đầu ra của PY-590 đáng lẽ chỉ được nối vào phía dưới của bộ truyền động pít-tông, chứ không phải cả phía dưới lẫn phía trên. Một lỗi nhỏ hơn trong đoạn sơ đồ này là nhãn của SOV-590A: nếu nhìn đủ kỹ, thực tế nó lại ghi là “SOV-59DA”! Ý định ban đầu của tôi khi trích mẫu P&amp;ID thực tế này để đưa vào sách là sửa các lỗi đó đi, nhưng tôi nghĩ có thể rút ra một bài học quan trọng bằng cách giữ nguyên chúng: sai sót trong tài liệu kỹ thuật là một thách thức thực tế mà bạn sẽ phải đối mặt trong công việc với tư cách là một kỹ sư đo lường điều khiển!</p>
+</aside>
+
+<p>Dấu hiệu duy nhất cho biết trạng thái điển hình của các cuộn dây điện từ (cấp điện hay mất điện) đến từ các chữ cái “NE” nằm bên cạnh mỗi cuộn dây điện từ. Trong trường hợp này, “NE” là viết tắt của thường xuyên cấp điện (normally energized). Do đó, hệ thống điều khiển tua-bin hơi này—vốn đóng vai trò dự phòng cho bơm dẫn động bằng động cơ điện—dựa vào việc một trong hai (hoặc cả hai) van điện từ bị mất điện để làm tua-bin khởi động. Trong các điều kiện vận hành “bình thường” (“normal” conditions), khi không cần tới tua-bin, các cuộn dây điện từ vẫn được cấp điện và van hơi vẫn đóng.</p>
+
+<p>Không may là cách dùng từ “bình thường” (“normal”) này hoàn toàn khác với cách dùng từ “bình thường” khi mô tả đặc tính đóng/mở của một van điện từ. Hãy nhớ lại rằng một van điện từ thường mở (normally open solenoid valve) cho phép lưu chất đi qua khi nó bị mất điện. Ngược lại, một van điện từ thường đóng (normally closed solenoid valve) sẽ ngắt dòng lưu chất khi mất điện. Trong ngữ cảnh này, từ “thường” (“normally”) đề cập đến trạng thái không có nguồn cấp của van điện từ. Điều này khá giống với cách dùng từ “thường” để mô tả trạng thái tiếp điểm công tắc (switch contact status): một công tắc điện thường mở (NO - normally-open) sẽ mở khi không bị tác động (ở trạng thái nghỉ); một công tắc điện thường đóng (NC - normally-closed) sẽ đóng khi không bị tác động (ở trạng thái nghỉ). Trong cả hai trường hợp, đối với van điện từ và công tắc điện, từ “thường” đề cập đến trạng thái nghỉ khi không có kích thích.</p>
+
+<p>Tuy nhiên, khi một kỹ sư thiết kế một hệ thống điều khiển bằng van điện từ và quy định một cuộn dây điện từ là “thường xuyên cấp điện” (“normally energized”), người kỹ sư đó đang mô tả trạng thái điển hình của van điện từ theo đúng chức năng dự kiến của nó trong quá trình công nghệ (process). Điều này có thể tương ứng hoặc không tương ứng với định nghĩa về chữ “thường” (“normally”) của nhà sản xuất, vì nhà sản xuất van điện từ không thể nào biết được mỗi khách hàng của họ dự định cho van điện từ vận hành chủ yếu ở trạng thái nào. Để minh họa bằng cách sử dụng lại sơ đồ P&amp;ID hệ thống điều khiển tua-bin hơi ở trên, hai van điện từ đó sẽ được nhà sản xuất coi là loại thường đóng, vì ở trạng thái mất điện chúng chặn dòng khí từ cổng “P” sang cổng “C” và xả áp suất khí từ cổng “C” ra cổng “E” (cổng xả - vent). Tuy nhiên, kỹ sư thiết kế hệ thống này muốn cả hai cuộn dây điện từ đều phải được cấp điện bất cứ khi nào tua-bin không cần chạy (trạng thái “bình thường” của quá trình công nghệ), nên vị kỹ sư đã gán nhãn cho cả hai cuộn dây điện từ là thường xuyên cấp điện (normally energized), nghĩa là cả hai cuộn dây sẽ được tác động để dẫn áp suất khí từ cổng “P” sang cổng “C” (và đóng các cổng xả) trong các điều kiện điển hình. Ở đây, ta thấy định nghĩa “thường” của nhà sản xuất đối với thân van điện từ (tức là trạng thái nghỉ) hoàn toàn trái ngược với định nghĩa “thường” của kỹ sư công nghệ đối với cuộn dây điện từ (tức là trạng thái vận hành điển hình của quá trình) trong ứng dụng cụ thể này.</p>
+
+<a class="page-marker" id="p719" href="../liii.pdf#page=746" target="_blank" rel="noopener" title="Mở trang gốc PDF 746 (Trang sách 719) trong liii.pdf">Trang 719 ↗ PDF</a>
+
+<p>Định nghĩa về “thường” (“normally”) của nhà sản xuất và của kỹ sư công nghệ không phải lúc nào cũng mâu thuẫn nhau. Ví dụ, hãy xét đoạn P&amp;ID này, minh họa mạch điều khiển bằng van điện từ cho một cửa thông gió (air vent door) trên một lò đốt lớn, được thiết kế để mở bung ra nếu quạt thổi gió cưỡng bức (forced-draft fan - quạt thổi khí đốt vào lò) bất ngờ dừng lại vì bất kỳ lý do gì:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0746_f01"><img src="../assets/images/ch10/p0746_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 719" /><figcaption>Hình minh họa — Trang sách 719</figcaption></figure>
+
+<p>Ở đây ta có một van điện từ thường mở (normally open solenoid valve), được nhà sản xuất thiết kế để dẫn áp suất khí nén đo lường từ cổng áp suất (“P”) sang cổng xi-lanh (“C”) khi mất điện. Mũi tên thẳng với nhãn “DE” bên cạnh cho thấy rõ điều này. Áp suất khí nén đo lường cấp tới bộ truyền động cửa gió sẽ giữ cửa đóng kín, nghĩa là cửa gió sẽ mở bật ra nếu áp suất khí nén đo lường bị van điện từ xả đi. Đối với van điện từ cụ thể này, điều đó đòi hỏi trạng thái được cấp điện.</p>
+
+<p>Kỹ sư công nghệ khi thiết kế hệ thống Cửa gió Khẩn cấp (Emergency Air Door) này đã chọn để cuộn dây điện từ ở trạng thái mất điện trong các điều kiện vận hành điển hình (khi cửa gió lò đốt cần phải đóng), một thực tế được thể hiện qua các chữ cái “NDE” (thường xuyên mất điện - normally de-energized) bên cạnh ký hiệu cuộn dây điện từ. Do đó, điều kiện vận hành quá trình “bình thường” đối với cuộn dây điện từ này trùng hợp là trạng thái mất điện, điều này làm cho định nghĩa “thường” của nhà sản xuất khớp với định nghĩa “thường” của người kỹ sư. Van điện từ phải mở (dẫn khí tới xi-lanh truyền động của cửa) trong các điều kiện vận hành “bình thường”.</p>
+
+<a class="page-marker" id="p720" href="../liii.pdf#page=747" target="_blank" rel="noopener" title="Mở trang gốc PDF 747 (Trang sách 720) trong liii.pdf">Trang 720 ↗ PDF</a>
+
+<h2 id="s-10-4">10.4 Mạch điều khiển động cơ điện đóng/ngắt (On/off electric motor control circuits)</h2>
+
+<p>Động cơ điện (electric motor) thường được sử dụng làm phần tử điều khiển rời rạc (discrete control element) trong một hệ thống điều khiển để dẫn động bơm, băng tải hoặc máy móc khác nhằm vận chuyển chất quá trình (process substance). Do đó, việc hiểu rõ nguyên lý hoạt động của các mạch điều khiển động cơ (motor control circuits) là rất quan trọng.</p>
+
+<p>Trong số tất cả các loại động cơ điện hiện có, loại phổ biến nhất trong các ứng dụng công nghiệp (vượt trội hơn hẳn) là động cơ cảm ứng xoay chiều ba pha (three-phase AC induction motor). Vì lý do này, phần này của cuốn sách sẽ tập trung hoàn toàn vào loại động cơ này với vai trò là phần tử điều khiển cuối (final control element).</p>
+
+<a class="page-marker" id="p721" href="../liii.pdf#page=748" target="_blank" rel="noopener" title="Mở trang gốc PDF 748 (Trang sách 721) trong liii.pdf">Trang 721 ↗ PDF</a>
+
+<h3 id="s-10-4-1">10.4.1 Động cơ cảm ứng xoay chiều (AC induction motors)</h3>
+
+<p>Nguyên lý cơ bản của động cơ cảm ứng xoay chiều (AC induction motor) là một hoặc nhiều dòng điện xoay chiều (AC) hình sin lệch pha (out-of-phase) cấp năng lượng cho các bộ cuộn dây nam châm điện (gọi là cuộn dây stato hoặc dây quấn stato — stator coils / windings) được bố trí xung quanh chu vi của một vòng tròn. Khi các dòng điện này lần lượt cấp năng lượng cho các cuộn dây, một từ trường (magnetic field) được tạo ra và “có vẻ như” quay xung quanh vòng tròn. Từ trường quay (rotating magnetic field) này không khác gì hiệu ứng chuyển động tạo ra bởi một dãy đèn chạy đuổi (chaser lights) nhấp nháy bật và tắt theo trình tự: mặc dù bản thân các bóng đèn đứng yên, trình tự bật và tắt lệch pha của chúng khiến người ta có cảm giác như một dải ánh sáng đang “di chuyển” hoặc “đuổi theo” dọc theo chiều dài của dãy đèn<sup>12</sup>. Tương tự như vậy, sự chồng chất (superposition) của các từ trường do các cuộn dây lệch pha tạo ra giống như một từ trường có cường độ không đổi quay quanh vòng tròn. Các hình ảnh sau đây minh họa cách vectơ từ trường (mũi tên màu đỏ) được tạo ra bởi sự chồng chất của các cực từ qua một chu kỳ hoàn chỉnh (1 vòng quay), khi quan sát các hình từ trái sang phải, từ trên xuống dưới (cùng thứ tự như khi bạn đọc chữ trong một câu tiếng Anh)<sup>13</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0748_f01"><img src="../assets/images/ch10/p0748_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 721" /><figcaption>Hình minh họa — Trang sách 721</figcaption></figure>
+
+<p>Không có gì ngạc nhiên khi tác dụng kết hợp của các dòng điện ba pha này sẽ tạo ra một vectơ từ trường tổng hợp quay theo một chiều nhất định. Suy cho cùng, đó chính xác là cách điện năng ba pha được tạo ra: bằng cách quay một nam châm đơn lẻ tại tâm của ba bộ cuộn dây đặt lệch nhau 120 độ. Từ trường quay do các cuộn dây stato của động cơ ba pha tạo ra đơn thuần là sự tái tạo lại từ trường của rôto bên trong máy phát điện đang cung cấp nguồn điện ba pha!</p>
+
+<aside class="footnote"><sup>12</sup>Để xem hoạt hình lật trang (flip-book animation) của trình tự này, hãy xem Phụ lục A.1 (Appendix A.1) bắt đầu từ trang 2829.</aside>
+<aside class="footnote"><sup>13</sup>Để xem hoạt hình lật trang của cùng trình tự này, hãy xem Phụ lục A.2 (Appendix A.2) bắt đầu từ trang 2856.</aside>
+
+<a class="page-marker" id="p722" href="../liii.pdf#page=749" target="_blank" rel="noopener" title="Mở trang gốc PDF 749 (Trang sách 722) trong liii.pdf">Trang 722 ↗ PDF</a>
+
+<p>Nếu đặt một nam châm vĩnh cửu (permanent magnet) vào tâm của cỗ máy này trên một trục sao cho nó có thể quay tự do, nam châm sẽ quay ở chính xác cùng tốc độ với từ trường quay. Nếu từ trường hoàn thành một vòng quay đầy đủ trong \(\frac{1}{60}\) giây, tốc độ quay của nam châm sẽ là 60 vòng/giây, hay 3600 vòng/phút (3600 RPM). Vì nam châm bám theo đồng nhịp chặt chẽ với từ trường quay, tốc độ quay của nó được gọi là tốc độ đồng bộ (synchronous speed). Do đó, ta gọi loại động cơ này là động cơ xoay chiều đồng bộ (synchronous AC motor).</p>
+
+<p>Nếu đặt một vật dẫn điện (electrically conductive object) vào tâm của cùng cỗ máy này trên một trục sao cho nó có thể quay tự do, chuyển động tương đối giữa từ trường quay và vật dẫn điện (rôto — rotor) sẽ cảm ứng ra các dòng điện trong vật dẫn điện đó, tạo ra các từ trường riêng của chúng. Định luật Lenz (Lenz’s Law) cho chúng ta biết rằng tác dụng của các từ trường cảm ứng này là cố gắng chống lại sự biến thiên: nói cách khác, các từ trường cảm ứng phản tác dụng lại từ trường quay của các cuộn dây stato theo cách sao cho giảm thiểu chuyển động tương đối. Điều này có nghĩa là vật dẫn điện sẽ bắt đầu quay cùng chiều với từ trường quay của stato, luôn cố gắng “bắt kịp” từ trường quay. Tuy nhiên, rôto dẫn điện không bao giờ có thể đạt chính xác tốc độ của từ trường quay như trong trường hợp động cơ đồng bộ. Nếu rôto từng đạt tới tốc độ đồng bộ, sẽ không còn bất kỳ chuyển động tương đối nào giữa rôto và từ trường quay nữa, đồng nghĩa với việc hiện tượng cảm ứng sẽ chấm dứt. Không có cảm ứng đồng nghĩa với việc không có dòng điện cảm ứng trong rôto, không có từ trường phản kháng, và do đó không có mô-men xoắn (torque) để dẫn động rôto. Vì vậy, tốc độ của rôto dẫn điện luôn phải hơi trễ lại (“trượt” — slip) so với tốc độ đồng bộ của từ trường quay để có thể chịu tác dụng cảm ứng và nhờ đó tạo ra mô-men xoắn<sup>14</sup>. Chúng ta gọi loại động cơ này là động cơ xoay chiều cảm ứng (induction AC motor).</p>
+
+<p>Một số người có thể ngạc nhiên khi biết rằng bất kỳ vật dẫn điện nào — dù có tính sắt từ (ferromagnetic) hay không — đều sẽ chịu một mô-men xoắn khi đặt bên trong từ trường quay do các cuộn dây stato tạo ra. Miễn là vật đó dẫn điện<sup>15</sup>, hiện tượng cảm ứng điện từ (electromagnetic induction) sẽ đảm bảo tạo ra dòng điện trong rôto, và các dòng điện này sẽ sinh ra từ trường riêng phản tác dụng lại từ trường quay của stato để tạo nên mô-men xoắn lên rôto.</p>
+
+<aside class="footnote"><sup>14</sup>Một phép so sánh dễ hiểu cho hiệu ứng này là hãy tưởng tượng một chiếc thuyền buồm đi xuôi chiều gió hoàn toàn, lực đẩy của nó được tạo ra bởi cánh buồm đặt vuông góc với hướng di chuyển. Rõ ràng trong cấu hình này, thuyền buồm không thể chạy nhanh hơn gió. Điều ít hiển nhiên hơn là thuyền buồm thậm chí không thể chạy nhanh bằng gió; tốc độ tối đa của nó trong cấu hình này luôn nhỏ hơn một chút so với tốc độ gió. Nếu bằng cách nào đó thuyền buồm đạt đúng bằng tốc độ gió, cánh buồm sẽ bị chùng xuống vì không còn chuyển động tương đối giữa buồm và gió, và do đó cánh buồm sẽ ngừng tạo ra lực đẩy. Vì vậy, thuyền buồm phải “trượt” hay “chậm lại” so với tốc độ gió vừa đủ để gió thổi căng buồm với lực đủ thắng lực ma sát của nước và duy trì tốc độ.</aside>
+<aside class="footnote"><sup>15</sup>Như một minh họa sống động cho khái niệm này, tôi từng làm việc tại một xưởng đúc nhôm, nơi một cụm stato động cơ cảm ứng xoay chiều được dùng để khuấy quay nhôm nóng chảy bằng điện từ bên trong khuôn khi nó nguội từ trạng thái lỏng sang rắn. Mặc dù nhôm là vật liệu không có từ tính, nó vẫn bị làm quay bởi từ trường quay của stato nhờ hiện tượng cảm ứng điện từ và Định luật Lenz.</aside>
+
+<a class="page-marker" id="p723" href="../liii.pdf#page=750" target="_blank" rel="noopener" title="Mở trang gốc PDF 750 (Trang sách 723) trong liii.pdf">Trang 723 ↗ PDF</a>
+
+<p>Hiệu ứng của Định luật Lenz giữa một nam châm và một vật dẫn điện có thể được minh họa bằng cách sử dụng một nam châm vĩnh cửu mạnh và một dải lá nhôm mỏng nhẹ. Tất nhiên, nhôm dẫn điện nhưng không có từ tính. Tuy nhiên, dù không có lực hút từ tính giữa nam châm và lá nhôm, lá nhôm vẫn sẽ chịu một lực đẩy chuyển động nếu nam châm được lướt nhanh qua bề mặt của nó, nhờ Định luật Lenz:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0750_f01"><img src="../assets/images/ch10/p0750_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 723" /><figcaption>Hình minh họa — Trang sách 723</figcaption></figure>
+
+<p>Chính nguyên lý này làm cho động cơ xoay chiều cảm ứng hoạt động: một từ trường quay cảm ứng ra các dòng điện trong một rôto dẫn điện, khiến rôto quay cùng chiều với từ trường. Rôto của động cơ cảm ứng không bao giờ có thể tự đạt tới tốc độ đồng bộ, bởi vì nếu điều đó xảy ra, sự cảm ứng sẽ chấm dứt do thiếu chuyển động tương đối giữa từ trường quay và rôto. Điều tương tự cũng đúng với thí nghiệm dải lá nhôm: dải lá nhôm không bao giờ có thể hoàn toàn “bắt kịp” nam châm đang chuyển động, vì nếu bắt kịp được thì cảm ứng sẽ ngừng lại và lực đẩy sẽ biến mất. Do đó, các máy cảm ứng luôn quay chậm hơn một chút so với tốc độ đồng bộ.</p>
+
+<p>Một động cơ cảm ứng “hai cực” (two-pole)<sup>16</sup> điển hình hoạt động ở tần số lưới điện \(60\text{ Hz}\) có tốc độ đồng bộ là 3600 RPM (tức là từ trường quay đang quay 60 vòng/giây), nhưng rôto có thể chỉ đạt tốc độ đầy tải (full-load speed) xấp xỉ 3540 RPM. Tương tự, một động cơ cảm ứng “bốn cực” (four-pole) điển hình có tốc độ đồng bộ 1800 RPM<sup>17</sup> có thể chỉ đạt tốc độ rôto xấp xỉ 1760 RPM.</p>
+
+<p>Động cơ cảm ứng là thiết kế phổ biến nhất trong công nghiệp cho đến nay. Biến thể thông dụng nhất của động cơ cảm ứng là thiết kế gọi là rôto lồng sóc (squirrel-cage), trong đó rôto được cấu tạo từ các thanh nhôm nối hai “vòng ngắn mạch” (shorting rings) bằng nhôm, mỗi vòng ở một đầu của rôto. Kim loại đen (hợp kim sắt — ferrous metal) lấp đầy</p>
+
+<aside class="footnote"><sup>16</sup>Hai cực từ trong stato trên mỗi pha, đây là số cực thấp nhất có thể vì mỗi pha tự nhiên tạo ra cả một cực “bắc” và một cực “nam” khi được cấp điện. Trong trường hợp động cơ cảm ứng hoặc đồng bộ ba pha, điều này có nghĩa là tổng cộng có sáu cực từ stato.</aside>
+<aside class="footnote"><sup>17</sup>Việc tăng gấp đôi số cực từ làm tăng số chu kỳ nguồn điện xoay chiều cần thiết để từ trường quay hoàn thành một vòng quay đầy đủ. Hiệu ứng này không khác gì việc tăng gấp đôi số bóng đèn trong một dãy đèn chạy đuổi có chiều dài cố định, khiến chuỗi ánh sáng trông như di chuyển chậm hơn vì có nhiều bóng đèn hơn cần nhấp nháy dọc theo cùng một khoảng cách.</aside>
+
+<a class="page-marker" id="p724" href="../liii.pdf#page=751" target="_blank" rel="noopener" title="Mở trang gốc PDF 751 (Trang sách 724) trong liii.pdf">Trang 724 ↗ PDF</a>
+
+<p>các khoảng trống giữa các thanh rôto để tạo ra một “mạch” từ có từ trở thấp hơn (lower-reluctance magnetic circuit) giữa các cực stato so với khe hở không khí lớn nếu rôto chỉ được làm đơn thuần bằng nhôm. Nếu loại bỏ phần kim loại đen khỏi rôto, các thanh nhôm và vòng ngắn mạch còn lại sẽ trông giống như bánh xe lồng chạy tập thể dục dành cho chuột hamster và các loài gặm nhấm cảnh khác, do đó có tên gọi lồng sóc.</p>
+
+<p>Một bức ảnh chụp một động cơ cảm ứng xoay chiều ba pha “lồng sóc” cỡ nhỏ đã được tháo rời được trình bày dưới đây, cho thấy cấu tạo của các cuộn dây stato và rôto:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0751_f01"><img src="../assets/images/ch10/p0751_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 724" /><figcaption>Hình minh họa — Trang sách 724</figcaption></figure>
+
+<p>Nhờ cấu tạo cực kỳ đơn giản của động cơ cảm ứng xoay chiều, chúng có xu hướng rất đáng tin cậy. Miễn là lớp cách điện của cuộn dây stato không bị hư hại do độ ẩm quá mức, nhiệt độ cao hoặc tiếp xúc với hóa chất, các động cơ này sẽ tiếp tục hoạt động vô thời hạn. Bộ phận “mài mòn” duy nhất là các ổ bi (bearings) đỡ trục rôto, và chúng rất dễ thay thế.</p>
+
+<p>Việc khởi động một động cơ cảm ứng ba pha đơn giản chỉ là cấp toàn bộ nguồn điện vào các cuộn dây stato. Các cuộn dây stato sẽ ngay lập tức tạo ra một từ trường quay với tốc độ được quyết định bởi tần số của nguồn điện xoay chiều cấp vào, và rôto sẽ chịu một mô-men xoắn lớn khi từ trường tốc độ cao này (so với tốc độ đứng yên bằng không của rôto) cảm ứng ra các dòng điện lớn bên trong nó. Khi rôto tăng tốc, tốc độ tương đối giữa từ trường quay và rôto đang quay giảm dần, làm suy yếu các dòng điện cảm ứng và cả mô-men xoắn của rôto.</p>
+
+<p>Một cách để “mô hình hóa” động cơ cảm ứng xoay chiều là hình dung nó như một máy biến áp xoay chiều (AC transformer) có cuộn thứ cấp ngắn mạch và chuyển động được. Khi mới cấp toàn bộ nguồn điện lần đầu, dòng điện ban đầu mà các cuộn dây stato (sơ cấp) tiêu thụ sẽ rất lớn, vì nó “nhìn thấy” một mạch ngắn trong cuộn dây rôto (thứ cấp). Tuy nhiên, khi rôto bắt đầu quay, mạch ngắn này tiêu thụ ngày càng ít dòng điện hơn cho đến khi động cơ đạt tốc độ đầy tải<sup>18</sup> và dòng điện dây tiến về mức bình thường. Giống như với</p>
+
+<aside class="footnote"><sup>18</sup>Như đã đề cập trước đó, rôto không bao giờ có thể đạt hoàn toàn tốc độ đồng bộ, bởi vì nếu làm vậy sẽ không có chuyển động tương đối giữa từ trường quay và rôto đang quay, do đó không có sự cảm ứng dòng điện trong các thanh rôto để tạo ra các từ trường cảm ứng cần thiết nhằm sinh ra mô-men phản tác dụng. Vì vậy, rôto phải “trượt” phía sau tốc độ của từ trường quay để tạo ra mô-men xoắn, đó là lý do tại sao tốc độ đầy tải của động cơ cảm ứng luôn chậm hơn một chút so với tốc độ đồng bộ của từ trường quay (ví dụ: một động cơ 4 cực có tốc độ đồng bộ 1800 RPM sẽ quay ở tốc độ xấp xỉ 1750 RPM).</aside>
+
+<a class="page-marker" id="p725" href="../liii.pdf#page=752" target="_blank" rel="noopener" title="Mở trang gốc PDF 752 (Trang sách 725) trong liii.pdf">Trang 725 ↗ PDF</a>
+
+<p>một máy biến áp, nơi sự suy giảm dòng điện thứ cấp (do thay đổi tải) dẫn đến sự suy giảm dòng điện sơ cấp, thì sự suy giảm dòng điện rôto cảm ứng (do giảm tốc độ trượt — slip speed) dẫn đến sự suy giảm dòng điện cuộn dây stato.</p>
+
+<p>Đợt tăng vọt dòng điện khổng lồ tại thời điểm khởi động (có thể lớn gấp mười lần dòng điện chạy bình thường!) được gọi là dòng điện khởi động / dòng xung kích (inrush current), khiến rôto tạo ra một mô-men xoắn cơ học lớn. Khi rôto đạt tốc độ, dòng điện giảm xuống mức bình thường, với tốc độ tiến gần đến tốc độ “đồng bộ” của từ trường quay. Nếu bằng cách nào đó rôto đạt được tốc độ đồng bộ (tức là tốc độ trượt bằng không), dòng điện stato sẽ giảm xuống mức tối thiểu tuyệt đối. Nếu một nguồn động lực cơ học “kéo vượt tốc” (over-drives) một động cơ cảm ứng đang được cấp điện, buộc nó quay nhanh hơn tốc độ đồng bộ, nó thực chất sẽ bắt đầu hoạt động như một máy phát điện (generator)<sup>19</sup> và cấp ngược công suất điện ra nguồn.</p>
+
+<p>Bất kỳ tải cơ học nào làm cho động cơ quay chậm lại cũng khiến các cuộn dây stato tiêu thụ nhiều dòng điện hơn từ nguồn cấp. Điều này là do tốc độ trượt lớn hơn khiến các dòng điện mạnh hơn<sup>20</sup> được cảm ứng trong rôto. Dòng điện rôto mạnh hơn đồng nghĩa với dòng điện stato mạnh hơn, giống như một máy biến áp nơi tải nặng hơn ở cuộn thứ cấp gây ra dòng điện lớn hơn ở cả cuộn thứ cấp và cuộn sơ cấp.</p>
+
+<p>Việc đảo chiều quay của động cơ ba pha đơn giản chỉ là hoán đổi bất kỳ hai trong số ba đầu nối dây dẫn nguồn. Điều này có tác dụng đảo ngược thứ tự pha (phase sequence) của nguồn điện mà động cơ “nhìn thấy”<sup>21</sup>. Hoạt hình lật trang bắt đầu ở Phụ lục A.1 từ trang 2829 minh họa cách việc đảo hai trong ba dây dẫn tạo ra hiệu ứng đảo ngược thứ tự pha.</p>
+
+<p>Một bài toán thú vị cần xem xét là liệu có thể làm cho động cơ cảm ứng xoay chiều hoạt động trên nguồn điện một pha (single-phase power) thay vì nguồn nhiều pha (polyphase power) hay không. Suy cho cùng, chính thứ tự pha ba bước của nguồn xoay chiều ba pha đã mang lại cho từ trường của cuộn dây stato chiều quay xác định. Nếu chúng ta chỉ có một sóng hình sin do nguồn điện xoay chiều cung cấp, liệu có thể tạo ra một từ trường thực sự quay hay không? Ở mức tốt nhất, dường như tất cả những gì chúng ta có thể tạo ra với nguồn xoay chiều một pha chỉ là một từ trường đập mạch (pulsing) hoặc “nhấp nháy”. Nếu bạn tưởng tượng một chuỗi bóng đèn nhấp nháy bật và tắt lệch pha \(180^\circ\) (tức là ABABABAB), người ta có thể lập luận rằng chuỗi này đang tiến từ A sang B, hoặc ngược lại từ B sang A — không có chiều xác định nào cho “chuyển động” của ánh sáng.</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0752_f01"><img src="../assets/images/ch10/p0752_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 725" /><figcaption>Hình minh họa — Trang sách 725</figcaption></figure>
+
+<aside class="footnote">\(dt\), tạo ra điện áp lớn hơn trong rôto và do đó tạo ra dòng điện lớn hơn trong rôto.</aside>
+<aside class="footnote"><sup>21</sup>Nguyên lý này không khó hình dung nếu bạn xem thứ tự pha như một chuỗi chữ cái lặp lại, chẳng hạn như ABCABCABC. Rõ ràng, chiều ngược lại của chuỗi này sẽ là CBACBACBA, chẳng qua chỉ là chuỗi ban đầu với hai chữ cái A và C được hoán đổi vị trí cho nhau. Tuy nhiên, bạn sẽ thấy rằng việc hoán đổi bất kỳ hai chữ cái nào của chuỗi ban đầu đều biến đổi nó thành thứ tự ngược lại: ví dụ, hoán đổi chữ cái A và B biến chuỗi ABCABCABC thành BACBACBAC, tức là cùng một thứ tự với chuỗi CBACBACBA.</aside>
+
+<a class="page-marker" id="p726" href="../liii.pdf#page=753" target="_blank" rel="noopener" title="Mở trang gốc PDF 753 (Trang sách 726) trong liii.pdf">Trang 726 ↗ PDF</a>
+
+<p>Vì rõ ràng là các động cơ cảm ứng xoay chiều một pha (single-phase AC induction motors) có tồn tại, nên chắc chắn phải có giải pháp cho vấn đề này. Để tạo ra chuyển động quay xác định cho từ trường bên trong cụm stato (stator assembly) một pha, chúng ta phải tạo ra một pha thứ hai một cách nhân tạo ngay bên trong bản thân động cơ. Một cách phổ biến để làm điều này là bổ sung thêm một bộ cuộn dây stato (stator windings) thứ hai đặt lệch vị trí so với bộ thứ nhất và cấp điện cho bộ cuộn dây đó thông qua một tụ điện cao áp (high-voltage capacitor), thiết bị này tạo ra độ lệch pha sớm (leading phase shift) cho dòng điện trong cuộn dây. Độ lệch pha này tạo ra một từ trường lệch nhịp ở bộ cuộn dây thứ hai, mang lại một chiều quay xác định. Khi động cơ đã đạt tới tốc độ làm việc, cuộn dây phụ (auxiliary winding) này có thể được ngắt ra bởi một công tắc ngắt theo tốc độ (speed-sending switch), vì một động cơ đang quay sẽ vẫn chạy bình thường<sup>22</sup> trên nguồn điện xoay chiều một pha. Đây được gọi là động cơ cảm ứng khởi động bằng tụ điện (capacitor-start induction motor), và đây là thiết kế được sử dụng cho hầu hết các động cơ cảm ứng xoay chiều một pha đòi hỏi mô-men khởi động (starting torque) lớn (ví dụ như máy bơm, máy mài xưởng, máy khoan bàn, v.v.):</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0753_f01"><img src="../assets/images/ch10/p0753_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 726" /><figcaption>Hình minh họa — Trang sách 726</figcaption></figure>
+
+<p>Một trong những nguyên lý quan trọng nhất cần nắm vững về động cơ cảm ứng xoay chiều là chúng phải khởi động như những máy điện nhiều pha (polyphase machines), mặc dù sau đó chúng có thể tiếp tục chạy như máy điện một pha.</p>
+
+<aside class="footnote">
+<p><sup>22</sup> Tôi từng gặp một động cơ cảm ứng của máy giặt bị lỗi “hở mạch” (open fault) ở cuộn dây khởi động. Khi được cấp điện, động cơ này đứng yên và phát ra tiếng ù vì nó không có pha thứ hai để tạo chuyển động quay cho từ trường. Tuy nhiên, nếu bạn dùng tay xoay trục động cơ theo bất kỳ chiều nào, động cơ sẽ tăng tốc đạt tới tốc độ tối đa theo chiều đó!</p>
+</aside>
+
+<a class="page-marker" id="p727" href="../liii.pdf#page=754" target="_blank" rel="noopener" title="Mở trang gốc PDF 754 (Trang sách 727) trong liii.pdf">Trang 727 ↗ PDF</a>
+
+<p>Một động cơ điện một pha khởi động bằng tụ điện được thể hiện trong bức ảnh dưới đây. Tay tôi đang chạm vào vỏ bọc tụ điện dùng cho cuộn dây khởi động của động cơ. Công tắc tốc độ nằm bên trong động cơ nên không thể nhìn thấy trong bức ảnh này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0754_f01"><img src="../assets/images/ch10/p0754_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 727" /><figcaption>Hình minh họa — Trang sách 727</figcaption></figure>
+
+<p>Các động cơ khởi động bằng tụ điện thường được thiết kế sao cho cuộn dây khởi động tiêu thụ dòng điện lớn hơn nhiều so với cuộn dây “chạy” (run winding), nhằm cung cấp mô-men khởi động mạnh mẽ. Điều này rất quan trọng khi tải cơ khí được động cơ kéo đòi hỏi một lượng mô-men xoắn rất lớn để bắt đầu chuyển động, chẳng hạn như trong trường hợp máy nén khí piston (reciprocating gas compressor) hoặc băng tải đang chất đầy tải. Do dòng điện tiêu thụ lớn này, các cuộn dây khởi động không được định mức cho chế độ làm việc liên tục (continuous duty), mà phải được ngắt điện ngay sau khi khởi động động cơ để tránh quá nhiệt.</p>
+
+<a class="page-marker" id="p728" href="../liii.pdf#page=755" target="_blank" rel="noopener" title="Mở trang gốc PDF 755 (Trang sách 728) trong liii.pdf">Trang 728 ↗ PDF</a>
+
+<p>Các động cơ xoay chiều nhỏ hơn, chẳng hạn như loại được sử dụng bên trong thiết bị điện tử để bàn và lắp tủ rack, sử dụng một phương pháp hoàn toàn khác để tạo ra từ trường quay từ nguồn điện xoay chiều một pha. Bức ảnh sau đây cho thấy một động cơ như vậy, sử dụng các vòng che bằng đồng (copper shading coils) ở các góc của các cực từ stato (magnetic stator poles). Rô-to (rotor) đã được tháo ra và được các ngón tay tôi cầm để quan sát:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0755_f01"><img src="../assets/images/ch10/p0755_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 728" /><figcaption>Hình minh họa — Trang sách 728</figcaption></figure>
+
+<p>Thay vì dùng tụ điện để tạo độ lệch pha sớm cho dòng điện đi qua một cuộn dây stato đặc biệt, loại động cơ cảm ứng “vòng che” (shaded-pole induction motor) này sử dụng một cặp vòng dây đồng quấn quanh các góc của các cực từ để tạo ra độ lệch pha trễ (lagging phase shift) trong từ trường tại các góc đó. Các vòng che bằng đồng hoạt động như những cuộn cảm (inductors), làm trễ từ trường đi qua chúng một góc \(-90^\circ\), tạo ra một từ trường thứ cấp lệch nhịp so với từ trường chính được sinh ra bởi phần còn lại của mặt cực. Từ trường lệch nhịp này kết hợp với từ trường chính nằm kề bên nó tạo nên một chiều quay xác định<sup>23</sup>.</p>
+
+<p>Một thí nghiệm thú vị mà bạn có thể tự thử là tìm mua<sup>24</sup> một trong những động cơ xoay chiều vòng che nhỏ này và làm cho nó quay bằng cách cấp nguồn điện một chiều xung (pulsed DC power) cho nó từ một cục pin. Mỗi lần bạn nối cuộn dây stato vào pin, từ thông (magnetic flux) đang tăng sẽ sớm pha ở các mặt cực không có vòng che (non-shaded</p>
+
+<aside class="footnote">
+<p><sup>23</sup> Trong ví dụ này, chiều quay là ngược chiều kim đồng hồ. Các cực có vòng che được bố trí ngược chiều kim đồng hồ so với tâm cực, nghĩa là từ trường bị trễ của chúng tạo ra “cảm giác” quay theo chiều đó: từ trường đạt cường độ cực đại trước tiên tại tâm cực, và sau đó (bị trễ) tại các cực có vòng che, giống như thể có một nam châm thực sự đang quay theo chiều đó.</p>
+<p><sup>24</sup> Một nguồn thuận tiện để tìm các động cơ vòng che nhỏ là cửa hàng vật liệu xây dựng hoặc đồ kim khí gần nhất, nơi họ thường bán động cơ điện thay thế cho quạt thông gió phòng tắm. Tất nhiên, bạn cũng có thể tìm thấy loại động cơ này bên trong nhiều thiết bị gia dụng bỏ đi khác nhau. Vì là thiết bị khá bền bỉ, việc tìm thấy động cơ vòng che bên trong một thiết bị điện vẫn còn trong tình trạng hoàn hảo dù các bộ phận khác của thiết bị đã hỏng theo thời gian là chuyện rất bình thường. Trên thực tế, động cơ vòng che trong bức ảnh trước đó được tháo từ một chiếc bàn chải đánh răng điện loại phun nước (“water-pic”), nơi động cơ được dùng để dẫn động một máy bơm nước nhỏ (trong trường hợp này đã hỏng phần cơ khí) đưa nước lên đầu bàn chải.</p>
+</aside>
+
+<a class="page-marker" id="p729" href="../liii.pdf#page=756" target="_blank" rel="noopener" title="Mở trang gốc PDF 756 (Trang sách 729) trong liii.pdf">Trang 729 ↗ PDF</a>
+
+<p>pole faces) và trễ pha ở các mặt cực có vòng che (shaded pole faces). Mỗi lần bạn ngắt kết nối cuộn dây stato khỏi pin, từ thông đang giảm cũng sẽ sớm pha ở các mặt cực không có vòng che và trễ pha ở các mặt cực có vòng che. Trong cả hai trường hợp, từ thông của các cực có vòng che đều trễ pha hơn so với các cực không có vòng che, khiến rô-to xoay nhẹ theo một chiều xác định.</p>
+
+<p>Thực tế là tất cả các động cơ cảm ứng xoay chiều đều phải khởi động như máy nhiều pha dù chúng có thể chạy như máy một pha đồng nghĩa với việc một động cơ xoay chiều được thiết kế để chạy bằng nguồn ba pha thực sự vẫn có thể tiếp tục quay nếu một hoặc nhiều pha của nó bị “mất” do đứt dây nối hoặc đứt cầu chì. Trong tình trạng này, động cơ không thể cung cấp đủ công suất cơ định mức, nhưng nếu tải cơ khí đủ nhẹ thì động cơ vẫn sẽ tiếp tục quay mặc dù không còn nhiều pha cấp nguồn cho nó! Tuy nhiên, một động cơ ba pha không thể tự khởi động từ trạng thái đứng yên chỉ với một pha điện xoay chiều. Hiện tượng mất pha cấp cho động cơ cảm ứng xoay chiều được gọi là chạy một pha / mất pha (single-phasing), và nó có thể gây ra rất nhiều rắc rối trong một cơ sở công nghiệp. Các động cơ điện ba pha bị “mất pha” do sự cố trên một trong các đường dây điện ba pha sẽ không thể khởi động. Những động cơ đang chạy dưới tải cơ khí nặng (mô-men xoắn cao) sẽ bị kẹt cứng (stall). Trong cả hai trường hợp, các động cơ bị dừng sẽ chỉ phát ra tiếng “ù” và tiêu thụ dòng điện rất lớn.</p>
+
+<a class="page-marker" id="p730" href="../liii.pdf#page=757" target="_blank" rel="noopener" title="Mở trang gốc PDF 757 (Trang sách 730) trong liii.pdf">Trang 730 ↗ PDF</a>
+
+<h3 id="s-10-4-2">10.4.2 Công tắc tơ động cơ (Motor contactors)</h3>
+
+<p>Để khởi động và dừng một động cơ cảm ứng xoay chiều ba pha, bất kỳ công tắc ba cực (three-pole switch) nào có dòng định mức phù hợp đều có thể đảm nhiệm được. Chỉ cần đóng một công tắc như vậy để cấp nguồn ba pha cho động cơ là nó sẽ khởi động, trong khi mở công tắc ba cực đó ra sẽ cắt nguồn cấp cho động cơ để làm nó tắt. Nếu chúng ta muốn điều khiển khởi động và dừng từ xa đối với một động cơ ba pha, chúng ta cần một loại rơ-le đặc biệt có các tiếp điểm đóng cắt đủ lớn để dẫn được dòng điện khởi động xung kích (inrush current) của động cơ một cách an toàn qua nhiều chu kỳ đóng cắt. Những rơ-le điện cơ (electromechanical relays) cỡ lớn, chịu dòng định mức cao được chế tạo cho chính mục đích này thường được gọi là công tắc tơ (contactors) trong công nghiệp.</p>
+
+<p>Sơ đồ nguyên lý của một công tắc tơ ba pha đấu nối với một động cơ ba pha (kèm các cầu chì để bảo vệ quá dòng (overcurrent protection)) được trình bày ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0757_f01"><img src="../assets/images/ch10/p0757_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 730" /><figcaption>Hình minh họa — Trang sách 730</figcaption></figure>
+
+<p>Việc cấp điện cho các đầu nối A1 và A2 sẽ từ hóa cuộn dây nam châm điện (electromagnet coil), làm cho cả ba tiếp điểm đóng cắt đồng thời đóng lại, cấp nguồn điện xoay chiều ba pha cho động cơ. Ngắt điện khỏi cuộn dây khiến nó bị khử từ, nhả phần ứng (armature) ra và cho phép một lò xo hồi vị (return spring) bên trong công tắc tơ bật cả ba tiếp điểm về vị trí mở (ngắt).</p>
+
+<p>Một công tắc tơ có định mức công suất 75 mã lực (horsepower) (ở nguồn xoay chiều 3 pha 480 V) được minh họa ở đây, cả ở trạng thái lắp hoàn chỉnh lẫn khi đã tháo nắp trên để lộ ba bộ tiếp điểm điện chịu dòng lớn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0757_f02"><img src="../assets/images/ch10/p0757_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 730" /><figcaption>Hình minh họa — Trang sách 730</figcaption></figure>
+
+<a class="page-marker" id="p731" href="../liii.pdf#page=758" target="_blank" rel="noopener" title="Mở trang gốc PDF 758 (Trang sách 731) trong liii.pdf">Trang 731 ↗ PDF</a>
+
+<p>Mỗi tiếp điểm đóng cắt của một pha thực chất là một cặp tiếp điểm mắc nối tiếp (series pair of contacts) đóng và ngắt đồng thời theo sự tác động của một phần ứng bằng sắt từ (ferrous armature) bị hút bởi cuộn dây nam châm điện ở phần đế của cụm công tắc tơ. Hoạt động của ba bộ tiếp điểm có thể được quan sát trong cặp ảnh này, hình bên trái cho thấy các tiếp điểm ở trạng thái bình thường (mở), và hình bên phải cho thấy các tiếp điểm đang đóng (phần ứng bị “hút vào”) dưới lực ấn từ ngón tay của tôi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0758_f01"><img src="../assets/images/ch10/p0758_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 731" /><figcaption>Hình minh họa — Trang sách 731</figcaption></figure>
+
+<p>Tất nhiên, sẽ rất nguy hiểm nếu chạm vào hoặc tác động thủ công lên các tiếp điểm của rơ-le khởi động động cơ khi nắp che đã được tháo ra như trong hình. Không chỉ có nguy cơ điện giật khi chạm ngón tay vào bất kỳ tiếp điểm đồng trần nào, mà tia lửa hồ quang sinh ra khi đóng và mở các tiếp điểm đó còn gây ra các mối nguy hiểm về phóng hồ quang điện (arc flash) và nổ áp suất hồ quang (arc blast). Đây là lý do tại sao tất cả các công tắc tơ động cơ hiện đại đều được trang bị các nắp che buồng dập hồ quang (arc shield covers). Các má tiếp điểm thực tế không được làm bằng đồng nguyên chất, mà làm bằng bạc (hoặc hợp kim bạc (silver alloy)) được thiết kế để chịu đựng tác động phóng hồ quang và xói mòn lặp đi lặp lại khi đóng và ngắt các dòng điện xoay chiều lớn.</p>
+
+<p>Bên dưới các đầu nối nguồn chính (L1-L3, T1-T3) trên công tắc tơ này ẩn chứa hai đầu nối vít (screw terminals) nhỏ (thường được ký hiệu là A1 và A2) cung cấp các điểm đấu nối tới cuộn dây nam châm điện điều khiển công tắc tơ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0758_f02"><img src="../assets/images/ch10/p0758_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 731" /><figcaption>Hình minh họa — Trang sách 731</figcaption></figure>
+
+<p>Giống như hầu hết các công tắc tơ ba pha khác, cuộn hút của công tắc tơ này có điện áp định mức là 120 V AC. Mặc dù động cơ điện có thể vận hành trên nguồn xoay chiều ba pha 480 V, cuộn hút của công tắc tơ và phần còn lại của mạch điều khiển lại hoạt động ở mức điện áp thấp hơn vì lý do an toàn. Cũng giống như tất cả các rơ-le điện cơ, công tắc tơ động cơ sử dụng một tín hiệu công suất thấp để điều khiển dòng điện công suất cao hơn cấp cho tải. Tác động</p>
+
+<a class="page-marker" id="p732" href="../liii.pdf#page=759" target="_blank" rel="noopener" title="Mở trang gốc PDF 759 (Trang sách 732) trong liii.pdf">Trang 732 ↗ PDF</a>
+
+<p>“khuếch đại” này cho phép các công tắc điều khiển có kích thước tương đối nhỏ, các bộ điều khiển logic khả trình (Programmable Logic Controllers - PLC), và các mạch rơ-le khởi động và dừng những động cơ điện có kích thước tương đối lớn (dòng điện cao).</p>
+
+<h3 id="s-10-4-3">10.4.3 Bảo vệ động cơ (Motor protection)</h3>
+
+<p>Một thành phần thiết yếu của bất kỳ mạch điều khiển động cơ công suất lớn nào là một thiết bị dùng để phát hiện tình trạng quá tải quá mức (excessive overload) và ngắt nguồn cấp cho động cơ trước khi xảy ra hư hỏng do nhiệt. Một thiết bị bảo vệ quá tải rất đơn giản và phổ biến được gọi là phần tử đốt nóng quá tải (overload heater), bao gồm các phần tử điện trở mắc nối tiếp với ba dây dẫn của động cơ xoay chiều (AC) 3 pha, được thiết kế để nóng lên và nguội đi theo tốc độ mô phỏng đặc tính nhiệt của chính động cơ đó.</p>
+
+<p>Cầu chì (fuses) và aptomat/máy cắt mạch (circuit breakers) cũng bảo vệ chống quá dòng (overcurrent), nhưng vì những lý do khác nhau và cho các phần khác nhau của mạch động cơ. Cả cầu chì và aptomat đều có xu hướng là các thiết bị tác động nhanh, nhằm mục đích ngắt dòng quá lớn phát sinh từ sự cố điện chẳng hạn như ngắn mạch pha-đất (phase-to-ground short circuit). Chúng được định cỡ để bảo vệ hệ thống dây dẫn truyền tải công suất đến tải, chứ không (nhất thiết) bảo vệ bản thân tải. Ngược lại, các phần tử đốt nóng quá tải nhiệt (thermal overload heaters) được thiết kế chuyên biệt để bảo vệ động cơ điện khỏi hư hỏng do các tình trạng quá dòng nhẹ, chẳng hạn như tình trạng có thể xảy ra nếu động cơ bị quá tải cơ học. Việc định cỡ phần tử đốt nóng quá tải không liên quan đến khả năng mang dòng của dây dẫn (wire ampacity), và do đó không liên quan đến định mức của cầu chì hoặc aptomat cấp nguồn đường dây cho động cơ.</p>
+
+<p>Sơ đồ nguyên lý của một bộ bảo vệ quá tải ba pha được kết nối với công-tắc-tơ (contactor) ba pha và động cơ ba pha được thể hiện ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0759_f01"><img src="../assets/images/ch10/p0759_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 732" /><figcaption>Hình minh họa — Trang sách 732</figcaption></figure>
+
+<p>Cả hai tiếp điểm (contacts) bên trong cụm bảo vệ quá tải sẽ giữ nguyên trạng thái nghỉ (“bình thường” - normal) miễn là các phần tử đốt nóng (các ký hiệu “móc” đối lưng nhau thấy trong sơ đồ trên) vẫn nguội. Tuy nhiên, nếu một hoặc nhiều phần tử đốt nóng điện trở trở nên quá nóng, các tiếp điểm sẽ tác động và chuyển trạng thái. Tiếp điểm quá tải thường đóng (normally-closed overload contact - các cực 95 và 96) thường được đấu nối tiếp với cuộn dây công-tắc-tơ (contactor coil - các cực A1 và A2), sao cho khi phát hiện tình trạng quá tải, nó buộc công-tắc-tơ phải mất điện (de-energize) và ngắt nguồn cấp cho động cơ.</p>
+
+<a class="page-marker" id="p733" href="../liii.pdf#page=760" target="_blank" rel="noopener" title="Mở trang gốc PDF 760 (Trang sách 733) trong liii.pdf">Trang 733 ↗ PDF</a>
+
+<p>Bức ảnh sau đây cho thấy một rơ-le công-tắc-tơ ba pha được ghép nối với một bộ gồm ba “phần tử đốt nóng quá tải” mà toàn bộ dòng điện của động cơ đi qua. Các phần tử đốt nóng quá tải xuất hiện dưới dạng ba dải kim loại màu đồng thau nằm gần thanh đẩy màu đỏ có nhãn “Reset”. Toàn bộ cụm thiết bị – công-tắc-tơ cộng với các phần tử đốt nóng quá tải – được gọi là bộ khởi động động cơ (starter):</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0760_f01"><img src="../assets/images/ch10/p0760_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 733" /><figcaption>Hình minh họa — Trang sách 733</figcaption></figure>
+
+<a class="page-marker" id="p734" href="../liii.pdf#page=761" target="_blank" rel="noopener" title="Mở trang gốc PDF 761 (Trang sách 734) trong liii.pdf">Trang 734 ↗ PDF</a>
+
+<p>Việc tháo một trong các phần tử đốt nóng sẽ hé lộ bản chất cơ khí của nó: một bánh xe có răng nhỏ ở một bên ăn khớp với một cần gạt khi được bắt bu-lông vào đúng vị trí trong cụm bảo vệ quá tải. Cần gạt đó nối với một cơ cấu lò xo được nạp lực bằng thao tác ấn thủ công thanh đẩy “Reset” màu đỏ, cơ cấu này đến lượt nó sẽ tác động lên một bộ tiếp điểm công tắc điện nhỏ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0761_f01"><img src="../assets/images/ch10/p0761_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 734" /><figcaption>Hình minh họa — Trang sách 734</figcaption></figure>
+
+<p>Mục đích của phần tử đốt nóng quá tải là nóng lên khi động cơ tiêu thụ dòng điện quá mức. Bánh xe có răng nhỏ được giữ cố định bởi một thanh nhỏ ngâm trong khối thiếc hàn (solder) đã đông đặc, nằm gọn trong một ống trụ bằng đồng thau bên dưới dải đốt nóng. Bức ảnh tiếp theo cho thấy mặt dưới của phần tử đốt nóng, với bánh xe có răng và ống trụ đồng thau hiện rõ mồn một:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0761_f02"><img src="../assets/images/ch10/p0761_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 734" /><figcaption>Hình minh họa — Trang sách 734</figcaption></figure>
+
+<p>Nếu phần tử đốt nóng trở nên quá nóng (do dòng điện động cơ quá lớn), lớp thiếc hàn bên trong ống trụ đồng thau sẽ nóng chảy, cho phép bánh xe có răng quay tự do. Điều này sẽ giải phóng lực căng lò xo trong cơ cấu quá tải, làm cho công tắc điện nhỏ bật sang trạng thái hở (open). “Tiếp điểm quá tải” (overload contact) này sau đó ngắt dòng điện tới cuộn dây nam châm điện của công-tắc-tơ, khiến công-tắc-tơ mất điện và động cơ dừng lại.</p>
+
+<a class="page-marker" id="p735" href="../liii.pdf#page=762" target="_blank" rel="noopener" title="Mở trang gốc PDF 762 (Trang sách 735) trong liii.pdf">Trang 735 ↗ PDF</a>
+
+<p>Việc ấn thủ công thanh đẩy “Reset” sẽ đặt lại cơ cấu lò xo và đóng lại tiếp điểm quá tải, cho phép công-tắc-tơ có điện trở lại, nhưng chỉ sau khi phần tử đốt nóng quá tải đã nguội đi đủ để lớp thiếc hàn bên trong ống trụ đồng thau đông đặc lại. Do đó, cơ cấu đơn giản này ngăn không cho động cơ bị quá tải được khởi động lại ngay lập tức sau một sự cố “nhảy/ngắt” (trip) quá tải nhiệt, đồng thời cho động cơ có thời gian để nguội đi.</p>
+
+<p>Một “đường cong tác động/nhảy” (trip curve) điển hình của bộ bảo vệ quá tải nhiệt được thể hiện ở đây, với thời gian được vẽ theo mức độ nghiêm trọng của dòng quá tải:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0762_f01"><img src="../assets/images/ch10/p0762_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 735" /><figcaption>Hình minh họa — Trang sách 735</figcaption></figure>
+
+<p>Trái ngược với aptomat hoặc cầu chì – vốn được định cỡ để bảo vệ dây dẫn nguồn khỏi bị phát nóng do quá dòng – các phần tử đốt nóng quá tải được định cỡ chuyên biệt để bảo vệ động cơ. Vì vậy, chúng hoạt động như những mô hình nhiệt (thermal models) của chính động cơ, nóng lên đến điểm “nhảy” (trip) nhanh đúng bằng tốc độ động cơ tự nóng lên đến ngưỡng nhiệt độ định mức tối đa, và mất thời gian nguội xuống nhiệt độ an toàn lâu tương đương với động cơ. Một điểm khác biệt nữa giữa phần tử đốt nóng quá tải và aptomat/cầu chì là các phần tử đốt nóng không được thiết kế để trực tiếp ngắt dòng điện bằng cách tự mở mạch<sup>25</sup> như cách cầu chì hay aptomat thực hiện. Thay vào đó, mỗi phần tử đốt nóng quá tải phục vụ mục đích đơn giản là nóng lên tỷ lệ thuận với độ lớn và khoảng thời gian kéo dài của quá dòng động cơ, làm cho một tiếp điểm điện khác mở ra, từ đó kích hoạt công-tắc-tơ mở mạch và ngắt dòng động cơ.</p>
+
+<p>Tất nhiên, các phần tử đốt nóng quá tải chỉ hoạt động hiệu quả để bảo vệ động cơ khỏi quá tải nhiệt nếu chúng nằm trong điều kiện nhiệt độ môi trường xung quanh tương tự. Nếu động cơ được đặt trong một khu vực rất nóng của phân xưởng công nghiệp, trong khi các phần tử quá tải lại được đặt trong phòng “trung tâm điều khiển động cơ” (Motor Control Center - MCC) có điều hòa không khí, chúng có thể không bảo vệ được động cơ như thiết kế. Ngược lại, nếu các phần tử đốt nóng quá tải nằm trong phòng nóng trong khi động cơ đặt ở môi trường lạnh cóng (ví dụ: phòng MCC không có điều hòa trong khi động cơ đặt trong tủ cấp đông), chúng có thể làm động cơ bị “nhảy” (trip) sớm một cách bất thường.</p>
+
+<aside class="footnote">
+<p><sup>25</sup> Điều này không có nghĩa là các phần tử đốt nóng quá tải không thể bị hỏng hở mạch (fail open), bởi chúng có thể và sẽ bị như vậy trong những hoàn cảnh bất thường. Tuy nhiên, việc tự mở mạch như một cầu chì không phải là chức năng thiết kế của phần tử đốt nóng quá tải.</p>
+</aside>
+
+<a class="page-marker" id="p736" href="../liii.pdf#page=763" target="_blank" rel="noopener" title="Mở trang gốc PDF 763 (Trang sách 736) trong liii.pdf">Trang 736 ↗ PDF</a>
+
+<p>Một “mẹo” thú vị cần ghi nhớ khi chẩn đoán mạch điều khiển động cơ là các phần tử đốt nóng quá tải thực chất chỉ là các điện trở giá trị thấp (low-value resistors). Do đó, chúng sẽ tạo ra một lượng sụt áp (voltage drop) nhỏ (thường nhỏ hơn khá nhiều so với 1 volt AC) dưới dòng điện đầy tải. Điện áp sụt này có thể được sử dụng làm phép đo định tính đơn giản cho dòng điện pha của động cơ. Bằng cách đo điện áp rơi trên từng phần tử đốt nóng quá tải (khi động cơ đang chạy), ta có thể xác định xem tất cả các pha có đang mang dòng điện bằng nhau hay không. Tất nhiên, phần tử đốt nóng quá tải không đủ độ chính xác về điện trở để đóng vai trò như các “điện trở shunt” (shunts) đo dòng thực thụ, nhưng chúng quá đủ để làm chỉ báo định tính về dòng điện pha tương đối, giúp bạn xác định (chẳng hạn) xem động cơ có đang bị hở mạch hoặc tăng điện trở ở một cuộn dây pha hay không:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0763_f01"><img src="../assets/images/ch10/p0763_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 736" /><figcaption>Hình minh họa — Trang sách 736</figcaption></figure>
+
+<a class="page-marker" id="p737" href="../liii.pdf#page=764" target="_blank" rel="noopener" title="Mở trang gốc PDF 764 (Trang sách 737) trong liii.pdf">Trang 737 ↗ PDF</a>
+
+<p>Mặc dù các “phần tử đốt nóng” quá tải nhiệt rất hữu ích cho việc bảo vệ động cơ, vẫn có những công nghệ hiệu quả hơn. Một cách thay thế để phát hiện tình trạng quá tải là giám sát trực tiếp nhiệt độ của các cuộn dây stato (stator windings), sử dụng cặp nhiệt điện (thermocouples) hoặc (phổ biến hơn) cảm biến nhiệt điện trở (RTDs), các cảm biến này báo cáo nhiệt độ cuộn dây về một bộ “ngắt/nhảy” điện tử (electronic “trip” unit) đảm nhận cùng trách nhiệm điều khiển như cụm phần tử đốt nóng quá tải. Phương pháp tinh vi này được sử dụng trên các động cơ điện công suất lớn (hàng nghìn mã lực) và/hoặc trong các ứng dụng quy trình trọng yếu nơi độ tin cậy của động cơ là tối quan trọng. Thiết bị giám sát rung động máy (machine vibration equipment) dùng để theo dõi và bảo vệ chống rung động quá mức ở máy quay thường được trang bị các mô-đun “ngắt” cảm biến nhiệt độ như vậy cho đúng mục đích này. Không chỉ nhiệt độ cuộn dây động cơ có thể được giám sát, mà còn cả nhiệt độ ổ đỡ/bạc đạn (bearing temperatures) và các bộ phận máy nhạy cảm với nhiệt độ khác, nhờ vậy chức năng bảo vệ được mở rộng vượt ra ngoài phạm vi tình trạng của riêng động cơ điện.</p>
+
+<p>Các thiết bị được chế tạo chuyên biệt để giám sát tình trạng của các thiết bị điện công suất như động cơ, máy phát điện, máy biến áp hoặc đường dây phân phối, và thực hiện hành động bảo vệ các thiết bị đó trong trường hợp các thông số của chúng vượt ra ngoài giới hạn an toàn, thường được gọi chung là rơ-le bảo vệ (protective relays)<sup>26</sup>. Một rơ-le bảo vệ được thiết kế để giám sát các biến vật lý như dòng điện đường dây và nhiệt độ cuộn dây liên quan đến một thiết bị điện lớn, sau đó tự động kích hoạt hành động “nhảy/ngắt” (trip) để cắt nguồn cấp cho thiết bị đó bằng cách gửi tín hiệu đến máy cắt mạch (circuit breaker) gần nhất hoặc thiết bị ngắt mạch tự động khác<sup>27</sup>.</p>
+
+<p>Ban đầu, rơ-le bảo vệ mang bản chất cơ điện (electromechanical), sử dụng cuộn dây, nam châm, lò xo, đĩa quay và các cơ cấu khác để phát hiện và tác động theo các phép đo điện vượt ngưỡng cho phép. Các rơ-le bảo vệ hiện đại – dành cho động cơ điện hoặc cho các thiết bị điện công suất khác như máy phát điện, đường dây tải điện và máy biến áp – sử dụng bộ vi xử lý (microprocessors) thay vì cơ cấu điện từ để thực hiện các chức năng cơ bản tương tự. Công nghệ vi xử lý mang lại sự gia tăng vượt bậc về độ nhạy đáp ứng và độ chính xác về thời gian, cũng như khả năng kết nối mạng kỹ thuật số (digital networking) để chia sẻ dữ liệu hệ thống giữa các thiết bị khác và tới người vận hành.</p>
+
+<aside class="footnote">
+<p><sup>26</sup> Để tìm hiểu đầy đủ hơn về rơ-le bảo vệ, tham khảo mục 25.7 bắt đầu từ trang 1989.</p>
+<p><sup>27</sup> Một cách giúp làm rõ chức năng của rơ-le bảo vệ là hình dung việc bảo vệ mạch điện khi không có nó. Các aptomat gia dụng và aptomat công nghiệp dòng thấp được chế tạo có sẵn các phần tử cảm biến dòng bên trong (dạng nhiệt hoặc từ) để tự động cưỡng bức mở máy cắt khi dòng điện vượt quá giới hạn cài đặt sẵn. Với rơ-le bảo vệ, máy cắt thay vào đó có một “cuộn cắt” (trip coil) sẽ làm máy cắt nhảy khi được cấp điện. Khi đó máy cắt hoàn toàn dựa vào rơ-le bảo vệ (bên ngoài) để ra lệnh khi nào cần ngắt. Bằng cách giao phó chức năng phát hiện sự cố cho một rơ-le bên ngoài tinh vi, máy cắt có thể hoạt động “thông minh” hơn nhiều trong việc bảo vệ trước nhiều loại sự cố và tình trạng bất thường hơn so với việc chỉ dựa vào cơ cấu cảm biến quá dòng bên trong của chính nó.</p>
+</aside>
+
+<a class="page-marker" id="p738" href="../liii.pdf#page=765" target="_blank" rel="noopener" title="Mở trang gốc PDF 765 (Trang sách 738) trong liii.pdf">Trang 738 ↗ PDF</a>
+
+<p>Sơ đồ minh họa cách một rơ-le bảo vệ hiện đại (kỹ thuật số) giám sát các thông số khác nhau trên một động cơ điện công nghiệp trung thế (4160 volts AC, ba pha) được trình bày ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0765_f01"><img src="../assets/images/ch10/p0765_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 738" /><figcaption>Hình minh họa — Trang sách 738</figcaption></figure>
+
+<p>Trong ví dụ này, điện áp dây (4160 volts AC) và dòng điện dây đều quá lớn để có thể đấu nối trực tiếp vào rơ-le bảo vệ, do đó rơ-le cảm nhận điện áp dây và dòng điện dây lần lượt thông qua máy biến điện áp (potential transformers - PTs) và máy biến dòng điện (current transformers - CTs). Máy biến điện áp<sup>28</sup> là một thiết bị chính xác cung cấp tỷ số hạ áp chính xác đã biết, thường hạ xuống mức toàn thang 120 volts hoặc 240 volts AC, để rơ-le bảo vệ đo trực tiếp. Tương tự, máy biến dòng điện là một thiết bị chính xác cung cấp tỷ số hạ dòng chính xác đã biết (thực chất là tăng áp xét theo góc độ điện áp), thường hạ xuống mức toàn thang 1 amp hoặc 5 amps AC, để rơ-le bảo vệ đo trực tiếp. Cả hai máy biến áp này đều cung cấp khả năng cách ly điện/cách ly quang-từ (galvanic isolation – sự triệt tiêu hoàn toàn tính dẫn điện trực tiếp) giữa các dây dẫn nguồn động cơ trung thế và mạch điện tử của rơ-le bảo vệ trong khi vẫn cho phép đo chính xác điện áp dây và dòng điện dây.</p>
+
+<p>Biến dòng thứ tự không (zero sequence CT) là một máy biến dòng đặc biệt bao quanh cả ba dây dẫn pha của động cơ, cung cấp tín hiệu báo lỗi chạm đất (ground fault) bên trong động cơ. Thực tế là biến dòng này đo tổng đại số tức thời của các dòng điện đi vào và đi ra khỏi động cơ, nghĩa là trong điều kiện vận hành bình thường nó sẽ xuất ra tín hiệu hoàn toàn bằng không, vì Định luật dòng điện Kirchhoff (Kirchhoff’s Current Law) phát biểu rằng tổng đại số của các dòng điện đi vào và đi ra khỏi một nút (động cơ ở đây được coi là một nút) phải bằng không. Tuy nhiên, nếu xảy ra sự cố chạm đất bên trong động cơ khiến một phần dòng AC bị “rò” từ cuộn dây stato xuống đất để quay trở về điểm đấu trung tính của nguồn điện 4160 VAC, sự mất cân bằng của các dòng điện pha đó sẽ được biến dòng thứ tự không phát hiện, vì dòng sự cố chạm đất đó tạo thành một đường đi thứ tư cho dòng điện mà ba dây dẫn nguồn đi qua để vào động cơ không tính đến.</p>
+
+<aside class="footnote">
+<p><sup>28</sup> Máy biến điện áp (Potential transformers) còn được gọi là voltage transformers, viết tắt là VT.</p>
+</aside>
+
+<a class="page-marker" id="p739" href="../liii.pdf#page=766" target="_blank" rel="noopener" title="Mở trang gốc PDF 766 (Trang sách 739) trong liii.pdf">Trang 739 ↗ PDF</a>
+
+<p>Bức ảnh tiếp theo đây cho thấy bảng hiển thị mặt trước của rơ-le bảo vệ General Electric (“Multilin”) model 369 dành cho động cơ điện:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0766_f01"><img src="../assets/images/ch10/p0766_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 739" /><figcaption>Hình minh họa — Trang sách 739</figcaption></figure>
+
+<a class="page-marker" id="p740" href="../liii.pdf#page=767" target="_blank" rel="noopener" title="Mở trang gốc PDF 767 (Trang sách 740) trong liii.pdf">Trang 740 ↗ PDF</a>
+
+<h3 id="s-10-4-4">10.4.4 Đấu dây mạch điều khiển động cơ (Motor control circuit wiring)</h3>
+
+<p>Một mạch điều khiển động cơ (motor-control circuit) xoay chiều (AC) ba pha, 480 V đơn giản được trình bày ở đây dưới cả dạng hình vẽ trực quan (pictorial form) và sơ đồ nguyên lý (schematic form). Toàn bộ cụm thiết bị này gồm công-tắc-tơ (contactor), khối rơ-le quá tải (overload block), biến áp nguồn điều khiển (control power transformer), cầu chì động lực (power fuses) (hoặc thay thế bằng aptomat (circuit breaker)) và các linh kiện liên quan được gọi thông tục là một ngăn kéo điều khiển (bucket):</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0767_f01"><img src="../assets/images/ch10/p0767_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 740" /><figcaption>Hình minh họa — Trang sách 740</figcaption></figure>
+
+<p>Lưu ý cách biến áp nguồn điều khiển hạ áp từ 480 V AC xuống để cung cấp nguồn 120 V AC cho cuộn hút công-tắc-tơ (contactor coil) hoạt động. Hơn nữa, lưu ý cách tiếp điểm quá tải (“OL” - overload) được đấu nối tiếp với cuộn hút công-tắc-tơ sao cho khi xảy ra sự cố quá tải nhiệt (thermal overload), công-tắc-tơ buộc phải mất điện (de-energize) và qua đó ngắt nguồn cấp cho động cơ ngay cả khi công tắc điều khiển (control switch) vẫn đang ở vị trí “bật” (“on”). Các phần tử gia nhiệt quá tải (overload heaters) xuất hiện trên sơ đồ nguyên lý dưới dạng các cặp hình “móc” đấu lưng vào nhau, được mắc nối tiếp với ba dây pha “T” của động cơ. Hãy nhớ rằng các phần tử gia nhiệt “OL” này không trực tiếp ngắt nguồn động lực cấp cho động cơ khi có sự cố quá tải, mà truyền tín hiệu để mở tiếp điểm “OL” và ngắt điện cuộn hút công-tắc-tơ.</p>
+
+<a class="page-marker" id="p741" href="../liii.pdf#page=768" target="_blank" rel="noopener" title="Mở trang gốc PDF 768 (Trang sách 741) trong liii.pdf">Trang 741 ↗ PDF</a>
+
+<p>Trong một hệ thống điều khiển tự động (automatic control system), công tắc gạt (toggle switch) sẽ được thay thế bằng một tiếp điểm rơ-le (relay contact) khác (rơ-le đó được điều khiển theo trạng thái của một quá trình (process)), một công tắc quá trình (process switch), hoặc có thể là kênh đầu ra rời rạc (discrete output channel) của một bộ điều khiển logic khả trình (programmable logic controller - PLC).</p>
+
+<p>Cần lưu ý rằng một công tắc kiểu gạt giữ trạng thái (toggling-style switch) là cần thiết để động cơ tiếp tục chạy sau khi người vận hành tác động vào công tắc. Động cơ chạy khi công tắc ở trạng thái đóng (closed state) và dừng khi công tắc mở. Một phương án thay thế cho thiết kế này là xây dựng một mạch tự giữ (latching circuit) cho phép sử dụng các nút nhấn tiếp điểm nhả tự hồi (momentary contact switches) (một nút để khởi động và một nút để dừng). Một mạch điều khiển động cơ tự giữ đơn giản được minh họa ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0768_f01"><img src="../assets/images/ch10/p0768_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 741" /><figcaption>Hình minh họa — Trang sách 741</figcaption></figure>
+
+<p>Trong mạch này, một tiếp điểm phụ (auxiliary contact) được tác động bởi công-tắc-tơ động cơ được đấu song song với công tắc nút nhấn “Khởi động” (“Start”), nhờ đó công-tắc-tơ động cơ tiếp tục được cấp nguồn sau khi người vận hành nhả nút nhấn. Tiếp điểm mắc song song này – đôi khi được gọi là tiếp điểm tự giữ (seal-in contact) – giúp duy trì (latch) động cơ ở trạng thái “chạy” (“on”) sau một lần nhấn đóng tức thời công tắc nút nhấn “Khởi động”.</p>
+
+<a class="page-marker" id="p742" href="../liii.pdf#page=769" target="_blank" rel="noopener" title="Mở trang gốc PDF 769 (Trang sách 742) trong liii.pdf">Trang 742 ↗ PDF</a>
+
+<p>Một công tắc “Dừng” (“Stop”) thường đóng (normally-closed) cung cấp phương tiện để “giải phóng tự giữ” (“un-latch”) mạch động cơ. Khi nhấn công tắc nút nhấn này, mạch điều khiển bị hở, buộc dòng điện chạy qua cuộn hút công-tắc-tơ ngừng lại, từ đó mở cả ba tiếp điểm động lực của động cơ lẫn tiếp điểm phụ dùng để duy trì trạng thái có điện của công-tắc-tơ.</p>
+
+<p>Một sơ đồ bậc thang (ladder diagram) đơn giản thể hiện các đấu nối liên kết của toàn bộ linh kiện trong mạch điều khiển động cơ này giúp hệ thống trở nên dễ hiểu hơn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0769_f01"><img src="../assets/images/ch10/p0769_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 742" /><figcaption>Hình minh họa — Trang sách 742</figcaption></figure>
+
+<p>Hầu hết các mạch điều khiển động cơ đóng/ngắt (on/off) tại Hoa Kỳ đều là một biến thể nào đó dựa trên sơ đồ đấu dây mẫu này, nếu không muốn nói là hoàn toàn giống hệt. Một lần nữa, hệ thống này có thể được tự động hóa bằng cách thay thế các công tắc nút nhấn “Khởi động” và “Dừng” bằng các công tắc quá trình (ví dụ: công tắc áp suất (pressure switches) cho hệ thống điều khiển máy nén khí) để tạo thành một hệ thống tự động khởi động và dừng. Bộ điều khiển logic khả trình (PLC) cũng có thể được sử dụng để thực hiện chức năng tự giữ thay cho tiếp điểm phụ trên công-tắc-tơ. Một khi PLC được tích hợp vào mạch điều khiển động cơ, rất nhiều tính năng điều khiển tự động có thể được bổ sung nhằm nâng cao năng lực của hệ thống. Các ví dụ bao gồm chức năng định thời (timing functions), chức năng đếm chu kỳ chạy của động cơ (motor cycle count functions), và thậm chí khả năng khởi động/dừng từ xa (remote start/stop) thông qua mạng truyền thông số (digital network) kết nối tới màn hình giao diện vận hành (operator interface displays) hoặc các máy tính khác.</p>
+
+<a class="page-marker" id="p743" href="../liii.pdf#page=770" target="_blank" rel="noopener" title="Mở trang gốc PDF 770 (Trang sách 743) trong liii.pdf">Trang 743 ↗ PDF</a>
+
+<p>Trong các ứng dụng cần điều khiển đảo chiều động cơ (reversing motor control), một cặp công-tắc-tơ có thể được đấu nối với nhau như minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0770_f01"><img src="../assets/images/ch10/p0770_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 743" /><figcaption>Hình minh họa — Trang sách 743</figcaption></figure>
+
+<a class="page-marker" id="p744" href="../liii.pdf#page=771" target="_blank" rel="noopener" title="Mở trang gốc PDF 771 (Trang sách 744) trong liii.pdf">Trang 744 ↗ PDF</a>
+
+<p>Lưu ý cách thức đảo chiều động cơ được thực hiện bằng cách hoán đổi hai pha L1 và L3: theo chiều thuận (forward direction), dây dẫn nguồn L1 nối tới cực động cơ T1, L2 nối tới T2, và L3 nối tới T3. Theo chiều nghịch (reverse direction), L2 vẫn nối tới T2, nhưng L1 lúc này nối tới T3 còn L3 nối tới T1. Hãy nhớ lại nguyên lý rằng việc hoán đổi bất kỳ hai pha nào trong hệ thống điện ba pha sẽ làm đảo ngược thứ tự pha (phase rotation), và trong trường hợp này làm cho động cơ điện quay theo chiều ngược lại.</p>
+
+<p>Với hai công-tắc-tơ, mạch điều khiển lúc này chứa hai cuộn hút để tác động các công-tắc-tơ đó: một cuộn được đánh dấu “thuận” (“forward”) và cuộn kia được đánh dấu “nghịch” (“reverse”). Các công tắc nút nhấn “thuận” và “nghịch” riêng biệt cấp nguồn tới hai cuộn hút này, và các tiếp điểm phụ tự giữ riêng biệt đấu song song với từng nút nhấn tương ứng sẽ tự giữ cho mỗi mạch.</p>
+
+<p>Một đặc điểm quan trọng của mạch khởi động đảo chiều (reversing starter circuit) này là sự hiện diện của các tiếp điểm khóa chéo (interlocking contacts) trong mỗi nhánh (rung) của mạch. Trong mạch điều khiển chiều thuận, một tiếp điểm phụ thường đóng được tác động bởi công-tắc-tơ “nghịch” được đấu nối tiếp, và ngược lại trong mạch điều khiển chiều nghịch. Mục đích của “khóa liên động” (“interlock”) là ngăn chặn các sự kiện xung đột xảy ra, cụ thể trong trường hợp này là ngăn không cho công-tắc-tơ “nghịch” tác động khi công-tắc-tơ “thuận” đang được kích hoạt, và ngược lại. Nếu cả hai công-tắc-tơ bị kích hoạt đồng thời, hậu quả sẽ là sự cố ngắn mạch trực tiếp giữa pha với pha (phase-to-phase fault / short-circuit) giữa L1 và L3!</p>
+
+<p>Một số bộ khởi động động cơ đảo chiều còn trang bị một tính năng gọi là khóa liên động cơ khí (mechanical interlocking), trong đó chuyển động của phần ứng (armature) ở mỗi công-tắc-tơ bị khống chế cơ học sao cho cả hai không thể hút vào cùng lúc. Cơ cấu này thường có dạng một đòn bẩy “thanh bập bênh” (“rocking beam” lever) ngăn không cho phần ứng của công-tắc-tơ này bị hút vào trong khi phần ứng của công-tắc-tơ kia đang ở trạng thái hút, tương tự như trò chơi “bập bênh” (“see-saw”) ở sân chơi nơi chỉ một đầu có thể hạ xuống tại một thời điểm bất kỳ. Không hiếm khi cả khóa liên động điện (electrical interlocking) và khóa liên động cơ khí cùng được sử dụng trong một bộ khởi động đảo chiều để tăng cường mức độ bảo vệ.</p>
+
+<a class="page-marker" id="p745" href="../liii.pdf#page=772" target="_blank" rel="noopener" title="Mở trang gốc PDF 772 (Trang sách 745) trong liii.pdf">Trang 745 ↗ PDF</a>
+
+<p>Một xu hướng hiện đại trong điều khiển động cơ là sử dụng các mạng truyền thông số để vừa ra lệnh cho công-tắc-tơ vừa giám sát trạng thái vận hành của động cơ từ xa. Bức ảnh tiếp theo<sup>29</sup> cho thấy một “ngăn kéo điều khiển” (“bucket”) được giám sát và điều khiển bằng kỹ thuật số, sử dụng DeviceNet làm mạng điều khiển:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0772_f01"><img src="../assets/images/ch10/p0772_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 745" /><figcaption>Hình minh họa — Trang sách 745</figcaption></figure>
+
+<p>Việc sử dụng một chuẩn mạng số như Ethernet, DeviceNet, Modbus, Profibus, hoặc bất kỳ chuẩn nào khác để giám sát và điều khiển động cơ mang lại hàng loạt lợi ích cho công tác bảo trì và vận hành. Hệ thống dây điều khiển được đơn giản hóa đáng kể nhờ mạng số, vì chỉ một sợi cáp mạng duy nhất có thể định địa chỉ cho nhiều ngăn kéo điều khiển động cơ. Mô-đun giao diện mạng “thông minh” (“smart” network interface module) lắp đặt bên trong ngăn kéo có thể được thiết kế để giám sát các thông số như điện áp dây (line voltage), dòng điện dây (line current), mất cân bằng pha (phase imbalance), và hệ số công suất (power factor) nhằm truyền các giá trị này về hệ thống điều khiển chủ (host control system) qua mạng.</p>
+
+<aside class="footnote"><p><sup>29</sup> Ngăn kéo điều khiển này vẫn đang trong quá trình lắp ráp tại thời điểm chụp ảnh. Vì vậy, chưa có dây dẫn động lực nào của động cơ được đấu nối, đó là lý do không có dây cáp nguồn đi ra từ phía dưới ngăn kéo. Thay vào đó, tất cả những gì bạn nhìn thấy là ba đầu cực đấu dây (terminals) sẵn sàng để lắp các dây dẫn động cơ tiết diện lớn.</p></aside>
+
+<a class="page-marker" id="p746" href="../liii.pdf#page=773" target="_blank" rel="noopener" title="Mở trang gốc PDF 773 (Trang sách 746) trong liii.pdf">Trang 746 ↗ PDF</a>
+
+<p>Thông thường, mô-đun giao diện mạng bên trong ngăn kéo cũng có màn hình hiển thị số (digital display) riêng để chỉ thị tại chỗ các thông số này. Một bức ảnh chụp cận cảnh thiết bị “Motor Logic Plus” của hãng Square-D cho thấy một số tính năng có thể truy cập trực tiếp tại chỗ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch10_p0773_f01"><img src="../assets/images/ch10/p0773_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 746" /><figcaption>Hình minh họa — Trang sách 746</figcaption></figure>
+
+<p>PLC kết nối vào mạng cũng có thể truy cập tất cả các giá trị này, báo cáo chúng cho nhân viên vận hành và/hoặc bảo trì khi cần thiết. Thay vì phải kéo các dây dẫn riêng lẻ giữa PLC và bộ khởi động động cơ để ra lệnh cho từng động cơ chạy và dừng, PLC chỉ cần truyền các lệnh “khởi động” (“start”) và “dừng” (“stop”) qua mạng tới các mô-đun khởi động số đã được gán địa chỉ riêng biệt. Dây mạng có thể được đấu nối song song nối tiếp kiểu chuỗi (“daisy-chained”) giữa các thiết bị, sao cho nhiều ngăn kéo cùng nằm trên một mạng vật lý duy nhất, mỗi ngăn kéo được lập trình với một địa chỉ duy nhất (unique address). Một PLC kết nối vào cùng mạng này nhờ đó có thể truy cập và điều khiển toàn bộ các thông số cho tất cả các động cơ trên mạng đó.</p>
+
+<a class="page-marker" id="p747" href="../liii.pdf#page=774" target="_blank" rel="noopener" title="Mở trang gốc PDF 774 (Trang sách 747) trong liii.pdf">Trang 747 ↗ PDF</a>
+
+<h2 id="s-10-5">10.5 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách tóm lược một phần các nguyên lý được áp dụng trong nội dung của chương này, được đưa ra nhằm mở rộng góc nhìn của người đọc về các khái niệm trong chương cũng như mối liên hệ tổng quát của chúng với các khái niệm ở những phần khác trong sách. Năng lực giải quyết vấn đề và khả năng học tập suốt đời của bạn sẽ được nâng cao đáng kể khi làm chủ việc vận dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng đa dạng càng tốt.</p>
+
+<ul>
+  <li><strong>Trạng thái công tắc “bình thường” (“Normal” switch status):</strong> trạng thái “bình thường” của một tiếp điểm công tắc theo định nghĩa của nhà sản xuất là trạng thái nghỉ của nó (tác động kích thích tối thiểu - minimum stimulus).</li>
+  <li><strong>Mạch “tự giữ” (“Seal-in” circuit):</strong> hiện tượng một rơ-le điện sử dụng một trong các tiếp điểm của chính nó để tiếp tục duy trì cấp điện cho cuộn hút của chính nó sau khi sự kiện kích hoạt ban đầu đã kết thúc. Liên quan đến các mạch khởi động động cơ (motor starter circuits).</li>
+  <li><strong>Định luật Lenz (Lenz’s Law):</strong> bất kỳ từ trường nào sinh ra từ hiện tượng cảm ứng điện từ (electromagnetic induction) đều chống lại từ trường đã sinh ra nó. Liên quan đến nguyên lý hoạt động của động cơ cảm ứng xoay chiều (induction AC motors).</li>
+  <li><strong>Từ trường quay (Rotating magnetic field):</strong> yếu tố cần thiết để làm cho động cơ cảm ứng xoay chiều quay theo một chiều nhất định, và được tạo ra bởi các cực từ nhiều pha (polyphase field poles) (tức là nhiều từ trường lệch pha nhau). Tất cả các động cơ cảm ứng xoay chiều đều cần một từ trường nhiều pha như vậy để khởi động theo một chiều xác định, mặc dù một từ trường một pha (single-phase magnetic field) là đủ để duy trì chuyển động quay sau khi đã khởi động.</li>
+</ul>
+
+<a class="page-marker" id="p748" href="../liii.pdf#page=775" target="_blank" rel="noopener" title="Mở trang gốc PDF 775 (Trang sách 748) trong liii.pdf">Trang 748 ↗ PDF</a>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<ul>
+  <li>“369 Motor Management Relay Instruction Manual”, part number 1601-0077-BU, GE publication GEK-106288R, GE Multilin, Markham, Ontario, Canada, 2010.</li>
+  <li>“857 Protection System User Manual”, publication 857-UM001A-EN-P, Rockwell Automation, Inc, Milwaukee, WI, 2009.</li>
+  <li>“ASCO Nuclear Catalog – Nuclear Products Qualified to IEEE Specifications”, ASCO Valve Inc.</li>
+  <li>“Compressed Air Manual”, 6th edition, Atlas Copco Compressor AB, Sweden, 1998.</li>
+  <li>Croft, Terrell and Summers, Wilford I., <em>American Electrician’s Handbook</em>, Eleventh Edition, McGraw-Hill Book Company, New York, NY, 1987.</li>
+  <li>Fitzgerald, A.E. and Higginbotham, David E., <em>Basic Electrical Engineering</em>, Second Edition, McGraw-Hill Book Company, New York, NY, 1957.</li>
+  <li>“Fluid Power Design Engineer’s Handbook”, bulletin no. 0105-B1, Parker-Hannifin Corporation, Cleveland, OH, 1973.</li>
+  <li>“General Service Solenoid Valves – 3/2 Series 8300/8315”, document 8300R1, ASCO Valve Inc.</li>
+  <li>“Hydraulic Cartridge Systems – Product Selection Guide”, catalog HY15-3501/US, Parker Hannifin Corporation, Lincolnshire, IL, 2008.</li>
+  <li>“Hydraulic Valves Industrial Standard”, catalog HY11-3500/UK, Parker Hannifin GmbH &amp; Co. KG, Kaarts, Germany, 2008.</li>
+  <li>Robichaud, S.N., “Plumb Your Plant Air System with Plastic Pipe”, <em>Hydraulics &amp; Pneumatics</em>, June 1, 1999.</li>
+</ul></div><div class="chapter-nav"><a class="btn" href="ch09.html">← Chương 9: Đo lường Quá trình Rời rạc</a><a class="btn" href="ch11.html">Chương 11: Hệ thống Điều khiển Rơ-le →</a></div></article>
+  </main>
+</body>
+</html>

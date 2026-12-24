@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 18: Hiệu chuẩn Thiết bị Đo lường — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch18" data-unit-file="ch18.html" data-unit-title="Chương 18: Hiệu chuẩn Thiết bị Đo lường">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-18">Chương 18: Hiệu chuẩn thiết bị đo (Instrument calibration)</a></li>
+<li class="lvl-2"><a href="#s-18-1">18.1 Hiệu chuẩn so với đặt lại dải đo (Calibration versus re-ranging)</a></li>
+<li class="lvl-2"><a href="#s-18-2">18.2 Chỉnh định điểm không và dải đo ở thiết bị tương tự (Zero and span adjustments - analog instruments)</a></li>
+<li class="lvl-2"><a href="#s-18-3">18.3 Sai số hiệu chuẩn và kiểm tra (Calibration errors and testing)</a></li>
+<li class="lvl-3"><a href="#s-18-3-1">18.3.1 Các sai số hiệu chuẩn điển hình (Typical calibration errors)</a></li>
+<li class="lvl-3"><a href="#s-18-3-2">18.3.2 Tài liệu hiện trạng ban đầu và sau hiệu chuẩn (As-found and as-left documentation)</a></li>
+<li class="lvl-3"><a href="#s-18-3-3">18.3.3 Kiểm tra chiều tăng và chiều giảm (Up-tests and Down-tests)</a></li>
+<li class="lvl-3"><a href="#s-18-3-4">18.3.4 Hiệu chuẩn tự động (Automated calibration)</a></li>
+<li class="lvl-2"><a href="#s-18-4">18.4 Điều chỉnh giảm chấn (Damping adjustments)</a></li>
+<li class="lvl-2"><a href="#s-18-5">18.5 Cài đặt LRV và URV, hiệu chỉnh số (LRV and URV settings, digital trim (digital transmitters))</a></li>
+<li class="lvl-2"><a href="#s-18-6">18.6 Một phép loại suy về hiệu chuẩn (calibration) so với cài đặt dải đo (ranging)</a></li>
+<li class="lvl-2"><a href="#s-18-7">18.7 Quy trình hiệu chuẩn (Calibration procedures)</a></li>
+<li class="lvl-3"><a href="#s-18-7-1">18.7.1 Thiết bị đo tuyến tính (Linear instruments)</a></li>
+<li class="lvl-3"><a href="#s-18-7-2">18.7.2 Thiết bị phi tuyến (Nonlinear instruments)</a></li>
+<li class="lvl-3"><a href="#s-18-7-3">18.7.3 Thiết bị rời rạc (Discrete instruments)</a></li>
+<li class="lvl-2"><a href="#s-18-8">18.8 Tỷ số điều chỉnh dải đo của thiết bị (Instrument turndown)</a></li>
+<li class="lvl-2"><a href="#s-18-9">18.9 Khả năng liên kết chuẩn NIST (NIST traceability)</a></li>
+<li class="lvl-2"><a href="#s-18-10">18.10 Chuẩn hiệu chuẩn thực tế (Practical calibration standards)</a></li>
+<li class="lvl-3"><a href="#s-18-10-1">18.10.1 Chuẩn điện (Electrical standards)</a></li>
+<li class="lvl-3"><a href="#s-18-10-2">18.10.2 Chuẩn nhiệt độ (Temperature standards)</a></li>
+<li class="lvl-3"><a href="#s-18-10-3">18.10.3 Chuẩn áp suất (Pressure standards)</a></li>
+<li class="lvl-3"><a href="#s-18-10-4">18.10.4 Chuẩn lưu lượng (Flow standards)</a></li>
+<li class="lvl-3"><a href="#s-18-10-5">18.10.5 Chuẩn phân tích (Analytical standards)</a></li>
+<li class="lvl-2"><a href="#s-18-11">18.11 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 1255–1310 (PDF 1282–1337)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=1282" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.1282)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 18: Hiệu chuẩn Thiết bị Đo lường</h1>  <p class="chapter-subtitle">Instrument calibration</p></div><div class="reader-content"><a class="page-marker" id="p1255" href="../liii.pdf#page=1282" target="_blank" rel="noopener" title="Mở trang gốc PDF 1282 (Trang sách 1255) trong liii.pdf">Trang 1255 ↗ PDF</a>
+
+<h2 id="ch-18">Chương 18: Hiệu chuẩn thiết bị đo (Instrument calibration)</h2>
+
+<p>Mỗi thiết bị đo (instrument) đều có ít nhất một đầu vào (input) và một đầu ra (output). Đối với cảm biến áp suất (pressure sensor), đầu vào sẽ là một giá trị áp suất lưu chất (fluid pressure) nào đó và đầu ra (rất có thể) sẽ là một tín hiệu điện tử (electronic signal). Đối với bộ hiển thị vòng dòng (loop indicator), đầu vào sẽ là tín hiệu dòng điện 4-20 mA và đầu ra sẽ là màn hình hiển thị cho người vận hành đọc được. Đối với bộ truyền động động cơ biến tốc (variable-speed motor drive), đầu vào sẽ là một tín hiệu điện tử và đầu ra sẽ là công suất điện (electric power) cấp cho động cơ.</p>
+
+<p>Hiệu chuẩn (calibration) và đặt dải đo (ranging) là hai công việc gắn liền với việc thiết lập mối tương ứng chính xác giữa tín hiệu đầu vào và tín hiệu đầu ra của bất kỳ thiết bị đo nào. Định nghĩa một cách đơn giản, hiệu chuẩn đảm bảo thiết bị đo cảm nhận chính xác biến số thực tế (real-world variable) mà nó được dùng để đo lường hoặc điều khiển. Định nghĩa một cách đơn giản, đặt dải đo thiết lập mối quan hệ mong muốn giữa đầu vào và đầu ra của một thiết bị đo.</p>
+
+<h2 id="s-18-1">18.1 Hiệu chuẩn so với đặt lại dải đo (Calibration versus re-ranging)</h2>
+
+<p>Hiệu chuẩn (calibrate) một thiết bị đo có nghĩa là kiểm tra và điều chỉnh (nếu cần thiết) đáp ứng (response) của thiết bị sao cho đầu ra tương ứng chính xác với đầu vào trong suốt một dải đo quy định (specified range). Để thực hiện việc này, kỹ thuật viên phải cho thiết bị tiếp xúc với một kích thích đầu vào thực tế (actual input stimulus) có giá trị đã biết chính xác. Đối với áp kế (pressure gauge), bộ hiển thị (indicator) hoặc bộ truyền tín hiệu áp suất (pressure transmitter), điều này có nghĩa là cho thiết bị đo áp suất tiếp xúc với các mức áp suất lưu chất đã biết và so sánh đáp ứng của thiết bị với các giá trị áp suất đã biết đó. Không thể thực hiện một phép hiệu chuẩn thực sự nếu không so sánh đáp ứng của thiết bị đo với các kích thích vật lý (physical stimuli) đã biết.</p>
+
+<p>Đặt dải đo (range) cho một thiết bị đo có nghĩa là thiết lập giá trị dải dưới (lower range value) và giá trị dải trên (upper range value) sao cho thiết bị đáp ứng với độ nhạy (sensitivity) mong muốn đối với những thay đổi ở đầu vào. Ví dụ, một bộ truyền tín hiệu áp suất được đặt ở dải từ 0 đến 200 PSI (đầu ra 0 PSI = 4 mA ; 200 PSI = 20 mA) có thể được đặt lại dải đo (re-range) để đáp ứng trên thang đo từ 0 đến 150 PSI (0 PSI = 4 mA ; 150 PSI = 20 mA).</p>
+
+<p>Ở các thiết bị tương tự (analog instruments), việc đặt lại dải đo (thường) chỉ có thể thực hiện được bằng cách hiệu chuẩn lại (re-calibration), vì cùng một bộ phận điều chỉnh được dùng cho cả hai mục đích. Ở các thiết bị số (digital instruments), hiệu chuẩn và đặt dải đo thường là các thao tác điều chỉnh riêng biệt (tức là có thể đặt lại dải đo cho một bộ truyền tín hiệu số mà không cần phải thực hiện hiệu chuẩn lại hoàn toàn), do đó điều quan trọng là phải hiểu rõ sự khác biệt này.</p>
+
+<a class="page-marker" id="p1256" href="../liii.pdf#page=1283" target="_blank" rel="noopener" title="Mở trang gốc PDF 1283 (Trang sách 1256) trong liii.pdf">Trang 1256 ↗ PDF</a>
+
+<h2 id="s-18-2">18.2 Chỉnh định điểm không và dải đo ở thiết bị tương tự (Zero and span adjustments - analog instruments)</h2>
+
+<p>Mục đích của việc hiệu chuẩn là đảm bảo đầu vào và đầu ra của một thiết bị đo tương ứng một cách tin cậy với nhau trong toàn bộ dải vận hành (range of operation). Chúng ta có thể biểu diễn kỳ vọng này dưới dạng một đồ thị, cho thấy đầu vào và đầu ra của thiết bị phải liên hệ với nhau như thế nào. Đối với đại đa số các thiết bị đo công nghiệp, đồ thị này sẽ là tuyến tính (linear):</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1283_f01"><img src="../assets/images/ch18/p1283_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1256" /><figcaption>Hình minh họa — Trang sách 1256</figcaption></figure>
+
+<p>Đồ thị này cho thấy bất kỳ phần trăm đầu vào nào cũng phải tương ứng với cùng một phần trăm đầu ra, xuyên suốt từ 0% đến 100%.</p>
+
+<a class="page-marker" id="p1257" href="../liii.pdf#page=1284" target="_blank" rel="noopener" title="Mở trang gốc PDF 1284 (Trang sách 1257) trong liii.pdf">Trang 1257 ↗ PDF</a>
+
+<p>Mọi việc trở nên phức tạp hơn khi trục đầu vào và trục đầu ra được biểu diễn bằng các đơn vị đo lường khác ngoài "phần trăm". Hãy lấy ví dụ về một bộ truyền tín hiệu áp suất (pressure transmitter), một thiết bị được thiết kế để cảm nhận áp suất lưu chất và xuất ra một tín hiệu điện tử tương ứng với áp suất đó. Dưới đây là đồ thị cho một bộ truyền tín hiệu áp suất có dải đầu vào từ 0 đến 100 pound trên inch vuông (PSI - pounds per square inch) và dải tín hiệu đầu ra điện tử là dòng điện từ 4 đến 20 miliampe (mA):</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1284_f01"><img src="../assets/images/ch18/p1284_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1257" /><figcaption>Hình minh họa — Trang sách 1257</figcaption></figure>
+
+<p>Mặc dù đồ thị vẫn tuyến tính, áp suất bằng không lại không tương đương với dòng điện bằng không. Hiện tượng này được gọi là điểm không sống (live zero), bởi vì điểm 0% của phép đo (áp suất lưu chất 0 PSI) tương ứng với một tín hiệu điện tử khác không ("live"). Áp suất 0 PSI có thể là Giá trị dải dưới (LRV - Lower Range Value) ở đầu vào của bộ truyền tín hiệu, nhưng LRV ở đầu ra của bộ truyền tín hiệu là 4 mA, chứ không phải 0 mA.</p>
+
+<p>Bất kỳ hàm số toán học tuyến tính nào cũng có thể được biểu diễn dưới dạng phương trình "hệ số góc - tung độ gốc" (slope-intercept):</p>
+
+\[y = mx + b\]
+
+<p>Trong đó,</p>
+
+<p>\(y\) = Vị trí theo phương thẳng đứng trên đồ thị<br>
+\(x\) = Vị trí theo phương nằm ngang trên đồ thị<br>
+\(m\) = Hệ số góc (slope) của đường thẳng<br>
+\(b\) = Giao điểm giữa đường thẳng và trục tung (\(y\))</p>
+
+<p>Việc hiệu chuẩn của thiết bị này cũng không khác gì. Nếu ta đặt \(x\) biểu diễn áp suất đầu vào theo đơn vị PSI và \(y\) biểu diễn dòng điện đầu ra theo đơn vị miliampe, ta có thể viết phương trình cho thiết bị này như sau:</p>
+
+\[y = 0.16x + 4\]
+
+<p>Trên thiết bị thực tế (bộ truyền tín hiệu áp suất), có hai bộ phận điều chỉnh cho phép chúng ta khớp hành vi của thiết bị với phương trình lý tưởng. Một bộ phận điều chỉnh được gọi là điểm không (zero) trong khi
+<a class="page-marker" id="p1258" href="../liii.pdf#page=1285" target="_blank" rel="noopener" title="Mở trang gốc PDF 1285 (Trang sách 1258) trong liii.pdf">Trang 1258 ↗ PDF</a>
+bộ phận điều chỉnh kia được gọi là dải đo (span). Hai bộ phận điều chỉnh này tương ứng chính xác lần lượt với các số hạng \(b\) và \(m\) của hàm tuyến tính: chỉnh định "zero" dịch chuyển hàm của thiết bị theo phương thẳng đứng trên đồ thị (\(b\)), trong khi chỉnh định "span" làm thay đổi hệ số góc của hàm trên đồ thị (\(m\)). Bằng cách điều chỉnh cả zero và span, chúng ta có thể cài đặt thiết bị cho bất kỳ dải đo nào nằm trong giới hạn của nhà sản xuất.</p>
+
+<p>Mối liên hệ giữa phương trình đường thẳng dạng hệ số góc - tung độ gốc với các chỉnh định zero và span của thiết bị đo cho thấy cách thức các chỉnh định này thực sự được thực hiện trong bất kỳ thiết bị nào. Chỉnh định "zero" luôn được thực hiện bằng cách cộng hoặc trừ một đại lượng nào đó, giống như số hạng tung độ gốc \(b\) cộng vào hoặc trừ đi khỏi tích \(mx\). Chỉnh định "span" luôn được thực hiện bằng cách nhân hoặc chia một đại lượng nào đó, giống như hệ số góc \(m\) tạo thành một tích với biến đầu vào \(x\) của chúng ta.</p>
+
+<p>Các chỉnh định zero thường có một hoặc nhiều dạng sau đây trong một thiết bị đo:</p>
+
+<ul>
+<li>Lực thiên vị (bias force): lực lò xo hoặc lực khối lượng tác dụng lên một cơ cấu</li>
+<li>Độ lệch cơ khí (mechanical offset): cộng hoặc trừ một lượng dịch chuyển nhất định</li>
+<li>Điện áp thiên vị (bias voltage): cộng hoặc trừ một lượng điện thế nhất định</li>
+</ul>
+
+<p>Các chỉnh định span thường có một trong các dạng sau:</p>
+
+<ul>
+<li>Vị trí điểm tựa (fulcrum position) cho một đòn bẩy: thay đổi hệ số nhân lực hoặc nhân chuyển động</li>
+<li>Độ lợi bộ khuếch đại (amplifier gain): nhân hoặc chia một tín hiệu điện áp</li>
+<li>Độ cứng lò xo (spring rate): thay đổi lực trên mỗi đơn vị chiều dài giãn</li>
+</ul>
+
+<p>Cần lưu ý rằng đối với hầu hết các thiết bị tương tự, các chỉnh định zero và span có tính tương tác lẫn nhau (interactive). Nghĩa là, việc điều chỉnh một thông số sẽ ảnh hưởng đến thông số kia. Cụ thể, những thay đổi thực hiện trên chỉnh định span hầu như luôn làm thay đổi điểm zero của thiết bị<sup>1</sup>. Một thiết bị có các chỉnh định zero và span tương tác nhau đòi hỏi nhiều công sức hơn đáng kể để hiệu chuẩn chính xác, vì kỹ thuật viên phải chuyển qua lại nhiều lần giữa điểm dải dưới và điểm dải trên để điều chỉnh đạt độ chính xác.</p>
+
+<aside class="footnote">
+<p><sup>1</sup> Tuy nhiên, trên thực tế rất hiếm khi gặp một thiết bị mà sự thay đổi ở chỉnh định zero lại làm ảnh hưởng đến span của thiết bị đó.</p>
+</aside>
+
+<h2 id="s-18-3">18.3 Sai số hiệu chuẩn và kiểm tra (Calibration errors and testing)</h2>
+
+<p>Việc phát hiện và khắc phục hiệu quả các sai số hiệu chuẩn (calibration errors) của thiết bị đo là một nhiệm vụ quan trọng đối với các kỹ thuật viên thiết bị đo (instrument technicians). Đối với một số kỹ thuật viên – đặc biệt là những người làm việc trong các ngành công nghiệp nơi độ chính xác hiệu chuẩn được luật pháp bắt buộc – công việc hiệu chuẩn định kỳ chiếm phần lớn thời gian làm việc của họ. Đối với các kỹ thuật viên khác, hiệu chuẩn có thể chỉ là công việc không thường xuyên, nhưng dù vậy họ vẫn phải có khả năng chẩn đoán nhanh chóng các sai số hiệu chuẩn khi chúng gây ra sự cố trong các hệ thống đo lường và điều khiển (instrumented systems). Mục này mô tả các sai số hiệu chuẩn thiết bị đo phổ biến và các quy trình dùng để phát hiện cũng như khắc phục những sai số đó.</p>
+
+<a class="page-marker" id="p1259" href="../liii.pdf#page=1286" target="_blank" rel="noopener" title="Mở trang gốc PDF 1286 (Trang sách 1259) trong liii.pdf">Trang 1259 ↗ PDF</a>
+
+<h3 id="s-18-3-1">18.3.1 Các sai số hiệu chuẩn điển hình (Typical calibration errors)</h3>
+
+<p>Hãy nhớ lại rằng dạng phương trình tuyến tính hệ số góc - tung độ gốc mô tả đáp ứng của bất kỳ thiết bị đo tuyến tính nào:</p>
+
+\[y = mx + b\]
+
+<p>Trong đó,</p>
+
+<p>\(y\) = Đầu ra (Output)<br>
+\(m\) = Chỉnh định dải đo (Span adjustment)<br>
+\(x\) = Đầu vào (Input)<br>
+\(b\) = Chỉnh định điểm không (Zero adjustment)</p>
+
+<p>Sai số lệch điểm không (zero shift calibration error) làm dịch chuyển hàm đáp ứng theo phương thẳng đứng trên đồ thị, điều này tương đương với việc làm thay đổi giá trị \(b\) trong phương trình hệ số góc - tung độ gốc. Sai số này ảnh hưởng đến tất cả các điểm hiệu chuẩn như nhau, tạo ra cùng một tỷ lệ phần trăm sai số trên toàn bộ dải đo. Sử dụng cùng ví dụ về bộ truyền tín hiệu áp suất có dải đầu vào 0 đến 100 PSI và dải đầu ra 4 đến 20 mA:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1286_f01"><img src="../assets/images/ch18/p1286_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1259" /><figcaption>Hình minh họa — Trang sách 1259</figcaption></figure>
+
+<p>Nếu một bộ truyền tín hiệu mắc phải sai số hiệu chuẩn điểm không (zero calibration error), sai số đó có thể được khắc phục bằng cách xoay cẩn thận bộ phận chỉnh định "zero" cho đến khi đáp ứng trở về lý tưởng, về bản chất là thay đổi giá trị \(b\) trong phương trình tuyến tính.</p>
+
+<a class="page-marker" id="p1260" href="../liii.pdf#page=1287" target="_blank" rel="noopener" title="Mở trang gốc PDF 1287 (Trang sách 1260) trong liii.pdf">Trang 1260 ↗ PDF</a>
+
+<p>Sai số lệch dải đo (span shift calibration error) làm thay đổi hệ số góc của hàm, điều này tương đương với việc làm thay đổi giá trị \(m\) trong phương trình hệ số góc - tung độ gốc. Tác động của sai số này không đồng đều tại các điểm khác nhau trên toàn dải đo:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1287_f01"><img src="../assets/images/ch18/p1287_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1260" /><figcaption>Hình minh họa — Trang sách 1260</figcaption></figure>
+
+<p>Nếu một bộ truyền tín hiệu mắc phải sai số hiệu chuẩn dải đo (span calibration error), sai số đó có thể được khắc phục bằng cách xoay cẩn thận bộ phận chỉnh định "span" cho đến khi đáp ứng trở về lý tưởng, về bản chất là thay đổi giá trị \(m\) trong phương trình tuyến tính.</p>
+
+<a class="page-marker" id="p1261" href="../liii.pdf#page=1288" target="_blank" rel="noopener" title="Mở trang gốc PDF 1288 (Trang sách 1261) trong liii.pdf">Trang 1261 ↗ PDF</a>
+
+<p>Sai số phi tuyến (linearity calibration error) làm cho hàm đáp ứng của thiết bị đo không còn là một đường thẳng nữa. Loại sai số này không liên quan trực tiếp đến sự dịch chuyển của cả zero (\(b\)) hay span (\(m\)) bởi vì phương trình hệ số góc - tung độ gốc chỉ mô tả các đường thẳng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1288_f01"><img src="../assets/images/ch18/p1288_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1261" /><figcaption>Hình minh họa — Trang sách 1261</figcaption></figure>
+
+<p>Một số thiết bị đo có trang bị phương tiện để điều chỉnh độ tuyến tính (linearity) cho đáp ứng của chúng, trong trường hợp đó cần phải điều chỉnh thông số này một cách cẩn thận. Đặc tính của bộ phận chỉnh độ tuyến tính là riêng biệt đối với từng dòng thiết bị, vì vậy bạn phải tham khảo tài liệu của nhà sản xuất để biết chi tiết về cách thức và nguyên lý hoạt động của chỉnh định độ tuyến tính. Nếu một thiết bị không có bộ phận chỉnh độ tuyến tính, giải pháp tốt nhất bạn có thể làm cho vấn đề này là "chia đôi sai số" (split the error) giữa hai cực cao và thấp, sao cho sai số tuyệt đối cực đại (maximum absolute error) tại bất kỳ điểm nào trong dải đo được giảm thiểu.</p>
+
+<a class="page-marker" id="p1262" href="../liii.pdf#page=1289" target="_blank" rel="noopener" title="Mở trang gốc PDF 1289 (Trang sách 1262) trong liii.pdf">Trang 1262 ↗ PDF</a>
+
+<p>Sai số trễ (hysteresis calibration error) xảy ra khi thiết bị đo đáp ứng khác nhau đối với đầu vào tăng dần so với đầu vào giảm dần. Cách duy nhất để phát hiện loại sai số này là thực hiện phép kiểm tra hiệu chuẩn tăng-giảm (up-down calibration test), kiểm tra đáp ứng của thiết bị tại cùng các điểm hiệu chuẩn theo chiều đi xuống giống như theo chiều đi lên:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1289_f01"><img src="../assets/images/ch18/p1289_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1262" /><figcaption>Hình minh họa — Trang sách 1262</figcaption></figure>
+
+<p>Sai số trễ hầu như luôn gây ra bởi ma sát cơ học (mechanical friction) trên một số phần tử chuyển động nào đó (và/hoặc khớp nối bị lỏng giữa các phần tử cơ khí) như ống Bourdon (bourdon tubes), ống xếp (bellows), màng ngăn (diaphragms), trục xoay (pivots), đòn bẩy (levers) hoặc bộ bánh răng (gear sets). Ma sát luôn tác động theo hướng ngược lại với chuyển động tương đối, đó là lý do tại sao đầu ra của một thiết bị gặp vấn đề về độ trễ luôn chậm trễ phía sau đầu vào đang thay đổi, làm cho thiết bị ghi nhận giá trị thấp hơn thực tế khi kích thích tăng lên và cao hơn thực tế khi kích thích giảm xuống. Các lá kim loại đàn hồi gọi là lá uốn (flexures) – vốn được thiết kế để làm các điểm xoay không ma sát trong các thiết bị cơ khí – cũng có thể gây ra sai số trễ nếu bị nứt hoặc uốn cong. Do đó, sai số trễ không thể được khắc phục chỉ bằng cách thực hiện các điều chỉnh hiệu chuẩn trên thiết bị – người ta thường phải thay thế các linh kiện bị hỏng hoặc sửa chữa các lỗi khớp nối bên trong cơ cấu thiết bị.</p>
+
+<p>Trong thực tế, hầu hết các sai số hiệu chuẩn đều là sự kết hợp nào đó của các vấn đề về zero, span, độ tuyến tính và độ trễ. Một điểm quan trọng cần nhớ là ngoại trừ một vài trường hợp hiếm gặp, các sai số zero luôn đi kèm với các loại sai số khác. Nói cách khác, cực kỳ hiếm khi tìm thấy một thiết bị bị sai số span, độ tuyến tính hoặc độ trễ mà lại không đồng thời biểu hiện sai số zero. Vì lý do này, các kỹ thuật viên thường thực hiện kiểm tra hiệu chuẩn một điểm (single-point calibration test) cho thiết bị đo như một dấu hiệu định tính (qualitative indication) về tình trạng hiệu chuẩn của nó. Nếu thiết bị hoạt động nằm trong thông số kỹ thuật cho phép tại một điểm đó, nhiều khả năng tình trạng hiệu chuẩn của nó trên toàn bộ dải đo là tốt. Ngược lại, nếu thiết bị không đạt thông số kỹ thuật tại một điểm đó, nó chắc chắn cần phải được hiệu chuẩn lại.</p>
+
+<a class="page-marker" id="p1263" href="../liii.pdf#page=1290" target="_blank" rel="noopener" title="Mở trang gốc PDF 1290 (Trang sách 1263) trong liii.pdf">Trang 1263 ↗ PDF</a>
+
+<p>Một phép kiểm tra một điểm rất phổ biến mà các kỹ thuật viên thiết bị đo thực hiện trên các thiết bị đo chênh áp (differential pressure - "DP") là đóng cả hai van chặn (block valves) trên cụm van ba ngả (three-valve manifold assembly) rồi mở van cân bằng (equalizing valve), để tạo ra một trạng thái đã biết là chênh áp 0 PSI:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1290_f01"><img src="../assets/images/ch18/p1290_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1263" /><figcaption>Hình minh họa — Trang sách 1263</figcaption></figure>
+
+<p>Hầu hết các dải đo của thiết bị DP đều bao gồm giá trị 0 PSI, khiến đây trở thành một phép kiểm tra một điểm rất đơn giản. Nếu kỹ thuật viên thực hiện thao tác "chặn và cân bằng" (blocks and equalizes) một thiết bị DP và nó đọc đúng giá trị không, nhiều khả năng việc hiệu chuẩn của thiết bị vẫn tốt trên toàn dải đo. Nếu thiết bị DP không đọc về giá trị không trong phép kiểm tra này, nó chắc chắn cần phải được hiệu chuẩn lại.</p>
+
+<a class="page-marker" id="p1264" href="../liii.pdf#page=1291" target="_blank" rel="noopener" title="Mở trang gốc PDF 1291 (Trang sách 1264) trong liii.pdf">Trang 1264 ↗ PDF</a>
+
+<h3 id="s-18-3-2">18.3.2 Tài liệu hiện trạng ban đầu và sau hiệu chuẩn (As-found and as-left documentation)</h3>
+
+<p>Một nguyên tắc quan trọng trong thực hành hiệu chuẩn (calibration) là lập tài liệu ghi nhận tình trạng hiệu chuẩn của mọi thiết bị đo đúng như trạng thái tìm thấy ban đầu (as-found) và trạng thái để lại sau khi đã thực hiện các điều chỉnh (as-left). Mục đích của việc ghi chép cả hai trạng thái này là nhằm cung cấp dữ liệu để tính toán độ trôi (drift) của thiết bị theo thời gian. Nếu chỉ ghi nhận một trong hai trạng thái này trong mỗi lần hiệu chuẩn, sẽ rất khó xác định mức độ duy trì độ chính xác hiệu chuẩn của thiết bị qua những khoảng thời gian dài. Độ trôi quá mức thường là dấu hiệu cảnh báo sự cố sắp xảy ra, điều này mang tính sống còn đối với mọi chương trình bảo trì dự đoán (predictive maintenance) hoặc kiểm soát chất lượng (quality control).</p>
+
+<p>Thông thường, định dạng để lập tài liệu cho cả dữ liệu Hiện trạng ban đầu (As-Found) và Sau hiệu chuẩn (As-Left) là một bảng đơn giản thể hiện các điểm hiệu chuẩn, đáp ứng lý tưởng của thiết bị, đáp ứng thực tế của thiết bị và sai số tính toán được tại từng điểm. Bảng dưới đây là một ví dụ cho bộ chuyển đổi áp suất (pressure transmitter) có dải đo (range) từ 0 đến 200 PSI trên thang đo năm điểm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1291_f01"><img src="../assets/images/ch18/p1291_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1264" /><figcaption>Hình minh họa — Trang sách 1264</figcaption></figure>
+
+<p>Bức ảnh dưới đây minh họa một báo cáo hiệu chuẩn đơn điểm “Hiện trạng ban đầu” (“As-Found”) trên bộ điều khiển chỉ thị nhiệt độ (temperature indicating controller), cho thấy nhiệt độ của chuẩn hiệu chuẩn (calibration standard) (−78.112 độ C), giá trị hiển thị của thiết bị cần kiểm tra (instrument under test - IUT, −79 độ C) và sai số giữa hai giá trị này (−0.888 độ C):</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1291_f02"><img src="../assets/images/ch18/p1291_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1264" /><figcaption>Hình minh họa — Trang sách 1264</figcaption></figure>
+
+<p>Lưu ý rằng dấu toán học của sai số rất quan trọng. Một thiết bị ghi nhận −79 độ khi lẽ ra phải ghi nhận −78.112 độ thì biểu thị một sai số âm, vì đáp ứng của nó thấp hơn (tức là âm hơn) mức đáng lẽ phải đạt. Biểu diễn bằng toán học: \(\text{Error} = \text{IUT} - \text{Standard}\) (Sai số = Thiết bị cần kiểm tra − Chuẩn). Khi sai số cần được biểu diễn theo phần trăm dải đo (percentage of span), công thức trở thành:</p>
+
+\[\text{Error} = \frac{\text{IUT} - \text{Standard}}{\text{Span}} \times 100\%\]
+
+<a class="page-marker" id="p1265" href="../liii.pdf#page=1292" target="_blank" rel="noopener" title="Mở trang gốc PDF 1292 (Trang sách 1265) trong liii.pdf">Trang 1265 ↗ PDF</a>
+
+<h3 id="s-18-3-3">18.3.3 Kiểm tra chiều tăng và chiều giảm (Up-tests and Down-tests)</h3>
+
+<p>Không hiếm gặp các bảng hiệu chuẩn thể hiện nhiều điểm hiệu chuẩn theo cả chiều đi lên lẫn chiều đi xuống, nhằm mục đích ghi nhận các sai số trễ (hysteresis) và vùng chết (deadband). Hãy xem ví dụ sau đây, minh họa một bộ chuyển đổi có độ trễ tối đa là 0.313 % (các điểm dữ liệu vượt giới hạn được in đậm):</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1292_f01"><img src="../assets/images/ch18/p1292_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1265" /><figcaption>Hình minh họa — Trang sách 1265</figcaption></figure>
+
+<p>Một lần nữa, hãy lưu ý cách sai số được biểu diễn dưới dạng giá trị dương hoặc âm tùy thuộc vào việc đáp ứng đo được của thiết bị cao hơn hay thấp hơn giá trị chuẩn tại mỗi điều kiện. Các giá trị sai số xuất hiện trong bảng hiệu chuẩn này, được biểu diễn theo phần trăm của dải đo (percent of span), đều được tính bằng công thức sau:</p>
+
+\[\text{Error} = \frac{(I_{\text{measured}} - I_{\text{ideal}})(100\%)}{16\text{ mA}}\]
+
+<p>Trong quá trình thực hiện phép kiểm tra hiệu chuẩn có hướng (directional calibration test) như vậy, điều quan trọng là không được vượt quá (overshoot) bất kỳ điểm kiểm tra nào. Nếu bạn vô tình vượt quá một điểm kiểm tra khi thiết lập một trong các điều kiện đầu vào cho thiết bị, chỉ cần “lùi lại” tín hiệu kích thích kiểm tra (test stimulus) và tiếp cận lại điểm kiểm tra đó theo đúng chiều như trước. Trừ khi giá trị của từng điểm kiểm tra được tiếp cận từ đúng chiều, dữ liệu thu được mới có thể dùng để xác định sai số trễ/vùng chết.</p>
+
+<a class="page-marker" id="p1266" href="../liii.pdf#page=1293" target="_blank" rel="noopener" title="Mở trang gốc PDF 1293 (Trang sách 1266) trong liii.pdf">Trang 1266 ↗ PDF</a>
+
+<h3 id="s-18-3-4">18.3.4 Hiệu chuẩn tự động (Automated calibration)</h3>
+
+<p>Duy trì tình trạng hiệu chuẩn của các thiết bị đo tại một cơ sở công nghiệp quy mô lớn là một nhiệm vụ đầy thách thức. Ngoài công sức thực tế để kiểm tra và căn chỉnh hiệu chuẩn, hồ sơ không chỉ phải lưu giữ hiệu năng của thiết bị mà còn cả các điều kiện và tiêu chuẩn kiểm tra (ví dụ: dung sai hiệu chuẩn (calibration tolerance), khoảng thời gian giữa các lần hiệu chuẩn, số lượng điểm cần kiểm tra, quy trình cụ thể, v.v.). Bất kỳ phương pháp thực tiễn nào giúp giảm thiểu sai sót của con người trong quá trình này đều được hoan nghênh. Vì lý do đó, các công cụ hiệu chuẩn tự động (automated calibration) và bán tự động (semi-automated calibration) đã được phát triển nhằm hỗ trợ quản lý dữ liệu liên quan đến hiệu chuẩn và giúp công việc của kỹ thuật viên đo lường trở nên dễ quản lý hơn.</p>
+
+<p>Một ví dụ về hệ thống hiệu chuẩn hoàn toàn tự động là máy phân tích hóa chất quy trình (process chemical analyzer), trong đó một cụm van điện từ (solenoid valves) dẫn các mẫu hóa chất có thành phần đã biết tới máy phân tích theo các khoảng thời gian đã lập trình sẵn; một máy tính bên trong máy phân tích sẽ ghi lại sai số của thiết bị (so với chuẩn đã biết) và tự động điều chỉnh máy phân tích để hiệu chính mọi sai số phát hiện được. Trong hình minh họa dưới đây, ta thấy sơ đồ nguyên lý của một máy phân tích khí với hai bình khí nén chứa khí có nồng độ 0% và 100% của (các) hợp chất cần quan tâm, được gọi là “khí điểm không” (“zero gas”) và “khí dải đo” (“span gas”), được kết nối qua các van điện từ sao cho máy phân tích hóa chất có thể tự động kiểm tra đối chiếu với các chuẩn này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1293_f01"><img src="../assets/images/ch18/p1293_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1266" /><figcaption>Hình minh họa — Trang sách 1266</figcaption></figure>
+
+<p>Thời điểm duy nhất mà kỹ thuật viên cần can thiệp vào máy phân tích là khi phải kiểm tra các thông số không được hệ thống tự động hiệu chuẩn giám sát, và khi hệ thống tự động hiệu chuẩn phát hiện một</p>
+
+<a class="page-marker" id="p1267" href="../liii.pdf#page=1294" target="_blank" rel="noopener" title="Mở trang gốc PDF 1294 (Trang sách 1267) trong liii.pdf">Trang 1267 ↗ PDF</a>
+
+<p>sai số quá lớn không thể tự hiệu chính (từ đó báo hiệu một sự cố hỏng hóc).</p>
+
+<p>Một ví dụ về hệ thống hiệu chuẩn bán tự động là thiết bị thuộc dòng Máy hiệu chuẩn quy trình có chức năng ghi lưu tài liệu của Fluke (Documenting Process Calibrators - DPC). Các thiết bị này hoạt động như các chuẩn cho những phép đo điện như điện áp, dòng điện và điện trở, với khả năng cơ sở dữ liệu tích hợp sẵn để lưu trữ hồ sơ hiệu chuẩn và các điều kiện kiểm tra:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1294_f01"><img src="../assets/images/ch18/p1294_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1267" /><figcaption>Hình minh họa — Trang sách 1267</figcaption></figure>
+
+<p>Một kỹ thuật viên sử dụng máy hiệu chuẩn ghi lưu tài liệu như thế này có thể ghi lại dữ liệu Hiện trạng ban đầu (As-Found) và Sau hiệu chuẩn (As-Left) vào bộ nhớ của thiết bị rồi tải kết quả hiệu chuẩn xuống cơ sở dữ liệu máy tính vào một thời điểm sau đó. Thiết bị hiệu chuẩn cũng có thể được lập trình sẵn các điều kiện kiểm tra cho từng thiết bị cụ thể trong lịch trình công việc của kỹ thuật viên, loại bỏ nhu cầu kỹ thuật viên phải tra cứu điều kiện kiểm tra của từng thiết bị trong sổ tay, qua đó giảm thiểu khả năng xảy ra sai sót do con người.</p>
+
+<a class="page-marker" id="p1268" href="../liii.pdf#page=1295" target="_blank" rel="noopener" title="Mở trang gốc PDF 1295 (Trang sách 1268) trong liii.pdf">Trang 1268 ↗ PDF</a>
+
+<p>Một ví dụ về phần mềm cơ sở dữ liệu được dùng để lập lịch hiệu chuẩn thiết bị định kỳ và lưu trữ kết quả là DPCTrack2 của Fluke, một giao diện người dùng dạng trỏ-và-nhấp (point-and-click) đóng vai trò là giao diện người dùng đầu cuối (front-end) cho cơ sở dữ liệu SQL, nơi dữ liệu thiết bị được lưu giữ ở định dạng số trên ổ cứng máy tính:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1295_f01"><img src="../assets/images/ch18/p1295_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1268" /><figcaption>Hình minh họa — Trang sách 1268</figcaption></figure>
+
+<p>Phần mềm quản lý hiệu chuẩn cho phép người quản lý xác định lịch trình hiệu chuẩn, dung sai và thậm chí cả phân công công việc cho kỹ thuật viên; phần mềm cho phép tải thông tin thiết lập này xuống thiết bị hiệu chuẩn cầm tay, cũng như tải lên và lưu trữ các kết quả hiệu chuẩn sau khi hoàn tất quy trình.</p>
+
+<p>Trong một số ngành công nghiệp, mức độ chặt chẽ này trong việc lưu trữ hồ sơ hiệu chuẩn chỉ đơn thuần là hữu ích; trong các ngành khác, nó mang tính sống còn đối với hoạt động kinh doanh. Ví dụ cho trường hợp sau bao gồm ngành sản xuất dược phẩm, nơi các cơ quan quản lý (như Cục Quản lý Thực phẩm và Dược phẩm tại Hoa Kỳ - Food and Drug Administration) thực thi các tiêu chuẩn nghiêm ngặt về chất lượng sản xuất, bao gồm các yêu cầu kiểm tra thường xuyên và lưu trữ dữ liệu về độ chính xác của thiết bị đo quy trình. Việc lưu trữ hồ sơ trong các ngành này cũng không chỉ giới hạn ở kết quả hiệu chuẩn Hiện trạng ban đầu (As-Found) và Sau hiệu chuẩn (As-Left); từng hành động mà con người thực hiện trên thiết bị đó đều phải được ghi chép và lưu trữ để có thể tiến hành kiểm toán (audit) toàn diện về nguyên nhân nếu chẳng may xảy ra sự cố sản xuất sản phẩm sai lỗi.</p>
+
+<a class="page-marker" id="p1269" href="../liii.pdf#page=1296" target="_blank" rel="noopener" title="Mở trang gốc PDF 1296 (Trang sách 1269) trong liii.pdf">Trang 1269 ↗ PDF</a>
+
+<h2 id="s-18-4">18.4 Điều chỉnh giảm chấn (Damping adjustments)</h2>
+
+<p>Đại đa số các bộ chuyển đổi quy trình (process transmitters) hiện đại (cả tương tự và số) đều được trang bị một tính năng gọi là giảm chấn (damping). Về bản chất, tính năng này là một hàm lọc thông thấp (low-pass filter) được đặt nối tiếp trên đường tín hiệu, giúp làm giảm lượng “nhiễu” quy trình (process “noise”) do bộ chuyển đổi báo cáo.</p>
+
+<p>Hãy tưởng tượng một bộ chuyển đổi áp suất đang cảm biến áp suất nước tại đầu ra của một máy bơm lớn. Dòng nước thoát ra khỏi máy bơm có xu hướng chảy rối cực độ (extremely turbulent), và bất kỳ thiết bị cảm biến áp suất nào nối ngay tại cửa xả của máy bơm đều sẽ diễn giải sự chảy rối này thành các dao động áp suất. Điều này có nghĩa là tín hiệu áp suất xuất ra từ bộ chuyển đổi cũng sẽ dao động theo, khiến bất kỳ bộ chỉ thị hoặc hệ thống điều khiển nào kết nối với bộ chuyển đổi đó ghi nhận một giá trị áp suất nước bị “nhiễu”:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1296_f01"><img src="../assets/images/ch18/p1296_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1269" /><figcaption>Hình minh họa — Trang sách 1269</figcaption></figure>
+
+<p>Loại “nhiễu” này gây tác hại nghiêm trọng cho hầu hết các dạng điều khiển hồi tiếp (feedback control), vì hệ thống điều khiển sẽ hiểu các dao động nhanh này là những thay đổi áp suất thực sự đòi hỏi phải có tác động hiệu chỉnh. Mặc dù có thể cấu hình một số hệ thống điều khiển để bỏ qua loại nhiễu này, giải pháp tốt nhất vẫn là xử lý vấn đề ngay tại nguồn bằng cách di dời điểm trích xung (impulse line tap) của bộ chuyển đổi áp suất đến một vị trí không chịu quá nhiều sự chảy rối, hoặc bằng cách nào đó ngăn không cho sự chảy rối cảm nhận được biểu hiện vào trong tín hiệu của bộ chuyển đổi.</p>
+
+<p>Vì nhiễu này có tần số lớn hơn nhiều so với các chu kỳ biến thiên áp suất bình thường trong một hệ thống quy trình, nên việc giảm lượng nhiễu trong tín hiệu bộ chuyển đổi tương đối dễ dàng chỉ bằng cách lọc tín hiệu điện tử đó bằng một mạch lọc thông thấp (low-pass filter circuit).</p>
+
+<a class="page-marker" id="p1270" href="../liii.pdf#page=1297" target="_blank" rel="noopener" title="Mở trang gốc PDF 1297 (Trang sách 1270) trong liii.pdf">Trang 1270 ↗ PDF</a>
+
+<p>Mạch lọc thông thấp đơn giản nhất không gì khác hơn là một điện trở và một tụ điện:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1297_f01"><img src="../assets/images/ch18/p1297_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1270" /><figcaption>Hình minh họa — Trang sách 1270</figcaption></figure>
+
+<p>Các tín hiệu điện áp tần số thấp đưa vào mạch này xuất hiện tại đầu ra gần như không bị suy giảm, vì dung kháng (reactance) của tụ điện khá lớn ở tần số thấp. Các tín hiệu tần số cao đưa vào cùng mạch đó sẽ bị tụ điện làm suy giảm, do tụ điện có xu hướng “nối tắt” (short) các tín hiệu này xuống đất nhờ dung kháng nhỏ của nó đối với tần số cao. Đặc tính của một mạch lọc như vậy chủ yếu được đặc trưng bởi tần số cắt (cutoff frequency) của nó, được định nghĩa về mặt toán học là \(f = \frac{1}{2\pi RC}\). Tần số cắt là điểm mà tại đó chỉ còn 70.7% tín hiệu đầu vào xuất hiện ở đầu ra (tức là mức suy giảm điện áp −3 dB).</p>
+
+<p>Nếu được áp dụng thành công cho một bộ chuyển đổi quy trình, phép lọc thông thấp như vậy có tác dụng “làm êm” một tín hiệu vốn bị nhiễu để chỉ còn thấy những thay đổi áp suất thực sự của quy trình, trong khi ảnh hưởng của sự chảy rối (hoặc bất kỳ nguyên nhân gây nhiễu nào khác) trở nên tối thiểu. Trong lĩnh vực điều khiển quy trình (process control), việc chủ động lọc thông thấp các tín hiệu đo lường quy trình thường được gọi là giảm chấn (damping) vì tác dụng của nó là “làm tắt dần/giảm biên độ” (làm suy giảm) ảnh hưởng của nhiễu quy trình:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1297_f02"><img src="../assets/images/ch18/p1297_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1270" /><figcaption>Hình minh họa — Trang sách 1270</figcaption></figure>
+
+<a class="page-marker" id="p1271" href="../liii.pdf#page=1298" target="_blank" rel="noopener" title="Mở trang gốc PDF 1298 (Trang sách 1271) trong liii.pdf">Trang 1271 ↗ PDF</a>
+
+<p>Để tính năng giảm chấn trở thành một công cụ hữu ích cho kỹ thuật viên trong việc giảm thiểu nhiễu đo lường, nó phải điều chỉnh được. Trong trường hợp mạch lọc RC, mức độ giảm chấn (tần số cắt) có thể được điều chỉnh bằng cách thay đổi giá trị của \(R\) hoặc \(C\), trong đó \(R\) là linh kiện dễ điều chỉnh hơn. Bức ảnh tiếp theo cho thấy vị trí của một điện trở có thể điều chỉnh trên bảng mạch in (printed circuit board) của bộ chuyển đổi áp suất tương tự Rosemount mẫu 1151:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1298_f01"><img src="../assets/images/ch18/p1298_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1271" /><figcaption>Hình minh họa — Trang sách 1271</figcaption></figure>
+
+<p>Trong các bộ chuyển đổi số (digital transmitters) nơi việc giảm chấn được thực hiện bằng thuật toán số<sup>2</sup>, độ giảm chấn có thể được điều chỉnh bằng cách cài đặt một giá trị số trong các thông số cấu hình của bộ chuyển đổi. Trong các bộ chuyển đổi khí nén (pneumatic transmitters), giảm chấn có thể được thực hiện bằng cách lắp thêm các phần tử nhớt (viscous elements) vào cơ cấu, hoặc đơn giản hơn là tăng thêm thể tích cho đường ống tín hiệu (ví dụ: tăng chiều dài ống dẫn dư, dùng ống có đường kính lớn hơn, hoặc thậm chí lắp thêm “bình dung tích” (capacity tanks) nối vào đường ống để tăng thể tích).</p>
+
+<p>Câu hỏi cốt lõi đối với kỹ thuật viên lúc này là: “nên áp dụng mức giảm chấn bao nhiêu?” Giảm chấn không đủ sẽ khiến quá nhiều nhiễu lọt tới hệ thống điều khiển (gây ra đồ thị xu hướng bị “nhiễu”, sai lệch chỉ thị và điều khiển thất thường), trong khi giảm chấn quá mức sẽ khiến bộ chuyển đổi phản ánh thấp hơn mức thực tế tầm quan trọng của các thay đổi (thực) đột ngột trong quy trình. Theo kinh nghiệm của tôi, kỹ thuật viên đo lường thường có thói quen xấu là áp dụng mức giảm chấn quá cao cho các bộ chuyển đổi. Một bộ chuyển đổi bị giảm chấn quá mức (tức là tần số cắt đặt quá thấp, hoặc giá trị hằng số thời gian (time constant) đặt quá cao) khiến đồ thị xu hướng (trend graph) trở nên rất mượt mà, điều thoạt nhìn có vẻ là một điều tốt. Suy cho cùng, toàn bộ mục tiêu của một hệ thống điều khiển là giữ biến quy trình (process variable) bám sát giá trị đặt (setpoint), nên hình ảnh một đường xu hướng biến quy trình “phẳng lặng” quả thực rất hấp dẫn. Tuy nhiên, vấn đề của giảm chấn quá mức là bộ chuyển đổi sẽ cho đáp ứng chậm chạp trước bất kỳ thay đổi đột ngột nào của biến quy trình thực tế.</p>
+
+<aside class="footnote">
+<p><sup>2</sup> Có nhiều thuật toán giảm chấn số khác nhau, nhưng nó có thể có dạng đơn giản như việc lấy trung bình liên tiếp các giá trị tín hiệu được lưu đệm lấy ra từ một thanh ghi dịch vào trước-ra trước (first-in-first-out - “FIFO” shift register).</p>
+</aside>
+
+<a class="page-marker" id="p1272" href="../liii.pdf#page=1299" target="_blank" rel="noopener" title="Mở trang gốc PDF 1299 (Trang sách 1272) trong liii.pdf">Trang 1272 ↗ PDF</a>
+
+<p>Đồ thị xu hướng kép (dual-trend graph) của một bộ chuyển đổi áp suất khi gặp sự tăng áp suất quy trình đột ngột minh họa nguyên lý này, trong đó tín hiệu bộ chuyển đổi không giảm chấn (undamped) được thể hiện ở phần trên và tín hiệu bị giảm chấn quá mức (over-damped) được thể hiện ở phần dưới (xin lưu ý rằng độ lệch theo phương thẳng đứng giữa hai đường xu hướng này chỉ được vẽ ra để thuận tiện cho việc so sánh hình dạng của hai đường xu hướng):</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1299_f01"><img src="../assets/images/ch18/p1299_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1272" /><figcaption>Hình minh họa — Trang sách 1272</figcaption></figure>
+
+<p>Giảm chấn quá mức khiến bộ chuyển đổi “nói dối” hệ thống điều khiển bằng cách báo cáo một biến quy trình thay đổi chậm hơn nhiều so với thực tế. Mức độ mà “lời nói dối” này gây ảnh hưởng bất lợi tới hệ thống điều khiển (và/hoặc phán đoán của người vận hành khi xử lý bằng tay sự thay đổi áp suất) phụ thuộc rất lớn vào bản chất của hệ thống điều khiển và tầm quan trọng của nó đối với hoạt động chung của nhà máy.</p>
+
+<p>Một cách mà giảm chấn có thể gây ra sự cố điều khiển là trong các hệ thống có bộ điều khiển mạch vòng (loop controller) được chỉnh định đáp ứng gắt (aggressively tuned). Trong những hệ thống như vậy, ngay cả mức giảm chấn tương đối nhỏ cũng có thể khiến biến quy trình thực tế vọt lố (overshoot) giá trị đặt vì bộ điều khiển “nghĩ” rằng biến quy trình đang đáp ứng quá chậm và thực hiện tác động để tăng tốc độ đáp ứng của nó. Một ví dụ phổ biến cho điều này là điều khiển lưu lượng chất lỏng (liquid flow control), nơi tín hiệu biến quy trình thường bị “nhiễu” và tác động điều khiển thường rất gắt. Một kỹ thuật viên có thể đưa thêm giảm chấn vào bộ chuyển đổi với ý định tốt, nhưng lại vô tình khiến hệ thống điều khiển vọt lố dữ dội khỏi giá trị đặt (hoặc thậm chí dao động) vì bộ điều khiển đang cố ép một biến quy trình “chậm chạp” phải đáp ứng nhanh hơn mức mà bộ lọc của bộ chuyển đổi cho phép tín hiệu thay đổi. Trên thực tế, biến quy trình (lưu lượng chất lỏng) hoàn toàn không hề chậm chạp, mà chỉ có vẻ như vậy do bộ chuyển đổi bị giảm chấn. Tệ hơn nữa, sự mất ổn định này sẽ không xuất hiện trên đồ thị xu hướng của biến quy trình vì hệ thống điều khiển không bao giờ nhìn thấy biến quy trình thực, mà chỉ thấy “lời nói dối” do bộ chuyển đổi giảm chấn quá mức báo cáo. Nếu có thể đưa ra một quy tắc nào về mức độ giảm chấn nên sử dụng cho bất kỳ bộ chuyển đổi nào, thì đó là: sử dụng ít nhất có thể để đạt được khả năng điều khiển tốt.</p>
+
+<p>Trong quá trình hiệu chuẩn, mức giảm chấn phải được đặt về giá trị nhỏ nhất tuyệt đối, để kỹ thuật viên có thể nhìn thấy ngay lập tức kết quả khi tác động các tín hiệu kích thích vào bộ chuyển đổi.</p>
+
+<a class="page-marker" id="p1273" href="../liii.pdf#page=1300" target="_blank" rel="noopener" title="Mở trang gốc PDF 1300 (Trang sách 1273) trong liii.pdf">Trang 1273 ↗ PDF</a>
+
+<h2 id="s-18-5">18.5 Cài đặt LRV và URV, hiệu chỉnh số (LRV and URV settings, digital trim (digital transmitters))</h2>
+
+<p>Sự ra đời của các thiết bị đo hiện trường “thông minh” (“smart” field instruments) chứa vi xử lý (microprocessors) là một bước tiến lớn đối với ngành đo lường công nghiệp. Những thiết bị này có khả năng tự chẩn đoán tích hợp sẵn, độ chính xác cao hơn (nhờ bù số đối với các tính phi tuyến của cảm biến), và khả năng truyền thông số<sup>3</sup> với các thiết bị chủ (host devices) để báo cáo nhiều thông số khác nhau.</p>
+
+<p>Sơ đồ khối đơn giản hóa của một bộ chuyển đổi áp suất “thông minh” trông giống như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1300_f01"><img src="../assets/images/ch18/p1300_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1273" /><figcaption>Hình minh họa — Trang sách 1273</figcaption></figure>
+
+<aside class="footnote">
+<p><sup>3</sup> Phổ biến nhất là sử dụng chuẩn truyền thông lai số-trên-tương tự HART (HART digital-over-analog hybrid communication standard).</p>
+</aside>
+
+<a class="page-marker" id="p1274" href="../liii.pdf#page=1301" target="_blank" rel="noopener" title="Mở trang gốc PDF 1301 (Trang sách 1274) trong liii.pdf">Trang 1274 ↗ PDF</a>
+<p>Điều quan trọng là phải lưu ý tất cả các hiệu chỉnh bên trong thiết bị này, và cách chúng so sánh với sự đơn giản tương đối của một bộ truyền tín hiệu áp suất hoàn toàn tương tự (all-analog pressure transmitter):</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1301_f01"><img src="../assets/images/ch18/p1301_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1274" /><figcaption>Hình minh họa — Trang sách 1274</figcaption></figure>
+<p>Lưu ý rằng các hiệu chỉnh chuẩn duy nhất có sẵn trong bộ truyền tín hiệu tương tự là các mức đặt “điểm không” (zero) và “khoảng đo” (span). Điều này rõ ràng không đúng với các bộ truyền tín hiệu thông minh (smart transmitters). Chúng ta không chỉ có thể đặt giá trị giới hạn dưới và giới hạn trên của dải đo (lower- and upper-range values - LRV và URV) trong một bộ truyền tín hiệu thông minh, mà còn có thể hiệu chuẩn mạch chuyển đổi tương tự sang số (analog-to-digital converter - ADC) và mạch chuyển đổi số sang tương tự (digital-to-analog converter - DAC) độc lập với nhau. Điều này có nghĩa là đối với kỹ thuật viên hiệu chuẩn (calibration technician), một quy trình hiệu chuẩn đầy đủ trên bộ truyền tín hiệu thông minh có khả năng đòi hỏi nhiều công việc hơn và số lượng thao tác hiệu chỉnh nhiều hơn so với một bộ truyền tín hiệu hoàn toàn tương tự<sup>4</sup>.</p>
+<aside class="footnote" id="fn-4">
+<p><sup>4</sup> Mặc dù các hiệu chỉnh thực hiện trên bộ truyền tín hiệu số thường dễ thao tác hơn so với việc hiệu chỉnh lặp đi lặp lại điểm không (zero) và khoảng đo (span) trên các bộ truyền tín hiệu tương tự, do sự “tương tác lẫn nhau” (interaction) không thể tránh khỏi giữa chỉnh zero và chỉnh span tương tự đòi hỏi phải kiểm tra và hiệu chỉnh lại nhiều lần trong suốt quá trình hiệu chuẩn.</p>
+</aside>
+<p>Một sai lầm phổ biến mà cả sinh viên lẫn các kỹ thuật viên giàu kinh nghiệm đều hay mắc phải là nhầm lẫn các thông số đặt dải đo (LRV và URV) với các bước hiệu chuẩn thực tế (calibration adjustments). Chỉ vì bạn đặt bằng kỹ thuật số giá trị LRV của một bộ truyền tín hiệu áp suất là 0.00 PSI và URV là 100.00 PSI không nhất thiết có nghĩa là nó sẽ ghi nhận chính xác tại các điểm trong dải đo đó! Ví dụ sau đây sẽ minh họa cho ngộ nhận này.</p>
+<p>Giả sử chúng ta có một bộ truyền tín hiệu áp suất thông minh được đặt dải đo từ 0 đến 100 PSI với dải tín hiệu ra tương tự từ 4 đến 20 mA, nhưng cảm biến áp suất của bộ truyền tín hiệu này bị mỏi sau nhiều năm sử dụng đến mức một</p>
+<a class="page-marker" id="p1275" href="../liii.pdf#page=1302" target="_blank" rel="noopener" title="Mở trang gốc PDF 1302 (Trang sách 1275) trong liii.pdf">Trang 1275 ↗ PDF</a>
+<p>áp suất thực tế tác động là 100 PSI lại tạo ra một tín hiệu mà bộ chuyển đổi tương tự sang số chỉ hiểu là 96 PSI<sup>5</sup>. Giả sử mọi thành phần khác trong bộ truyền tín hiệu đều ở trạng thái hoàn hảo, với hiệu chuẩn hoàn hảo, tín hiệu ngõ ra vẫn sẽ bị sai lệch:</p>
+<aside class="footnote" id="fn-5">
+<p><sup>5</sup> Sai số hiệu chuẩn 4% do lão hóa cảm biến là con số cực kỳ lớn đối với bất kỳ bộ truyền tín hiệu số hiện đại nào, và cần được hiểu là một ví dụ phóng đại chỉ nhằm mục đích minh họa cách sai số cảm biến ảnh hưởng đến hiệu chuẩn tổng thể trong một bộ truyền tín hiệu thông minh. Một mức sai số thực tế hơn của cảm biến do lão hóa thường chỉ được biểu thị bằng những phần nhỏ của một phần trăm.</p>
+</aside>
+<figure class="ebook-figure" data-fig-id="ch18_p1302_f01"><img src="../assets/images/ch18/p1302_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1275" /><figcaption>Hình minh họa — Trang sách 1275</figcaption></figure>
+<p>Như câu ngạn ngữ vẫn nói, “một sợi xích chỉ bền bằng mắt xích yếu nhất của nó.” Ở đây chúng ta thấy cách hiệu chuẩn của bộ truyền tín hiệu áp suất tinh vi nhất vẫn có thể bị sai lệch bất chấp việc hiệu chuẩn hoàn hảo cả hai mạch chuyển đổi tương tự/số và các thông số đặt dải đo hoàn hảo trong bộ vi xử lý (microprocessor). Bộ vi xử lý “nghĩ” rằng áp suất tác động chỉ là 96 PSI, và nó đáp ứng tương ứng bằng một tín hiệu ngõ ra 19.36 mA. Cách duy nhất để bất kỳ ai biết được bộ truyền tín hiệu này không chính xác tại 100 PSI là thực sự cấp một giá trị áp suất lưu chất đã biết là 100 PSI vào cảm biến và ghi nhận đáp ứng sai lệch. Bài học ở đây cần phải thật rõ ràng: việc đặt bằng kỹ thuật số các điểm LRV và URV của một thiết bị đo thông minh không cấu thành một phép hiệu chuẩn hợp lệ cho thiết bị đó.</p>
+<p>Vì lý do này, các thiết bị đo thông minh luôn cung cấp phương tiện để hiệu chuẩn cả hai mạch ADC và DAC, nhằm đảm bảo bộ vi xử lý “nhìn thấy” đúng giá trị đại diện cho kích thích (stimulus) được tác động và đảm bảo tín hiệu ngõ ra của bộ vi xử lý được chuyển đổi chính xác thành dòng điện một chiều (DC current), tương ứng theo từng khâu. Chức năng hiệu chuẩn này được gọi là tinh chỉnh số (digital trim).</p>
+<a class="page-marker" id="p1276" href="../liii.pdf#page=1303" target="_blank" rel="noopener" title="Mở trang gốc PDF 1303 (Trang sách 1276) trong liii.pdf">Trang 1276 ↗ PDF</a>
+<p>Một cách thuận tiện để kiểm tra các bộ chuyển đổi tương tự/số của một bộ truyền tín hiệu số là giám sát các thanh ghi biến quá trình (process variable - PV) và ngõ ra tương tự (analog output - AO) của bộ vi xử lý trong khi so sánh các giá trị đầu vào và đầu ra thực tế với các thiết bị chuẩn hiệu chuẩn (calibration standards) đáng tin cậy. Một thiết bị giao tiếp HART (HART communicator)<sup>6</sup> cung cấp “góc nhìn bên trong” đối với các thanh ghi này để chúng ta có thể thấy được những gì bộ vi xử lý “nhìn thấy”. Ví dụ sau đây cho thấy một bộ truyền tín hiệu chênh áp (differential pressure transmitter) gặp lỗi hiệu chuẩn cảm biến (tương tự sang số):</p>
+<aside class="footnote" id="fn-6">
+<p><sup>6</sup> HART là một giao thức truyền thông lai tương tự/số (hybrid analog/digital communication protocol) được rất nhiều thiết bị đo hiện trường sử dụng, cho phép nhân viên bảo trì truy cập và chỉnh sửa các thông số số bên trong thiết bị thông qua giao diện trên máy tính. Có các thiết bị giao tiếp HART cầm tay (hand-held HART communicators) phục vụ mục đích này, cũng như phần mềm HART được thiết kế để chạy trên máy tính cá nhân. Ngoài ra còn có các bộ modem HART để kết nối máy tính cá nhân với các thiết bị hiện trường tương thích HART.</p>
+</aside>
+<figure class="ebook-figure" data-fig-id="ch18_p1303_f01"><img src="../assets/images/ch18/p1303_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1276" /><figcaption>Hình minh họa — Trang sách 1276</figcaption></figure>
+<p>Ở đây, thiết bị chuẩn hiệu chuẩn cho ngõ vào áp suất của bộ truyền tín hiệu là một áp kế số (digital pressure gauge), ghi nhận 25.00 inch cột nước (inches of water column). Đồng hồ vạn năng số (digital multimeter - DMM) là thiết bị chuẩn hiệu chuẩn của chúng ta cho ngõ ra dòng điện, và nó ghi nhận 11.93 miliampe (milliamps). Vì chúng ta kỳ vọng ngõ ra là 12.00 miliampe tại áp suất này (với các giá trị dải đo của bộ truyền tín hiệu là 0 đến 50 inch W.C.), chúng ta biết ngay lập tức từ số đọc của áp kế và đồng hồ vạn năng rằng tồn tại một loại sai số hiệu chuẩn nào đó trong bộ truyền tín hiệu này. Việc so sánh các giá trị PV và AO hiển thị trên thiết bị giao tiếp HART với các thiết bị chuẩn hiệu chuẩn của chúng ta tiết lộ thêm thông tin về bản chất của sai số này: chúng ta thấy rằng giá trị AO (11.930 mA) khớp với đồng hồ vạn năng trong khi giá trị PV (24.781 ”W.C.) không khớp với áp kế số. Điều này cho chúng ta biết sai số hiệu chuẩn nằm bên trong cảm biến (ngõ vào) của bộ truyền tín hiệu chứ không nằm ở bộ DAC (ngõ ra). Do đó, quy trình hiệu chuẩn đúng cần thực hiện trên bộ truyền tín hiệu sai lệch này là tinh chỉnh cảm biến (sensor trim).</p>
+<a class="page-marker" id="p1277" href="../liii.pdf#page=1304" target="_blank" rel="noopener" title="Mở trang gốc PDF 1304 (Trang sách 1277) trong liii.pdf">Trang 1277 ↗ PDF</a>
+<p>Trong ví dụ tiếp theo này, chúng ta sẽ thấy một sai số ngõ ra (DAC) trông như thế nào với một bộ truyền tín hiệu chênh áp khác được đưa vào cùng phép kiểm tra:</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1304_f01"><img src="../assets/images/ch18/p1304_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1277" /><figcaption>Hình minh họa — Trang sách 1277</figcaption></figure>
+<p>Một lần nữa, thiết bị chuẩn hiệu chuẩn cho ngõ vào áp suất của bộ truyền tín hiệu là một áp kế số, ghi nhận 25.00 inch cột nước. Một đồng hồ vạn năng số (DMM) vẫn đóng vai trò là thiết bị chuẩn hiệu chuẩn cho ngõ ra dòng điện, và nó ghi nhận 11.93 miliampe. Vì chúng ta kỳ vọng ngõ ra 12.00 miliampe tại áp suất này (với các giá trị dải đo của bộ truyền tín hiệu là 0 đến 50 inch W.C.), chúng ta biết ngay từ số đọc của áp kế và đồng hồ vạn năng rằng tồn tại một loại sai số hiệu chuẩn nào đó trong bộ truyền tín hiệu này (y như trước). Việc so sánh các giá trị PV và AO hiển thị trên thiết bị giao tiếp HART với các thiết bị chuẩn hiệu chuẩn của chúng ta tiết lộ thêm thông tin về bản chất của sai số này: chúng ta thấy rằng giá trị PV (25.002 inch W.C.) khớp với áp kế số trong khi giá trị AO (12.001 mA) không khớp với đồng hồ vạn năng số. Điều này cho chúng ta biết sai số hiệu chuẩn nằm bên trong bộ chuyển đổi số sang tương tự (DAC) của bộ truyền tín hiệu chứ không nằm ở cảm biến (ngõ vào). Do đó, quy trình hiệu chuẩn đúng cần thực hiện trên bộ truyền tín hiệu sai lệch này là tinh chỉnh ngõ ra (output trim).</p>
+<p>Lưu ý rằng trong cả hai tình huống, việc truy vấn các thanh ghi bộ vi xử lý của bộ truyền tín hiệu bằng thiết bị giao tiếp HART là hoàn toàn cần thiết để xác định vị trí của sai số. Việc chỉ so sánh số chỉ thị của thiết bị chuẩn áp suất và dòng điện không đủ để cho chúng ta biết thêm điều gì ngoài thực tế là chúng ta đang có một dạng sai số hiệu chuẩn nào đó bên trong bộ truyền tín hiệu. Chỉ đến khi xem xét các giá trị PV và AO của chính bộ vi xử lý, chúng ta mới có thể xác định được liệu sai số hiệu chuẩn có liên quan đến ADC (ngõ vào), DAC (ngõ ra), hoặc thậm chí là cả hai hay không.</p>
+<a class="page-marker" id="p1278" href="../liii.pdf#page=1305" target="_blank" rel="noopener" title="Mở trang gốc PDF 1305 (Trang sách 1278) trong liii.pdf">Trang 1278 ↗ PDF</a>
+<p>Đáng buồn thay, tôi đã từng chứng kiến các kỹ thuật viên cố gắng sử dụng các thông số đặt LRV và URV theo cách không khác gì các bước chỉnh zero và span trên một bộ truyền tín hiệu tương tự để khắc phục những sai số như thế này. Mặc dù có thể làm cho một bộ truyền tín hiệu bị lệch chuẩn tạo ra các giá trị tín hiệu dòng điện ngõ ra đúng trên dải giá trị đầu vào đã hiệu chuẩn bằng cách bẻ lệch (skewing) các giá trị đặt LRV và URV, việc đó làm mất đi mục đích của việc có các thiết lập “tinh chỉnh” (trim) và “dải đo” (range) tách biệt bên trong bộ truyền tín hiệu. Ngoài ra, nó gây ra sự nhầm lẫn nếu hệ thống điều khiển kết nối với bộ truyền tín hiệu thực hiện truy vấn các giá trị biến quá trình bằng kỹ thuật số thay vì diễn giải thông qua tín hiệu dòng điện vòng lặp (loop current signal) 4-20 mA. Cuối cùng, việc “hiệu chuẩn” một bộ truyền tín hiệu bằng cách lập trình cho nó các thiết lập LRV/URV bị bẻ lệch sẽ làm sai lệch độ chính xác của bất kỳ hàm phi tuyến có chủ đích nào, chẳng hạn như đặc tuyến hóa căn bậc hai (square-root characterization — được dùng cho các ứng dụng đo lưu lượng) hoặc bảng tra dung tích theo mức (strapping tables — được dùng cho các ứng dụng đo mức chất lỏng trong các bồn chứa có diện tích mặt cắt ngang thay đổi theo chiều cao mực chất lỏng).</p>
+<p>Tất nhiên, một khi các bước tinh chỉnh số (digital trims) đã được thực hiện trên cả bộ chuyển đổi ngõ vào và ngõ ra, kỹ thuật viên có thể tự do đặt lại dải đo (re-range) cho bộ vi xử lý bao nhiêu lần tùy thích mà không cần hiệu chuẩn lại. Khả năng này đặc biệt hữu ích khi cần đặt lại dải đo cho các điều kiện đặc biệt, chẳng hạn như giai đoạn khởi động (start-up) và dừng (shut-down) quy trình khi một số biến quá trình nhất định trôi vào những vùng giá trị bất thường. Một kỹ thuật viên thiết bị đo có thể sử dụng thiết bị giao tiếp HART cầm tay để đặt lại các giá trị dải đo LRV và URV về bất kỳ giá trị mới nào mà nhân viên vận hành mong muốn mà không cần phải kiểm tra lại hiệu chuẩn bằng cách tác động các kích thích vật lý đã biết lên thiết bị. Miễn là cả phần tinh chỉnh ADC và DAC đều chính xác, độ chính xác tổng thể của thiết bị vẫn sẽ tốt với dải đo mới. Với các thiết bị đo tương tự, cách duy nhất để chuyển sang một dải đo khác là thay đổi các hiệu chỉnh zero và span, điều này bắt buộc phải tác động lại các kích thích vật lý lên thiết bị (một cuộc hiệu chuẩn lại hoàn toàn). Chỉ tại đây và duy nhất tại đây, chúng ta mới thấy trường hợp không cần hiệu chuẩn đối với một thiết bị đo thông minh. Tuy nhiên, nếu phải kiểm chứng độ chính xác phép đo tổng thể, không có gì thay thế được một phép hiệu chuẩn vật lý thực tế, và điều này đòi hỏi cả hai quy trình “tinh chỉnh” (trim) cho ADC và DAC đối với một thiết bị đo thông minh.</p>
+<p>Các bộ truyền tín hiệu hoàn toàn số (“Fieldbus”) cũng tương tự như các bộ truyền tín hiệu ngõ ra tương tự “thông minh” xét về các bước hiệu chỉnh tinh chỉnh và đặt dải đo tách biệt. Để biết phần giải thích về hiệu chuẩn và đặt dải đo trên các bộ truyền tín hiệu FOUNDATION Fieldbus, hãy tham khảo mục 16.5.3 bắt đầu từ trang 1194.</p>
+<a class="page-marker" id="p1279" href="../liii.pdf#page=1306" target="_blank" rel="noopener" title="Mở trang gốc PDF 1306 (Trang sách 1279) trong liii.pdf">Trang 1279 ↗ PDF</a>
+
+<h2 id="s-18-6">18.6 Một phép loại suy về hiệu chuẩn (calibration) so với cài đặt dải đo (ranging)</h2>
+
+<p>Các khái niệm về hiệu chuẩn (calibration) — hay tinh chỉnh (trimming) — và cài đặt dải đo (ranging) thường gây khó khăn cho những sinh viên mới học ngành đo lường để nắm bắt ngay lập tức. Một phép loại suy (analogy) đơn giản nhưng hữu ích để hiểu các chủ đề này là việc cài đặt một chiếc đồng hồ báo thức kỹ thuật số (digital alarm clock).</p>
+
+<p>Giả sử bạn mua một chiếc đồng hồ báo thức kỹ thuật số để đánh thức bạn vào lúc 7:00 AM buổi sáng nhằm giúp bạn đến trường đúng giờ. Sẽ thật thiếu thận trọng nếu bạn chỉ đơn giản lấy chiếc đồng hồ mới ra khỏi hộp, cấp nguồn cho nó và đặt giờ báo thức là 7:00 AM với kỳ vọng nó sẽ đánh thức bạn vào đúng thời điểm. Trước khi tin tưởng vào thời điểm báo thức 7:00 AM này, trước tiên bạn phải đồng bộ hóa (synchronize) chiếc đồng hồ mới của mình với một nguồn thời gian chuẩn (standard time source) nào đó (chẳng hạn như dịch vụ báo giờ qua điện thoại tại địa phương, hoặc tốt hơn nữa là sóng vô tuyến ngắn của đài WWV hay WWVH<sup>7</sup>) để nó ghi nhận chính xác thời gian theo múi giờ nơi bạn sinh sống. Nếu không làm vậy, mức cài đặt báo thức 7:00 AM sẽ hoàn toàn không chắc chắn.</p>
+
+<p>Tuy nhiên, một khi đồng hồ của bạn đã được đồng bộ hóa với một nguồn thời gian đáng tin cậy, thời gian báo thức (alarm time) có thể được cài đặt tùy ý. Nếu lịch học của bạn thay đổi, cho phép bạn ngủ thêm một giờ nữa, bạn có thể đặt lại thời gian báo thức từ 7:00 AM thành 8:00 AM mà không cần phải đồng bộ hóa lại (tức là hiệu chuẩn lại — re-calibrate) đồng hồ. Lý do duy nhất để đồng bộ hóa lại đồng hồ của bạn với chuẩn thời gian là để bù đắp cho độ trôi (drift) không thể tránh khỏi do sự thiếu hoàn hảo trong mạch điện của đồng hồ.</p>
+
+<p>Việc đồng bộ hóa đồng hồ với một nguồn thời gian chuẩn tương tự như việc “hiệu chuẩn” (“calibrating”) hay “tinh chỉnh” (“trimming”) một bộ truyền tín hiệu thông minh (smart transmitter): bạn đang thiết lập một sự tương ứng chính xác giữa những gì bộ vi xử lý (microprocessor) của thiết bị cảm nhận và các giá trị thực tế (ngoài đời thực). Bước này chỉ cần được thực hiện vào giai đoạn bắt đầu đưa thiết bị vào vận hành, và định kỳ theo thời gian khi cần thiết do độ trôi hiệu chuẩn (calibration drift) của thiết bị theo thời gian<sup>8</sup>.</p>
+
+<p>Việc cài đặt thời gian báo thức trên đồng hồ tương tự như việc cài đặt các thông số LRV (Lower-Range Value — giá trị giới hạn dưới của dải đo) và URV (Upper-Range Value — giá trị giới hạn trên của dải đo) của một bộ truyền tín hiệu thông minh: bạn đang xác định (các) tác động mà thiết bị thực hiện tại các giá trị đo nhất định. Đối với đồng hồ báo thức, bạn đang xác định giờ và phút trong ngày mà chuông báo thức sẽ kêu. Đối với bộ truyền tín hiệu, bạn đang xác định các giá trị của biến đo (measured variable) mà tại đó nó sẽ xuất ra dòng điện 4 mA và 20 mA (đối với dải đầu ra tương tự 4–20 mA).</p>
+
+<p>Ngược lại, một bộ truyền tín hiệu tương tự (analog transmitter) gộp chung hai chức năng hiệu chuẩn và cài đặt dải đo làm một. Một phép loại suy hữu ích cho trường hợp này là hãy tưởng tượng việc sử dụng một bộ hẹn giờ cơ học lên dây cót (wind-up mechanical timer) đơn giản để đánh thức bạn lúc 7:00 AM. Một thiết bị định thời thô sơ như vậy thậm chí không ghi nhận thời gian theo giờ và phút như đồng hồ báo thức kỹ thuật số: thay vào đó, nó chỉ đơn giản đếm ngược thời gian từ điểm bắt đầu và phát chuông báo khi số đếm giảm dần về không. Để cài đặt thiết bị này cho báo thức đánh thức lúc 7:00 AM, trước tiên bạn phải xác định thời gian hiện tại và sau đó tính xem bộ hẹn giờ phải chạy bao nhiêu giờ trước khi thời gian chạm mốc 7:00 AM (ví dụ: nếu bạn cài đặt đồng hồ báo thức lên dây cót khi đi ngủ lúc 10:30 PM, điều này tương đương với khoảng thời gian hẹn giờ là 8.5 giờ).</p>
+
+<p>Mỗi một lần bạn cài đặt chiếc đồng hồ báo thức lên dây cót này, bạn đều phải tra cứu một chuẩn thời gian để biết cần đặt bao nhiêu giờ và phút đếm ngược. Nếu bạn quyết định thức dậy vào một thời điểm khác vào buổi sáng, bạn phải (một lần nữa) tham khảo một nguồn thời gian chuẩn, thực hiện các</p>
+
+<aside class="footnote">
+<p><sup>7</sup> Viện Tiêu chuẩn và Công nghệ Quốc gia Hoa Kỳ (NIST) phát sóng tín hiệu âm thanh của “Giờ Phối hợp Quốc tế” (Coordinated Universal Time - UTC) trên các tần số vô tuyến sóng ngắn 5 MHz, 10 MHz, 15 MHz, 20 MHz và 25 MHz. Các thông báo thời gian, bằng tiếng Anh, diễn ra vào đầu mỗi phút.</p>
+<p><sup>8</sup> Trong trường hợp của các bộ truyền tín hiệu áp suất (pressure transmitters), việc tinh chỉnh lại (re-trimming) có thể cần thiết nếu thiết bị từng được lắp đặt lại theo một hướng khác. Việc thay đổi hướng lắp đặt vật lý của bộ truyền tín hiệu áp suất làm thay đổi hướng mà trọng lực kéo lên phần tử cảm biến (sensing element), khiến nó đáp ứng như thể có một áp suất thiên lệch (bias pressure) không đổi đang tác động lên nó. Độ lệch này thường ở mức khoảng một inch cột nước (inch of water column) hoặc nhỏ hơn, và thường chỉ có ảnh hưởng đáng kể đối với các ứng dụng áp suất thấp chẳng hạn như áp suất hút lò (furnace draft pressure).</p>
+</aside>
+
+<a class="page-marker" id="p1280" href="../liii.pdf#page=1307" target="_blank" rel="noopener" title="Mở trang gốc PDF 1307 (Trang sách 1280) trong liii.pdf">Trang 1280 ↗ PDF</a>
+
+<p>phép tính số học cần thiết, và cài đặt bộ hẹn giờ cho phù hợp. Việc cài đặt thời gian báo thức trên cơ cấu này bắt buộc phải hiệu chuẩn lại nó theo giờ chuẩn địa phương mà không có ngoại lệ. Ở đây, không có sự phân biệt giữa đồng bộ hóa và cài đặt báo thức; không có sự phân biệt giữa hiệu chuẩn (calibration) và cài đặt dải đo (ranging) – làm việc này chính là làm việc kia.</p>
+
+<h2 id="s-18-7">18.7 Quy trình hiệu chuẩn (Calibration procedures)</h2>
+
+<p>Như đã mô tả ở phần trước của chương này, hiệu chuẩn (calibration) đề cập đến việc điều chỉnh một thiết bị đo (instrument) sao cho đầu ra của nó tương ứng chính xác với đầu vào trong suốt một dải đo quy định. Cách duy nhất để chúng ta biết rằng đầu ra của một thiết bị đo tương ứng chính xác với đầu vào trên một dải liên tục là đặt thiết bị đó dưới các giá trị đầu vào đã biết trong khi đo các giá trị tín hiệu đầu ra tương ứng. Điều này có nghĩa là chúng ta phải sử dụng các chuẩn đáng tin cậy (trusted standards) để thiết lập các điều kiện đầu vào đã biết và để đo các tín hiệu đầu ra<sup>9</sup>. Các ví dụ sau đây minh họa cả chuẩn đầu vào lẫn chuẩn đầu ra (input and output standards) được sử dụng trong việc hiệu chuẩn các bộ truyền tín hiệu áp suất và nhiệt độ (pressure and temperature transmitters):</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1307_f01"><img src="../assets/images/ch18/p1307_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1280" /><figcaption>Hình minh họa — Trang sách 1280</figcaption></figure>
+
+<aside class="footnote">
+<p><sup>9</sup> Một ngoại lệ đáng chú ý là trường hợp của các thiết bị đo kỹ thuật số (digital instruments), vốn xuất ra tín hiệu số thay vì tín hiệu tương tự. Trong trường hợp này, không cần thiết phải so sánh tín hiệu đầu ra kỹ thuật số với một chuẩn, vì các giá trị số (digital numbers) không chịu tác động của độ trôi hiệu chuẩn (calibration drift). Tuy nhiên, việc hiệu chuẩn một thiết bị đo kỹ thuật số vẫn đòi hỏi phải so sánh với một chuẩn đáng tin cậy để xác nhận giá trị của một đại lượng tương tự. Ví dụ, một bộ truyền tín hiệu áp suất kỹ thuật số vẫn phải được kiểm chứng các giá trị hiệu chuẩn đầu vào của nó bằng một chuẩn áp suất (pressure standard), ngay cả khi tín hiệu đầu ra kỹ thuật số của bộ truyền tín hiệu đó không thể bị trôi hay bị hiểu sai.</p>
+</aside>
+
+<a class="page-marker" id="p1281" href="../liii.pdf#page=1308" target="_blank" rel="noopener" title="Mở trang gốc PDF 1308 (Trang sách 1281) trong liii.pdf">Trang 1281 ↗ PDF</a>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1308_f01"><img src="../assets/images/ch18/p1308_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1281" /><figcaption>Hình minh họa — Trang sách 1281</figcaption></figure>
+
+<p>Mục đích của phần này là mô tả các quy trình để hiệu chuẩn hiệu quả các loại thiết bị đo khác nhau.</p>
+
+<a class="page-marker" id="p1282" href="../liii.pdf#page=1309" target="_blank" rel="noopener" title="Mở trang gốc PDF 1309 (Trang sách 1282) trong liii.pdf">Trang 1282 ↗ PDF</a>
+
+<h3 id="s-18-7-1">18.7.1 Thiết bị đo tuyến tính (Linear instruments)</h3>
+
+<p>Quy trình hiệu chuẩn đơn giản nhất cho một thiết bị đo tuyến tính tương tự (analog, linear instrument) là phương pháp thường được gọi là phương pháp điểm không và khoảng đo (zero-and-span method). Phương pháp này như sau:</p>
+
+<ol>
+<li>Cấp tín hiệu kích thích ở giá trị giới hạn dưới của dải đo (lower-range value stimulus) cho thiết bị đo, chờ cho nó ổn định</li>
+<li>Chỉnh nút điều chỉnh “điểm không” (“zero” adjustment) cho đến khi thiết bị đo ghi nhận chính xác tại điểm này</li>
+<li>Cấp tín hiệu kích thích ở giá trị giới hạn trên của dải đo (upper-range value stimulus) cho thiết bị đo, chờ cho nó ổn định</li>
+<li>Chỉnh nút điều chỉnh “khoảng đo” (“span” adjustment) cho đến khi thiết bị đo ghi nhận chính xác tại điểm này</li>
+<li>Lặp lại các bước 1 đến 4 khi cần thiết để đạt được độ chính xác tốt tại cả hai đầu của dải đo</li>
+</ol>
+
+<p>Một cải tiến so với quy trình thô sơ này là kiểm tra đáp ứng (response) của thiết bị đo tại một số điểm nằm giữa giá trị giới hạn dưới và giá trị giới hạn trên của dải đo. Một ví dụ phổ biến của phương pháp này là phép hiệu chuẩn năm điểm (five-point calibration), trong đó thiết bị đo được kiểm tra tại các mức 0% (LRV), 25%, 50%, 75% và 100% (URV) của dải đo. Một biến thể của cách làm này là kiểm tra tại năm điểm gồm 10%, 25%, 50%, 75% và 90%, trong khi vẫn thực hiện các điều chỉnh điểm không (zero) và khoảng đo (span) tại 0% và 100%. Bất kể các điểm phần trăm cụ thể nào được chọn để kiểm tra, mục tiêu vẫn là đảm bảo rằng chúng ta đạt được (ít nhất) độ chính xác tối thiểu cần thiết tại tất cả các điểm dọc theo thang đo, để đáp ứng của thiết bị đo có thể được tin cậy khi đưa vào vận hành.</p>
+
+<p>Một cải tiến khác nữa so với phép kiểm tra năm điểm cơ bản là kiểm tra đáp ứng của thiết bị đo tại năm điểm hiệu chuẩn theo chiều giảm dần cũng như theo chiều tăng dần. Các phép kiểm tra như vậy thường được gọi là hiệu chuẩn tăng-giảm (Up-down calibrations). Mục đích của phép kiểm tra như vậy là để xác định xem thiết bị đo có bất kỳ độ trễ (hysteresis) đáng kể nào hay không: tức là sự thiếu nhạy bén đối với sự thay đổi chiều hướng.</p>
+
+<p>Một số thiết bị đo tương tự có trang bị cơ cấu để điều chỉnh độ tuyến tính (linearity). Nút điều chỉnh này chỉ nên được tác động khi thực sự cần thiết! Khá thường xuyên, các nút điều chỉnh độ tuyến tính này rất nhạy và dễ bị điều chỉnh quá tay bởi những người thao tác quá hăng hái. Chỉ nên thay đổi phần điều chỉnh độ tuyến tính của thiết bị đo nếu không thể đạt được độ chính xác yêu cầu trên toàn dải đo của thiết bị. Nếu không, lời khuyên là nên điều chỉnh các nút điểm không và khoảng đo để “chia đều” (“split”) sai số giữa điểm cao nhất và điểm thấp nhất trên thang đo, và giữ nguyên phần điều chỉnh độ tuyến tính.</p>
+
+<a class="page-marker" id="p1283" href="../liii.pdf#page=1310" target="_blank" rel="noopener" title="Mở trang gốc PDF 1310 (Trang sách 1283) trong liii.pdf">Trang 1283 ↗ PDF</a>
+
+<p>Quy trình hiệu chuẩn một bộ truyền tín hiệu kỹ thuật số “thông minh” (“smart” digital transmitter) – còn gọi là tinh chỉnh (trimming) – hơi khác một chút. Không giống như các nút điều chỉnh điểm không (zero) và khoảng đo (span) của thiết bị đo tương tự, các chức năng tinh chỉnh “thấp” và “cao” (“low” and “high” trim functions) của một thiết bị đo kỹ thuật số thường không tương tác lẫn nhau (non-interactive). Điều này có nghĩa là bạn thường chỉ cần cấp các tín hiệu kích thích mức thấp và mức cao một lần duy nhất trong suốt quy trình hiệu chuẩn. Việc tinh chỉnh cảm biến (sensor trim) của một thiết bị đo “thông minh” bao gồm bốn bước tổng quát sau:</p>
+
+<ol>
+<li>Cấp tín hiệu kích thích ở giá trị giới hạn dưới của dải đo cho thiết bị đo, chờ cho nó ổn định</li>
+<li>Thực thi chức năng tinh chỉnh cảm biến “thấp” (“low” sensor trim function)</li>
+<li>Cấp tín hiệu kích thích ở giá trị giới hạn trên của dải đo cho thiết bị đo, chờ cho nó ổn định</li>
+<li>Thực thi chức năng tinh chỉnh cảm biến “cao” (“high” sensor trim function)</li>
+</ol>
+
+<p>Tương tự như vậy, việc tinh chỉnh đầu ra (Bộ chuyển đổi Số-sang-Tương tự — Digital-to-Analog Converter, hay DAC) của một thiết bị đo “thông minh” bao gồm sáu bước tổng quát sau:</p>
+
+<ol>
+<li>Thực thi chức năng kiểm tra tinh chỉnh đầu ra “thấp” (“low” output trim test function)</li>
+<li>Đo tín hiệu đầu ra bằng một miliampe kế chính xác (precision milliammeter), ghi nhận giá trị sau khi nó ổn định</li>
+<li>Nhập giá trị dòng điện vừa đo được này khi thiết bị đo yêu cầu</li>
+<li>Thực thi chức năng kiểm tra tinh chỉnh đầu ra “cao” (“high” output trim test function)</li>
+<li>Đo tín hiệu đầu ra bằng một miliampe kế chính xác, ghi nhận giá trị sau khi nó ổn định</li>
+<li>Nhập giá trị dòng điện vừa đo được này khi thiết bị đo yêu cầu</li>
+</ol>
+
+<p>Sau khi cả đầu vào và đầu ra (ADC và DAC) của một bộ truyền tín hiệu thông minh đã được tinh chỉnh (tức là đã được hiệu chuẩn dựa trên các mẫu chuẩn được biết là chính xác), các giá trị giới hạn dưới và giới hạn trên của dải đo có thể được cài đặt. Trên thực tế, một khi các quy trình tinh chỉnh đã hoàn tất, bộ truyền tín hiệu có thể được cài đặt dải đo (ranged) và cài đặt lại nhiều lần tùy ý. Lý do duy nhất để tinh chỉnh lại (re-trimming) một bộ truyền tín hiệu thông minh là để đảm bảo độ chính xác trong khoảng thời gian dài khi cảm biến và/hoặc mạch chuyển đổi có thể đã bị trôi ra ngoài giới hạn cho phép. Điều này hoàn toàn trái ngược với công nghệ bộ truyền tín hiệu tương tự, nơi mà mỗi lần cài đặt lại dải đo đều bắt buộc phải hiệu chuẩn lại.</p>
+
+<h3 id="s-18-7-2">18.7.2 Thiết bị phi tuyến (Nonlinear instruments)</h3>
+<p>Việc hiệu chuẩn (calibration) các thiết bị vốn có tính phi tuyến (nonlinear instruments) phức tạp hơn nhiều so với các thiết bị tuyến tính (linear instruments). Chỉ hai điểm điều chỉnh (điểm không (zero) và khoảng đo (span)) không còn đủ nữa, bởi vì cần nhiều hơn hai điểm để xác định một đường cong.</p>
+<p>Ví dụ về các thiết bị phi tuyến bao gồm đồng hồ đo điện thang đo mở rộng (expanded-scale electrical meters), bộ đặc tính hóa căn bậc hai (square root characterizers), và van điều khiển có đặc tính hóa vị trí (position-characterized control valves).</p>
+<p>Mỗi thiết bị phi tuyến sẽ có quy trình hiệu chuẩn khuyến nghị riêng, vì vậy tôi xin giới thiệu bạn tham khảo tài liệu của nhà sản xuất cho thiết bị cụ thể của bạn. Tuy nhiên, tôi xin đưa ra một lời khuyên: khi hiệu chuẩn một thiết bị phi tuyến, hãy ghi chép lại tất cả các điều chỉnh bạn thực hiện (ví dụ: bao nhiêu vòng xoay trên mỗi vít hiệu chuẩn) đề phòng trường hợp bạn thấy cần phải “đặt lại” (re-set) thiết bị về trạng thái ban đầu của nó. Không ít lần tôi đã chật vật hiệu chuẩn một thiết bị phi tuyến để rồi nhận ra mình càng ngày càng xa rời trạng thái hiệu chuẩn tốt so với lúc mới bắt đầu. Trong những lúc như thế, thật tốt khi biết rằng bạn luôn có thể đảo ngược các bước của mình và làm lại từ đầu!</p>
+
+<a class="page-marker" id="p1284" href="../liii.pdf#page=1311" target="_blank" rel="noopener" title="Mở trang gốc PDF 1311 (Trang sách 1284) trong liii.pdf">Trang 1284 ↗ PDF</a>
+
+<h3 id="s-18-7-3">18.7.3 Thiết bị rời rạc (Discrete instruments)</h3>
+<p>Từ “rời rạc” (discrete) có nghĩa là riêng lẻ hoặc tách biệt. Trong kỹ thuật, một biến hoặc phép đo “rời rạc” dùng để chỉ một trạng thái đúng-hoặc-sai (true-or-false). Do đó, cảm biến rời rạc (discrete sensor) là loại cảm biến chỉ có thể cho biết liệu biến được đo đang ở trên hay dưới một giá trị đặt (setpoint) xác định.</p>
+<p>Ví dụ về các thiết bị rời rạc là các công tắc quy trình (process switches) được thiết kế để bật và tắt tại những giá trị nhất định. Chẳng hạn, một công tắc áp suất (pressure switch) được dùng để bật máy nén khí nếu áp suất khí giảm xuống dưới 85 PSI là một ví dụ về thiết bị rời rạc.</p>
+<p>Các thiết bị rời rạc cũng đòi hỏi phải được hiệu chuẩn định kỳ giống như các thiết bị liên tục (continuous instruments). Hầu hết các thiết bị rời rạc chỉ có một điểm điều chỉnh hiệu chuẩn: giá trị đặt (set-point) hay điểm tác động (trip-point). Một số công tắc quy trình có hai điểm điều chỉnh: giá trị đặt cũng như điều chỉnh dải chết (deadband). Mục đích của việc điều chỉnh dải chết là cung cấp một khoảng đệm có thể điều chỉnh mà đại lượng đo phải đi qua trước khi công tắc đổi trạng thái. Lấy ví dụ công tắc áp suất khí thấp 85 PSI của chúng ta: giá trị đặt sẽ là 85 PSI, nhưng nếu dải chết là 5 PSI thì điều đó có nghĩa là công tắc sẽ không đổi trạng thái cho đến khi áp suất tăng lên trên 90 PSI (85 PSI + 5 PSI).</p>
+<p>Khi hiệu chuẩn một thiết bị rời rạc, bạn phải chắc chắn kiểm tra độ chính xác của giá trị đặt theo đúng chiều thay đổi của tín hiệu kích thích (stimulus). Đối với ví dụ công tắc áp suất khí của chúng ta, điều này có nghĩa là kiểm tra để thấy công tắc đổi trạng thái tại 85 PSI khi áp suất giảm, chứ không phải 85 PSI khi áp suất tăng. Nếu không có sự tồn tại của dải chết, chiều thay đổi của áp suất tác động trong quá trình thử nghiệm hiệu chuẩn sẽ không quan trọng. Tuy nhiên, dải chết luôn tồn tại trong một thiết bị rời rạc, bất kể dải chết đó có điều chỉnh được hay không.</p>
+<p>Ví dụ, một công tắc áp suất có dải chết 5 PSI được đặt để tác động (trip) tại 85 PSI khi giảm sẽ phục hồi trạng thái (re-set) tại 90 PSI khi tăng. Ngược lại, một công tắc áp suất (với cùng dải chết 5 PSI) được đặt để tác động tại 85 PSI khi tăng sẽ phục hồi trạng thái tại 80 PSI khi giảm. Trong cả hai trường hợp, công tắc đều “tác động” tại 85 PSI, nhưng chiều thay đổi áp suất được quy định cho điểm tác động đó sẽ quyết định áp suất phục hồi nằm ở phía nào của mốc 85 PSI.</p>
+<p>Một quy trình để hiệu chuẩn hiệu quả một thiết bị rời rạc mà không phải thử-và-sai quá nhiều lần là đặt tín hiệu kích thích ở giá trị mong muốn (ví dụ: 85 PSI cho công tắc áp suất thấp giả định của chúng ta) và sau đó dịch chuyển bộ điều chỉnh giá trị đặt theo chiều ngược lại với chiều dự kiến của tín hiệu kích thích (trong trường hợp này là tăng giá trị đặt cho đến khi công tắc đổi trạng thái). Cơ sở của kỹ thuật này là nhận thức rằng hầu hết các cơ cấu so sánh không thể phân biệt được sự khác nhau giữa một biến quy trình (process variable) đang tăng và một giá trị đặt đang giảm (hoặc ngược lại). Do đó, một áp suất đang giảm có thể được mô phỏng bằng cách điều chỉnh tăng giá trị đặt. Bạn vẫn nên thực hiện một phép thử với tín hiệu kích thích thay đổi thực tế để đảm bảo thiết bị đáp ứng đúng trong các điều kiện thực tế, nhưng “mẹo” này sẽ giúp bạn đạt được hiệu chuẩn tốt trong thời gian ngắn hơn.</p>
+
+<a class="page-marker" id="p1285" href="../liii.pdf#page=1312" target="_blank" rel="noopener" title="Mở trang gốc PDF 1312 (Trang sách 1285) trong liii.pdf">Trang 1285 ↗ PDF</a>
+
+<h2 id="s-18-8">18.8 Tỷ số điều chỉnh dải đo của thiết bị (Instrument turndown)</h2>
+<p>Một thông số hiệu năng quan trọng đối với các thiết bị truyền dẫn (transmitter instruments) là thứ thường được gọi là tỷ số điều chỉnh dải đo (turndown hoặc rangedown). “Turndown” được định nghĩa là tỷ số giữa khoảng đo lớn nhất cho phép (maximum allowable span) và khoảng đo nhỏ nhất cho phép (minimum allowable span) đối với một thiết bị cụ thể.</p>
+<p>Giả sử một bộ truyền áp suất (pressure transmitter) có dải hiệu chuẩn tối đa từ 0 đến 300 pound trên inch vuông (PSI), và tỷ số turndown là 20:1. Điều này có nghĩa là kỹ thuật viên có thể điều chỉnh khoảng đo (span) ở bất kỳ đâu trong khoảng từ 300 PSI (ví dụ: dải đo = 0 đến 300 PSI) đến 15 PSI (ví dụ: dải đo = 0 đến 15 PSI). Việc biết thông số này rất quan trọng để chọn đúng bộ truyền cho bất kỳ ứng dụng đo lường nào. Khả năng bạn tìm thấy một bộ truyền có sẵn dải đo hiệu chuẩn từ nhà máy vừa khít hoàn hảo với ứng dụng đo của mình có thể khá nhỏ, nghĩa là bạn sẽ phải điều chỉnh dải đo của nó cho phù hợp với nhu cầu. Tỷ số turndown cho bạn biết bạn có thể điều chỉnh dải đo của thiết bị xuống sâu đến mức nào trên thực tế.</p>
+<p>Ví dụ, giả sử bạn đang làm việc tại một nhà máy nơi nhân viên vận hành yêu cầu lắp đặt một bộ truyền áp suất trên một bình quy trình với dải đo từ 50 PSI đến 90 PSI. Bạn vào kho nơi lưu trữ tất cả các thiết bị mới và tìm thấy một bộ truyền áp suất có dải đo (tối đa) từ 0 đến 1000 PSI, với tỷ số turndown là 20:1. Lấy khoảng đo tối đa 1000 PSI chia cho 20, ta thu được khoảng đo tối thiểu là 50 PSI. Khoảng đo mà bộ phận vận hành yêu cầu cho bộ truyền áp suất này là 40 PSI (90 PSI − 50 PSI), điều đó có nghĩa là bộ truyền bạn tìm thấy trong kho sẽ không thể “thu hẹp dải đo” (turn down) xuống sâu đến mức đó. Tốt nhất, chúng ta có thể đặt dải cho nó từ 50 PSI đến 100 PSI, hoặc có thể từ 40 PSI đến 90 PSI, chứ không thể đặt dải 50 PSI đến 90 PSI như bộ phận vận hành yêu cầu. Tại thời điểm này, bạn có thể quay lại hỏi nhân viên vận hành xem khoảng đo 50 PSI có chấp nhận được không – nếu không, bạn sẽ phải đặt mua một bộ truyền áp suất khác có khoảng đo nhỏ hơn (hoặc có tỷ số turndown lớn hơn<sup>10</sup>).</p>
+<p>Một yếu tố quan trọng khác cần cân nhắc với turndown là độ chính xác (accuracy) của thiết bị tại mức turndown đã chọn. Thiết bị càng bị “thu hẹp dải đo” sâu hơn so với khoảng đo tối đa thì nói chung độ chính xác của nó tại khoảng đo thu hẹp đó càng kém đi. Ví dụ, dòng lưu lượng kế khối lượng Coriolis (Coriolis mass flowmeters) “ELITE” của Micro Motion<sup>11</sup> được công bố hoạt động trong vùng sai số cho phép ±0.05% ở tỷ số turndown lên tới 20:1, nhưng độ bất định đo lường (measurement uncertainty) đó tăng lên ±0.25% ở mức turndown 100:1, và lên ±1.25% ở mức turndown 500:1. Cần lưu ý rằng sự suy giảm độ chính xác phép đo ở các tỷ số turndown lớn không phải là một khiếm khuyết nào đó của lưu lượng kế Micro Motion (hoàn toàn không phải!), mà đúng hơn là một hệ quả tất yếu khi đẩy khả năng thu hẹp dải đo của một thiết bị tới giới hạn của nó.</p>
+<aside class="footnote">
+<p><sup>10</sup>Các bộ truyền áp suất điện tử “thông minh” (smart electronic pressure transmitters) hiện đại thường tự hào có tỷ số turndown vượt quá 100:1, với một số loại có tỷ số turndown từ 200:1 trở lên! Tỷ số turndown lớn rất có lợi vì chúng cho phép người sử dụng thiết bị đo duy trì số lượng bộ truyền mới dự phòng trong kho ít hơn, do các bộ truyền có tỷ số turndown lớn linh hoạt hơn (tức là áp dụng được cho nhiều khoảng đo đa dạng hơn) so với các bộ truyền có tỷ số turndown nhỏ.</p>
+<p><sup>11</sup>Theo bảng dữ liệu sản phẩm Emerson PS-00374, bản sửa đổi L, tháng 6 năm 2009.</p>
+</aside>
+
+<a class="page-marker" id="p1286" href="../liii.pdf#page=1313" target="_blank" rel="noopener" title="Mở trang gốc PDF 1313 (Trang sách 1286) trong liii.pdf">Trang 1286 ↗ PDF</a>
+
+<h2 id="s-18-9">18.9 Khả năng liên kết chuẩn NIST (NIST traceability)</h2>
+<p>Như đã định nghĩa trước đây, hiệu chuẩn có nghĩa là so sánh và điều chỉnh (nếu cần thiết) đáp ứng của một thiết bị trước một tín hiệu kích thích có đại lượng được biết chính xác, nhằm đảm bảo độ chính xác vận hành. Để thực hiện việc hiệu chuẩn, người ta phải tương đối chắc chắn rằng bản thân đại lượng vật lý được dùng để kích thích thiết bị là chính xác. Ví dụ, nếu tôi cố gắng hiệu chuẩn một đồng hồ đo áp suất (pressure gauge) để đọc chính xác tại áp suất tác động 200 PSI, tôi phải tương đối chắc chắn rằng áp suất mình đang dùng để kích thích đồng hồ thực sự là 200 PSI. Nếu không phải là 200 PSI, thì tất cả những gì tôi đang làm chỉ là điều chỉnh đồng hồ áp suất để hiển thị 200 PSI trong khi thực tế nó đang cảm nhận một giá trị khác.</p>
+<p>Suy cho cùng, đây là một câu hỏi triết học về nhận thức luận (epistemology): làm thế nào chúng ta biết điều gì là đúng? Không có câu trả lời dễ dàng nào ở đây, nhưng các nhóm nhà khoa học và kỹ sư được gọi là các nhà đo lường học (metrologists) đã cống hiến sự nghiệp chuyên môn của mình cho việc nghiên cứu các chuẩn hiệu chuẩn (calibration standards) để đảm bảo chúng ta tiếp cận được giá trị tiệm cận tốt nhất với “sự thật” cho các mục đích hiệu chuẩn của mình. Đo lường học (Metrology) là khoa học về đo lường, và cơ quan lưu trữ chuyên môn trung tâm về ngành khoa học này tại Hợp chủng quốc Hoa Kỳ là Viện Tiêu chuẩn và Công nghệ Quốc gia, hay NIST (National Institute of Standards and Technology, trước đây gọi là Cục Tiêu chuẩn Quốc gia, hay NBS - National Bureau of Standards).</p>
+<p>Các chuyên gia tại NIST làm việc để đảm bảo chúng ta có phương tiện truy xuất độ chính xác của phép đo ngược về các chuẩn nội tại (intrinsic standards), vốn là những đại lượng cố định một cách tự nhiên (theo hiểu biết hiện nay của nhân loại). Chẳng hạn, tần số dao động của một nguyên tử xêzi (cesium) cô lập khi bị kích thích bởi năng lượng sóng vô tuyến là một chuẩn nội tại được dùng cho phép đo thời gian (tạo nên cơ sở cho thứ gọi là đồng hồ nguyên tử (atomic clock)). Theo những gì con người biết đến nay, tần số này là cố định trong tự nhiên và không thể thay đổi: từng nguyên tử xêzi cô lập đều có tần số cộng hưởng (resonant frequency) giống hệt nhau. Khoảng cách truyền đi trong chân không của 1650763.73 bước sóng ánh sáng phát ra từ một nguyên tử krypton-86 (<sup>86</sup>Kr) bị kích thích là chuẩn nội tại cho độ dài một mét. Một lần nữa, theo những gì con người biết, khoảng cách này là cố định trong tự nhiên và không thể thay đổi. Điều này có nghĩa là bất kỳ phòng thí nghiệm nào được trang bị phù hợp trên thế giới đều có thể tự xây dựng các chuẩn nội tại của riêng mình để tái tạo lại chính xác những đại lượng giống hệt nhau dựa trên cùng các hằng số vật lý (phổ quát). Độ chính xác của một chuẩn nội tại xét đến cùng là một hàm số của tự nhiên chứ không phải đặc tính của thiết bị. Do đó, các chuẩn nội tại đóng vai trò là các tham chiếu tuyệt đối mà chúng ta có thể dùng để hiệu chuẩn một số thiết bị nhất định đối chiếu theo chúng.</p>
+
+<a class="page-marker" id="p1287" href="../liii.pdf#page=1314" target="_blank" rel="noopener" title="Mở trang gốc PDF 1314 (Trang sách 1287) trong liii.pdf">Trang 1287 ↗ PDF</a>
+
+<p>Máy móc cần thiết để tái lập các chuẩn nội tại cho mục đích sử dụng thực tế khá đắt đỏ và thường rất mong manh nhạy cảm. Điều này có nghĩa là một nhà đo lường học trung bình (chứ chưa nói đến kỹ thuật viên thiết bị đo công nghiệp thông thường) đơn giản là sẽ không bao giờ có cơ hội tiếp cận một hệ thống như vậy. Mặc dù khái niệm về chuẩn nội tại rất hấp dẫn với lời hứa hẹn về độ chính xác và độ lặp lại (repeatability) tối thượng, nhưng việc duy trì nó đơn giản là vượt quá tầm với của hầu hết các phòng thí nghiệm. Một ví dụ về chuẩn nội tại là mảng tiếp giáp Josephson (Josephson Junction array) này tại phòng thí nghiệm đo lường sơ cấp ở trụ sở chính của tập đoàn Fluke tại Everett, Washington:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1314_f01"><img src="../assets/images/ch18/p1314_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1287" /><figcaption>Hình minh họa — Trang sách 1287</figcaption></figure>
+
+<p>Một tiếp giáp Josephson (Josephson junction) hoạt động như một chuẩn nội tại cho điện áp, tạo ra các điện áp DC cực kỳ chính xác để đáp ứng với một dòng điện kích thích DC và một thông lượng bức xạ vi sóng (microwave radiation flux). Các tiếp giáp Josephson là những thiết bị siêu dẫn (superconducting devices), và vì vậy phải được vận hành trong một môi trường cực lạnh, do đó mới có bình cách nhiệt chân không (dewar vessel) chứa đầy heli lỏng ở phía bên phải của bức ảnh. Bản thân thông lượng bức xạ vi sóng phải có tần số được biết chính xác, vì điện áp Josephson biến thiên tỷ lệ thuận trực tiếp với tần số này. Do đó, nguồn tần số vi sóng được đồng bộ hóa với đồng hồ nguyên tử của NIST (một chuẩn nội tại khác).</p>
+<p>Mặc dù về mặt lý thuyết có khả năng tạo ra các điện áp với độ bất định (uncertainty) trong khoảng vài phần tỷ (parts per billion), một mảng Josephson (Josephson Array) như hệ thống được Fluke duy trì là một thiết bị khá đắt đỏ<sup>12</sup>, quá thiếu thực tế đối với hầu hết các phòng thí nghiệm và xưởng làm việc thông thường để có thể biện minh cho việc sở hữu. Để những chuẩn nội tại này</p>
+<aside class="footnote">
+<p><sup>12</sup>Theo cuốn sách <em>Philosophy in Practice</em> (ấn bản lần thứ hai) do Fluke xuất bản, chi phí ban đầu cho mảng Josephson của họ vào năm 1992 là $85000, cùng với $25000 khác được dự trù cho chi phí khởi động. Chi phí vận hành hàng năm của mảng là khoảng $10000, chủ yếu do chi phí môi chất làm lạnh heli lỏng cần thiết để giữ cho mảng tiếp giáp Josephson ở nhiệt độ siêu dẫn. Chi phí vật tư tiêu hao này cũng chưa bao gồm tiền lương của nhân sự cần thiết để bảo trì hệ thống. Có thể đoán rằng một phòng thí nghiệm đo lường tầm cỡ như vậy sẽ phải tuyển dụng nhiều kỹ sư và nhà khoa học để duy trì tất cả các chuẩn ở tình trạng tốt nhất và thực hiện nghiên cứu đo lường liên tục.</p>
+</aside>
+
+<a class="page-marker" id="p1288" href="../liii.pdf#page=1315" target="_blank" rel="noopener" title="Mở trang gốc PDF 1315 (Trang sách 1288) trong liii.pdf">Trang 1288 ↗ PDF</a>
+
+<p>trở nên hữu ích trong thế giới công nghiệp, chúng ta sử dụng chúng để hiệu chuẩn các thiết bị khác, các thiết bị đó lại được dùng để hiệu chuẩn các thiết bị khác nữa, và cứ thế tiếp tục cho đến khi chúng ta đi đến thiết bị mà mình dự định hiệu chuẩn để phục vụ thực địa trong một quy trình công nghiệp. Miễn là “chuỗi” (chain) thiết bị này được hiệu chuẩn đối chiếu lẫn nhau đủ thường xuyên để đảm bảo độ chính xác tốt tại điểm cuối, chúng ta có thể tự tin hiệu chuẩn các thiết bị hiện trường của mình. Sự tin cậy được lập thành văn bản đó được gọi là khả năng liên kết chuẩn NIST (NIST traceability): nghĩa là độ chính xác của thiết bị hiện trường mà chúng ta hiệu chuẩn xét đến cùng được đảm bảo bởi một chuỗi hồ sơ tài liệu dẫn ngược về các chuẩn nội tại do NIST duy trì. “Chuỗi hồ sơ chứng từ” (paper trail) này chứng minh cho bất kỳ ai quan tâm thấy rằng độ chính xác của các thiết bị hiện trường đã hiệu chuẩn của chúng ta đạt đẳng cấp cao nhất.</p>
+
+<a class="page-marker" id="p1289" href="../liii.pdf#page=1316" target="_blank" rel="noopener" title="Mở trang gốc PDF 1316 (Trang sách 1289) trong liii.pdf">Trang 1289 ↗ PDF</a>
+
+<h2 id="s-18-10">18.10 Chuẩn hiệu chuẩn thực tế (Practical calibration standards)</h2>
+
+<p>Như đã định nghĩa trước đây, hiệu chuẩn (calibration) là quá trình kiểm tra và điều chỉnh một thiết bị đo sao cho đầu ra của nó tương ứng một cách trung thực với đầu vào trên toàn bộ một dải đo xác định. Để hiệu chuẩn một thiết bị đo, chúng ta phải có phương tiện để biết được các đại lượng đầu vào và/hoặc đầu ra gắn với thiết bị đang được kiểm tra. Một chất hoặc thiết bị được dùng làm tham chiếu để so sánh với đáp ứng của thiết bị đo được gọi là chuẩn hiệu chuẩn (calibration standard). Nói một cách đơn giản, chuẩn hiệu chuẩn là thứ mà chúng ta dùng để so sánh với thiết bị được hiệu chuẩn. Do đó, bất kỳ phép hiệu chuẩn nào cũng chỉ có thể tốt tương đương với chuẩn được sử dụng<sup id="fnref-13"><a href="#fn-13">13</a></sup>.</p>
+
+<p>Chuẩn hiệu chuẩn được chia thành hai nhóm lớn: các chuẩn dùng để tạo ra các đại lượng vật lý chính xác (ví dụ như áp suất, nhiệt độ, điện áp, dòng điện, v.v.), và các chuẩn dùng để chỉ đơn thuần đo các đại lượng vật lý với độ chính xác cao. Một ví dụ của nhóm thứ nhất là việc sử dụng nước sôi (ở mực nước biển) để tạo ra nhiệt độ 100 độ C (212 độ F) nhằm hiệu chuẩn một đồng hồ đo nhiệt độ (temperature gauge), trong khi ví dụ của nhóm thứ hai là việc sử dụng một nhiệt kế chính xác cấp phòng thí nghiệm để đo một nguồn nhiệt độ bất kỳ nhằm đối chiếu với đồng hồ đo nhiệt độ đang được hiệu chuẩn.</p>
+
+<p>Trong các phòng thí nghiệm đo lường (metrology labs), các chuẩn tối hậu được dựa trên các hằng số cơ bản của tự nhiên và được gọi là chuẩn nội tại (intrinsic standards). Một ví dụ hiện đại về chuẩn nội tại cho thời gian là thứ gọi là đồng hồ nguyên tử (atomic clock), sử dụng các nguyên tử Cesium cô lập để tạo ra các tần số vốn cố định về bản chất và có thể tái lập trên toàn thế giới. Các xưởng thiết bị đo (instrument shops) đặt tại các cơ sở công nghiệp không thể chi trả các chi phí đầu tư và vật tư tiêu hao gắn với chuẩn nội tại, và vì thế phải dựa vào các thiết bị khác cho mục đích hiệu chuẩn của mình. Lý tưởng nhất là phải có một “chuỗi” hiệu chuẩn (calibration chain) từ bất kỳ thiết bị nào được dùng làm chuẩn tại xưởng có thể liên kết ngược suốt về một chuẩn nội tại nào đó tại phòng thí nghiệm đo lường cấp quốc gia hoặc cấp sơ cấp (primary metrology lab).</p>
+
+<p>Do đó, các chuẩn hiệu chuẩn được dùng trong các xưởng thiết bị đo cho công việc hiệu chuẩn công nghiệp nên được gửi định kỳ tới một phòng thí nghiệm đo lường địa phương để chuẩn hóa lại (re-standardization), nơi độ chính xác của chúng có thể được kiểm tra đối chiếu với các chuẩn khác (cấp cao hơn), mà bản thân các chuẩn này lại được kiểm tra đối chiếu với các chuẩn hiệu chuẩn cấp cao hơn nữa, và cuối cùng liên kết ngược suốt tới các chuẩn nội tại. Trong mỗi mắt xích của “chuỗi” hiệu chuẩn, luôn tồn tại một mức độ không đảm bảo đo (measurement uncertainty) tăng dần. Các chuẩn nội tại sở hữu lượng độ không đảm bảo nhỏ nhất, trong khi các thiết bị đo hiện trường (field instruments, ví dụ như bộ truyền áp suất (pressure transmitters), đồng hồ đo nhiệt độ, v.v.) thể hiện các độ không đảm bảo lớn nhất.</p>
+
+<p>Điều quan trọng là mức độ không đảm bảo về độ chính xác của một thiết bị thử nghiệm phải nhỏ hơn đáng kể so với mức độ không đảm bảo mà chúng ta kỳ vọng đạt được ở các thiết bị mà chúng ta hiệu chuẩn. Nếu không, việc hiệu chuẩn sẽ trở thành một việc làm vô nghĩa. Tỷ số giữa các độ không đảm bảo này được gọi là Tỷ số độ không đảm bảo thử nghiệm (Test Uncertainty Ratio, viết tắt là TUR). Một quy tắc kinh nghiệm (rule-of-thumb) tốt là duy trì tỷ số TUR tối thiểu là 4:1 (lý tưởng là 10:1 hoặc tốt hơn), tức là thiết bị thử nghiệm phải chính xác hơn nhiều lần (ít không đảm bảo hơn) so với các thiết bị đo hiện trường mà chúng ta hiệu chuẩn bằng nó.</p>
+
+<p>Tôi đã từng tận mắt chứng kiến sự nhầm lẫn và lãng phí thời gian phát sinh khi cố gắng hiệu chuẩn một</p>
+
+<aside class="footnote" id="fn-13">
+<p><sup>13</sup>Điều này làm tôi nhớ đến một câu chuyện cười rất hay. Ngày nọ có một người đàn ông mỗi ngày trên đường đi làm đều đi ngang qua một cửa hàng đồ cổ và nhận thấy tất cả các đồng hồ treo tường trưng bày tại cửa hàng này luôn chỉ giờ khớp nhau một cách hoàn hảo. Một hôm, ông tình cờ gặp chủ cửa hàng và khen ngợi độ chính xác nhất quán của những chiếc đồng hồ trưng bày, đồng thời kể rằng ông vẫn dùng đồng hồ của cửa hàng làm chuẩn để chỉnh chiếc đồng hồ đeo tay của mình trên đường đi làm. Sau đó ông hỏi người chủ làm thế nào mà giữ cho tất cả các đồng hồ chạy chuẩn đến vậy. Người chủ giải thích rằng ông chỉnh các đồng hồ theo tiếng còi hơi ở nhà máy địa phương, tiếng còi luôn thổi chính xác vào lúc giữa trưa. Rồi người chủ cửa hàng hỏi lại người đàn ông xem ông làm nghề gì. Người đàn ông đáp: “Tôi là người vận hành còi hơi ở nhà máy đó.”</p>
+</aside>
+
+<a class="page-marker" id="p1290" href="../liii.pdf#page=1317" target="_blank" rel="noopener" title="Mở trang gốc PDF 1317 (Trang sách 1290) trong liii.pdf">Trang 1290 ↗ PDF</a>
+
+<p>thiết bị đo hiện trường với một dung sai (tolerance) khắt khe hơn khả năng mà chuẩn hiệu chuẩn có thể đáp ứng. Trong một trường hợp, một kỹ thuật viên thiết bị đo (instrument technician) đã cố gắng hiệu chuẩn một bộ truyền áp suất khí nén (pneumatic pressure transmitter) đạt dung sai \(\pm 0.25\%\) của dải đo (span) bằng cách sử dụng một áp kế thử nghiệm (test gauge) vốn chỉ đạt độ chính xác \(\pm 1\%\) trên cùng dải đo đó. Người kỹ thuật viên tội nghiệp này cứ loay hoay chỉnh đi chỉnh lại, vặn các vít chỉnh điểm không (zero) và dải đo (span) của bộ truyền hết lần này đến lần khác trong một nỗ lực vô vọng nhằm đưa đáp ứng của bộ truyền vào trong thông số quy định là \(\pm 0.25\%\). Sau khi bỏ cuộc, anh ta đã kiểm tra các áp kế thử nghiệm bằng cách so sánh ba chiếc cùng lúc, nối chung trên một ống dẫn khí nén. Khi làm vậy, sự thật trở nên rõ ràng rằng không có hai áp kế thử nghiệm nào khớp với nhau một cách nhất quán trong phạm vi dung sai quy định trên dải áp suất từ 3 đến 15 PSI. Khi anh ta tăng và giảm áp suất, số chỉ của các áp kế sai lệch so với nhau nhiều hơn rất nhiều so với mức \(\pm 0.25\%\) trên toàn bộ dải đo. Nói một cách đơn giản, độ không đảm bảo cố hữu của các áp kế thử nghiệm đã vượt quá độ không đảm bảo mà anh ta đang cố hiệu chuẩn cho bộ truyền. Kết quả là, “chuẩn” hiệu chuẩn của anh ta trên thực tế đã tự dịch chuyển trong lúc anh ta thực hiện hiệu chuẩn. Hành động của anh ta tương tự như việc cố gắng đặt cố định một khẩu pháo để bắn trúng liên tục một mục tiêu đang di động.</p>
+
+<p>Bài học rút ra ở đây là phải luôn đảm bảo các chuẩn dùng để hiệu chuẩn thiết bị đo công nghiệp có độ chính xác đáng tin cậy (đủ tốt). Không có chuẩn hiệu chuẩn nào là hoàn hảo, nhưng sự hoàn hảo không phải là thứ chúng ta cần. Mục tiêu của chúng ta là đủ chính xác để phép hiệu chuẩn cuối cùng sẽ đáng tin cậy trong các giới hạn đã quy định.</p>
+
+<p>Một vài tiểu mục tiếp theo sẽ mô tả các loại chuẩn khác nhau được sử dụng trong các xưởng thiết bị đo để hiệu chuẩn các thiết bị đo công nghiệp.</p>
+
+<a class="page-marker" id="p1291" href="../liii.pdf#page=1318" target="_blank" rel="noopener" title="Mở trang gốc PDF 1318 (Trang sách 1291) trong liii.pdf">Trang 1291 ↗ PDF</a>
+
+<h3 id="s-18-10-1">18.10.1 Chuẩn điện (Electrical standards)</h3>
+
+<p>Thiết bị hiệu chuẩn điện – dùng để hiệu chuẩn các thiết bị đo điện áp, dòng điện và điện trở – phải được hiệu chuẩn định kỳ đối chiếu với các chuẩn cấp cao hơn được duy trì bởi các phòng thí nghiệm bên ngoài. Trong những năm trước đây, các xưởng thiết bị đo thường tự duy trì các pin chuẩn (standard cell batteries, thường được gọi là pin Weston (Weston cells)) làm điện áp tham chiếu sơ cấp (primary voltage reference). Những loại pin chuyên dụng này tạo ra điện áp 1.0183 volts DC ở nhiệt độ phòng với độ không đảm bảo và độ trôi (drift) thấp, nhưng lại nhạy cảm với rung động và thực tế không hề đơn giản để sử dụng. Ngày nay, các bộ tham chiếu điện áp điện tử (electronic voltage references) gần như đã thay thế hoàn toàn pin chuẩn trong các xưởng và phòng thí nghiệm hiệu chuẩn, tuy nhiên các bộ tham chiếu này vẫn phải được kiểm tra và điều chỉnh độ trôi để duy trì khả năng liên kết chuẩn NIST (NIST traceability).</p>
+
+<p>Một lợi ích to lớn của các bộ tham chiếu hiệu chuẩn điện tử là chúng có khả năng phát ra dòng điện và điện trở chính xác bên cạnh điện áp (và cũng không chỉ dừng ở một giá trị điện áp cố định!). Các bộ tham chiếu điện tử hiện đại còn được điều khiển bằng kỹ thuật số (digitally-controlled), điều này khiến chúng rất phù hợp cho việc kiểm tra tự động trong các môi trường dây chuyền lắp ráp, và/hoặc thực hiện các phép hiệu chuẩn đa điểm được lập trình sẵn với khả năng tự động ghi lại dữ liệu hiệu chuẩn trước chỉnh (as-found) và sau chỉnh (as-left). Một bức ảnh chụp một số bộ tham chiếu hiệu chuẩn điện tử được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1318_f01"><img src="../assets/images/ch18/p1318_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1291" /><figcaption>Hình minh họa — Trang sách 1291</figcaption></figure>
+
+<a class="page-marker" id="p1292" href="../liii.pdf#page=1319" target="_blank" rel="noopener" title="Mở trang gốc PDF 1319 (Trang sách 1292) trong liii.pdf">Trang 1292 ↗ PDF</a>
+
+<p>Nếu một xưởng không đủ khả năng trang bị một trong những bộ tham chiếu đa năng này cho nhu cầu hiệu chuẩn để bàn (benchtop calibration), thì một giải pháp thay thế chấp nhận được trong một số trường hợp là mua một đồng hồ vạn năng độ chính xác cao (high-accuracy multimeter) và trang bị cho bàn hiệu chuẩn các nguồn điện áp, dòng điện và điện trở có thể điều chỉnh được. Các nguồn này sẽ được đấu nối đồng thời tới đồng hồ vạn năng độ chính xác cao và thiết bị cần hiệu chuẩn, sau đó điều chỉnh cho đến khi đồng hồ độ chính xác cao hiển thị đúng giá trị mong muốn. Giá trị đo hiển thị trên thiết bị cần hiệu chuẩn sau đó được so sánh với đồng hồ tham chiếu và hiệu chỉnh cho đến khi khớp nhau (trong phạm vi dung sai yêu cầu).</p>
+
+<p>Hình minh họa sau đây cho thấy cách một vôn kế độ chính xác cao (high-accuracy voltmeter) có thể được sử dụng để hiệu chuẩn một vôn kế cầm tay theo phương thức này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1319_f01"><img src="../assets/images/ch18/p1319_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1292" /><figcaption>Hình minh họa — Trang sách 1292</figcaption></figure>
+
+<p>Cần lưu ý rằng nguồn điện áp biến thiên (variable voltage source) được thể hiện trong sơ đồ thử nghiệm này không cần phải quá tinh vi. Nó chỉ đơn giản cần có khả năng điều chỉnh biến thiên (để cho phép chỉnh tinh cho tới khi vôn kế độ chính xác cao hiển thị giá trị điện áp mong muốn) và ổn định (để giá trị đã chỉnh không bị trôi đáng kể theo thời gian). Độ chính xác của phép hiệu chuẩn của bạn trong mạch trên không bắt nguồn từ nguồn điện áp biến thiên, mà đúng hơn là từ đồng hồ vạn năng độ chính xác cao được dùng làm chuẩn hiệu chuẩn. Chính đồng hồ vạn năng độ chính xác cao mới là thứ đóng vai trò làm chuẩn tham chiếu hiệu chuẩn ở đây, chứ không phải nguồn điện áp – chính đồng hồ vạn năng độ chính xác cao mới là thiết bị thực hiện chức năng làm chuẩn.</p>
+
+<a class="page-marker" id="p1293" href="../liii.pdf#page=1320" target="_blank" rel="noopener" title="Mở trang gốc PDF 1320 (Trang sách 1293) trong liii.pdf">Trang 1293 ↗ PDF</a>
+
+<h3 id="s-18-10-2">18.10.2 Chuẩn nhiệt độ (Temperature standards)</h3>
+
+<p>Các công nghệ phổ biến nhất để đo nhiệt độ trong công nghiệp có bản chất điện: nhiệt điện trở kim loại (Resistance Temperature Detectors - RTDs) và cặp nhiệt điện (thermocouples). Do đó, các chuẩn được sử dụng để hiệu chuẩn những thiết bị này cũng chính là các chuẩn dùng để hiệu chuẩn thiết bị điện như đồng hồ vạn năng số (digital multimeters - DMMs). Đối với RTD, chuẩn này là một chuẩn điện trở chính xác (precision resistance standard) chẳng hạn như hộp điện trở thập phân (decade box) dùng để cài đặt chính xác các giá trị điện trở đã biết. Đối với cặp nhiệt điện, chuẩn này là một chiết áp chính xác (precision potentiometer) dùng để tạo ra các giá trị điện áp một chiều (DC) thấp một cách chính xác (trong dải milivôn, với độ phân giải cỡ microvôn).</p>
+
+<p>Hình ảnh của các chiết áp cổ điển được dùng để hiệu chuẩn các thiết bị đo nhiệt độ sử dụng cảm biến cặp nhiệt điện được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1320_f01"><img src="../assets/images/ch18/p1320_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1293" /><figcaption>Hình minh họa — Trang sách 1293</figcaption></figure>
+
+<p>Hiện nay cũng có sẵn các bộ hiệu chuẩn điện tử (electronic calibrators) hiện đại dùng cho việc hiệu chuẩn thiết bị RTD và cặp nhiệt điện, có khả năng phát ra các giá trị chính xác về điện trở và điện áp DC milivôn để mô phỏng tương ứng phần tử RTD và cặp nhiệt điện. Hình ảnh một chuẩn phòng thí nghiệm (laboratory standard) Fluke model 525A được minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1320_f02"><img src="../assets/images/ch18/p1320_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1293" /><figcaption>Hình minh họa — Trang sách 1293</figcaption></figure>
+
+<p>Cả các chiết áp cổ điển lẫn các bộ hiệu chuẩn phòng thí nghiệm hiện đại như Fluke 525A đều là những nguồn độc lập hữu ích để mô phỏng ngõ ra điện của cảm biến nhiệt độ. Nếu quan sát kỹ các bức ảnh về chiết áp, bạn có thể thấy các con số được khắc dọc theo chu vi của các núm xoay, cho người dùng biết thiết bị đang xuất ra bao nhiêu điện áp tại bất kỳ vị trí cài đặt nào.</p>
+
+<a class="page-marker" id="p1294" href="../liii.pdf#page=1321" target="_blank" rel="noopener" title="Mở trang gốc PDF 1321 (Trang sách 1294) trong liii.pdf">Trang 1294 ↗ PDF</a>
+
+<p>Nếu có một vôn kế đủ chính xác, bạn hoàn toàn có thể tự chế tạo chiết áp hiệu chuẩn của riêng mình để mô phỏng ngõ ra milivôn của cặp nhiệt điện. Một mạch phân áp (voltage divider) đơn giản được lắp đặt nhằm giảm điện áp DC từ một bộ nguồn biến đổi thông thường là đủ, miễn là nó cho phép điều chỉnh đủ tinh:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1321_f01"><img src="../assets/images/ch18/p1321_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1294" /><figcaption>Hình minh họa — Trang sách 1294</figcaption></figure>
+
+<p>Khác với các chiết áp kiểu cũ vốn cho phép đọc trực tiếp giá trị milivôn ngay trên các núm xoay của chiết áp, ở đây chúng ta dựa vào độ chính xác của đồng hồ vạn năng chính xác (precision multimeter) để biết khi nào mình đã đạt được giá trị milivôn yêu cầu bằng bộ nguồn và mạch phân áp. Điều này có nghĩa là đồng hồ vạn năng độ chính xác cao đóng vai trò là chuẩn hiệu chuẩn (calibration standard) trong bố trí này, cho phép sử dụng các linh kiện không cần độ chính xác cao ở phần còn lại của mạch. Vì số chỉ của đồng hồ vạn năng là đại lượng duy nhất được tin cậy là chính xác khi hiệu chuẩn bộ truyền tín hiệu nhiệt độ ngõ vào cặp nhiệt điện (thermocouple-input temperature transmitter), nên đồng hồ vạn năng là thành phần duy nhất<sup>14</sup> trong mạch ảnh hưởng đến độ không đảm bảo đo (uncertainty) của phép hiệu chuẩn.</p>
+
+<aside class="footnote"><p><sup>14</sup> Tất nhiên, điều này giả định rằng chiết áp có khả năng điều chỉnh đủ tinh để chúng ta có thể chỉnh tín hiệu milivôn tới bất kỳ độ chính xác mong muốn nào. Nếu buộc phải dùng một chiết áp chỉnh thô – không thể điều chỉnh tới đúng lượng milivôn mong muốn – thì độ chính xác của phép hiệu chuẩn cũng sẽ bị giới hạn bởi việc ta không thể kiểm soát chính xác điện áp đặt vào.</p></aside>
+
+<a class="page-marker" id="p1295" href="../liii.pdf#page=1322" target="_blank" rel="noopener" title="Mở trang gốc PDF 1322 (Trang sách 1295) trong liii.pdf">Trang 1295 ↗ PDF</a>
+
+<p>Việc mô phỏng bằng điện đối với ngõ ra của cặp nhiệt điện hoặc RTD có thể là đủ khi thiết bị chúng ta muốn hiệu chuẩn sử dụng cặp nhiệt điện hoặc RTD làm phần tử cảm biến (sensing element). Tuy nhiên, có một số thiết bị đo nhiệt độ không mang bản chất điện: nhóm này bao gồm nhiệt kế lưỡng kim (bimetallic thermometers), hệ thống đo nhiệt độ kiểu bầu chứa chất lỏng/khí (filled-bulb temperature systems) và hỏa kế quang học (optical pyrometers). Để hiệu chuẩn các loại thiết bị này, chúng ta phải tạo ra chính xác các mức nhiệt độ hiệu chuẩn ngay trong xưởng thiết bị đo. Nói cách khác, thiết bị cần hiệu chuẩn phải được đặt vào một nhiệt độ thực tế có giá trị đã biết chính xác.</p>
+
+<p>Ngay cả với RTD và cặp nhiệt điện – nơi tín hiệu cảm biến có thể dễ dàng mô phỏng bằng thiết bị kiểm tra điện tử – việc sử dụng một nguồn nhiệt độ chính xác thực tế để hiệu chuẩn thiết bị đo nhiệt độ vẫn có giá trị riêng. Chẳng hạn, việc mô phỏng điện áp do cặp nhiệt điện tạo ra ở một nhiệt độ chính xác là ổn đối với việc hiệu chuẩn thiết bị vốn thường nhận tín hiệu milivôn từ cặp nhiệt điện, nhưng phép thử hiệu chuẩn này chẳng làm gì để kiểm chứng độ chính xác của chính phần tử cặp nhiệt điện! Loại hiệu chuẩn tốt nhất cho bất kỳ thiết bị đo nhiệt độ nào, xét trên phương diện tính toàn vẹn tổng thể, là đặt trực tiếp phần tử cảm biến vào một nhiệt độ đã biết chính xác. Để làm được điều này, ta cần các thiết bị hiệu chuẩn chuyên dụng được thiết kế để tạo ra các mẫu nhiệt độ chính xác theo yêu cầu.</p>
+
+<p>Một chuẩn lâu đời cho các phép hiệu chuẩn nhiệt độ thấp trong công nghiệp là nước tinh khiết, cụ thể là điểm đóng băng (freezing point) và điểm sôi (boiling point) của nước. Nước tinh khiết tại mực nước biển (áp suất khí quyển đầy đủ) đóng băng ở 32 độ Fahrenheit (0 độ Celsius) và sôi ở 212 độ Fahrenheit (100 độ Celsius). Thực tế, thang nhiệt độ Celsius được định nghĩa bởi hai điểm chuyển pha này của nước tại mực nước biển<sup>15</sup>.</p>
+
+<p>Để sử dụng nước làm chuẩn hiệu chuẩn nhiệt độ, chỉ cần chuẩn bị một bình chứa cho một trong hai trạng thái: cân bằng nhiệt (thermal equilibrium) tại điểm đóng băng hoặc cân bằng nhiệt tại điểm sôi. “Cân bằng nhiệt” trong ngữ cảnh này đơn giản có nghĩa là nhiệt độ đồng đều trên toàn bộ mẫu hỗn hợp pha. Trong trường hợp đóng băng, điều này có nghĩa là một mẫu nước đá rắn và nước lỏng được khuấy trộn kỹ. Trong trường hợp sôi, điều này có nghĩa là một nồi nước đang sôi ổn định (hơi nước và nước lỏng tiếp xúc trực tiếp với nhau). Điều bạn đang cố gắng đạt được ở đây là sự tiếp xúc đầy đủ giữa hai pha (hoặc rắn và lỏng; hoặc lỏng và hơi) để loại bỏ các điểm nóng hoặc điểm lạnh cục bộ. Khi toàn bộ mẫu nước đồng nhất về nhiệt độ và dị thể về pha (tức là hỗn hợp của các pha khác nhau), mẫu sẽ chỉ có một bậc tự do nhiệt động lực học (thermodynamic freedom): nhiệt độ của nó là một hàm duy nhất của áp suất khí quyển. Vì áp suất khí quyển tương đối ổn định và đã biết rõ, điều này cố định nhiệt độ ở một giá trị không đổi. Đối với các phép hiệu chuẩn nhiệt độ siêu chính xác trong phòng thí nghiệm, điểm ba (triple point) của nước được dùng làm chuẩn tham chiếu. Khi nước được đưa về điểm ba của nó (tức là cả ba pha rắn, lỏng và khí cùng tồn tại và tiếp xúc trực tiếp với nhau), mẫu sẽ có không bậc tự do nhiệt động lực học, nghĩa là cả nhiệt độ lẫn áp suất của nó đều bị khóa ở các giá trị ổn định: áp suất tại 0.006 atm và nhiệt độ tại 0.01 độ Celsius.</p>
+
+<aside class="footnote"><p><sup>15</sup> Thang Celsius trước đây được gọi là thang Centigrade, theo nghĩa đen là “100 bậc”. Cá nhân tôi thích tên gọi “Centigrade” hơn “Celsius” vì tên gọi trước thực sự mô tả một đặc điểm nào đó của đơn vị đo lường trong khi tên gọi sau là một họ người. Theo cùng mạch suy nghĩ đó, tôi cũng thích nhãn cũ “Chu kỳ trên giây” (Cycles Per Second - cps) hơn “Hertz” làm đơn vị đo tần số. Có lẽ đến giờ bạn cũng đã nhận ra rằng giới đo lường – điều khiển không hề chiều theo ý kiến của tôi, khiến tôi khá ấm ức.</p></aside>
+
+<a class="page-marker" id="p1296" href="../liii.pdf#page=1323" target="_blank" rel="noopener" title="Mở trang gốc PDF 1323 (Trang sách 1296) trong liii.pdf">Trang 1296 ↗ PDF</a>
+
+<p>Bức ảnh sau đây cho thấy một bình điểm ba của nước (triple-point cell for water), được dùng làm chuẩn hiệu chuẩn trong phòng thí nghiệm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1323_f01"><img src="../assets/images/ch18/p1323_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1296" /><figcaption>Hình minh họa — Trang sách 1296</figcaption></figure>
+
+<p>Hạn chế lớn nhất của nước khi dùng làm chuẩn hiệu chuẩn nhiệt độ là nó chỉ cung cấp hai<sup>16</sup> điểm hiệu chuẩn: 0 °C và 100 °C, trong đó điểm sau<sup>17</sup> phụ thuộc mạnh vào áp suất. Nếu cần các nhiệt độ tham chiếu khác cho một phép hiệu chuẩn, ta phải sử dụng một chất khác ngoài nước.</p>
+
+<aside class="footnote"><p><sup>16</sup> Là ba nếu bạn tính cả điểm ba, nhưng điểm này đòi hỏi bộ thiết bị thử nghiệm tinh vi hơn để thiết lập so với điểm đóng băng hoặc điểm sôi.</p><p><sup>17</sup> Áp suất cũng có một số ảnh hưởng nhất định đến điểm đóng băng của hầu hết các chất, nhưng không lớn đến mức như đối với điểm sôi. Để so sánh giữa sự phụ thuộc áp suất của điểm đóng băng và điểm sôi, hãy tra cứu giản đồ pha (phase diagram) của chất đang xét và quan sát độ dốc của đường pha rắn–lỏng và đường pha lỏng–hơi. Đường pha rắn–lỏng gần như thẳng đứng cho thấy mức độ phụ thuộc áp suất yếu, trong khi các đường pha lỏng–hơi thường nằm gần phương ngang hơn nhiều.</p></aside>
+
+<a class="page-marker" id="p1297" href="../liii.pdf#page=1324" target="_blank" rel="noopener" title="Mở trang gốc PDF 1324 (Trang sách 1297) trong liii.pdf">Trang 1297 ↗ PDF</a>
+
+<p>Nhiều chất với các điểm chuyển pha đã biết đã được tiêu chuẩn hóa làm các điểm cố định (fixed points) trên Thang Nhiệt Độ Thực Hành Quốc Tế (International Practical Temperature Scale - ITS-90). Danh sách sau đây là ví dụ về một số chất này cùng trạng thái pha và nhiệt độ tương ứng của chúng<sup>18</sup>:</p>
+
+<ul>
+<li>Neon (điểm ba / triple point) = −248.6 °C</li>
+<li>Oxygen (điểm ba / triple point) = −218.8 °C</li>
+<li>Thủy ngân / Mercury (điểm ba / triple point) = −38.83 °C</li>
+<li>Thiếc / Tin (điểm đóng băng / freezing point) = 231.93 °C</li>
+<li>Kẽm / Zinc (điểm đóng băng / freezing point) = 419.53 °C</li>
+<li>Nhôm / Aluminum (điểm đóng băng / freezing point) = 660.32 °C</li>
+<li>Đồng / Copper (điểm đóng băng / freezing point) = 1084.62 °C</li>
+</ul>
+
+<p>Các chất tại điểm ba phải ở trạng thái cân bằng nhiệt với các pha rắn, lỏng và hơi cùng tồn tại. Các chất tại điểm đóng băng phải là một hỗn hợp hai pha gồm rắn và lỏng (tức là chất lỏng đang trong quá trình đóng băng, không phải mẫu hoàn toàn lỏng cũng không phải hoàn toàn rắn). Nguyên lý vật lý chi phối trong tất cả các ví dụ này là ẩn nhiệt (latent heat): sự trao đổi năng lượng nhiệt cần thiết để làm thay đổi pha của một chất. Chừng nào lượng nhiệt trao đổi tối thiểu để hoàn tất quá trình chuyển pha chưa đạt được, một chất đang ở giữa quá trình chuyển pha sẽ duy trì một nhiệt độ cố định, và do đó đóng vai trò như một chuẩn nhiệt độ. Những lượng nhiệt nhận vào hoặc mất đi nhỏ đối với một mẫu như vậy sẽ chỉ làm thay đổi tỷ lệ giữa pha này với pha kia (ví dụ: bao nhiêu phần rắn so với bao nhiêu phần lỏng), nhưng nhiệt độ vẫn sẽ bị giữ cố định ở một giá trị không đổi cho đến khi mẫu trở thành một pha duy nhất.</p>
+
+<p>Một nhược điểm lớn của việc sử dụng các quá trình chuyển pha để tạo ra nhiệt độ chính xác trong xưởng là sự hạn chế về các mức nhiệt độ có sẵn. Nếu bạn cần tạo ra một mức nhiệt độ khác phục vụ mục đích hiệu chuẩn, bạn hoặc phải tìm được một vật liệu phù hợp có điểm chuyển pha xảy ra đúng tại chính nhiệt độ đó (chúc may mắn!), hoặc phải tìm một nguồn nhiệt độ có thể điều chỉnh tinh và sử dụng một nhiệt kế chính xác để so sánh đối chiếu với thiết bị cần kiểm tra của bạn. Kịch bản sau tương tự như việc sử dụng một vôn kế độ chính xác cao và một nguồn điện áp điều chỉnh được để hiệu chuẩn thiết bị đo điện áp: so sánh một thiết bị (được tin cậy là chính xác) với một thiết bị khác (đang được kiểm tra).</p>
+
+<p>Các nhiệt kế cấp phòng thí nghiệm tương đối dễ tìm. Các nguồn nhiệt độ biến đổi phù hợp cho mục đích hiệu chuẩn bao gồm bộ hiệu chuẩn bể dầu (oil bath calibrators) và bộ hiệu chuẩn bể cát (sand bath calibrators). Những thiết bị này đúng như tên gọi của chúng: các bình nhỏ chứa đầy dầu hoặc cát, bên trong có thanh đốt gia nhiệt bằng điện và một hệ thống điều khiển nhiệt độ sử dụng cảm biến nhiệt cấp phòng thí nghiệm (có khả năng liên kết chuẩn NIST / NIST-traceable). Trong trường hợp bể cát, một lượng nhỏ khí nén được đưa vào đáy bình để “tầng sôi hóa” (fluidize) lớp cát sao cho các hạt cát chuyển động xung quanh rất giống các phân tử của chất lỏng, giúp hệ thống đạt được cân bằng nhiệt. Để sử dụng bộ hiệu chuẩn kiểu bể, đặt thiết bị đo nhiệt độ cần hiệu chuẩn sao cho phần tử cảm biến nhúng vào trong bể, rồi chờ cho bể đạt tới nhiệt độ mong muốn.</p>
+
+<aside class="footnote"><p><sup>18</sup> Đối với mỗi ví dụ này, các giả định về mẫu tinh khiết 100% và môi trường thử nghiệm không có không khí đều được đặt ra. Tạp chất có sẵn trong mẫu ban đầu và/hoặc sinh ra do phản ứng hóa học với không khí ở nhiệt độ cao có thể gây ra sai số nghiêm trọng.</p></aside>
+
+<a class="page-marker" id="p1298" href="../liii.pdf#page=1325" target="_blank" rel="noopener" title="Mở trang gốc PDF 1325 (Trang sách 1298) trong liii.pdf">Trang 1298 ↗ PDF</a>
+
+<p>Một bộ hiệu chuẩn nhiệt độ bể dầu được minh họa trong bức ảnh sau, với các lỗ cắm để tiếp nhận bảy đầu dò nhiệt độ vào khoang chứa dầu được gia nhiệt:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1325_f01"><img src="../assets/images/ch18/p1325_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1298" /><figcaption>Hình minh họa — Trang sách 1298</figcaption></figure>
+
+<p>Mẫu bể dầu cụ thể này không có bộ chỉ thị nhiệt độ tích hợp nào đủ chuẩn để dùng làm chuẩn hiệu chuẩn. Một nhiệt kế cấp chuẩn hoặc phần tử cảm biến nhiệt độ khác phải được cắm vào bể dầu cùng với cảm biến đang kiểm tra nhằm cung cấp số chỉ tham chiếu phục vụ cho việc hiệu chuẩn.</p>
+
+<a class="page-marker" id="p1299" href="../liii.pdf#page=1326" target="_blank" rel="noopener" title="Mở trang gốc PDF 1326 (Trang sách 1299) trong liii.pdf">Trang 1299 ↗ PDF</a>
+
+<p>Các bộ hiệu chuẩn nhiệt độ khối khô (dry-block temperature calibrators) cũng tồn tại để tạo ra nhiệt độ hiệu chuẩn chính xác trong môi trường xưởng thiết bị đo. Thay vì dùng bể chất lỏng (hoặc bể bột tầng sôi) làm môi chất truyền nhiệt, các thiết bị này sử dụng các khối kim loại có khoan các lỗ mù (blind holes / lỗ bịt đáy) để cắm các thiết bị cảm biến nhiệt độ vào.</p>
+
+<p>Một bộ hiệu chuẩn nhiệt độ khối khô giá thành phải chăng dành cho sử dụng đặt bàn (bench-top service) được minh họa trong bức ảnh này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1326_f01"><img src="../assets/images/ch18/p1326_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1299" /><figcaption>Hình minh họa — Trang sách 1299</figcaption></figure>
+
+<p>Bộ hiệu chuẩn nhiệt độ khối khô cụ thể này có cung cấp chỉ thị trực quan trực tiếp về nhiệt độ khối thông qua một màn hình hiển thị số (digital display) ở mặt trước. Nếu cần độ chính xác cao hơn nữa, một cảm biến nhiệt độ cấp tham chiếu phòng thí nghiệm có thể được cắm vào cùng khối kim loại đó bên cạnh cảm biến đang được thử nghiệm, và cảm biến cấp tham chiếu đó sẽ được tin cậy làm chuẩn nhiệt độ thay cho màn hình hiển thị số của bộ hiệu chuẩn khối khô.</p>
+
+<p>Các thiết bị đo nhiệt độ quang học đòi hỏi một loại công cụ hiệu chuẩn khác: một thiết bị phát ra bức xạ tương đương với bức xạ của đối tượng quá trình ở những nhiệt độ xác định nhất định. Loại công cụ hiệu chuẩn này được gọi là bộ hiệu chuẩn vật đen (blackbody calibrator)<sup>19</sup>, có một vùng mục tiêu để hướng thiết bị quang học vào đó. Giống như bộ hiệu chuẩn bể dầu và bể cát, bộ hiệu chuẩn vật đen dựa vào một phần tử cảm biến nhiệt độ bên trong làm tham chiếu, để điều khiển phát xạ quang học của mục tiêu vật đen tại bất kỳ nhiệt độ xác định nào trong một dải thực tế.</p>
+
+<aside class="footnote"><p><sup>19</sup> Một “vật đen” (black body) là một vật thể lý tưởng có giá trị độ phát xạ (emissivity) đúng bằng một (1). Nói cách khác, vật đen là một vật bức xạ năng lượng nhiệt hoàn hảo. Điều thú vị là một lỗ mù được khoan vào bất kỳ vật thể nào với độ sâu đủ lớn sẽ hoạt động như một vật đen, và đôi khi được gọi là bộ bức xạ hốc (cavity radiator).</p></aside>
+
+<a class="page-marker" id="p1300" href="../liii.pdf#page=1327" target="_blank" rel="noopener" title="Mở trang gốc PDF 1327 (Trang sách 1300) trong liii.pdf">Trang 1300 ↗ PDF</a>
+
+<h3 id="s-18-10-3">18.10.3 Chuẩn áp suất (Pressure standards)</h3>
+<p>Để hiệu chuẩn chính xác một thiết bị đo áp suất (pressure instrument) trong môi trường phòng thí nghiệm/xưởng hiệu chuẩn, chúng ta phải tạo ra các áp suất chất lưu (fluid pressure) có độ lớn đã biết để so sánh với thiết bị đang được hiệu chuẩn. Cũng giống như các loại hiệu chuẩn đại lượng vật lý khác, việc lựa chọn chuẩn (standards) của chúng ta chia thành hai nhóm lớn: các thiết bị tự bản thân tạo ra áp suất đã biết so với các thiết bị đo chính xác áp suất được tạo ra bởi một nguồn có thể điều chỉnh (khác).</p>
+<p>Thiết bị tạo áp chuẩn kiểu tải trọng tĩnh (deadweight tester) — đôi khi còn được gọi là bộ hiệu chuẩn thử tĩnh (dead-test calibrator) — là một ví dụ thuộc nhóm thứ nhất. Các thiết bị này tạo ra áp suất biết trước một cách chính xác nhờ vào các quả cân có khối lượng chuẩn xác và các piston có diện tích tiết diện chuẩn xác:</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1327_f01"><img src="../assets/images/ch18/p1327_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1300" /><figcaption>Hình minh họa — Trang sách 1300</figcaption></figure>
+<p>Sau khi kết nối đồng hồ áp suất (gauge) hoặc thiết bị đo áp suất cần hiệu chuẩn, kỹ thuật viên điều chỉnh piston thứ cấp (secondary piston) để làm cho piston sơ cấp (primary piston) được nhấc khỏi vị trí nghỉ và lơ lửng hoàn toàn nhờ áp suất dầu. Miễn là khối lượng đặt trên piston sơ cấp được biết chính xác, trường hấp dẫn của Trái Đất là không đổi, và piston hoàn toàn thẳng đứng, thì áp suất chất lưu tác dụng lên thiết bị đang kiểm tra (instrument under test) phải bằng giá trị được mô tả bởi phương trình sau:</p>
+\[P = \frac{F}{A}\]
+<p>Trong đó:</p>
+<ul>
+<li>\(P\) = Áp suất chất lưu (Fluid pressure)</li>
+<li>\(F\) = Lực tác dụng bởi trọng lực lên khối lượng (\(F_{\text{weight}} = mg\))</li>
+<li>\(A\) = Diện tích piston (Area of piston)</li>
+</ul>
+<p>Tất nhiên, diện tích piston sơ cấp được chế tạo chính xác ngay tại thời điểm sản xuất thiết bị tạo áp chuẩn tải trọng tĩnh và không thay đổi đáng kể trong suốt vòng đời của thiết bị.</p>
+<a class="page-marker" id="p1301" href="../liii.pdf#page=1328" target="_blank" rel="noopener" title="Mở trang gốc PDF 1328 (Trang sách 1301) trong liii.pdf">Trang 1301 ↗ PDF</a>
+<p>Một bộ thiết bị tạo áp chuẩn tải trọng tĩnh rất đơn giản được thể hiện trong bức ảnh tiếp theo, gắn trên một đế gỗ màu vàng:</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1328_f01"><img src="../assets/images/ch18/p1328_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1301" /><figcaption>Hình minh họa — Trang sách 1301</figcaption></figure>
+<p>Khi áp suất tích tụ bên trong thiết bị đủ lớn để thắng được trọng lượng đặt trên piston, piston sẽ nhấc khỏi bệ đỡ và “nổi” trên lớp dầu có áp suất, như minh họa trong bức ảnh cận cảnh này:</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1328_f02"><img src="../assets/images/ch18/p1328_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1301" /><figcaption>Hình minh họa — Trang sách 1301</figcaption></figure>
+<p>Một thao tác vận hành phổ biến đối với mọi thiết bị tạo áp chuẩn tải trọng tĩnh là xoay nhẹ khối quả cân trong quá trình thử nghiệm để piston sơ cấp liên tục quay bên trong xi-lanh của nó. Bất kỳ chuyển động nào cũng sẽ ngăn không cho ma sát tĩnh (static friction) phát sinh, giúp đảm bảo lực duy nhất tác dụng lên piston sơ cấp là lực của chất lưu bên trong thiết bị tạo áp chuẩn.</p>
+<a class="page-marker" id="p1302" href="../liii.pdf#page=1329" target="_blank" rel="noopener" title="Mở trang gốc PDF 1329 (Trang sách 1302) trong liii.pdf">Trang 1302 ↗ PDF</a>
+<p>Hầu hết các thiết bị tạo áp chuẩn tải trọng tĩnh hiện đại đều tích hợp thêm các tính năng như bơm tay (hand pumps) và van xả (bleed valves) bên cạnh piston thứ cấp, nhằm hỗ trợ thao tác vừa nhanh chóng vừa chính xác. Bức ảnh tiếp theo cho thấy một thiết bị tạo áp chuẩn tải trọng tĩnh đời mới hơn với các tính năng bổ sung này:</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1329_f01"><img src="../assets/images/ch18/p1329_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1302" /><figcaption>Hình minh họa — Trang sách 1302</figcaption></figure>
+<p>Ngoài ra còn có loại thiết bị tạo áp chuẩn tải trọng tĩnh bằng khí nén (pneumatic deadweight tester). Trong các thiết bị này, một dòng khí liên tục chẳng hạn như khí nén hoặc khí nitơ đóng chai sẽ thoát ra qua một lỗ xả được điều khiển bởi piston sơ cấp. Piston di chuyển khi cần thiết để duy trì lượng áp suất khí vừa đủ bên trong thiết bị nhằm nâng đỡ (các) quả cân chống lại trọng lực. Áp suất khí này được truyền tới thiết bị đang kiểm tra, tương tự như cách áp suất chất lỏng trong thiết bị tạo áp chuẩn tải trọng tĩnh thủy lực (hydraulic deadweight tester) truyền tới thiết bị thử nghiệm để so sánh:</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1329_f02"><img src="../assets/images/ch18/p1329_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1302" /><figcaption>Hình minh họa — Trang sách 1302</figcaption></figure>
+<p>Trên thực tế, cấu tạo và nguyên lý hoạt động của thiết bị tạo áp chuẩn tải trọng tĩnh bằng khí nén khá giống với cơ cấu thiết bị khí nén tự cân bằng — cân bằng lực (force-balance) sử dụng cụm tấm chắn/vòi phun (baffle/nozzle assembly). Một</p>
+<a class="page-marker" id="p1303" href="../liii.pdf#page=1330" target="_blank" rel="noopener" title="Mở trang gốc PDF 1330 (Trang sách 1303) trong liii.pdf">Trang 1303 ↗ PDF</a>
+<p>phần tử chuyển động đóng hoặc mở một tiết lưu biến thiên (variable restriction) ở phía sau một tiết lưu cố định (fixed restriction) để tạo ra áp suất thay đổi. Trong trường hợp này, chính áp suất đó trực tiếp điều khiển cửa xả khí để tự điều chỉnh áp suất khí ở bất kỳ giá trị nào cần thiết nhằm nâng khối lượng chống lại trọng lực.</p>
+<p>Các thiết bị tạo áp chuẩn tải trọng tĩnh (cả thủy lực và khí nén) đặc biệt phù hợp cho các mức áp suất tương đối cao, do những giới hạn thực tế về khối lượng quả cân và diện tích piston. Ví dụ, bạn có thể sử dụng thiết bị tạo áp chuẩn tải trọng tĩnh để hiệu chuẩn đồng hồ áp suất dải 100 PSI dùng để đo áp suất đường ống cấp nước chính, nhưng bạn không thể sử dụng nó để hiệu chuẩn đồng hồ áp suất dải 0 đến 1 ”W.C. (từ không đến một inch cột nước) dùng để đo áp suất hút gió (draft pressure) trong ống khói lò nung.</p>
+<p>Đối với việc hiệu chuẩn áp suất thấp, áp kế cột chất lỏng (manometer) đơn giản là một chuẩn thực tế hơn nhiều. Tất nhiên, áp kế cột chất lỏng không tự tạo ra áp suất. Để sử dụng áp kế cột chất lỏng nhằm hiệu chuẩn một thiết bị đo áp suất, bạn phải kết nối cả hai thiết bị với một nguồn áp suất chất lưu có thể thay đổi được, thông thường là khí nén đo lường (instrument air) đi qua một bộ điều áp chính xác (precision pressure regulator):</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1330_f01"><img src="../assets/images/ch18/p1330_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1303" /><figcaption>Hình minh họa — Trang sách 1303</figcaption></figure>
+<p>Độ chênh lệch chiều cao cột chất lỏng (\(h\)) bên trong áp kế cho biết áp suất tác dụng lên đồng hồ. Cũng giống như thiết bị tạo áp chuẩn tải trọng tĩnh, độ chính xác của phép đo áp suất này chỉ phụ thuộc vào một vài hằng số vật lý mà không có hằng số nào dễ bị thay đổi đột ngột. Miễn là khối lượng riêng của chất lỏng trong áp kế được biết chính xác, trường hấp dẫn của Trái Đất là không đổi, và các ống áp kế hoàn toàn thẳng đứng, thì áp suất chất lưu do áp kế chỉ thị phải bằng giá trị được mô tả bởi phương trình sau (được trình bày dưới hai dạng khác nhau):</p>
+\[P = \rho g h\]
+<p>(hoặc)</p>
+\[P = \gamma h\]
+<p>Trong đó:</p>
+<ul>
+<li>\(P\) = Áp suất chất lưu (Fluid pressure)</li>
+<li>\(\rho\) = Khối lượng riêng của chất lưu (Mass density of fluid)</li>
+<li>\(\gamma\) = Trọng lượng riêng của chất lưu (Weight density of fluid)</li>
+<li>\(g\) = Gia tốc trọng trường (Acceleration of gravity)</li>
+<li>\(h\) = Độ chênh lệch chiều cao giữa các cột chất lỏng của áp kế (Height difference between manometer liquid columns)</li>
+</ul>
+<a class="page-marker" id="p1304" href="../liii.pdf#page=1331" target="_blank" rel="noopener" title="Mở trang gốc PDF 1331 (Trang sách 1304) trong liii.pdf">Trang 1304 ↗ PDF</a>
+<p>Tất nhiên, với các thiết bị kiểm tra đo áp suất có độ chính xác phù hợp (tốt nhất là có khả năng truy xuất nguồn gốc chuẩn NIST - NIST-traceable), cùng một kiểu bộ gá hiệu chuẩn (calibration jig) như vậy có thể được sử dụng cho hầu hết mọi dải áp suất mong muốn:</p>
+<figure class="ebook-figure" data-fig-id="ch18_p1331_f01"><img src="../assets/images/ch18/p1331_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1304" /><figcaption>Hình minh họa — Trang sách 1304</figcaption></figure>
+<p>Khi đồng hồ kiểm tra điện tử (electronic test gauge) được thiết kế cho các mức áp suất rất thấp (tính bằng inch cột nước), chúng đôi khi được gọi là áp kế điện tử (electronic manometers).</p>
+<p>Việc hiệu chuẩn thiết bị đo được thực hiện tại hiện trường (tức là tại các vị trí gần hoặc ngay tại điểm lắp đặt sử dụng thay vì trong xưởng được trang bị chuyên dụng) hầu như luôn được tiến hành theo cách này: một nguồn tạo áp suất được kết nối đồng thời với cả thiết bị đang kiểm tra và một đồng hồ hiệu chuẩn đáng tin cậy (“đồng hồ mẫu” - test gauge), sau đó hai giá trị chỉ thị được so sánh tại nhiều điểm dọc theo dải đo hiệu chuẩn. Các thiết bị kiểm tra phù hợp cho hiệu chuẩn áp suất tại hiện trường bao gồm áp kế ống mềm (slack-tube manometers) làm từ ống nhựa dẻo treo từ bất kỳ điểm neo sẵn có nào gần tầm mắt, và các đồng hồ mẫu thường thuộc loại ống Bourdon xoắn ốc (helical bourdon tube). Các đồng hồ kiểm tra điện tử cầm tay cũng sẵn có cho việc sử dụng tại hiện trường, nhiều loại có tích hợp bơm tay để tạo áp suất không khí chính xác.</p>
+<p>Một ví dụ đáng chú ý về bộ hiệu chuẩn áp suất khí nén dùng tại hiện trường là thiết bị do tập đoàn Wallace &amp; Tiernan sản xuất, được ít nhất một thế hệ kỹ thuật viên đo lường gọi thân mật là “hộp Wally” (Wally box). Một “hộp Wally” bao gồm một đồng hồ áp suất mặt số lớn (đường kính vài inch) với kim quay nhiều vòng và thang chia rất mịn, kết nối với một mạng lưới các van và bộ điều áp dùng để thiết lập các mức áp suất khí khác nhau từ bất kỳ nguồn khí nén thông thường nào. Toàn bộ cơ cấu được đặt trong một vỏ chống va đập để đảm bảo độ bền chắc. Một trong nhiều tính năng hữu ích của thiết bị hiệu chuẩn này là van chọn (selector valve) cho phép kỹ thuật viên chuyển đổi qua lại giữa hai mức áp suất khác nhau được xuất ra từ các bộ điều áp độc lập. Một khi hai giá trị của bộ điều áp được cài đặt bằng với giá trị dải dưới và giá trị dải trên (Lower-Range Value - LRV và Upper-Range Value - URV) của thiết bị, kỹ thuật viên có thể chuyển đổi qua lại tùy ý giữa hai mức áp suất đó, giúp công việc tinh chỉnh một thiết bị analog có các nút chỉnh điểm không (zero) và dải đo (span) tương tác lẫn nhau trở nên dễ dàng hơn nhiều so với việc phải điều chỉnh đi điều chỉnh lại thật chính xác một bộ điều áp đơn lẻ.</p>
+<a class="page-marker" id="p1305" href="../liii.pdf#page=1332" target="_blank" rel="noopener" title="Mở trang gốc PDF 1332 (Trang sách 1305) trong liii.pdf">Trang 1305 ↗ PDF</a>
+<h3 id="s-18-10-4">18.10.4 Chuẩn lưu lượng (Flow standards)</h3>
+<p>Hầu hết các hình thức đo lưu lượng liên tục (continuous flow measurement) đều mang tính suy diễn (inferential); nghĩa là chúng ta đo lưu lượng một cách gián tiếp thông qua việc đo trực tiếp một biến số khác (chẳng hạn như áp suất, điện áp hoặc tần số). Với đặc điểm này, chúng ta thường có thể đạt được độ chính xác hiệu chuẩn hợp lý đơn giản bằng cách hiệu chuẩn cảm biến sơ cấp (primary sensor) và thay thế phần tử đo lưu lượng (flow element) (nếu việc kiểm tra cho thấy cần thiết). Trong trường hợp sử dụng tấm tiết lưu (orifice plate) để đo lưu lượng chất lưu, điều này có nghĩa là hiệu chuẩn bộ truyền tín hiệu chênh áp (differential pressure transmitter) để đo áp suất chính xác và thay thế tấm tiết lưu nếu nó có dấu hiệu bị mòn.</p>
+<p>Tuy nhiên, trong một số trường hợp, việc xác nhận trực tiếp (direct validation) độ chính xác của phép đo lưu lượng là cần thiết. Hầu hết các kỹ thuật xác nhận lưu lượng đều thực hiện dưới dạng đo thể tích chất lưu tích lũy theo thời gian. Điều này có thể trở nên phức tạp, đặc biệt nếu chất lưu đang xét có tính chất nguy hiểm ở bất kỳ mức độ nào, và/hoặc lưu lượng lớn, và/hoặc chất lưu ở thể khí hay hơi.</p>
+<p>Để xác nhận đơn giản đối với lưu lượng chất lỏng, dòng chảy có thể được chuyển hướng khỏi đường ống thông thường trong quy trình để chảy vào một thùng chứa, nơi có thể đo được thể tích tích lũy hoặc khối lượng tích lũy theo thời gian. Nếu tốc độ dòng chảy vào thùng chứa này là không đổi, thể tích (hoặc khối lượng) tích lũy sẽ tăng tuyến tính theo thời gian. Lưu lượng thực tế khi đó có thể được tính bằng cách lấy độ biến thiên thể tích (\(\Delta V\)) chia cho khoảng thời gian đo độ biến thiên thể tích đó (\(\Delta t\)). Thương số thu được là lưu lượng trung bình giữa hai thời điểm đó, vốn là một giá trị xấp xỉ của lưu lượng tức thời:</p>
+\[\frac{\Delta V}{\Delta t} = \text{Lưu lượng trung bình (Average flow)}\]
+\[\frac{\Delta V}{\Delta t} \approx \frac{dV}{dt} = \text{Lưu lượng tức thời (Instantaneous flow)}\]
+<p>Nếu trong quy trình có sẵn một bồn chứa phù hợp với khả năng đo mức (ví dụ: một bồn chứa chất lỏng có trang bị bộ truyền tín hiệu mức - level transmitter), bạn có thể áp dụng kỹ thuật toán học tương tự: sử dụng bồn chứa đó như một bình tích lũy (accumulator) cho dòng chảy đang xét, theo dõi thể tích tích lũy (hoặc thất thoát) theo thời gian rồi tính \(\frac{\Delta V}{\Delta t}\). Tuy nhiên, độ chính xác của kỹ thuật này còn phụ thuộc vào một số yếu tố bổ sung:</p>
+<ul>
+<li>Độ chính xác của bộ truyền tín hiệu mức (với vai trò là một thiết bị đo thể tích!)</li>
+<li>Khả năng đảm bảo chỉ có một đường dòng chảy đi vào hoặc đi ra khỏi bồn chứa đó</li>
+</ul>
+<p>Điều kiện đầu tiên được liệt kê ở đây đặt ra những hạn chế đáng kể đối với độ chính xác hiệu chuẩn lưu lượng mà người ta có thể đạt được bằng phương pháp này. Về bản chất, bạn đang sử dụng thiết bị đo mức làm “đồng hồ mẫu” cho thiết bị đo lưu lượng, vì vậy nó cần phải có độ chính xác cao để đạt được độ chính xác ở mức hợp lý cho lưu lượng kế (flowmeter) đang được hiệu chuẩn.</p>
+<p>Một phương pháp tinh vi hơn để xác nhận trực tiếp lưu lượng là sử dụng một thiết bị gọi là thiết bị kiểm chuẩn lưu lượng (flow prover). Một “thiết bị kiểm chuẩn lưu lượng” là một cơ cấu piston và xi-lanh chính xác được dùng để đo chuẩn xác một lượng chất lỏng theo thời gian. Dòng chảy quy trình được dẫn qua thiết bị kiểm chuẩn, làm dịch chuyển piston theo thời gian. Các cảm biến trên cơ cấu kiểm chuẩn phát hiện khi piston chạm đến những vị trí nhất định, và các phép đo thời gian được ghi nhận tại các vị trí khác nhau đó cho phép tính toán lưu lượng trung bình (\(\frac{\Delta V}{\Delta t}\)).</p>
+<a class="page-marker" id="p1306" href="../liii.pdf#page=1333" target="_blank" rel="noopener" title="Mở trang gốc PDF 1333 (Trang sách 1306) trong liii.pdf">Trang 1306 ↗ PDF</a>
+
+<h3 id="s-18-10-5">18.10.5 Chuẩn phân tích (Analytical standards)</h3>
+
+<p>Một thiết bị phân tích (analyzer) đo các tính chất nội tại (intrinsic properties) của một mẫu chất chẳng hạn như khối lượng riêng (density), thành phần hóa học (chemical content), hoặc độ tinh khiết (purity). Trong khi các loại thiết bị đo khác được thảo luận trong chương này đo những đại lượng gắn liền với trạng thái bên ngoài hơn là bản chất thành phần của chất (áp suất (pressure), mức (level), nhiệt độ (temperature), và lưu lượng (flow rate)), thì thiết bị phân tích lại đo một đại lượng liên quan trực tiếp đến bản chất của chất đang được xử lý.</p>
+
+<p>Như đã định nghĩa trước đó, hiệu chuẩn một thiết bị đo (calibrate an instrument) có nghĩa là kiểm tra và điều chỉnh (nếu cần) đáp ứng (response) của nó sao cho đầu ra (output) tương ứng chính xác với đầu vào (input) trên toàn bộ dải đo (specified range) đã định. Để thực hiện điều này, ta phải cho thiết bị tiếp xúc với một kích thích đầu vào thực tế có giá trị được biết chính xác. Điều này cũng không khác biệt đối với thiết bị phân tích. Để hiệu chuẩn một thiết bị phân tích, chúng ta phải cho nó tiếp xúc với các lượng chất đã biết có các tính chất vật lý và/hoặc hóa học mong muốn (khối lượng riêng, thành phần hóa học, v.v.). Nói cách khác, chúng ta cần sử dụng các chuẩn hóa học (chemical standards).</p>
+
+<p>Một ví dụ kinh điển của việc này là hiệu chuẩn máy phân tích pH (pH analyzer). pH là phép đo hoạt độ ion hydro (hydrogen ion activity) trong dung dịch nước (aqueous solution). Dải đo tiêu chuẩn là từ 0 pH đến 14 pH, con số này biểu thị lũy thừa âm của cơ số 10 mô tả xấp xỉ nồng độ mol của ion hydro (hydrogen ion molarity) trong dung dịch (có bao nhiêu mol ion hydro hoạt động trên mỗi lít dung dịch)<sup>20</sup>.</p>
+
+<p>Độ pH của một dung dịch thường được đo bằng một cặp điện cực (electrodes) đặc biệt nhúng trong dung dịch, tạo ra một điện áp (voltage) tỷ lệ với độ pH của dung dịch. Để hiệu chuẩn một thiết bị đo pH, bạn phải có một mẫu dung dịch lỏng có giá trị pH đã biết. Đối với thiết bị đo pH, các dung dịch hiệu chuẩn như vậy được gọi là dung dịch đệm (buffers), bởi vì chúng được pha chế đặc biệt để duy trì giá trị pH ổn định ngay cả khi bị nhiễm bẩn (ở mức độ nhẹ).</p>
+
+<p>Dung dịch đệm pH (pH buffers) có thể được mua ở dạng lỏng hoặc dạng bột. Dung dịch đệm dạng lỏng có thể sử dụng trực tiếp từ chai, trong khi đệm dạng bột phải được hòa tan trong lượng nước khử ion (de-ionized water) thích hợp để tạo ra dung dịch sẵn sàng cho việc hiệu chuẩn. Dung dịch đệm lỏng pha sẵn rất tiện lợi khi sử dụng, nhưng có thời hạn sử dụng (shelf life) khá hạn chế. Viên nang đệm dạng bột (powdered buffer capsules) nhìn chung vượt trội hơn cho việc bảo quản lâu dài, đồng thời có lợi thế chiếm ít không gian lưu trữ hơn ở trạng thái khô so với dung dịch đệm dạng lỏng.</p>
+
+<aside class="footnote">
+<p><sup>20</sup> Ví dụ, một dung dịch có giá trị pH bằng 4.7 có nồng độ \(10^{-4.7}\) mol ion hydro hoạt động trên mỗi lít. Để biết thêm thông tin về “mol” (moles) và nồng độ dung dịch, xem mục 3.7 bắt đầu từ trang 262.</p>
+</aside>
+
+<a class="page-marker" id="p1307" href="../liii.pdf#page=1334" target="_blank" rel="noopener" title="Mở trang gốc PDF 1334 (Trang sách 1307) trong liii.pdf">Trang 1307 ↗ PDF</a>
+
+<p>Bức ảnh sau đây cho thấy một vài viên nang đệm 7.00 pH (± 0.02 pH) sẵn sàng để pha với nước tạo thành dung dịch đệm có thể sử dụng được:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1334_f01"><img src="../assets/images/ch18/p1334_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1307" /><figcaption>Hình minh họa — Trang sách 1307</figcaption></figure>
+
+<p>Sau khi chuẩn bị dung dịch đệm trong cốc, đầu dò pH (pH probe) được nhúng vào dung dịch đệm và chờ một khoảng thời gian để ổn định<sup>21</sup>. Khi đã ổn định, thiết bị đo pH có thể được điều chỉnh để hiển thị đúng giá trị pH. Không nên để dung dịch đệm tiếp xúc với không khí xung quanh lâu hơn mức cần thiết (đặc biệt là các dung dịch đệm kiềm (alkaline buffers) như 10.0 pH) do nguy cơ nhiễm bẩn<sup>22</sup>. Các bình chứa dung dịch đệm lỏng pha sẵn phải được đậy nắp ngay lập tức sau khi rót ra cốc làm việc. Dung dịch đệm đã sử dụng nên được đổ bỏ thay vì tái sử dụng vào lần sau.</p>
+
+<p>Các thiết bị phân tích được thiết kế để đo nồng độ của một số loại khí nhất định trong không khí cũng phải được hiệu chuẩn theo cách tương tự. Ví dụ, máy phân tích oxy (oxygen analyzers) dùng để đo nồng độ oxy tự do trong khí thải (exhaust gases) của lò nung, động cơ và các quá trình đốt cháy khác phải được hiệu chuẩn dựa trên các chuẩn nồng độ oxy đã biết. Một máy phân tích oxy được thiết kế để đo nồng độ oxy trong dải từ nồng độ không khí xung quanh (20.9% oxy) đến 0% oxy có thể được hiệu chuẩn với không khí xung quanh làm một trong các giá trị chuẩn<sup>23</sup>, và một mẫu khí nitơ tinh khiết (chứa 0% oxy) làm giá trị chuẩn còn lại. Một máy phân tích oxy dùng để đo nồng độ oxy vượt quá mức trong không khí xung quanh sẽ cần một chuẩn khác, rất có thể là một mẫu oxy tinh khiết 100%, làm chuẩn tham chiếu hiệu chuẩn (calibration reference).</p>
+
+<aside class="footnote">
+<p><sup>21</sup> Một đầu dò pH sạch và hoạt động tốt sẽ ổn định trong vòng khoảng 30 giây sau khi được nhúng vào dung dịch đệm.</p>
+<p><sup>22</sup> Khí carbon dioxide trong không khí xung quanh sẽ làm hình thành axit cacbonic (carbonic acid) trong dung dịch nước. Điều này có tác động đặc biệt nhanh đối với các dung dịch đệm có độ pH cao (kiềm).</p>
+<p><sup>23</sup> Người ta giả định rằng nồng độ oxy trong không khí xung quanh là một đại lượng đủ ổn định để đóng vai trò là chuẩn hiệu chuẩn cho hầu hết các ứng dụng công nghiệp. Chắc chắn đây là một chuẩn rất dễ tiếp cận!</p>
+</aside>
+
+<a class="page-marker" id="p1308" href="../liii.pdf#page=1335" target="_blank" rel="noopener" title="Mở trang gốc PDF 1335 (Trang sách 1308) trong liii.pdf">Trang 1308 ↗ PDF</a>
+
+<p>Một thiết bị phân tích được thiết kế để đo nồng độ hydro sunfua (\(\text{H}_2\text{S}\)), một loại khí độc sinh ra do quá trình phân hủy kỵ khí của vi khuẩn đối với chất hữu cơ, sẽ yêu cầu một mẫu khí có pha trộn nồng độ hydro sunfua được biết chính xác làm chuẩn tham chiếu hiệu chuẩn. Một nồng độ khí tham chiếu điển hình có thể là 25 hoặc 50 phần triệu (parts per million - ppm). Các hỗn hợp khí có giá trị nồng độ chính xác như thế này có thể được mua từ các phòng thí nghiệm hóa chất cho mục đích hiệu chuẩn máy phân tích nồng độ, và thường được gọi là khí dải đo (span gases) vì chúng được dùng để thiết lập dải đo (span) cho các thiết bị phân tích.</p>
+
+<p>Các thiết bị phân tích nhìn chung dễ bị trôi (drifting) theo thời gian nhiều hơn so với các thiết bị đo những đại lượng thông thường như áp suất, mức, nhiệt độ hoặc lưu lượng. Không có gì lạ khi các kỹ thuật viên thiết bị đo (instrument technicians) được giao nhiệm vụ kiểm tra hiệu chuẩn hằng ngày đối với một số thiết bị phụ trách giám sát khí thải vào khí quyển hoặc nước thải tại các cơ sở công nghiệp. Vì lý do này, việc trang bị cho các thiết bị phân tích quan trọng như vậy những hệ thống tự hiệu chuẩn (self-calibration systems) thường rất thiết thực. Hệ thống tự hiệu chuẩn là một hệ thống gồm các van điện từ (solenoid valves — van đóng-mở điều khiển bằng điện) và các bình khí tham chiếu (reference gas bottles) được bố trí sao cho máy tính có thể chuyển thiết bị phân tích sang chế độ ngoại tuyến (off-line) và đưa các khí tham chiếu chuẩn vào thiết bị theo một lịch trình định kỳ để kiểm tra hiệu chuẩn. Nhiều thiết bị phân tích được lập trình để tự động hiệu chuẩn dựa trên các khí tham chiếu này, qua đó loại bỏ công việc tẻ nhạt cho kỹ thuật viên thiết bị đo.</p>
+
+<a class="page-marker" id="p1309" href="../liii.pdf#page=1336" target="_blank" rel="noopener" title="Mở trang gốc PDF 1336 (Trang sách 1309) trong liii.pdf">Trang 1309 ↗ PDF</a>
+
+<p>Một hệ thống tự hiệu chuẩn điển hình cho máy phân tích khí có thể trông như thế này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch18_p1336_f01"><img src="../assets/images/ch18/p1336_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1309" /><figcaption>Hình minh họa — Trang sách 1309</figcaption></figure>
+
+<p>Máy phân tích khí được trang bị các bộ điều khiển và chương trình tự động hiệu chuẩn (auto-calibration) riêng, cho phép nó định kỳ ngắt dòng mẫu quá trình (process sample) và chuyển sang các khí tham chiếu đã biết để kiểm tra hiệu chuẩn điểm không (“zero”) và điểm dải đo (“span”). Nếu các phép kiểm tra này cho thấy độ trôi quá mức hoặc bất kỳ kết quả đáng ngờ nào khác, máy phân tích có khả năng bật cảnh báo bảo trì (maintenance alarm) để báo cho kỹ thuật viên thiết bị đo về một sự cố tiềm ẩn có thể cần bảo dưỡng. Khả năng tự hiệu chuẩn và tự chẩn đoán (self-diagnostic) như vậy giúp kỹ thuật viên thiết bị đo không phải tốn nhiều thời gian thực hiện các phép kiểm tra hiệu chuẩn thủ công, đồng thời vẫn cảnh báo cho kỹ thuật viên nếu có bất kỳ bộ phận nào thực sự cần sửa chữa. Trừ trường hợp hỏng hóc linh kiện trong hệ thống, công việc bảo trì duy nhất mà hệ thống này cần là thay thế định kỳ các bình khí hiệu chuẩn (calibration gas bottles).</p>
+
+<a class="page-marker" id="p1310" href="../liii.pdf#page=1337" target="_blank" rel="noopener" title="Mở trang gốc PDF 1337 (Trang sách 1310) trong liii.pdf">Trang 1310 ↗ PDF</a>
+
+<h2 id="s-18-11">18.11 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Trình bày ở đây là một danh sách chưa đầy đủ các nguyên lý được áp dụng trong nội dung của chương này, được đưa ra nhằm mục đích mở rộng tầm nhìn của người đọc về các khái niệm trong chương và mối liên hệ tổng quát của chúng với các khái niệm ở những phần khác trong sách. Năng lực giải quyết vấn đề và khả năng tự học suốt đời của bạn sẽ được nâng cao đáng kể bằng cách làm chủ việc áp dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng đa dạng càng tốt.</p>
+
+<ul>
+  <li><strong>Phương trình tuyến tính (Linear equations):</strong> bất kỳ hàm số nào được biểu diễn bằng một đường thẳng trên đồ thị đều có thể được biểu diễn dưới dạng ký hiệu bằng công thức hệ số góc – tung độ gốc (slope-intercept formula) \(y = mx + b\). Liên quan đến việc quy đổi tỷ lệ đầu vào/đầu ra (input/output scaling) của thiết bị đo.</li>
+  <li><strong>Độ dịch điểm không (Zero shift):</strong> bất kỳ sự dịch chuyển nào về độ lệch (offset) của thiết bị đo về cơ bản là phép cộng, được biểu diễn bằng biến “tung độ gốc” (intercept) \(b\) trong công thức tuyến tính hệ số góc – tung độ gốc \(y = mx + b\). Liên quan đến hiệu chuẩn thiết bị đo: việc điều chỉnh điểm “zero” của thiết bị luôn cộng thêm vào hoặc trừ bớt khỏi đáp ứng của nó.</li>
+  <li><strong>Độ dịch dải đo (Span shift):</strong> bất kỳ sự dịch chuyển nào về độ lợi (gain) của thiết bị đo về cơ bản là phép nhân, được biểu diễn bằng biến “hệ số góc” (slope) \(m\) trong công thức tuyến tính hệ số góc – tung độ gốc \(y = mx + b\). Liên quan đến hiệu chuẩn thiết bị đo: việc điều chỉnh điểm “span” của thiết bị luôn nhân hoặc chia đáp ứng của nó.</li>
+  <li><strong>Vùng chết và độ trễ (Deadband and hysteresis):</strong> sự chênh lệch trong đáp ứng khi biến độc lập (independent variable) tăng lên so với khi giảm xuống. Thường gây ra bởi ma sát (friction) trong cơ cấu cơ khí. Liên quan đến thử nghiệm hiệu chuẩn các thiết bị đo, cả loại tương tự (analog) và rời rạc (discrete). Đối với các thiết bị đo liên tục (continuous measurement devices), đáp ứng của cảm biến tại một giá trị kích thích nào đó (khi tăng) sẽ không hoàn toàn giống với đáp ứng của chính cảm biến đó tại cùng giá trị ấy khi giảm. Đối với các công tắc quá trình (process switches), điểm tác động (“trip”) — tức giá trị mà tại đó công tắc đổi trạng thái khi kích thích tăng — không giống với giá trị mà nó đổi trạng thái khi kích thích giảm.</li>
+</ul>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>Agy, D. et al., <em>Calibration: Philosophy In Practice</em>, Second Edition, Fluke Corporation, Everett, WA, 1994.</p>
+
+<p>Lipták, Béla G. et al., <em>Instrument Engineers’ Handbook – Process Measurement and Analysis Volume I</em>, Fourth Edition, CRC Press, New York, NY, 2003.</p>
+
+<p>“Micro Motion ELITE Coriolis Flow and Density Meters”, product data sheet DS-00374 revision L, Micro Motion, Inc., June 2009.</p></div><div class="chapter-nav"><a class="btn" href="ch17.html">← Chương 17: Thiết bị Đo lường Không dây</a><a class="btn" href="ch19.html">Chương 19: Đo Áp suất Liên tục →</a></div></article>
+  </main>
+</body>
+</html>

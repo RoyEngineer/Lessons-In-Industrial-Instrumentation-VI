@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 14: Thiết bị Đo lường Khí nén — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch14" data-unit-file="ch14.html" data-unit-title="Chương 14: Thiết bị Đo lường Khí nén">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-14">Chương 14: Thiết bị đo lường khí nén (Pneumatic instrumentation)</a></li>
+<li class="lvl-3"><a href="#s-14-1">14.1 Phần tử cảm biến khí nén (Pneumatic sensing elements)</a></li>
+<li class="lvl-2"><a href="#s-14-2">14.2 Nguyên lý thiết bị khí nén tự cân bằng (Self-balancing pneumatic instrument principles)</a></li>
+<li class="lvl-2"><a href="#s-14-3">14.3 Van dẫn hướng và rơ-le khuếch đại khí nén (Pilot valves and pneumatic amplifying relays)</a></li>
+<li class="lvl-2"><a href="#s-14-4">14.4 Phép tương tự với mạch khuếch đại thuật toán (opamp circuits)</a></li>
+<li class="lvl-2"><a href="#s-14-5">14.5 Phân tích các thiết bị khí nén thực tế (Analysis of practical pneumatic instruments)</a></li>
+<li class="lvl-3"><a href="#s-14-5-1">14.5.1 Bộ truyền tín hiệu chênh áp Foxboro model 13A (Foxboro model 13A differential pressure transmitter)</a></li>
+<li class="lvl-3"><a href="#s-14-5-2">14.5.2 Bộ chuyển đổi điện-khí nén “I/P” Foxboro model E69 (Foxboro model E69 “I/P” electro-pneumatic transducer)</a></li>
+<li class="lvl-3"><a href="#s-14-5-3">14.5.3 Bộ chuyển đổi điện-khí nén (electro-pneumatic transducer) Fisher model 546 “I/P”</a></li>
+<li class="lvl-3"><a href="#s-14-5-4">14.5.4 Bộ chuyển đổi điện-khí nén (electro-pneumatic transducer) Fisher-Rosemount model 846 “I/P”</a></li>
+<li class="lvl-2"><a href="#s-14-6">14.6 Chăm sóc và cấp khí đúng cách cho thiết bị khí nén (Proper care and feeding of pneumatic instruments)</a></li>
+<li class="lvl-2"><a href="#s-14-7">14.7 Ưu điểm và nhược điểm của thiết bị khí nén (Advantages and disadvantages of pneumatic instruments)</a></li>
+<li class="lvl-2"><a href="#s-14-8">14.8 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 917–974 (PDF 944–1001)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=944" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.944)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 14: Thiết bị Đo lường Khí nén</h1>  <p class="chapter-subtitle">Pneumatic instrumentation</p></div><div class="reader-content"><a class="page-marker" id="p917" href="../liii.pdf#page=944" target="_blank" rel="noopener" title="Mở trang gốc PDF 944 (Trang sách 917) trong liii.pdf">Trang 917 ↗ PDF</a>
+
+<h2 id="ch-14">Chương 14: Thiết bị đo lường khí nén (Pneumatic instrumentation)</h2>
+
+<p>Mặc dù điện năng thường được sử dụng làm môi chất để truyền tải năng lượng qua những khoảng cách dài, nó cũng được sử dụng trong đo lường và điều khiển (instrumentation) để truyền tải thông tin. Một “vòng dòng điện” (current “loop”) 4-20 mA đơn giản sử dụng dòng điện một chiều (direct current) để biểu diễn giá trị đo quá trình (process measurement) theo phần trăm dải đo (percentage of span), chẳng hạn như trong ví dụ sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0944_f01"><img src="../assets/images/ch14/p0944_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 917" /><figcaption>Hình minh họa — Trang sách 917</figcaption></figure>
+
+<p>Bộ truyền tín hiệu (transmitter) cảm nhận áp suất chất lưu (fluid pressure) tác động từ quá trình đang được đo, điều chỉnh dòng điện trong mạch nối tiếp (series circuit) theo hiệu chuẩn (calibration) của nó (4 mA = không có áp suất; 20 mA = áp suất tối đa), và bộ chỉ thị (indicator) (ampe kế - ammeter) ghi nhận phép đo này trên một thang đo được hiệu chuẩn để đọc theo đơn vị áp suất. Nếu dải đo đã hiệu chuẩn (calibrated range) của bộ truyền áp suất là 0 đến 250 PSI, thì thang đo của bộ chỉ thị cũng sẽ được ghi nhãn để đọc từ 0 đến 250 PSI. Không một nhân viên vận hành (human operator) nào khi đọc thang đo đó cần phải bận tâm về cách thức phép đo được truyền từ quá trình đến bộ chỉ thị – môi chất tín hiệu (signal medium) 4-20 mA hoàn toàn trong suốt đối với người dùng cuối đúng như bản chất của nó.</p>
+
+<a class="page-marker" id="p918" href="../liii.pdf#page=945" target="_blank" rel="noopener" title="Mở trang gốc PDF 945 (Trang sách 918) trong liii.pdf">Trang 918 ↗ PDF</a>
+
+<p>Áp suất khí (air pressure) có thể được sử dụng làm một môi chất truyền tín hiệu thay thế cho điện năng. Hãy hình dung một bộ truyền áp suất (pressure transmitter) được thiết kế để xuất ra áp suất khí biến thiên theo hiệu chuẩn của nó thay vì dòng điện biến thiên. Một bộ truyền tín hiệu như vậy sẽ phải được cấp một nguồn khí nén áp suất không đổi (constant-pressure compressed air) thay vì điện áp, và tín hiệu đầu ra (output signal) tạo ra sẽ được dẫn đến bộ chỉ thị thông qua ống dẫn (tubing) thay vì dây dẫn điện:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0945_f01"><img src="../assets/images/ch14/p0945_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 918" /><figcaption>Hình minh họa — Trang sách 918</figcaption></figure>
+
+<p>Bộ chỉ thị trong trường hợp này sẽ là một đồng hồ đo áp suất (pressure gauge) đặc biệt, được hiệu chuẩn để đọc theo đơn vị áp suất quá trình mặc dù được truyền động bởi áp suất của khí nén sạch (clean compressed air) từ bộ truyền tín hiệu thay vì trực tiếp bởi chất lưu quá trình (process fluid). Dải áp suất khí phổ biến nhất đối với các thiết bị khí nén công nghiệp (industrial pneumatic instruments) là 3 đến 15 PSI. Áp suất đầu ra 3 PSI biểu diễn cận dưới (low end) của thang đo quá trình và áp suất đầu ra 15 PSI biểu diễn cận trên (high end) của thang đo.</p>
+
+<p>Áp dụng vào ví dụ trước đó về một bộ truyền tín hiệu được hiệu chuẩn cho dải đo từ 0 đến 250 PSI, việc không có áp suất quá trình sẽ khiến bộ truyền tín hiệu xuất ra tín hiệu khí 3 PSI và áp suất quá trình tối đa sẽ tạo ra tín hiệu khí 15 PSI. Mặt hiển thị của đồng hồ “thu tín hiệu” (“receiver” gauge) đặc biệt này sẽ được ghi nhãn từ 0 đến 250 PSI, trong khi cơ cấu thực tế bên trong sẽ hoạt động trên dải 3 đến 15 PSI do bộ truyền tín hiệu xuất ra. Tương tự như vòng dòng điện 4-20 mA, người dùng cuối không cần biết thông tin được truyền từ quá trình đến bộ chỉ thị như thế nào. Một lần nữa, môi chất tín hiệu 3-15 PSI hoàn toàn trong suốt đối với người vận hành.</p>
+
+<p>Thông thường, giá trị áp suất 3 PSI biểu diễn 0% thang đo, giá trị áp suất 15 PSI biểu diễn 100% thang đo, và bất kỳ giá trị áp suất nào nằm giữa 3 và 15 PSI đều biểu diễn một tỷ lệ phần trăm tương ứng nằm giữa 0% và 100%. Bảng sau đây trình bày các giá trị áp suất và phần trăm tương ứng cho mỗi bước tăng 25% từ 0% đến 100%. Mọi kỹ thuật viên thiết bị đo (instrument technician) được giao nhiệm vụ bảo trì các thiết bị khí nén 3-15 PSI đều ghi nhớ nằm lòng các giá trị này, bởi vì chúng được tra cứu rất thường xuyên:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0945_f02"><img src="../assets/images/ch14/p0945_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 918" /><figcaption>Hình minh họa — Trang sách 918</figcaption></figure>
+
+<a class="page-marker" id="p919" href="../liii.pdf#page=946" target="_blank" rel="noopener" title="Mở trang gốc PDF 946 (Trang sách 919) trong liii.pdf">Trang 919 ↗ PDF</a>
+
+<p>Các hệ thống điều khiển nhiệt độ, lưu lượng và mức bằng khí nén (pneumatic temperature, flow, and level control systems) đều đã được chế tạo để sử dụng cùng một nguyên lý truyền tín hiệu áp suất khí 3-15 PSI. Trong mỗi trường hợp, cả bộ truyền tín hiệu và bộ điều khiển (controller) đều được cấp khí nén sạch ở một mức áp suất vừa phải (thường là 20 đến 25 PSI) và các tín hiệu thiết bị đo truyền đi qua các ống dẫn. Các hình minh họa sau đây cho thấy một số ứng dụng này trông như thế nào:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0946_f01"><img src="../assets/images/ch14/p0946_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 919" /><figcaption>Hình minh họa — Trang sách 919</figcaption></figure>
+
+<a class="page-marker" id="p920" href="../liii.pdf#page=947" target="_blank" rel="noopener" title="Mở trang gốc PDF 947 (Trang sách 920) trong liii.pdf">Trang 920 ↗ PDF</a>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0947_f01"><img src="../assets/images/ch14/p0947_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 920" /><figcaption>Hình minh họa — Trang sách 920</figcaption></figure>
+
+<a class="page-marker" id="p921" href="../liii.pdf#page=948" target="_blank" rel="noopener" title="Mở trang gốc PDF 948 (Trang sách 921) trong liii.pdf">Trang 921 ↗ PDF</a>
+
+<p>Các thiết bị hoạt động bằng khí nén, cùng với các tín hiệu đo lường quá trình được truyền đi dưới dạng áp suất khí qua những tuyến ống kim loại dài, từng là chuẩn mực của ngành đo lường và điều khiển công nghiệp trước khi các thiết bị điện tử đáng tin cậy ra đời. Để tôn vinh mô thức (paradigm) này, các kỹ thuật viên thiết bị đo thường được gọi là thợ cơ khí thiết bị đo (instrument mechanics), bởi vì những thiết bị chạy bằng khí nén này có cấu tạo cơ khí phức tạp và thường xuyên cần được căn chỉnh để duy trì độ chính xác (accuracy) cao.</p>
+
+<p>Quay trở lại thời kỳ các tủ bảng điều khiển phòng trung tâm (control room panels) chật kín hàng nối hàng các bộ chỉ thị, bộ ghi (recorders) và bộ điều khiển khí nén, việc đi dây ống tín hiệu gọn gàng và có tổ chức là một mối quan tâm đáng kể. Ngược lại, dây điện tương đối dễ sắp xếp thông qua việc sử dụng các tủ đấu dây trung gian (marshaling panels) và cầu đấu dây (terminal blocks) – còn các bó ống (đặc biệt là ống kim loại!) thì không. Một bức ảnh chụp phần phía sau bên trên của một bảng điều khiển phòng trung tâm cũ cho thấy một phần của bảng đấu nối trung gian (marshaling board), nơi hàng tá đầu nối ống xuyên vách (bulkhead-style instrument tube fittings) cỡ 1/4 inch được sắp xếp thành các hàng ngay ngắn<sup>1</sup>, từng là nơi gắn kết vô số đường tín hiệu khí nén:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0948_f01"><img src="../assets/images/ch14/p0948_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 921" /><figcaption>Hình minh họa — Trang sách 921</figcaption></figure>
+
+<p>Mỗi đầu nối xuyên vách đều mang một thẻ đánh số<sup>2</sup>, giúp dễ dàng nhận dạng và lập tài liệu cho các kết nối ống dẫn. Sơ đồ vòng điều khiển (loop diagrams) của các hệ thống điều khiển khí nén ghi lại từng đầu nối xuyên vách nơi tín hiệu thiết bị đo đi qua, giống hệt như cách sơ đồ vòng điều khiển hiện đại ghi lại từng cầu đấu dây nơi thực hiện kết nối tín hiệu điện.</p>
+
+<aside class="footnote"><sup>1</sup> Lưu ý cách bố trí so le của các đầu nối ống, nhằm mục đích giúp tiếp cận từng đầu nối dễ dàng hơn. Hãy nhớ rằng kỹ thuật viên phải sử dụng cờ lê cỡ 9/16 inch để nới lỏng và siết chặt các đai ốc đầu nối ống, vì vậy việc có đủ không gian thao tác giữa các đầu nối để xoay cờ lê là rất quan trọng.</aside>
+
+<aside class="footnote"><sup>2</sup> Các con số ở đây rất khó nhìn thấy, bởi vì toàn bộ bảng tủ đã bị sơn phủ một lớp sơn xám dày. Bảng tủ cụ thể này đã được tháo bỏ toàn bộ các thiết bị khí nén và trang bị lại bằng các thiết bị điện tử, nên các hàng đầu nối xuyên vách không còn phục vụ mục đích nào nữa ngoài việc nhắc chúng ta nhớ về công nghệ cũ. Tôi tự hỏi liệu một ngày nào đó trong tương lai, tôi có đưa vào một chương khác của cuốn sách này bức ảnh về một dải cầu đấu dây trống rỗng hay không, khi tôi giải thích cách các thiết bị có dây “cũ kỹ” hầu như đã bị thay thế bởi các thiết bị không dây (vô tuyến - radio)! Hãy để những bóng ma của quá khứ lên tiếng với bạn, độc giả thân mến, như một minh chứng cho bước tiến không ngừng của sự phát triển công nghệ.</aside>
+
+<a class="page-marker" id="p922" href="../liii.pdf#page=949" target="_blank" rel="noopener" title="Mở trang gốc PDF 949 (Trang sách 922) trong liii.pdf">Trang 922 ↗ PDF</a>
+
+<p>Các thiết bị khí nén vẫn được ứng dụng rộng rãi trong công nghiệp, mặc dù ngày càng hiếm khi bắt gặp các vòng điều khiển hoàn toàn bằng khí nén (completely pneumatic control loops). Một trong những ứng dụng phổ biến nhất đối với các phần tử của hệ thống điều khiển khí nén là truyền động van điều khiển (control valve actuation), lĩnh vực mà công nghệ khí nén vẫn giữ vị thế thống trị. Khí nén không chỉ được dùng để tạo ra lực tác động (actuation force) trong nhiều cơ cấu van điều khiển, mà còn thường xuyên là môi chất tín hiệu được sử dụng để ra lệnh cho vị trí của van. Khá thường xuyên, tín hiệu khí nén này bắt nguồn từ một thiết bị gọi là bộ chuyển đổi dòng-áp (I/P transducer, hay current-to-pressure converter), nhận tín hiệu điều khiển 4-20 mA từ đầu ra của một bộ điều khiển điện tử và chuyển đổi thông tin đó thành tín hiệu khí nén 3-15 PSI cấp cho bộ định vị van (positioner) hoặc cơ cấu chấp hành (actuator) của van điều khiển.</p>
+
+<a class="page-marker" id="p923" href="../liii.pdf#page=950" target="_blank" rel="noopener" title="Mở trang gốc PDF 950 (Trang sách 923) trong liii.pdf">Trang 923 ↗ PDF</a>
+
+<h3 id="s-14-1">14.1 Phần tử cảm biến khí nén (Pneumatic sensing elements)</h3>
+
+<p>Hầu hết các thiết bị khí nén sử dụng một cơ cấu đơn giản nhưng có độ nhạy rất cao để chuyển đổi chuyển động cơ học (mechanical motion) thành áp suất khí biến thiên: cụm tấm chắn – vòi phun (baffle-and-nozzle assembly, đôi khi còn gọi là cụm lá chắn – vòi phun / flapper-and-nozzle assembly). Tấm chắn (baffle) đơn giản chỉ là một vật phẳng cản trở dòng khí thoát ra khỏi một vòi phun (nozzle) nhỏ bằng cách đặt ở khoảng cách rất gần:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0950_f01"><img src="../assets/images/ch14/p0950_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 923" /><figcaption>Hình minh họa — Trang sách 923</figcaption></figure>
+
+<p>Khoảng cách vật lý giữa tấm chắn và vòi phun làm thay đổi trở lực của dòng khí đi qua vòi phun. Điều này đến lượt nó làm thay đổi áp suất khí tích tụ bên trong vòi phun (được gọi là áp suất ngược vòi phun - nozzle backpressure). Giống như một mạch phân áp (voltage divider circuit) được tạo thành bởi một điện trở cố định (fixed resistor) và một điện trở biến thiên (variable resistor), cơ cấu tấm chắn/vòi phun “chia” áp suất nguồn khí nén xuống một giá trị thấp hơn dựa trên tỷ số cản trở giữa vòi phun và lỗ tiết lưu cố định (fixed orifice).</p>
+
+<p>Cụm cơ cấu thô sơ này lại nhạy một cách đáng kinh ngạc, như được thể hiện trên đồ thị. Với một lỗ tiết lưu đủ nhỏ, chỉ cần một chuyển động vài phần nghìn inch (a few thousandths of an inch) cũng đủ để đưa đầu ra khí nén chạy hết giữa các giới hạn bão hòa (saturation limits) của nó. Các bộ truyền tín hiệu khí nén thường sử dụng một cần đòn bằng kim loại tấm nhỏ làm tấm chắn. Chuyển động nhỏ nhất tác động lên tấm chắn này do sự thay đổi của biến quá trình (process variable) (áp suất, nhiệt độ, lưu lượng, mức, v.v.) <a class="page-marker" id="p924" href="../liii.pdf#page=951" target="_blank" rel="noopener" title="Mở trang gốc PDF 951 (Trang sách 924) trong liii.pdf">Trang 924 ↗ PDF</a> được phát hiện bởi một phần tử cảm biến (sensing element) nào đó sẽ khiến áp suất khí thay đổi đáp ứng theo.</p>
+
+<p>Nguyên lý đằng sau hoạt động của cơ cấu tấm chắn/vòi phun thường được ứng dụng trực tiếp trong công tác kiểm soát chất lượng (quality-control), nhằm kiểm tra kích thước chuẩn xác của các chi tiết kim loại gia công cơ khí. Hãy lấy ví dụ về thiết bị kiểm tra đường kính trục (shaft diameter checker) này, sử dụng khí nén để xác định xem một trục đã gia công do người vận hành đưa vào có đúng đường kính sau khi được sản xuất trên dây chuyền lắp ráp hay không:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0951_f01"><img src="../assets/images/ch14/p0951_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 924" /><figcaption>Hình minh họa — Trang sách 924</figcaption></figure>
+
+<p>Nếu đường kính trục quá nhỏ, sẽ có khe hở (clearance) quá lớn giữa trục và đường kính trong của đồ gá kiểm tra (test jig), làm cho áp suất khí ghi nhận trên đồng hồ đo thấp hơn. Ngược lại, nếu đường kính trục quá lớn, khe hở sẽ nhỏ hơn và đồng hồ đo sẽ ghi nhận áp suất khí lớn hơn vì dòng khí bị cản trở bởi khe hở bị thu hẹp. Giá trị áp suất chính xác là bao nhiêu không quá quan trọng đối với nhân viên kiểm soát chất lượng đang đọc đồng hồ. Điều quan trọng là áp suất đó phải nằm trong một dải chấp nhận được, phản ánh đúng dung sai chế tạo (manufacturing tolerances) của trục. Thực tế, giống như các “đồng hồ thu tín hiệu” 3-15 PSI được dùng làm bộ chỉ thị khí nén, mặt của đồng hồ đo áp suất này rất có thể không có các đơn vị áp suất (như kPa hay PSI), mà thay vào đó được ghi nhãn bằng một dải màu (colored band) biểu thị các giới hạn chấp nhận được của độ lắp ghép cơ khí (mechanical fit):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0951_f02"><img src="../assets/images/ch14/p0951_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 924" /><figcaption>Hình minh họa — Trang sách 924</figcaption></figure>
+
+<p>Đây là một ví dụ khác về bản chất tương tự (analog nature) của các tín hiệu áp suất khí nén: áp suất được ghi nhận bởi đồng hồ đo này tương tự (analogous) với một biến số hoàn toàn khác, trong trường hợp này là độ lắp ghép cơ khí của trục vào đồ gá kiểm tra.</p>
+
+<a class="page-marker" id="p925" href="../liii.pdf#page=952" target="_blank" rel="noopener" title="Mở trang gốc PDF 952 (Trang sách 925) trong liii.pdf">Trang 925 ↗ PDF</a>
+
+<p>Mặc dù có thể chế tạo một thiết bị đo khí nén chỉ bao gồm duy nhất một cơ cấu tấm chắn/vòi phun, điều này hiếm khi được thực hiện. Thông thường, cơ cấu tấm chắn/vòi phun chỉ là một trong số nhiều bộ phận cấu thành nên cơ cấu “cân bằng” (“balancing” mechanism) trong một thiết bị đo khí nén. Chính khái niệm tự cân bằng (self-balancing) này là điều chúng ta sẽ nghiên cứu tiếp theo.</p>
+
+<h2 id="s-14-2">14.2 Nguyên lý thiết bị khí nén tự cân bằng (Self-balancing pneumatic instrument principles)</h2>
+
+<p>Rất nhiều thiết bị đo lường chính xác sử dụng nguyên lý cân bằng (principle of balance) để đo một đại lượng nào đó. Có lẽ ví dụ đơn giản nhất về thiết bị hoạt động dựa trên nguyên lý cân bằng là cân đòn (balance-beam scale) thông dụng dùng để đo khối lượng trong phòng thí nghiệm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0952_f01"><img src="../assets/images/ch14/p0952_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 925" /><figcaption>Hình minh họa — Trang sách 925</figcaption></figure>
+
+<p>Một mẫu vật có khối lượng chưa biết được đặt lên một đĩa cân, và các quả cân chuẩn (precise weights) được đặt lên đĩa cân còn lại cho đến khi cân đạt trạng thái cân bằng (condition of balance). Khi đạt cân bằng, khối lượng của mẫu vật được biết là bằng tổng khối lượng trên đĩa cân kia. Một chi tiết thú vị cần lưu ý về bản thân chiếc cân này là nó không cần hiệu chuẩn định kỳ (routine calibration). Không có bộ phận nào bị “trôi” (drift) ra ngoài thông số kỹ thuật khiến cân đọc sai. Thực tế, bản thân chiếc cân thậm chí còn không có mặt đồng hồ đo (gauge) để ghi nhận khối lượng mẫu vật: tất cả những gì nó có chỉ là một vạch dấu duy nhất biểu thị trạng thái cân bằng. Diễn đạt chính xác hơn, cân đòn thực chất là một thiết bị so sánh khối lượng vi sai (differential mass comparison device), và nó chỉ cần chính xác tại một điểm duy nhất: điểm không (zero). Nói cách khác, nó chỉ cần đúng khi cho bạn biết hiệu số khối lượng giữa mẫu vật và các quả cân chuẩn chất trên đĩa kia bằng không.</p>
+
+<p>Sự tinh tế của cơ cấu này cho phép nó đạt độ chính xác rất cao. Giới hạn thực sự duy nhất đối với độ chính xác là mức độ chắc chắn mà chúng ta biết được về khối lượng của các quả cân đối trọng (balancing weights).</p>
+
+<p>Hãy tưởng tượng bạn được giao thử thách tự động hóa chiếc cân phòng thí nghiệm này. Giả sử chúng ta đã chán việc phải thuê một kỹ thuật viên phòng thí nghiệm đặt các quả cân chuẩn lên cân để cân bằng cho mỗi phép đo mới, và chúng ta quyết định tìm cách để chiếc cân tự cân bằng. Ta sẽ bắt đầu từ đâu? Trước tiên, chúng ta cần một loại cơ cấu nào đó để cảm nhận khi nào cân bị mất cân bằng, và một cơ cấu khác để tác dụng lực hướng xuống lớn hơn hoặc nhỏ hơn lên đĩa cân còn lại bất cứ khi nào phát hiện tình trạng mất cân bằng.</p>
+
+<a class="page-marker" id="p926" href="../liii.pdf#page=953" target="_blank" rel="noopener" title="Mở trang gốc PDF 953 (Trang sách 926) trong liii.pdf">Trang 926 ↗ PDF</a>
+
+<p>Cơ cấu tấm chắn/vòi phun (baffle/nozzle mechanism) đã thảo luận trước đó sẽ đáp ứng rất tốt vai trò của cơ cấu phát hiện: chỉ cần gắn một tấm chắn (baffle) vào đầu kim chỉ của cân, và đặt một vòi phun (nozzle) kề bên tấm chắn tại vị trí “không” (vị trí mà kim chỉ phải dừng lại khi cân bằng). Một cơ cấu như vậy có thể trông như thế này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0953_f01"><img src="../assets/images/ch14/p0953_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 926" /><figcaption>Hình minh họa — Trang sách 926</figcaption></figure>
+
+<p>Lúc này, chúng ta đã có một phương tiện có độ nhạy rất cao để chỉ báo khi nào cân đạt trạng thái cân bằng, nhưng chúng ta vẫn chưa đạt được sự tự động hóa hoàn toàn. Chiếc cân vẫn chưa thể tự cân bằng, ít nhất là chưa.</p>
+
+<p>Bây giờ, giả sử thay vì dùng các quả cân bằng đồng thau gia công chính xác đặt lên đĩa kia để đối trọng với khối lượng mẫu vật, chúng ta sử dụng một bộ tạo lực dẫn động bằng khí nén (pneumatically-actuated force generator) hoạt động nhờ áp suất ngược (backpressure) của vòi phun. Một ví dụ về “bộ tạo lực” như vậy là ống xếp đàn hồi (bellows): một thiết bị làm bằng kim loại tấm mỏng có các nếp gấp tròn sao cho trông giống phần ống bễ của đàn phong cầm. Áp suất khí nén cấp vào bên trong ống xếp làm nó giãn dài ra, và lực tác dụng lên đầu ống xếp bằng tích của áp suất khí nhân với diện tích bề mặt đầu ống:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0953_f02"><img src="../assets/images/ch14/p0953_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 926" /><figcaption>Hình minh họa — Trang sách 926</figcaption></figure>
+
+<a class="page-marker" id="p927" href="../liii.pdf#page=954" target="_blank" rel="noopener" title="Mở trang gốc PDF 954 (Trang sách 927) trong liii.pdf">Trang 927 ↗ PDF</a>
+
+<p>Hình ảnh một cụm ống xếp bằng đồng thau được trình bày tại đây, lấy từ bộ điều khiển khí nén (pneumatic controller) Foxboro model 130:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0954_f01"><img src="../assets/images/ch14/p0954_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 927" /><figcaption>Hình minh họa — Trang sách 927</figcaption></figure>
+
+<p>Nếu sự giãn nở của ống xếp được giữ cố định từ bên ngoài sao cho nó không bị kéo giãn đáng kể – và do đó phần kim loại không bao giờ giãn đủ nhiều để hoạt động như một lò xo cản lực – thì lực do ống xếp tác dụng lên vật cản giữ đó sẽ bằng chính xác áp suất khí nén nhân với diện tích tiết diện ngang của đầu ống xếp.</p>
+
+<p>Áp dụng điều này vào bài toán chiếc cân phòng thí nghiệm tự cân bằng, hãy hình dung việc gắn cố định một ống xếp vào khung cân sao cho nó ép xuống đĩa cân nơi thường đặt các quả cân đồng thau, rồi nối ống xếp với áp suất ngược của vòi phun:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0954_f02"><img src="../assets/images/ch14/p0954_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 927" /><figcaption>Hình minh họa — Trang sách 927</figcaption></figure>
+
+<p>Bây giờ chiếc cân sẽ tự cân bằng. Khi thêm khối lượng lên đĩa cân bên trái, kim chỉ (tấm chắn) sẽ dịch chuyển cực kỳ nhẹ về phía vòi phun cho đến khi đủ lượng áp suất ngược tích tụ phía sau vòi phun làm cho ống xếp tạo ra một lực cân bằng và đối kháng để đưa cơ cấu trở lại trạng thái cân bằng. Tác động cân bằng này hoàn toàn tự động: áp suất ngược của vòi phun tự điều chỉnh đến bất kỳ giá trị nào cần thiết để</p>
+
+<a class="page-marker" id="p928" href="../liii.pdf#page=955" target="_blank" rel="noopener" title="Mở trang gốc PDF 955 (Trang sách 928) trong liii.pdf">Trang 928 ↗ PDF</a>
+
+<p>giữ kim chỉ ở vị trí cân bằng, cấp thêm hoặc xả bớt áp suất cho ống xếp khi cần nhằm duy trì hệ thống ở trạng thái cân bằng (equilibrium). Những gì chúng ta vừa tạo ra là một hệ thống hồi tiếp âm (negative feedback system), trong đó đầu ra của hệ thống (áp suất ngược vòi phun) liên tục điều chỉnh để khớp và cân bằng với đầu vào (trọng lượng tác dụng).</p>
+
+<p>Mọi thứ đều rất tốt, nhưng điều này giúp chúng ta xác định trọng lượng của mẫu vật trên đĩa cân bên trái như thế nào? Chiếc cân tự cân bằng này có ích gì nếu chúng ta không thể đọc được lực cân bằng? Tất cả những gì chúng ta đạt được cho đến nay chỉ là làm cho cân tự cân bằng. Bước tiếp theo là làm cho lực cân bằng trở nên đọc được đối với người vận hành.</p>
+
+<p>Trước khi lắp mảnh ghép cuối cùng cho chiếc cân tự động này, ta nên nhìn lại những gì đã thực hiện cho đến lúc này. Bằng cách bổ sung các cơ cấu tấm chắn/vòi phun và ống xếp vào chiếc cân, chúng ta đã loại bỏ nhu cầu sử dụng các quả cân đồng thau và thay thế bằng áp suất khí. Trên thực tế, chiếc cân chuyển đổi trọng lượng tác dụng thành một áp suất khí tỷ lệ thuận: áp suất khí lúc này đã trở thành một đại lượng tương tự (analogue) cho trọng lượng mẫu vật. Điều chúng ta thực sự cần bây giờ là một cách chuyển đổi áp suất khí đó thành chỉ báo trọng lượng để con người đọc được.</p>
+
+<a class="page-marker" id="p929" href="../liii.pdf#page=956" target="_blank" rel="noopener" title="Mở trang gốc PDF 956 (Trang sách 929) trong liii.pdf">Trang 929 ↗ PDF</a>
+
+<p>Để làm cho áp suất khí này người vận hành có thể đọc được, tất cả những gì chúng ta phải lắp thêm vào hệ thống là một đồng hồ đo áp suất (pressure gauge). Đồng hồ hoạt động dựa trên áp suất khí, nhưng giờ đây áp suất khí tương đương một cách tỷ lệ thuận với trọng lượng mẫu vật. Dựa trên tính tỷ lệ thuận này, chúng ta có thể chia vạch mặt đồng hồ đo áp suất theo đơn vị ounce hoặc gram thay vì PSI hoặc kPa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0956_f01"><img src="../assets/images/ch14/p0956_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 929" /><figcaption>Hình minh họa — Trang sách 929</figcaption></figure>
+
+<p>Điều rất quan trọng cần lưu ý là đồng hồ đo áp suất thực hiện một chức năng hoàn toàn khác khi có ống xếp hồi tiếp (feedback bellows). Khi chỉ có cơ cấu tấm chắn-vòi phun hoạt động, đồng hồ đo áp suất cực kỳ nhạy với bất kỳ chuyển động nào của đòn cân – nó chỉ đóng vai trò như một bộ chỉ báo cân bằng có độ nhạy cao. Giờ đây, với việc bổ sung ống xếp hồi tiếp, đồng hồ đo áp suất thực sự chỉ báo lượng trọng lượng đang có trên đĩa mẫu vật, chứ không chỉ đơn thuần cho biết cân có đang cân bằng hay không. Khi chúng ta thêm khối lượng vào đĩa mẫu vật, số chỉ của đồng hồ tăng lên tỷ lệ thuận. Khi chúng ta lấy bớt khối lượng khỏi đĩa mẫu vật, số chỉ của đồng hồ giảm xuống tỷ lệ thuận.</p>
+
+<p>Mặc dù có vẻ như chúng ta đã hoàn thành nhiệm vụ tự động hóa hoàn toàn chiếc cân phòng thí nghiệm, chúng ta vẫn có thể tiến thêm một bước nữa. Việc xây dựng hệ thống cân bằng hồi tiếp âm bằng khí nén này mang lại cho chúng ta một khả năng mà chiếc cân vận hành thủ công cũ chưa từng có: chỉ báo từ xa (remote indication). Không có lý do gì buộc đồng hồ chỉ báo phải đặt gần chiếc cân. Không có gì ngăn cản chúng ta đặt đồng hồ thu nhận tín hiệu (receiver gauge) cách xa chiếc cân một khoảng và sử dụng các đoạn ống dẫn dài để kết nối hai thiết bị:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0956_f02"><img src="../assets/images/ch14/p0956_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 929" /><figcaption>Hình minh họa — Trang sách 929</figcaption></figure>
+
+<p>Bằng cách trang bị cho chiếc cân một cơ cấu tự cân bằng bằng khí nén, chúng ta đã biến nó thành một bộ truyền tín hiệu trọng lượng khí nén (pneumatic weight transmitter)<sup>3</sup>, có khả năng truyền đạt phép đo trọng lượng dưới dạng</p>
+
+<aside class="footnote"><p><sup>3</sup> Trong thuật ngữ của ISA, đây sẽ là thiết bị “WT”, với “W” biểu thị trọng lượng (weight) và “T” biểu thị bộ truyền tín hiệu (transmitter).</p></aside>
+
+<a class="page-marker" id="p930" href="../liii.pdf#page=957" target="_blank" rel="noopener" title="Mở trang gốc PDF 957 (Trang sách 930) trong liii.pdf">Trang 930 ↗ PDF</a>
+
+<p>tín hiệu khí nén tương tự đến một đồng hồ chỉ báo ở rất xa. Đây chính là nguyên lý cân bằng lực (force-balance principle) cơ bản được sử dụng trong hầu hết các bộ truyền tín hiệu khí nén công nghiệp (pneumatic industrial transmitters) để chuyển đổi một phép đo quá trình nào đó thành tín hiệu khí nén 3-15 PSI.</p>
+
+<h2 id="s-14-3">14.3 Van dẫn hướng và rơ-le khuếch đại khí nén (Pilot valves and pneumatic amplifying relays)</h2>
+
+<p>Các cơ cấu tự cân bằng chỉ bao gồm một bộ phát hiện tấm chắn/vòi phun ghép nối với một ống xếp hồi tiếp, tuy hoạt động được, nhưng không phải lúc nào cũng thiết thực khi làm thiết bị hiện trường (field instruments). Vòi phun (nozzles) và lỗ tiết lưu (orifices) phải được chế tạo với đường kính khá nhỏ nhằm giảm thiểu mức tiêu thụ khí nén<sup>4</sup>, nhưng điều này đồng nghĩa với việc cơ cấu sẽ cần một khoảng thời gian đáng kể để thay đổi áp suất đầu ra (tức là để nạp đầy và xả hết ống xếp cùng hệ thống ống dẫn khí đi kèm). Một cơ cấu khí nén như vậy sẽ chậm đến mức không thể dùng được nếu kết nối với một thiết bị chỉ báo từ xa qua một đường ống dài, do thể tích tương đối lớn của đường ống đó.</p>
+
+<p>Một giải pháp thực tế cho sự đánh đổi giữa mức tiêu thụ khí và độ đáp ứng vốn có của các cơ cấu tấm chắn/vòi phun/ống xếp đơn giản là tăng cường áp suất ngược của vòi phun (và lưu lượng thể tích) bằng một thiết bị “khuếch đại” khí nén (pneumatic amplifier). Khi có bộ khuếch đại khí nén, bộ phát hiện (tấm chắn/vòi phun) không cần phải xả rò rỉ một lượng lớn khí nén, vì bộ khuếch đại sẽ cung cấp phần tăng cường thể tích cần thiết để nhanh chóng nạp (và xả) cho ống xếp cùng đường ống tín hiệu.</p>
+
+<p>Do đó, bài toán thiết kế đặt ra cho chúng ta là làm thế nào để chế tạo một bộ khuếch đại khí nén như vậy: một cơ cấu nhằm khuếch đại các biến thiên tín hiệu khí nén nhỏ thành các biến thiên tín hiệu khí nén lớn hơn. Về bản chất, chúng ta cần tìm một thiết bị khí nén tương đương với transistor điện tử: một thiết bị cho phép tín hiệu nhỏ điều khiển một tín hiệu lớn hơn.</p>
+
+<aside class="footnote"><p><sup>4</sup> Khí nén là một nguồn tài nguyên đắt giá vì cần rất nhiều năng lượng để nén và phân phối khí áp suất cao. Vòi phun của mỗi thiết bị khí nén về bản chất là một điểm “rò rỉ” trong hệ thống khí nén, và tác động cộng dồn của nhiều thiết bị khí nén đang hoạt động là các máy nén khí phải chạy liên tục để đáp ứng nhu cầu.</p></aside>
+
+<a class="page-marker" id="p931" href="../liii.pdf#page=958" target="_blank" rel="noopener" title="Mở trang gốc PDF 958 (Trang sách 931) trong liii.pdf">Trang 931 ↗ PDF</a>
+
+<p>Trước tiên, hãy cùng phân tích cơ cấu khí nén sau đây và mạch điện tương đương (electrical analogue) của nó (như minh họa ở bên phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0958_f01"><img src="../assets/images/ch14/p0958_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 931" /><figcaption>Hình minh họa — Trang sách 931</figcaption></figure>
+
+<p>Khi thanh điều khiển (control rod) bị một ngoại lực đẩy lên hoặc kéo xuống, khoảng cách giữa nút van (plug) và đế van (seat) thay đổi. Điều này làm thay đổi mức trở kháng mà luồng khí thoát ra gặp phải, từ đó khiến đồng hồ áp suất ghi nhận các mức áp suất khác nhau. Việc đẩy thanh điều khiển lên sẽ mở rộng tiết lưu biến thiên (variable restriction) tạo bởi nút van và đế van, giúp khí xả thoát ra dễ dàng hơn và làm giảm áp suất đầu ra. Việc kéo thanh điều khiển xuống sẽ đóng cửa xả, làm cho áp suất đầu ra tăng lên. Các chuyển động lên và xuống này của thanh điều khiển tương tự như biến trở (variable resistor) lần lượt giảm và tăng điện trở, khiến điện áp đầu ra thay đổi tỷ lệ thuận theo giá trị điện trở biến thiên.</p>
+
+<p>Có rất ít sự khác biệt về mặt chức năng giữa cơ cấu này và cơ cấu tấm chắn/vòi phun. Cả hai đều hoạt động trên nguyên lý một tiết lưu biến thiên và một tiết lưu cố định (fixed restriction - lỗ tiết lưu) “chia” áp suất của nguồn khí nén xuống một giá trị nhỏ hơn.</p>
+
+<a class="page-marker" id="p932" href="../liii.pdf#page=959" target="_blank" rel="noopener" title="Mở trang gốc PDF 959 (Trang sách 932) trong liii.pdf">Trang 932 ↗ PDF</a>
+
+<p>Độ nhạy của cơ cấu khí nén này có thể được cải thiện bằng cách kéo dài thanh điều khiển và lắp thêm cụm nút van/đế van thứ hai. Cơ cấu thu được, với hai cặp nút van và đế van, được gọi là van dẫn hướng khí nén (pneumatic pilot valve). Hình minh họa của một van dẫn hướng được trình bày tại đây, cùng với mạch điện tương đương của nó (ở bên phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0959_f01"><img src="../assets/images/ch14/p0959_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 932" /><figcaption>Hình minh họa — Trang sách 932</figcaption></figure>
+
+<p>Khi thanh điều khiển di chuyển lên và xuống, cả hai tiết lưu biến thiên đều thay đổi theo kiểu bù trừ lẫn nhau. Khi thanh điều khiển đi lên, tiết lưu phía trên đóng lại (hạn chế khí cấp) trong khi tiết lưu phía dưới mở ra (xả nhiều hơn), làm cho tín hiệu áp suất đầu ra giảm xuống. Khi thanh điều khiển đi xuống, tiết lưu phía trên mở ra (cho phép nhiều khí cấp đi vào hơn) và tiết lưu phía dưới đóng lại (xả ít hơn), làm cho áp suất đầu ra tăng lên. Sự kết hợp của hai tiết lưu thay đổi theo chiều ngược nhau tạo ra sự thay đổi áp suất đầu ra mạnh mẽ hơn nhiều đối với cùng một biên độ dịch chuyển thanh điều khiển so với cơ cấu trước đó chỉ có một tiết lưu cố định và một tiết lưu biến thiên.</p>
+
+<a class="page-marker" id="p933" href="../liii.pdf#page=960" target="_blank" rel="noopener" title="Mở trang gốc PDF 960 (Trang sách 933) trong liii.pdf">Trang 933 ↗ PDF</a>
+
+<p>Một thiết kế van dẫn hướng tương tự đảo ngược chiều của hai cặp nút van và đế van. Sự khác biệt vận hành duy nhất giữa van dẫn hướng này và thiết kế trước đó là mối quan hệ nghịch đảo giữa chuyển động thanh điều khiển và áp suất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0960_f01"><img src="../assets/images/ch14/p0960_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 933" /><figcaption>Hình minh họa — Trang sách 933</figcaption></figure>
+
+<p>Lúc này, việc đẩy thanh điều khiển lên sẽ làm tăng áp suất trong khi kéo nó xuống sẽ làm giảm áp suất: hoàn toàn ngược lại với tác động của van dẫn hướng trước đó.</p>
+
+<p>Đến đây, tất cả những gì chúng ta làm được mới chỉ là chế tạo ra một cơ cấu tấm chắn/vòi phun tốt hơn. Chúng ta vẫn chưa có một thiết bị khí nén tương đương với transistor điện tử. Để đạt được điều đó, chúng ta phải có cách nào đó cho phép một tín hiệu áp suất khí điều khiển chuyển động của thanh điều khiển trên van dẫn hướng.</p>
+
+<a class="page-marker" id="p934" href="../liii.pdf#page=961" target="_blank" rel="noopener" title="Mở trang gốc PDF 961 (Trang sách 934) trong liii.pdf">Trang 934 ↗ PDF</a>
+
+<p>Nếu lắp thêm một màng ngăn (diaphragm) vào cơ cấu van dẫn hướng, chúng ta sẽ tạo ra được một rơ-le khí nén (pneumatic relay) thực thụ. Rơ-le sau đây cùng mạch điện tương đương của nó được trình bày tại đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0961_f01"><img src="../assets/images/ch14/p0961_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 934" /><figcaption>Hình minh họa — Trang sách 934</figcaption></figure>
+
+<p>Màng ngăn thực chất chỉ là một đĩa kim loại tấm mỏng, nơi tín hiệu áp suất khí đi vào tác dụng lực ép lên. Lực tác dụng lên màng ngăn là một hàm đơn giản của áp suất tín hiệu (\(P\)) và diện tích màng ngăn (\(A\)), được mô tả bằng phương trình lực-áp suất-diện tích chuẩn:</p>
+
+\[F = PA\]
+
+<p>Nếu màng ngăn được căng phẳng, tính đàn hồi của kim loại cho phép nó đồng thời hoạt động như một lò xo. Điều này cho phép lực chuyển hóa thành độ dịch chuyển (chuyển động), hình thành một mối quan hệ xác định giữa áp suất khí tác dụng và vị trí thanh điều khiển. Do đó, áp suất khí đầu vào tác dụng lên màng sẽ thực hiện quyền điều khiển đối với áp suất đầu ra.</p>
+
+<a class="page-marker" id="p935" href="../liii.pdf#page=962" target="_blank" rel="noopener" title="Mở trang gốc PDF 962 (Trang sách 935) trong liii.pdf">Trang 935 ↗ PDF</a>
+
+<p>Rất dễ để thấy tín hiệu khí đầu vào điều khiển tín hiệu khí đầu ra như thế nào trong hai hình minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0962_f01"><img src="../assets/images/ch14/p0962_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 935" /><figcaption>Hình minh họa — Trang sách 935</figcaption></figure>
+
+<p>Vì có mối quan hệ thuận chiều giữa áp suất đầu vào và áp suất đầu ra trong rơ-le khí nén này, chúng ta phân loại nó là rơ-le tác động thuận (direct-acting relay). Nếu chúng ta lắp thêm một màng ngăn dẫn động vào thiết kế van dẫn hướng đầu tiên, chúng ta sẽ có một rơ-le tác động nghịch (reverse-acting relay) như hình vẽ tại đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0962_f02"><img src="../assets/images/ch14/p0962_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 935" /><figcaption>Hình minh họa — Trang sách 935</figcaption></figure>
+
+<a class="page-marker" id="p936" href="../liii.pdf#page=963" target="_blank" rel="noopener" title="Mở trang gốc PDF 963 (Trang sách 936) trong liii.pdf">Trang 936 ↗ PDF</a>
+
+<p>Độ lợi (gain) (\(A\)) của bất kỳ rơ-le khí nén nào được định nghĩa hoàn toàn giống như độ lợi của bất kỳ mạch khuếch đại điện tử nào, tức là tỷ số giữa độ biến thiên đầu ra và độ biến thiên đầu vào:</p>
+
+\[A = \frac{\Delta\text{Output}}{\Delta\text{Input}}\]
+
+<p>Ví dụ, nếu một sự thay đổi áp suất đầu vào là \(\Delta 2\text{ PSI}\) dẫn đến sự thay đổi áp suất đầu ra là \(\Delta 12.9\text{ PSI}\), thì độ lợi của rơ-le khí nén là 6.45.</p>
+
+<p>Dù một rơ-le khí nén có cung cấp độ lợi áp suất (pressure gain) hay không, nó chắc chắn cung cấp độ lợi thể tích (volume gain), yếu tố cần thiết để làm cho các thiết bị đo lường khí nén ngoài hiện trường trở nên hữu dụng trong thực tế. Hãy chú ý cách buồng màng (diaphragm chamber) nơi áp suất đầu vào đi vào được làm kín hoàn toàn: điều này có nghĩa là sẽ không có sự tiêu hao (hay rò rỉ) liên tục nào đối với lượng khí của tín hiệu đầu vào. Bất kỳ phần tử cảm biến khí nén nào gửi tín hiệu áp suất đến đầu vào của rơ-le khí nén sẽ không bị rơ-le gây “tải” (loaded). Ngược lại, rơ-le có khả năng cấp hoặc xả một dòng khí liên tục tại cổng đầu ra của nó khi cần thiết. Cũng giống như một mạch khuếch đại transistor tạo ra tải nhẹ đối với tín hiệu đầu vào và có khả năng cấp/hút dòng tương đối “mạnh” đối với bất kỳ tải nào nối vào các cực đầu ra, các rơ-le khí nén cũng tăng cường khả năng cung cấp thể tích của một tín hiệu khí nén theo cách tương tự. Hãy nhớ lại rằng đây chính xác là mục tiêu của chúng ta nhằm tăng độ đáp ứng cho cơ cấu tấm chắn/vòi phun: có được một bộ khuếch đại khí nén đủ khả năng tăng cường cho tín hiệu áp suất ngược của vòi phun.</p>
+
+<a class="page-marker" id="p937" href="../liii.pdf#page=964" target="_blank" rel="noopener" title="Mở trang gốc PDF 964 (Trang sách 937) trong liii.pdf">Trang 937 ↗ PDF</a>
+
+<p>Việc bổ sung một rơ-le khuếch đại áp suất khí nén (pneumatic pressure-amplifying relay) vào một hệ thống cân bằng lực (force-balance system) như chiếc cân phòng thí nghiệm giả định của chúng ta giúp cải thiện hiệu năng của hệ thống khí nén đó theo nhiều cách:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0964_f01"><img src="../assets/images/ch14/p0964_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 937" /><figcaption>Hình minh họa — Trang sách 937</figcaption></figure>
+
+<p>Hệ số khuếch đại áp suất (pressure gain) của rơ-le khuếch đại khí nén làm cho ống xếp cân bằng lực (force-balancing bellows) phản ứng mạnh mẽ hơn trước các thay đổi về vị trí của tấm chắn (baffle) so với khi nó tự hoạt động một mình. Điều này giúp chiếc cân nhạy hơn, có khả năng cảm nhận tốt hơn những thay đổi nhỏ của trọng lượng tác dụng.</p>
+
+<p>Hệ số khuếch đại lưu lượng (volume gain) của rơ-le khuếch đại khí nén giúp giảm đáng kể thời gian đáp ứng (response time) đối với các thay đổi về trọng lượng tác dụng. Khi không có rơ-le trong hệ thống, tốc độ nạp đầy và xả khí nén của ống xếp cân bằng lực lần lượt phụ thuộc trực tiếp vào mức độ tiết lưu của lỗ tiết lưu (orifice) và vòi phun (nozzle). Các vòi phun và lỗ tiết lưu được thiết kế với độ tiết lưu cao (đường kính nhỏ) có tác dụng tốt trong việc tiết kiệm lượng khí tiêu thụ theo thời gian, nhưng chúng cũng hạn chế tốc độ dòng khí đi vào hoặc đi ra khỏi ống xếp hồi tiếp (feedback bellows). Tuy nhiên, khi có rơ-le khuếch đại, chúng ta đạt được lợi ích của cả hai phương diện: đường kính lỗ vòi phun và lỗ tiết lưu có thể được thu nhỏ tối đa để giảm thiểu mức tiêu thụ khí, trong khi các van của rơ-le có thể được chế tạo đủ lớn để đảm bảo khả năng thông lưu cao đi vào và đi ra khỏi ống xếp nhằm đạt được đáp ứng nhanh.</p>
+
+<p>Cần lưu ý rằng các nguyên lý của cơ cấu tự cân bằng (self-balancing mechanisms), tấm chắn và vòi phun (baffles and nozzles), rơ-le khuếch đại (amplifying relays), và các thành phần tương tự không chỉ giới hạn trong các hệ thống khí nén (pneumatic systems). Ta cũng có thể chế tạo các hệ thống thủy lực tự cân bằng (self-balancing hydraulic systems) bằng tất cả các nguyên lý tương tự, điểm khác biệt duy nhất là sử dụng chất lỏng (dầu) làm lưu chất công tác thay vì chất khí (không khí). Một ví dụ về hệ thống thủy lực cân bằng lực là bộ truyền động tuyến tính ASCO model NH90 “Hydramotor” (linear actuator), thiết bị này sử dụng một bơm và bình chứa thủy lực tích hợp sẵn để cung cấp dầu có áp suất cho cơ cấu, một cơ cấu tấm chắn/vòi phun (baffle/nozzle mechanism) để phát hiện trạng thái mất cân bằng, và một rơ-le khuếch đại thủy lực (hydraulic amplifying relay) để tăng cường tín hiệu áp suất ngược vòi phun (nozzle backpressure signal) nhằm thực hiện công cơ học hữu ích thông qua một xi-lanh truyền động thủy lực (hydraulic actuating cylinder).</p>
+
+<a class="page-marker" id="p938" href="../liii.pdf#page=965" target="_blank" rel="noopener" title="Mở trang gốc PDF 965 (Trang sách 938) trong liii.pdf">Trang 938 ↗ PDF</a>
+
+<p>Hãng Foxboro đã thiết kế rất nhiều thiết bị đo khí nén của họ chỉ bằng một kiểu rơ-le khuếch đại (có độ nhạy cao):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0965_f01"><img src="../assets/images/ch14/p0965_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 938" /><figcaption>Hình minh họa — Trang sách 938</figcaption></figure>
+
+<p>Chuyển động của màng ngăn (diaphragm) tác động lên một cặp van: một van có nút chặn dạng hình nón và van còn lại có một viên bi kim loại làm nút chặn. Nút bi cho phép khí nguồn (supply air) đi vào cổng đầu ra (output port), trong khi nút “van cần” (stem valve) dạng hình nón xả áp suất khí dư ra cổng xả (vent port).</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0965_f02"><img src="../assets/images/ch14/p0965_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 938" /><figcaption>Hình minh họa — Trang sách 938</figcaption></figure>
+
+<p>Hai vít rãnh dẹt (slotted-drive screws) gắn rơ-le vào phần còn lại của cơ cấu bộ điều khiển (controller mechanism), trong khi hai vít nhỏ hơn (loại vít bake / Phillips-drive) giữ chặt cụm lắp ráp rơ-le với nhau.</p>
+
+<a class="page-marker" id="p939" href="../liii.pdf#page=966" target="_blank" rel="noopener" title="Mở trang gốc PDF 966 (Trang sách 939) trong liii.pdf">Trang 939 ↗ PDF</a>
+
+<p>Hãng Fisher đã sử dụng một kiểu rơ-le khuếch đại khác trong một số thiết bị đo khí nén đời cũ của họ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0966_f01"><img src="../assets/images/ch14/p0966_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 939" /><figcaption>Hình minh họa — Trang sách 939</figcaption></figure>
+
+<p>Bức ảnh sau đây cho thấy một trong những bộ rơ-le này (màu đen) được gắn ở mặt sau của bộ chuyển đổi dòng điện sang khí nén model 546 (model 546 I/P transducer) (màu xám):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0966_f02"><img src="../assets/images/ch14/p0966_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 939" /><figcaption>Hình minh họa — Trang sách 939</figcaption></figure>
+
+<p>Hệ số khuếch đại áp suất của rơ-le Fisher này nhỏ hơn nhiều so với rơ-le Foxboro, vì áp suất đầu ra trong rơ-le Fisher tác động ngược lại áp suất đầu vào bằng cách tạo lực lên một màng ngăn có kích thước lớn. Đế van xả di động (movable vent seat) trong rơ-le Fisher làm cho thiết kế này thuộc loại “không xả liên tục” (non-bleeding), nghĩa là nó có khả năng đóng đồng thời cả van cấp nguồn và van xả, cho phép duy trì một áp suất khí đầu ra nằm giữa các giới hạn bão hòa (saturation limits) mà không làm thất thoát một lượng lớn khí nén ra khí quyển qua cổng xả. Ngược lại, thiết kế rơ-le của Foxboro thuộc loại “xả liên tục” (bleeding type), trong đó van bi và van cần của nó không thể đóng đồng thời, do đó luôn xả một lượng khí nén nhất định ra khí quyển miễn là áp suất đầu ra vẫn nằm đâu đó giữa các giới hạn bão hòa.</p>
+
+<a class="page-marker" id="p940" href="../liii.pdf#page=967" target="_blank" rel="noopener" title="Mở trang gốc PDF 967 (Trang sách 940) trong liii.pdf">Trang 940 ↗ PDF</a>
+
+<h2 id="s-14-4">14.4 Phép tương tự với mạch khuếch đại thuật toán (opamp circuits)</h2>
+
+<p>Các cơ cấu thiết bị đo khí nén tự cân bằng rất giống với các mạch khuếch đại thuật toán hồi tiếp âm (negative-feedback operational amplifier circuits), ở chỗ hồi tiếp âm (negative feedback) được sử dụng để tạo ra một tín hiệu đầu ra tỷ lệ chính xác với tín hiệu đầu vào. Mục này so sánh các mạch khuếch đại thuật toán (“opamp”) đơn giản với các cơ cấu khí nén tương ứng nhằm mục đích minh họa cách thức hoạt động của hồi tiếp âm, và tìm hiểu phương pháp phân tích tổng quát các cơ cấu khí nén.</p>
+
+<p>Trong hình minh họa sau đây, chúng ta thấy một opamp không có hồi tiếp (vòng hở - open loop), bên cạnh một cơ cấu tấm chắn/vòi phun không có hồi tiếp (vòng hở):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0967_f01"><img src="../assets/images/ch14/p0967_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 940" /><figcaption>Hình minh họa — Trang sách 940</figcaption></figure>
+
+<p>Đối với mỗi hệ thống đều có một đầu vào và một đầu ra. Đối với opamp, đầu vào và đầu ra đều là các tín hiệu điện (điện áp): \(V_{in}\) là điện áp vi sai (differential voltage) giữa hai cực đầu vào, và \(V_{out}\) là điện áp đơn cực (single-ended voltage) đo giữa cực đầu ra và đất (ground). Đối với cơ cấu tấm chắn/vòi phun, đầu vào là khe hở vật lý giữa tấm chắn và vòi phun (\(x_{in}\)), trong khi đầu ra là áp suất ngược được chỉ thị bởi đồng hồ đo áp suất (\(P_{out}\)).</p>
+
+<p>Cả hai hệ thống đều có hệ số khuếch đại (gain) rất lớn. Hệ số khuếch đại vòng hở (open-loop gain) của bộ khuếch đại thuật toán thường vượt quá \(200000\) (trên \(100\text{ dB}\)), và chúng ta đã thấy chỉ cần vài phần nghìn inch chuyển động của tấm chắn là đủ để đẩy áp suất ngược của vòi phun lên gần tới các giới hạn của nó (lần lượt là áp suất nguồn và áp suất khí quyển).</p>
+
+<p>Hệ số khuếch đại (\(A\)) luôn được định nghĩa là tỷ số giữa đầu ra và đầu vào của một hệ thống. Về mặt toán học, đó là thương số giữa độ biến thiên đầu ra và độ biến thiên đầu vào, với “độ biến thiên” được ký hiệu bằng chữ cái Hy Lạp viết hoa hình tam giác delta (\(\Delta\))<sup>5</sup>:</p>
+
+\[\text{Gain} = A = \frac{\Delta \text{Output}}{\Delta \text{Input}}\]
+
+<p>Thông thường, hệ số khuếch đại là một tỷ số không có đơn vị (unitless ratio). Ta có thể dễ dàng nhận thấy điều này đối với mạch opamp, vì cả đầu ra và đầu vào đều là điện áp, nên bất kỳ đơn vị đo điện áp nào cũng sẽ bị triệt tiêu trong phép chia, để lại một đại lượng không thứ nguyên. Điều này không thể hiện rõ ràng trong hệ thống tấm chắn/vòi phun, do đầu ra được biểu diễn bằng đơn vị áp suất còn đầu vào được biểu diễn bằng đơn vị khoảng cách.</p>
+
+<aside class="footnote"><sup>5</sup>Một cách chính xác hơn để biểu diễn hệ số khuếch đại dưới dạng tỷ số của các biến thiên là sử dụng ký hiệu “đạo hàm” (derivative) của giải tích: \[\frac{d\text{Output}}{d\text{Input}}\]</aside>
+
+<a class="page-marker" id="p941" href="../liii.pdf#page=968" target="_blank" rel="noopener" title="Mở trang gốc PDF 968 (Trang sách 941) trong liii.pdf">Trang 941 ↗ PDF</a>
+
+<p>Nếu chúng ta lắp thêm một ống xếp (bellows) vào cơ cấu tấm chắn/vòi phun, chúng ta sẽ có một hệ thống nhận đầu vào và xuất đầu ra đều là áp suất lưu chất (fluid pressure), cho phép định nghĩa một cách chính thức hơn hệ số khuếch đại của hệ thống là một tỷ số không có đơn vị của \(\Delta P_{out}\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0968_f01"><img src="../assets/images/ch14/p0968_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 941" /><figcaption>Hình minh họa — Trang sách 941</figcaption></figure>
+
+<p>Chúng ta có thể sửa đổi nhẹ cơ cấu này để tạo ra một mô hình tương tự thực tế hơn nữa của mạch khuếch đại thuật toán bằng cách thêm một ống xếp đầu vào thứ hai đối kháng trực tiếp với ống xếp thứ nhất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0968_f02"><img src="../assets/images/ch14/p0968_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 941" /><figcaption>Hình minh họa — Trang sách 941</figcaption></figure>
+
+<p>Lúc này cơ cấu của chúng ta là một rơ-le khí nén đầu vào vi sai (differential-input pneumatic relay). Áp suất đặt vào ống xếp đầu vào “không đảo” (noninverting) đẩy tấm chắn tiến về phía vòi phun, làm áp suất đầu ra tăng vọt. Áp suất đặt vào ống xếp đầu vào “đảo” (inverting) đẩy tấm chắn ra xa khỏi vòi phun, làm áp suất đầu ra giảm mạnh. Các áp suất hoàn toàn bằng nhau được đặt đồng thời vào cả hai ống xếp sẽ không gây ra chuyển động nào của tấm chắn, dẫn đến không có sự thay đổi nào ở áp suất đầu ra. Điều này tương tự như một bộ khuếch đại thuật toán điện tử: điện áp dương đặt vào đầu vào không đảo (\(+\)) đẩy mạnh điện áp đầu ra theo chiều dương hơn, trong khi điện áp dương đặt vào đầu vào đảo (\(-\)) đẩy mạnh điện áp đầu ra theo chiều âm hơn.</p>
+
+<p>Do độ nhạy cực cao của cơ cấu tấm chắn/vòi phun, hệ số khuếch đại khí nén (pneumatic gain) của thiết bị này sẽ khá lớn. Giống như đối tác điện tử của nó – mạch opamp – các mức tín hiệu đầu vào cực nhỏ cũng đủ để làm bão hòa hoàn toàn đầu ra.</p>
+
+<a class="page-marker" id="p942" href="../liii.pdf#page=969" target="_blank" rel="noopener" title="Mở trang gốc PDF 969 (Trang sách 942) trong liii.pdf">Trang 942 ↗ PDF</a>
+
+<p>Bộ khuếch đại thuật toán điện tử và rơ-le khí nén tìm thấy ứng dụng rộng rãi nhất khi chúng ta sử dụng hồi tiếp (feedback), tức là đưa toàn bộ hoặc một phần tín hiệu đầu ra quay trở lại một trong các đầu vào của thiết bị. Dạng hồi tiếp phổ biến nhất là hồi tiếp âm (negative feedback), trong đó tín hiệu đầu ra tác động theo cách tự triệt tiêu (bù trừ) chính nó. Tác dụng chung của hồi tiếp âm là làm giảm hệ số khuếch đại của hệ thống, đồng thời làm cho đáp ứng của hệ thống đó tuyến tính hơn (linear) trên toàn dải hoạt động. Tuy nhiên, đây không phải là một khái niệm dễ nắm bắt, vì vậy chúng ta sẽ khảo sát chi tiết tác dụng của việc bổ sung hồi tiếp âm đối với cả hai hệ thống.</p>
+
+<p>Cách thực hiện hồi tiếp âm đơn giản nhất là trạng thái mà toàn bộ cường độ của tín hiệu đầu ra được “hồi tiếp trở lại” hệ thống khuếch đại theo kiểu suy giảm (degenerative). Đối với một opamp, điều này đơn giản có nghĩa là nối trực tiếp cực đầu ra với cực đầu vào đảo để tạo thành một mạch được gọi là mạch lặp điện áp (voltage follower):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0969_f01"><img src="../assets/images/ch14/p0969_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 942" /><figcaption>Hình minh họa — Trang sách 942</figcaption></figure>
+
+<p>Chúng ta gọi đây là hồi tiếp “âm” (negative) hoặc “suy giảm” (degenerative) vì tác dụng của nó mang tính chất đối kháng. Nếu điện áp đầu ra tăng quá cao, tác dụng của việc đưa tín hiệu này về đầu vào đảo sẽ kéo điện áp đầu ra giảm trở lại. Tương tự, nếu điện áp đầu ra quá thấp, đầu vào đảo sẽ cảm nhận điều này và tác động để kéo nó tăng trở lại. Khả năng tự hiệu chỉnh (self-correction) là đặc trưng nổi bật của bất kỳ hệ thống hồi tiếp âm nào.</p>
+
+<p>Việc nối trực tiếp đầu vào đảo với đầu ra của opamp để lại cho chúng ta cực không đảo làm đầu vào duy nhất. Do đó, tín hiệu điện áp đầu vào của chúng ta là điện áp tham chiếu theo đất (ground-referenced voltage) giống như đầu ra. Sinh viên ngành điện tử được học rằng hệ số khuếch đại điện áp của mạch này bằng đơn vị (\(1\)), nghĩa là đầu ra sẽ nhận bất kỳ mức điện áp nào đang có mặt ở đầu vào, trong phạm vi giới hạn nguồn cấp của opamp. Đây là lý do tại sao mạch được gọi là “mạch lặp điện áp”: điện áp đầu ra bắt chước, hay bám theo, điện áp đầu vào. Nếu chúng ta đưa một tín hiệu điện áp \(5\text{ V}\) (5 volts) vào cực không đảo của mạch opamp này, nó sẽ xuất ra \(5\text{ V}\), với điều kiện nguồn cấp có điện thế vượt quá \(5\text{ V}\) so với đất. Điều mà sinh viên điện tử không phải lúc nào cũng được dạy là tại sao điều này lại đúng.</p>
+
+<a class="page-marker" id="p943" href="../liii.pdf#page=970" target="_blank" rel="noopener" title="Mở trang gốc PDF 970 (Trang sách 943) trong liii.pdf">Trang 943 ↗ PDF</a>
+
+<p>Hãy phân tích về mặt toán học lý do tại sao hệ số khuếch đại của một mạch opamp “lặp điện áp” lại bằng đơn vị (\(1\)). Đầu tiên, chúng ta sẽ bắt đầu với phương trình biểu diễn đầu ra vòng hở của một opamp theo hàm của điện áp đầu vào vi sai của nó:</p>
+
+\[V_{out} = A_{OL}(V_{in(+)} - V_{in(-)})\]
+
+<p>Như đã nêu trước đó, hệ số khuếch đại điện áp vòng hở của opamp thường rất lớn (\(A_{OL} = 200000\) hoặc lớn hơn!), điều này có nghĩa là chỉ cần một hiệu điện thế rất nhỏ giữa hai đầu vào không đảo và đảo (\(V_{in(+)} - V_{in(-)}\)) là đã đủ để đẩy điện áp đầu ra của opamp đến bão hòa.</p>
+
+<p>Việc nối cực đầu ra của opamp với chính cực đầu vào đảo của nó giúp đơn giản hóa bài toán vì nó làm cho hai cực đó đẳng thế (equipotential) với nhau (tức là cực đầu ra và cực đầu vào đảo lúc này luôn có cùng điện thế ở mọi thời điểm):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0970_f01"><img src="../assets/images/ch14/p0970_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 943" /><figcaption>Hình minh họa — Trang sách 943</figcaption></figure>
+
+<p>Khi hai cực này được nối trực tiếp với nhau, \(V_{out}\) và \(V_{in(-)}\) giờ đây là một. Điều này có nghĩa là ta có thể thay thế \(V_{out}\) cho \(V_{in(-)}\) trong phương trình, trong khi \(V_{in(+)}\) đơn giản trở thành \(V_{in}\) vì đây là đầu vào duy nhất còn lại. Việc rút gọn phương trình về hai biến \(V_{out}\) và \(V_{in}\) cùng một hằng số (\(A_{OL}\)) cho phép chúng ta giải tìm hệ số khuếch đại điện áp tổng thể \(\left(\frac{V_{out}}{V_{in}}\right)\) theo hàm của hệ số khuếch đại điện áp nội tại của opamp (\(A_{OL}\)). Chuỗi các phép biến đổi đại số sau đây cho thấy cách thực hiện điều đó:</p>
+
+\[V_{out} = A_{OL}(V_{in} - V_{out})\]
+
+\[V_{out} = A_{OL}V_{in} - A_{OL}V_{out}\]
+
+\[A_{OL}V_{out} + V_{out} = A_{OL}V_{in}\]
+
+\[V_{out}(A_{OL} + 1) = A_{OL}V_{in}\]
+
+\[\text{Overall gain} = \frac{V_{out}}{V_{in}} = \frac{A_{OL}}{A_{OL} + 1}\]
+
+<a class="page-marker" id="p944" href="../liii.pdf#page=971" target="_blank" rel="noopener" title="Mở trang gốc PDF 971 (Trang sách 944) trong liii.pdf">Trang 944 ↗ PDF</a>
+
+<p>Nếu chúng ta giả sử hệ số khuếch đại nội tại của opamp là \(200000\), hệ số khuếch đại tổng thể sẽ rất gần bằng \(1\) (\(0.999995\)). Hơn nữa, hệ số khuếch đại gần bằng \(1\) này sẽ duy trì rất ổn định bất chấp những thay đổi lớn ở hệ số khuếch đại nội tại (vòng hở) của opamp. Bảng sau đây cho thấy ảnh hưởng của các thay đổi lớn ở \(A_{OL}\) lên hệ số khuếch đại điện áp tổng thể (\(A_V\)):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0971_f01"><img src="../assets/images/ch14/p0971_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 944" /><figcaption>Hình minh họa — Trang sách 944</figcaption></figure>
+
+<p>Lưu ý rằng một sự thay đổi theo bậc độ lớn (order of magnitude)<sup>6</sup> của \(A_{OL}\) (từ \(100000\) lên \(1000000\)) chỉ dẫn đến một thay đổi cực nhỏ trong hệ số khuếch đại điện áp tổng thể (từ \(0.99999\) lên \(0.999999\)). Hồi tiếp âm rõ ràng có tác dụng ổn định hóa hệ số khuếch đại vòng kín (closed-loop gain): hệ số khuếch đại nội tại của bộ khuếch đại thuật toán có thể bị trôi (drift) đáng kể theo thời gian nhưng chỉ ảnh hưởng không đáng kể đến hệ số khuếch đại tổng thể của mạch lặp điện áp. Chính nguyên lý này đã dẫn dắt Harold Black vào cuối những năm 1920 áp dụng hồi tiếp âm vào việc thiết kế các mạch khuếch đại điện thoại có độ ổn định rất cao. Khám phá của ông đã dẫn đến sự phát triển của các bộ khuếch đại điện tử thể hiện hệ số khuếch đại rất ổn định bất chấp những thay đổi bên trong như sự lão hóa của đèn chân không (vacuum tube aging), sự trôi dạt của nguồn cấp, v.v.</p>
+
+<aside class="footnote"><sup>6</sup>Một “bậc độ lớn” (order of magnitude) không gì khác hơn là một sự thay đổi gấp mười lần. Bạn có muốn nghe có vẻ thật thông minh và gây ấn tượng với những người xung quanh không? Chỉ cần bắt đầu so sánh những khác biệt thông thường theo các bậc độ lớn. “Này anh bạn, cú nhảy vừa rồi của vận động viên trượt ván tuyết kia cao hơn hẳn một bậc độ lớn so với cú trước đấy!” “Chà, bay cao ghê . . .” Chỉ đừng mắc sai lầm khi dùng đơn vị decibel theo cách tương tự (“Chà anh bạn, cú nhảy vừa rồi cao hơn ít nhất \(10\text{ dB}\) so với cú trước đấy!”) – bạn sẽ không muốn mọi người nghĩ mình là một mọt sách đâu.</aside>
+
+<a class="page-marker" id="p945" href="../liii.pdf#page=972" target="_blank" rel="noopener" title="Mở trang gốc PDF 972 (Trang sách 945) trong liii.pdf">Trang 945 ↗ PDF</a>
+
+<p>Nếu chúng ta đưa vào mạch lặp điện áp của mình một điện áp đầu vào không đổi đúng bằng \(5\text{ V}\) (5 volts), chúng ta có thể mở rộng bảng để thấy ảnh hưởng của việc thay đổi hệ số khuếch đại vòng hở lên điện áp đầu ra, cũng như điện áp vi sai xuất hiện giữa hai cực đầu vào của opamp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0972_f01"><img src="../assets/images/ch14/p0972_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 945" /><figcaption>Hình minh họa — Trang sách 945</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0972_f02"><img src="../assets/images/ch14/p0972_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 945" /><figcaption>Hình minh họa — Trang sách 945</figcaption></figure>
+
+<p>Với các hệ số khuếch đại điện áp vòng hở cực cao như vậy, hầu như không cần bất kỳ độ chênh lệch điện áp nào giữa hai cực đầu vào để tạo ra điện áp đầu ra cần thiết nhằm khớp với đầu vào. Hồi tiếp âm đã “thuần hóa” hệ số khuếch đại cực lớn của opamp xuống một giá trị gần bằng \(1\). Do đó, \(V_{out} = V_{in}\) cho mọi mục đích thực tế, và điện áp đầu vào vi sai của opamp bằng không cho mọi mục đích thực tế.</p>
+
+<a class="page-marker" id="p946" href="../liii.pdf#page=973" target="_blank" rel="noopener" title="Mở trang gốc PDF 973 (Trang sách 946) trong liii.pdf">Trang 946 ↗ PDF</a>
+
+<p>Một trong những “giả định đơn giản hóa” (simplifying assumptions) mà các kỹ thuật viên và kỹ sư điện tử thường sử dụng khi phân tích mạch opamp là điện áp đầu vào vi sai trong bất kỳ mạch hồi tiếp âm nào đều bằng không. Như chúng ta thấy trong bảng trên, giả định này gần như hoàn toàn đúng<sup>7</sup>. Việc suy luận theo hệ quả logic của giả định này cho phép chúng ta dự đoán điện áp đầu ra của bất kỳ mạch opamp hồi tiếp âm nào một cách khá đơn giản. Ví dụ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0973_f01"><img src="../assets/images/ch14/p0973_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 946" /><figcaption>Hình minh họa — Trang sách 946</figcaption></figure>
+
+<p>Dựa trên giả định này, chúng ta có thể kết luận rằng opamp sẽ xuất ra bất kỳ điện áp nào mà nó cần để duy trì điện áp vi sai bằng không giữa hai đầu vào của nó. Nói cách khác, chúng ta giả sử có \(0\text{ V}\) (zero volts) giữa hai cực đầu vào của opamp, sau đó tính toán xem điện áp đầu ra phải bằng bao nhiêu để điều kiện đó được duy trì. Nếu chúng ta giả sử sẽ có điện áp vi sai bằng không giữa hai cực đầu vào của opamp, chúng ta thấy rằng điện áp đầu ra sẽ bằng chính xác điện áp đầu vào, vì đó là điều phải xảy ra ở đây để hai cực đầu vào của opamp nhận thấy điện thế bằng nhau. Chúng ta thậm chí không cần phải tính toán một công thức toán học nào để biết mạch lặp điện áp sẽ làm gì với đầu vào \(5\text{ V}\) – giả định đơn giản hóa cho phép chúng ta kết luận trực tiếp rằng \(V_{out} = V_{in}\).</p>
+
+<aside class="footnote"><sup>7</sup>Để hồi tiếp âm giữ được hiệu điện thế vi sai ở đầu vào bằng \(0\text{ V}\), chúng ta cũng phải giả định rằng opamp có đủ điện áp nguồn cấp và khả năng dòng điện đầu ra để đạt được sự cân bằng này. Không bộ khuếch đại nào có thể xuất ra điện áp lớn hơn mức mà nguồn cấp cung cấp cho nó, cũng như không thể xuất ra dòng điện lớn hơn mức mà các linh kiện tích cực (active components) của nó có thể dẫn được.</aside>
+
+<a class="page-marker" id="p947" href="../liii.pdf#page=974" target="_blank" rel="noopener" title="Mở trang gốc PDF 974 (Trang sách 947) trong liii.pdf">Trang 947 ↗ PDF</a>
+
+<p>Bây giờ, chúng ta hãy áp dụng phản hồi âm (negative feedback) cho rơ-le khí nén đầu vào vi sai (differential-input pneumatic relay) và phân tích nó một cách tương tự. Dạng phản hồi âm đơn giản và trực tiếp nhất là nối đường áp suất đầu ra vào ống xếp đảo (inverting bellows). Điều này chỉ để lại một cổng áp suất đầu vào duy nhất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0974_f01"><img src="../assets/images/ch14/p0974_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 947" /><figcaption>Hình minh họa — Trang sách 947</figcaption></figure>
+
+<p>Cần thấy rõ rằng ống xếp đảo, lúc này chịu cùng áp suất (\(P_{out}\)) như đồng hồ đo áp suất (pressure gauge), đã đưa phản hồi âm vào hệ thống. Nếu áp suất đầu ra tình cờ tăng quá cao, lá chắn (baffle) sẽ bị đẩy ra xa vòi phun (nozzle) bởi lực của ống xếp phản hồi (feedback bellows), làm cho áp suất ngược (backpressure) giảm xuống và ổn định lại. Tương tự, nếu áp suất đầu ra xuống quá thấp, lá chắn sẽ di chuyển lại gần vòi phun hơn và làm áp suất ngược tăng trở lại.</p>
+
+<p>Như chúng ta đã thấy trước đó, cụm lá chắn/vòi phun (baffle/nozzle) cực kỳ nhạy: chỉ cần dịch chuyển vài phần nghìn inch là đủ để làm bão hòa áp suất ngược của vòi phun tới một trong hai cực trị (áp suất khí cấp hoặc bằng không, tùy thuộc vào hướng di chuyển của lá chắn). Điều này tương tự như độ lợi cao (high gain) của bộ khuếch đại thuật toán (operational amplifier - opamp), chỉ cần một hiệu điện thế vài microvolt giữa hai cực đầu vào là đủ để làm bão hòa đầu ra của bộ khuếch đại lên toàn bộ điện áp “nguồn” (“rail” voltage). Vì vậy, chúng ta có thể kết luận rằng áp suất ngược của vòi phun có thể nhận bất kỳ giá trị nào cần thiết chỉ với một sự chênh lệch áp suất không đáng kể giữa hai ống xếp đối xứng nhau. Từ đó, ta có thể kết luận hệ thống tự nhiên tìm đến trạng thái mà áp suất bên trong ống xếp phản hồi khớp với áp suất bên trong ống xếp “đầu vào”. Nói cách khác, \(P_{out}\) sẽ (gần như) bằng \(P_{in}\) khi phản hồi âm có tác dụng.</p>
+
+<p>Việc đưa phản hồi âm vào opamp dẫn đến trạng thái trong đó điện áp đầu vào vi sai (differential input voltage) được giữ ở mức (gần như) bằng không. Thực tế, điện thế này nhỏ đến mức có thể yên tâm xem nó là một hằng số không microvolt để phân tích đáp ứng đầu ra của hệ thống dễ dàng hơn. Chúng ta có thể đưa ra chính “giả thiết đơn giản hóa” (“simplifying assumption”) tương tự đối với cơ cấu khí nén: ta sẽ giả sử độ dịch chuyển khe hở lá chắn/vòi phun bằng không (tức là khe hở giữ nguyên không đổi) miễn là phản hồi âm còn đang hoạt động.</p>
+
+<p>Dựa trên giả thiết này, chúng ta có thể kết luận áp suất ngược của vòi phun sẽ tăng hoặc giảm đến bất kỳ giá trị nào cần thiết để duy trì khe hở lá chắn/vòi phun không đổi mọi lúc. Nói cách khác, ta có thể phân tích hoạt động của một cơ cấu phản hồi khí nén (pneumatic feedback mechanism) đối với bất kỳ điều kiện đầu vào nào bằng cách giả sử khe hở lá chắn/vòi phun không đổi, sau đó tính toán xem áp suất đầu ra phải bằng bao nhiêu để giả thiết đó tiếp tục đúng.</p>
+
+<p>Nếu ta chỉ đơn giản giả sử khe hở lá chắn/vòi phun sẽ được giữ không đổi nhờ tác động của phản hồi âm, thì trong trường hợp này ta có thể kết luận áp suất đầu ra bằng chính xác áp suất đầu vào, vì đó là điều bắt buộc phải xảy ra để hai áp suất đối kháng nhau hoàn toàn thông qua hai ống xếp giống hệt nhau nhằm giữ lá chắn ở một khe hở không đổi so với vòi phun.</p>
+
+<a class="page-marker" id="p948" href="../liii.pdf#page=975" target="_blank" rel="noopener" title="Mở trang gốc PDF 975 (Trang sách 948) trong liii.pdf">Trang 948 ↗ PDF</a>
+
+<p>Kỹ thuật phân tích bằng cách giả sử trạng thái cân bằng hoàn hảo trong một hệ thống phản hồi âm cũng hiệu quả tương tự đối với các hệ thống phức tạp hơn. Hãy xét mạch opamp sau đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0975_f01"><img src="../assets/images/ch14/p0975_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 948" /><figcaption>Hình minh họa — Trang sách 948</figcaption></figure>
+
+<p>Ở đây, phản hồi âm đi qua một bộ chia áp (voltage divider) từ cực đầu ra về cực đầu vào đảo, sao cho chỉ một nửa điện áp đầu ra được “phản hồi” về theo kiểu suy giảm. Nếu tuân theo giả thiết đơn giản hóa rằng sự cân bằng hoàn hảo (chênh lệch điện áp bằng không) sẽ đạt được giữa hai cực đầu vào của opamp nhờ tác động cân bằng của phản hồi âm, ta kết luận \(V_{out}\) phải lớn gấp đúng hai lần biên độ của \(V_{in}\). Nói cách khác, điện áp đầu ra phải tăng lên gấp đôi giá trị điện áp đầu vào để tín hiệu phản hồi đã bị chia khớp chính xác với tín hiệu đầu vào. Do đó, việc phản hồi một nửa điện áp đầu ra tạo ra độ lợi điện áp tổng thể (overall voltage gain) bằng hai.</p>
+
+<p>Nếu ta thực hiện thay đổi tương tự (tương đồng) trên hệ thống khí nén, ta cũng thấy hiệu ứng giống hệt:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0975_f02"><img src="../assets/images/ch14/p0975_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 948" /><figcaption>Hình minh họa — Trang sách 948</figcaption></figure>
+
+<p>Ở đây, ống xếp phản hồi có diện tích bề mặt bằng một nửa so với ống xếp đầu vào. Điều này dẫn đến lực tác dụng lên thanh đòn (beam) chỉ bằng một nửa đối với cùng một mức áp suất. Nếu ta tuân theo giả thiết đơn giản hóa rằng sự cân bằng hoàn hảo (độ dịch chuyển lá chắn bằng không) sẽ đạt được nhờ tác động cân bằng của phản hồi âm, ta kết luận \(P_{out}\) phải lớn gấp đúng hai lần biên độ của \(P_{in}\). Nói cách khác, áp suất đầu ra phải tăng lên gấp đôi giá trị áp suất đầu vào để lực phản hồi bị chia nhỏ khớp chính xác với lực đầu vào và ngăn không cho lá chắn di chuyển. Như vậy, cơ cấu khí nén của chúng ta có độ lợi áp suất (pressure gain) bằng hai, giống như mạch opamp với phản hồi chia áp có độ lợi điện áp bằng hai.</p>
+
+<a class="page-marker" id="p949" href="../liii.pdf#page=976" target="_blank" rel="noopener" title="Mở trang gốc PDF 976 (Trang sách 949) trong liii.pdf">Trang 949 ↗ PDF</a>
+
+<p>Chúng ta cũng có thể đạt được hiệu ứng tương tự bằng cách dịch chuyển ống xếp phản hồi xuống vị trí thấp hơn trên thanh truyền lực (force beam) thay vì thay đổi diện tích bề mặt của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0976_f01"><img src="../assets/images/ch14/p0976_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 949" /><figcaption>Hình minh họa — Trang sách 949</figcaption></figure>
+
+<p>Cách bố trí này làm giảm hiệu dụng lực phản hồi bằng cách đặt ống xếp phản hồi vào thế bất lợi về mặt cơ học (mechanical disadvantage) so với ống xếp đầu vào. Nếu khoảng cách từ đầu ống xếp phản hồi đến điểm tựa (pivot) của thanh truyền lực bằng chính xác một nửa khoảng cách từ đầu ống xếp đầu vào đến điểm tựa của thanh truyền lực, thì tỷ số lực hiệu dụng sẽ là một phần hai. Kết quả của lực phản hồi bị “chia” này là áp suất đầu ra phải tăng lên gấp đôi giá trị áp suất đầu vào, vì áp suất đầu ra đang ở thế bất lợi về mặt cơ học so với đầu vào. Một lần nữa, chúng ta lại thấy một cơ cấu cân bằng có độ lợi bằng hai.</p>
+
+<p>Các thiết bị khí nén được chế tạo sao cho lực của các ống xếp đối kháng trực tiếp với nhau trên cùng một đường tác dụng để hạn chế chuyển động được gọi là hệ thống “cân bằng lực” (“force balance”). Các thiết bị được chế tạo sao cho lực của các ống xếp đối kháng nhau thông qua các chiều dài cánh tay đòn khác nhau xoay quanh cùng một điểm tựa (fulcrum point) (như trong hệ thống cuối cùng vừa xét) về mặt kỹ thuật được gọi là hệ thống “cân bằng mô-men<sup>8</sup>” (“moment balance”). Thay vì hai lực bằng nhau cân bằng lẫn nhau, ở đây ta có hai “mô-men” hoặc mô-men xoắn (torques) bằng nhau cân bằng lẫn nhau. Tuy nhiên, người ta thường thấy các thiết bị “cân bằng mô-men” vẫn hay được gọi chung là “cân bằng lực” vì hai nguyên lý này quá giống nhau. Trong cả hai trường hợp, kết quả của sự cân bằng là chuyển động thực tế bị hạn chế đến mức tối thiểu tuyệt đối, giống như trò kéo co trong đó hai bên có lực kéo ngang bằng nhau một cách hoàn hảo.</p>
+
+<aside class="footnote"><sup>8</sup> Trong vật lý, từ <em>mô-men</em> (moment) chỉ tích của lực nhân với chiều dài cánh tay đòn (“moment arm”). Đại lượng này còn được gọi là mô-men xoắn (torque). Do đó, chúng ta có thể phân loại cơ cấu khí nén này là một hệ thống cân bằng mô-men xoắn (torque-balance system), vì hai lực của ống xếp được chuyển đổi thành các mô-men xoắn (quanh điểm tựa) rồi triệt tiêu lẫn nhau mặc dù bản thân hai lực đó không bằng nhau.</aside>
+
+<a class="page-marker" id="p950" href="../liii.pdf#page=977" target="_blank" rel="noopener" title="Mở trang gốc PDF 977 (Trang sách 950) trong liii.pdf">Trang 950 ↗ PDF</a>
+
+<p>Một phân loại hoàn toàn khác của thiết bị khí nén được gọi là cân bằng chuyển động (motion balance). Chính “giả thiết đơn giản hóa” về độ dịch chuyển khe hở lá chắn/vòi phun bằng không cũng hoàn toàn đúng khi phân tích các cơ cấu này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0977_f01"><img src="../assets/images/ch14/p0977_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 950" /><figcaption>Hình minh họa — Trang sách 950</figcaption></figure>
+
+<p>Trong cơ cấu đặc biệt này không có điểm tựa cố định nào cho thanh đòn. Thay vào đó, thanh đòn được treo giữa hai đầu của hai cụm ống xếp, gắn bằng các thanh liên kết xoay (pivoting links). Khi áp suất đầu vào tăng lên, ống xếp đầu vào giãn nở ra ngoài, cố gắng đẩy thanh đòn lại gần vòi phun hơn. Tuy nhiên, nếu tuân theo giả thiết rằng phản hồi âm giữ cho khe hở vòi phun không đổi, ta thấy rằng ống xếp phản hồi phải giãn nở một lượng tương đương, và do đó (nếu nó có cùng diện tích và đặc tính lò xo<sup>9</sup> như ống xếp đầu vào) áp suất đầu ra phải bằng áp suất đầu vào:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0977_f02"><img src="../assets/images/ch14/p0977_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 950" /><figcaption>Hình minh họa — Trang sách 950</figcaption></figure>
+
+<p>Chúng ta gọi đây là hệ thống cân bằng chuyển động thay vì hệ thống cân bằng lực bởi vì ta thấy hai chuyển động phối hợp bổ sung cho nhau để duy trì khe hở lá chắn/vòi phun không đổi, thay vì hai lực đối kháng nhau để giữ tất cả các bộ phận ở vị trí ban đầu của chúng.</p>
+
+<p>Sự phân biệt giữa cân bằng chuyển động (motion-balance) và cân bằng lực (force-balance) là nguồn gây nhầm lẫn đối với nhiều người, nhưng đây là một khái niệm quan trọng cần nắm vững để phân tích đáp ứng của từng loại và hiểu cách hiệu chuẩn (calibrate) mỗi loại thiết bị. Có lẽ cách dễ nhất để phân biệt loại này với loại kia là áp dụng “giả thiết đơn giản hóa” về khe hở lá chắn/vòi phun không đổi và đặt câu hỏi: “Các bộ phận có bắt buộc phải di chuyển khi các áp suất tín hiệu quét qua toàn bộ dải đo của chúng không?” Một phép ví von giúp phân biệt cân bằng lực với cân bằng chuyển động là so sánh các đấu thủ kéo co với các vũ công khiêu vũ. Hai người thi kéo co duy trì khoảng cách ổn định giữa họ và vạch kẻ chỉ bằng cách đối kháng chính xác lực của nhau: nếu lực của họ cân bằng hoàn hảo (bằng nhau và ngược chiều), họ sẽ không di chuyển so với vạch kẻ. Ngược lại, hai vũ công khiêu vũ duy trì khoảng cách ổn định giữa họ chỉ bằng cách di chuyển cùng một quãng đường: nếu chuyển động của họ cân bằng hoàn hảo, khoảng cách giữa họ sẽ không thay đổi. Một lần nữa, vẫn câu hỏi đó được đặt ra: các đối tượng có thực sự di chuyển trong quá trình duy trì trạng thái cân bằng không? Nếu có, đó là hệ thống cân bằng chuyển động; nếu không, đó là hệ thống cân bằng lực.</p>
+
+<aside class="footnote"><sup>9</sup> Một đặc điểm quan trọng của cơ cấu cân bằng chuyển động là các ống xếp đóng vai trò như những phần tử lò xo đã được hiệu chuẩn (calibrated spring elements) bên cạnh vai trò bộ tạo lực. Hệ thống cân bằng lực dịch chuyển ít đến mức đặc tính lò xo của ống xếp là không đáng kể – nhưng điều đó không đúng với cơ cấu cân bằng chuyển động! Thực tế, một số cơ cấu cân bằng chuyển động còn đặt các lò xo cuộn (coil springs) bên trong ống xếp bằng đồng thau để cố định chính xác hơn đặc tính đàn hồi của cụm chi tiết.</aside>
+
+<a class="page-marker" id="p951" href="../liii.pdf#page=978" target="_blank" rel="noopener" title="Mở trang gốc PDF 978 (Trang sách 951) trong liii.pdf">Trang 951 ↗ PDF</a>
+
+<p>Trong một cơ cấu khí nén cân bằng lực, các bộ phận (về mặt lý tưởng) không di chuyển. Thực tế, nếu tồn tại một cơ cấu lá chắn/vòi phun có độ nhạy vô hạn (trong đó khe hở lá chắn/vòi phun được giữ không đổi tuyệt đối mọi lúc), sẽ hoàn toàn không có bất kỳ chuyển động nào xảy ra trong một cơ cấu cân bằng lực! Tuy nhiên, ngay cả với bộ dò lá chắn/vòi phun có độ nhạy vô hạn, một cơ cấu cân bằng chuyển động vẫn sẽ di chuyển rõ rệt trong nỗ lực giữ khe hở lá chắn-vòi phun không đổi khi áp suất khí nén tăng và giảm trong các dải đo tương ứng của chúng. Đây là “phép thử” đáng tin cậy nhất mà tôi tìm thấy để phân biệt loại cơ cấu này với loại cơ cấu kia<sup>10</sup>.</p>
+
+<p>Độ lợi của một thiết bị khí nén cân bằng chuyển động có thể được thay đổi bằng cách điều chỉnh khoảng cách từ ống xếp đến vòi phun sao cho một trong hai ống xếp có tác động lớn hơn ống xếp kia. Ví dụ, hệ thống này có độ lợi bằng 2, vì ống xếp phản hồi phải di chuyển quãng đường gấp đôi so với ống xếp đầu vào để duy trì khe hở vòi phun không đổi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0978_f01"><img src="../assets/images/ch14/p0978_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 951" /><figcaption>Hình minh họa — Trang sách 951</figcaption></figure>
+
+<p>Các thiết bị cân bằng lực (và cân bằng mô-men) thường được xem là chính xác hơn các thiết bị cân bằng chuyển động bởi vì thiết bị cân bằng chuyển động phụ thuộc vào việc các phần tử cảm biến áp suất (ống xếp, màng ngăn (diaphragms), hoặc ống Bourdon (bourdon tubes)) phải sở hữu đặc tính lò xo có thể dự đoán được. Vì áp suất phải chuyển đổi chính xác thành chuyển động trong một hệ thống cân bằng chuyển động, nên phải có một mối quan hệ có thể dự đoán được giữa áp suất và chuyển động để thiết bị duy trì độ chính xác. Nếu bất cứ điều gì xảy ra làm ảnh hưởng đến mối quan hệ áp suất/chuyển động này chẳng hạn như mỏi kim loại (metal fatigue) hoặc thay đổi nhiệt độ, điểm hiệu chuẩn của thiết bị sẽ bị trôi (drift). Do chuyển động trong hệ thống cân bằng lực là không đáng kể, đặc tính lò xo của phần tử áp suất không ảnh hưởng đến hoạt động của các thiết bị này, và phép hiệu chuẩn của chúng vẫn ổn định hơn theo thời gian.</p>
+
+<aside class="footnote"><sup>10</sup> Theo kinh nghiệm giảng dạy của tôi, sinh viên thường cố gắng tìm những cách đơn giản hóa để phân biệt hệ thống cân bằng lực với hệ thống cân bằng chuyển động. Ví dụ, nhiều người sẽ cố gắn liền điểm tựa (fulcra) với cân bằng lực, cho rằng mọi hệ thống cân bằng chuyển động đều không có điểm xoay (điều này không đúng!). Một ví dụ khác là gắn liền các thanh liên kết xoay với cơ cấu cân bằng chuyển động, điều này cũng không đúng nốt. Vấn đề của những nỗ lực này là chúng thường chỉ dựa trên việc phân tích một vài cơ cấu khí nén khác nhau, nên rất dễ bị khái quát hóa quá mức. Sự thật là tồn tại rất nhiều kiểu thiết kế khí nén đa dạng, vượt ngoài các cách phân loại đơn giản. Lời khuyên của tôi dành cho bạn cũng giống như lời khuyên dành cho sinh viên của tôi: bạn phải tự tư duy xuyên suốt quá trình phân tích các cơ cấu này thay vì học vẹt các quy tắc đơn giản. Hãy thực hiện các “thí nghiệm tư duy” (“thought experiments”), trong đó bạn tưởng tượng tác động của một tín hiệu đầu vào tăng hoặc giảm rồi tự mình “quan sát” xem cơ cấu đó cân bằng lực với lực hay cân bằng chuyển động với chuyển động, luôn ghi nhớ giả thiết đơn giản hóa về một khe hở lá chắn/vòi phun không đổi tuyệt đối.</aside>
+
+<a class="page-marker" id="p952" href="../liii.pdf#page=979" target="_blank" rel="noopener" title="Mở trang gốc PDF 979 (Trang sách 952) trong liii.pdf">Trang 952 ↗ PDF</a>
+
+<p>Cả thiết bị khí nén cân bằng lực và cân bằng chuyển động thường đều được trang bị một rơ-le khuếch đại (amplifying relay) nằm giữa buồng áp suất ngược của vòi phun và ống xếp phản hồi. Mục đích của rơ-le khuếch đại trong một hệ thống khí nén tự cân bằng (self-balancing pneumatic system) có hai khía cạnh: thứ nhất, nó tăng độ lợi vòng hở (open-loop gain) của cơ cấu để độ lợi tổng thể có thể ổn định và dễ dự đoán hơn; thứ hai, nó cung cấp khả năng lưu lượng (flow capacity) bổ sung để nạp và xả các đường ống tín hiệu khí nén dài cần thiết cho việc truyền tín hiệu áp suất khí đầu ra tới các vị trí ở xa. Hình minh họa sau cho thấy cách sử dụng một rơ-le khuếch đại khí nén để cải thiện hiệu suất của cơ cấu cân bằng lực minh họa của chúng ta:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0979_f01"><img src="../assets/images/ch14/p0979_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 952" /><figcaption>Hình minh họa — Trang sách 952</figcaption></figure>
+
+<p>Việc thêm một rơ-le vào hệ thống khí nén tự cân bằng cũng tương tự như việc tăng độ lợi điện áp vòng hở của một opamp (\(A_{OL}\)) lên nhiều lần: nó làm cho độ lợi tổng thể tiến gần đến mức lý tưởng hơn. Tuy nhiên, độ lợi tổng thể của hệ thống được quyết định bởi tỷ số đòn bẩy của các ống xếp trên thanh truyền lực, giống hệt như độ lợi tổng thể của một mạch opamp phản hồi âm được quyết định bởi mạch phản hồi chứ không phải bởi độ lợi điện áp nội bộ (vòng hở) của opamp.</p>
+
+<h2 id="s-14-5">14.5 Phân tích các thiết bị khí nén thực tế (Analysis of practical pneumatic instruments)</h2>
+
+<p>Để hiểu rõ hơn về thiết kế và nguyên lý hoạt động của các cơ cấu khí nén tự cân bằng (self-balancing pneumatic mechanisms), việc khảo sát cách vận hành của một số thiết bị thực tế là rất hữu ích. Trong mục này, chúng ta sẽ tìm hiểu ba thiết bị khí nén khác nhau: bộ truyền tín hiệu chênh áp (differential pressure transmitter) Foxboro model 13A, bộ chuyển đổi điện-khí nén I/P (electro-pneumatic transducer) Foxboro model E69, bộ chuyển đổi I/P (electro-pneumatic) Fisher model 546, và bộ chuyển đổi I/P (electro-pneumatic) Fisher-Rosemount model 846.</p>
+
+<a class="page-marker" id="p953" href="../liii.pdf#page=980" target="_blank" rel="noopener" title="Mở trang gốc PDF 980 (Trang sách 953) trong liii.pdf">Trang 953 ↗ PDF</a>
+
+<h3 id="s-14-5-1">14.5.1 Bộ truyền tín hiệu chênh áp Foxboro model 13A (Foxboro model 13A differential pressure transmitter)</h3>
+
+<p>Có lẽ một trong những thiết bị đo lường công nghiệp khí nén phổ biến nhất từng được chế tạo là bộ truyền tín hiệu chênh áp (differential pressure transmitter) Foxboro model 13. Ảnh chụp một thiết bị đã tháo nắp được minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0980_f01"><img src="../assets/images/ch14/p0980_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 953" /><figcaption>Hình minh họa — Trang sách 953</figcaption></figure>
+
+<a class="page-marker" id="p954" href="../liii.pdf#page=981" target="_blank" rel="noopener" title="Mở trang gốc PDF 981 (Trang sách 954) trong liii.pdf">Trang 954 ↗ PDF</a>
+
+<p>Hình minh họa chức năng của thiết bị này chỉ ra các bộ phận chính của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0981_f01"><img src="../assets/images/ch14/p0981_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 954" /><figcaption>Hình minh họa — Trang sách 954</figcaption></figure>
+
+<p>Một phần lý do cho sự phổ biến của thiết bị này nằm ở tính ứng dụng cực kỳ rộng rãi của các bộ truyền tín hiệu chênh áp nói chung. Một cảm biến chênh áp (“DP cell”) có thể được dùng để đo áp suất (pressure), chân không (vacuum), chênh lệch áp suất (pressure differential),</p>
+
+<a class="page-marker" id="p955" href="../liii.pdf#page=982" target="_blank" rel="noopener" title="Mở trang gốc PDF 982 (Trang sách 955) trong liii.pdf">Trang 955 ↗ PDF</a>
+
+<p>mức chất lỏng (liquid level), lưu lượng chất lỏng hoặc chất khí (liquid or gas flow), và thậm chí cả khối lượng riêng chất lỏng (liquid density). Một lý do khác khiến bộ truyền tín hiệu chênh áp cụ thể này rất được ưa chuộng là thiết kế xuất sắc của nó: bộ truyền tín hiệu Foxboro model 13 rất bền bỉ, dễ hiệu chuẩn (calibrate) và có độ chính xác khá cao.</p>
+
+<p>Giống như rất nhiều thiết bị khí nén khác, bộ truyền tín hiệu model 13 sử dụng nguyên lý cân bằng lực (force-balance — chính xác hơn là cân bằng mô-men (moment-balance)), theo đó bất kỳ sự dịch chuyển vị trí nào cũng được phát hiện bởi một bộ dò (cụm lá chắn/vòi phun (baffle/nozzle assembly)) và được hiệu chỉnh ngay lập tức thông qua hồi tiếp âm (negative feedback) để khôi phục trạng thái cân bằng (equilibrium). Kết quả là tín hiệu áp suất khí ngõ ra trở thành tín hiệu tương tự (analogue) của độ chênh áp suất lưu chất quy trình mà hộp màng (diaphragm capsule) cảm nhận được. Trong bức ảnh sau, bạn có thể thấy ngón trỏ của tôi đang chỉ vào cơ cấu lá chắn/vòi phun (baffle/nozzle mechanism) ở phía trên của bộ truyền tín hiệu:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0982_f01"><img src="../assets/images/ch14/p0982_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 955" /><figcaption>Hình minh họa — Trang sách 955</figcaption></figure>
+
+<p>Hãy cùng phân tích từng bước hoạt động của bộ truyền tín hiệu này khi nó cảm nhận áp suất tăng lên tại cổng vào “Áp suất cao” (High pressure). Khi áp suất tại đây tăng lên, hộp màng lớn bị đẩy sang bên phải. Hiệu ứng tương tự cũng xảy ra nếu áp suất tại cổng vào “Áp suất thấp” (Low pressure) giảm xuống. Đây là bộ truyền tín hiệu chênh áp, nghĩa là nó đáp ứng với sự chênh lệch áp suất lưu chất được cảm nhận giữa hai cổng vào.</p>
+
+<p>Chuyển động tạo thành của hộp màng kéo thanh uốn dẻo mảnh (thin flexure) nối nó với thanh lực (force bar). Thanh lực xoay quanh điểm tựa (fulcrum — nơi đặt phớt màng nhỏ (small diaphragm seal)) theo chiều ngược kim đồng hồ, kéo thanh uốn dẻo ở đỉnh thanh lực. Chuyển động này làm cho thanh dải đo (range bar) cũng xoay quanh điểm tựa của nó (“bánh xe chỉnh dải đo” (range wheel) có cạnh sắc), đưa lá chắn (baffle) tiến lại gần vòi phun (nozzle) hơn.</p>
+
+<p>Khi lá chắn tiến lại gần vòi phun, dòng khí đi qua vòi phun bị tiết lưu nhiều hơn, làm tích tụ áp suất ngược (backpressure) bên trong vòi phun. Mức tăng áp suất ngược này được khuếch đại rất lớn trong rơ-le (relay), gửi một tín hiệu áp suất khí tăng dần đến cả đường ngõ ra lẫn ống xếp (bellows) ở đáy của thanh dải đo. Áp suất khí nén tăng lên trong ống xếp khiến nó đẩy mạnh hơn vào đáy thanh dải đo, triệt tiêu chuyển động ban đầu<sup>11</sup> và đưa thanh dải đo (cũng như thanh lực) trở về gần như đúng vị trí ban đầu của chúng.</p>
+
+<aside class="footnote"><sup>11</sup>Tác động triệt tiêu (negating action) này là đặc trưng tiêu biểu của các hệ thống cân bằng lực (force-balance systems). Khi hệ thống đạt đến điểm cân bằng, các bộ phận sẽ quay trở lại (rất gần với) vị trí ban đầu của chúng. Đối với các hệ thống cân bằng chuyển động (motion-balance systems), điều này không xảy ra: một bộ phận dịch chuyển, và sau đó một bộ phận khác dịch chuyển đáp ứng theo để giữ khe hở của bộ dò lá chắn/vòi phun gần như không đổi, nhưng các bộ phận chắc chắn không quay trở lại vị trí hay hướng ban đầu của chúng.</aside>
+
+<a class="page-marker" id="p956" href="../liii.pdf#page=983" target="_blank" rel="noopener" title="Mở trang gốc PDF 983 (Trang sách 956) trong liii.pdf">Trang 956 ↗ PDF</a>
+
+<p>Việc hiệu chuẩn (calibration) thiết bị này được thực hiện thông qua hai bộ phận điều chỉnh: vít chỉnh điểm không (zero screw) và bánh xe chỉnh dải đo (range wheel). Vít chỉnh điểm không đơn giản là tăng thêm lực căng lên đáy thanh dải đo, kéo nó theo chiều chống lại lực của ống xếp nhiều hơn khi vít chỉnh điểm không được vặn theo chiều kim đồng hồ. Thao tác này có xu hướng đẩy lá chắn lại gần vòi phun hơn và do đó làm tăng áp suất khí cấp vào ống xếp để đạt được trạng thái cân bằng. Xoay bánh xe chỉnh dải đo sẽ làm thay đổi tỷ số đòn bẩy (lever ratio) của thanh dải đo, thay đổi tỷ số giữa lực hộp màng và lực ống xếp, qua đó điều chỉnh khoảng đo (span) của bộ truyền tín hiệu. Bức ảnh sau đây cho thấy thanh dải đo và bánh xe chỉnh dải đo của thiết bị:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0983_f01"><img src="../assets/images/ch14/p0983_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 956" /><figcaption>Hình minh họa — Trang sách 956</figcaption></figure>
+
+<a class="page-marker" id="p957" href="../liii.pdf#page=984" target="_blank" rel="noopener" title="Mở trang gốc PDF 984 (Trang sách 957) trong liii.pdf">Trang 957 ↗ PDF</a>
+
+<p>Như ở tất cả các thiết bị đo lường khác, phép điều chỉnh điểm không (zero adjustment) hoạt động bằng cách cộng hoặc trừ một đại lượng, trong khi phép điều chỉnh khoảng đo (span adjustment) hoạt động bằng cách nhân hoặc chia một đại lượng. Trong bộ truyền tín hiệu khí nén Foxboro model 13, đại lượng được đề cập ở đây là lực (force), vì đây là cơ cấu cân bằng lực (force-balance mechanism). Vít chỉnh điểm không cộng hoặc trừ lực vào hệ thống cơ khí bằng cách kéo căng một lò xo (spring), trong khi bánh xe chỉnh dải đo nhân hoặc chia lực trong hệ thống bằng cách thay đổi lợi thế cơ học (mechanical advantage — tỷ số lực (force ratio)) của một đòn bẩy.</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0984_f01"><img src="../assets/images/ch14/p0984_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 957" /><figcaption>Hình minh họa — Trang sách 957</figcaption></figure>
+
+<a class="page-marker" id="p958" href="../liii.pdf#page=985" target="_blank" rel="noopener" title="Mở trang gốc PDF 985 (Trang sách 958) trong liii.pdf">Trang 958 ↗ PDF</a>
+
+<h3 id="s-14-5-2">14.5.2 Bộ chuyển đổi điện-khí nén “I/P” Foxboro model E69 (Foxboro model E69 “I/P” electro-pneumatic transducer)</h3>
+
+<p>Mục đích của bất kỳ bộ chuyển đổi “I/P” (I/P transducer) nào là chuyển đổi một tín hiệu điện thành một tín hiệu khí nén tương ứng. Trong phần lớn trường hợp, điều này có nghĩa là ngõ vào dòng điện một chiều 4-20 mA DC và ngõ ra 3-15 PSI, nhưng các dải tín hiệu khác vẫn tồn tại.</p>
+
+<p>Một ví dụ về bộ chuyển đổi I/P do Foxboro sản xuất là model E69, được minh họa ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0985_f01"><img src="../assets/images/ch14/p0985_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 958" /><figcaption>Hình minh họa — Trang sách 958</figcaption></figure>
+
+<p>Hai đồng hồ đo áp suất (pressure gauges) lần lượt hiển thị áp suất nguồn cấp (supply pressure) và áp suất ngõ ra (output pressure). Các dây dẫn truyền tín hiệu điện 4-20 mA vào cụm cuộn dây (coil unit) bên trong bộ chuyển đổi.</p>
+
+<a class="page-marker" id="p959" href="../liii.pdf#page=986" target="_blank" rel="noopener" title="Mở trang gốc PDF 986 (Trang sách 959) trong liii.pdf">Trang 959 ↗ PDF</a>
+
+<p>Góc nhìn khi đã tháo nắp cho thấy cơ cấu cân bằng (balancing mechanism) được sử dụng để tạo ra tín hiệu áp suất khí nén từ ngõ vào dòng điện. Có thể thấy bộ lá chắn/vòi phun (baffle/nozzle) ở phía bên trái của cơ cấu, với vòi phun nằm ở đầu một ống uốn cong, hướng đối diện với lá chắn phẳng trên bề mặt của cụm cuộn dây hình tròn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0986_f01"><img src="../assets/images/ch14/p0986_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 959" /><figcaption>Hình minh họa — Trang sách 959</figcaption></figure>
+
+<p>Khi dòng điện chạy qua cuộn dây, nó sinh ra một từ trường (magnetic field) tác dụng ngược lại với từ trường của nam châm vĩnh cửu (permanent magnet) để tạo ra một mô-men xoắn (torque). Mô-men xoắn này làm cuộn dây quay ngược chiều kim đồng hồ (nhìn theo hình vẽ), cùng với lá chắn được gắn vào cụm quay. Như vậy, lá chắn dịch chuyển giống như kim của cơ cấu đồng hồ đo điện tương tự (analog electric meter movement) để đáp ứng theo dòng điện: dòng điện qua cuộn dây càng lớn thì cụm cuộn dây dịch chuyển càng nhiều (và lá chắn dịch chuyển theo nó).</p>
+
+<p>Vòi phun hướng đối diện với lá chắn này, nên khi lá chắn bắt đầu tiến về phía vòi phun, áp suất ngược bên trong vòi phun tăng lên. Áp suất tăng lên này được khuếch đại bởi rơ-le, với áp suất ngõ ra được đưa vào một ống xếp (bellows). Khi ống xếp giãn ra, nó kéo vòi phun lùi ra xa khỏi lá chắn đang tiến tới, đạt được sự cân bằng bằng cách khớp một chuyển động (của lá chắn) với một chuyển động khác (của vòi phun). Nói cách khác, vòi phun “lùi ra xa” khi lá chắn “tiến lại gần”: chuyển động của bộ phận này được cân khớp bởi chuyển động của bộ phận kia, khiến thiết bị này trở thành một thiết bị cân bằng chuyển động (motion-balance instrument).</p>
+
+<a class="page-marker" id="p960" href="../liii.pdf#page=987" target="_blank" rel="noopener" title="Mở trang gốc PDF 987 (Trang sách 960) trong liii.pdf">Trang 960 ↗ PDF</a>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0987_f01"><img src="../assets/images/ch14/p0987_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 960" /><figcaption>Hình minh họa — Trang sách 960</figcaption></figure>
+
+<p>Dòng điện tăng qua cuộn dây khiến lá chắn dịch chuyển sang bên phải (như trong hình) hướng về phía vòi phun. Đáp lại, vòi phun lùi ra xa (cũng sang bên phải) để giữ khe hở lá chắn/vòi phun (baffle/nozzle gap) không đổi.</p>
+
+<p>Điều thú vị là bộ chuyển đổi model E69 sử dụng chính rơ-le khuếch đại khí nén (pneumatic amplifying relay) được dùng trong hầu hết mọi thiết bị khí nén của Foxboro:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0987_f02"><img src="../assets/images/ch14/p0987_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 960" /><figcaption>Hình minh họa — Trang sách 960</figcaption></figure>
+
+<p>Rơ-le khuếch đại này làm cho hệ thống đáp ứng nhanh nhạy hơn so với trường hợp không có nó, giúp tăng độ nhạy (sensitivity) và độ chính xác lặp lại (precision). Rơ-le còn đóng vai trò là bộ khuếch đại lưu lượng khí (air volume amplifier), cấp khí (sourcing) hoặc xả khí (sinking) vào và ra khỏi bộ truyền động van điều khiển (control valve actuator) nhanh hơn nhiều so với khả năng của riêng vòi phun và lỗ tiết lưu (orifice).</p>
+
+<a class="page-marker" id="p961" href="../liii.pdf#page=988" target="_blank" rel="noopener" title="Mở trang gốc PDF 988 (Trang sách 961) trong liii.pdf">Trang 961 ↗ PDF</a>
+
+<p>Như ở tất cả các thiết bị đo lường khác, phép điều chỉnh điểm không hoạt động bằng cách cộng hoặc trừ một đại lượng, trong khi phép điều chỉnh khoảng đo hoạt động bằng cách nhân hoặc chia một đại lượng. Trong bộ chuyển đổi Foxboro model E69, đại lượng được đề cập là chuyển động (motion), vì đây là cơ cấu cân bằng chuyển động (motion-balance mechanism). Phép điều chỉnh điểm không cộng hoặc trừ chuyển động bằng cách dịch lệch vị trí của vòi phun lại gần hoặc ra xa lá chắn hơn. Ảnh chụp cận cảnh vít chỉnh điểm không cho thấy nó tì vào một vấu gài (tab) để xoay tấm đế lắp đặt (mounting baseplate) nơi gắn cố định cụm cuộn dây. Việc xoay tấm đế này sẽ cộng thêm hoặc trừ bớt góc dịch chuyển (angular displacement) vào/khỏi chuyển động của lá chắn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0988_f01"><img src="../assets/images/ch14/p0988_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 961" /><figcaption>Hình minh họa — Trang sách 961</figcaption></figure>
+
+<a class="page-marker" id="p962" href="../liii.pdf#page=989" target="_blank" rel="noopener" title="Mở trang gốc PDF 989 (Trang sách 962) trong liii.pdf">Trang 962 ↗ PDF</a>
+
+<p>Phép điều chỉnh khoảng đo bao gồm việc thay đổi vị trí của vòi phun tương đối với tâm quay (trục quay — axis) của lá chắn, sao cho một lượng quay nhất định sẽ tương ứng với một lượng chuyển động cân bằng khác nhau được yêu cầu ở vòi phun. Nếu vòi phun được dời ra xa trục quay của lá chắn hơn, cùng một góc quay sẽ dẫn đến chuyển động của vòi phun lớn hơn (áp suất ngõ ra lớn hơn) vì vòi phun “nhìn thấy” chuyển động của lá chắn lớn hơn. Nếu vòi phun được dời lại gần trục quay của lá chắn hơn, cùng một góc quay sẽ dẫn đến chuyển động của vòi phun nhỏ hơn (áp suất ngõ ra nhỏ hơn) vì vòi phun “nhìn thấy” chuyển động của lá chắn nhỏ hơn<sup>12</sup>. Hiệu ứng này không khác gì sự khác biệt giữa việc một quả bóng chày va vào đầu gậy bóng chày đang vung so với va vào phần giữa của gậy đang vung: quả bóng bị đập bởi đầu gậy “nhìn thấy” chiếc gậy chuyển động nhanh hơn so với quả bóng bị đập bởi phần giữa gậy.</p>
+
+<p>Bộ phận điều chỉnh khoảng đo trong cơ cấu của E69 gồm một cặp đai ốc (nuts) khóa phần đế của cụm ống xếp ở một khoảng cách cố định tính từ trục quay của lá chắn. Việc thay đổi khoảng cách này làm thay đổi bán kính hiệu dụng (effective radius) của lá chắn khi nó xoay quanh tâm, do đó làm thay đổi độ lợi (gain — hay khoảng đo (span)) của hệ thống cân bằng chuyển động:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0989_f01"><img src="../assets/images/ch14/p0989_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 962" /><figcaption>Hình minh họa — Trang sách 962</figcaption></figure>
+
+<aside class="footnote"><sup>12</sup>Một kỹ thuật giải quyết vấn đề hiệu quả nên áp dụng ở đây là xét các trường hợp giới hạn (limiting cases), trong đó ta hình dung tác động của những thay đổi cực đoan. Trong trường hợp này, ta có thể hình dung điều gì sẽ xảy ra nếu vòi phun được dời vào tận trục quay của lá chắn, như một trường hợp giới hạn của việc di chuyển lại gần trục này. Với vòi phun ở vị trí đó, không một góc quay nào của lá chắn có thể làm vòi phun dịch chuyển ra xa, bởi vì không có chuyển động ngang (lateral motion) nào tại tâm trục quay. Chỉ ở một bán kính nào đó cách xa trục quay mới có chuyển động tiếp tuyến (tangential motion) để vòi phun phát hiện và lùi ra xa, đó là lý do tại sao có thể thay đổi độ lợi (gain) của cơ cấu bằng cách thay đổi vị trí của vòi phun đối với trục quay của lá chắn.</aside>
+
+<a class="page-marker" id="p963" href="../liii.pdf#page=990" target="_blank" rel="noopener" title="Mở trang gốc PDF 990 (Trang sách 963) trong liii.pdf">Trang 963 ↗ PDF</a>
+
+<h3 id="s-14-5-3">14.5.3 Bộ chuyển đổi điện-khí nén (electro-pneumatic transducer) Fisher model 546 “I/P”</h3>
+
+<p>Bộ chuyển đổi I/P (I/P transducer) Fisher model 546 thực hiện cùng chức năng chuyển đổi tín hiệu (mA sang PSI) như Foxboro model E69, nhưng cách thức hoạt động lại hoàn toàn khác. Bức ảnh sau đây cho thấy cơ cấu bên trong của bộ chuyển đổi model 546 khi đã tháo nắp che:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0990_f01"><img src="../assets/images/ch14/p0990_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 963" /><figcaption>Hình minh họa — Trang sách 963</figcaption></figure>
+
+<a class="page-marker" id="p964" href="../liii.pdf#page=991" target="_blank" rel="noopener" title="Mở trang gốc PDF 991 (Trang sách 964) trong liii.pdf">Trang 964 ↗ PDF</a>
+
+<p>Cấu tạo của thiết bị đặc biệt này có xu hướng che khuất nguyên lý hoạt động của nó, vì vậy tôi sẽ sử dụng một sơ đồ minh họa để mô tả cách thức vận hành:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0991_f01"><img src="../assets/images/ch14/p0991_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 964" /><figcaption>Hình minh họa — Trang sách 964</figcaption></figure>
+
+<p>Trái tim của cơ cấu này là một thanh dầm chứa sắt (ferrous<sup>13</sup> beam), nằm giữa các cực của một cụm nam châm vĩnh cửu (permanent magnet assembly) và được đặt đồng tâm bên trong một cuộn dây nam châm điện (electromagnet coil - solenoid). Dòng điện chạy qua cuộn dây nam châm điện sẽ tạo ra các cực từ tại hai đầu của thanh dầm. Tuân theo quy ước đầu/đuôi mũi tên thể hiện trên các vòng dây của cuộn dây (dấu chấm so với dấu X) biểu diễn các vectơ dòng điện quy ước hướng ra khỏi trang giấy (phía trên) và đi vào trong trang giấy (phía dưới) đối với cuộn dây quấn quanh thanh dầm, quy tắc bàn tay phải (right-hand rule) cho chúng ta biết rằng thanh dầm sẽ bị từ hóa với phía bên phải là cực “Bắc” (North) và phía bên trái là cực “Nam” (South). Cực tính điện từ này tương tác với các cực của nam châm vĩnh cửu để tạo mô-men xoắn làm quay thanh dầm theo chiều kim đồng hồ quanh điểm tựa (pivot point / fulcrum) của nó, đẩy đầu bên phải đi xuống về phía vòi phun (nozzle).</p>
+
+<aside class="footnote"><sup>13</sup> “Ferrous” (chứa sắt) đơn giản có nghĩa là bất kỳ chất nào có chứa nguyên tố sắt.</aside>
+
+<a class="page-marker" id="p965" href="../liii.pdf#page=992" target="_blank" rel="noopener" title="Mở trang gốc PDF 992 (Trang sách 965) trong liii.pdf">Trang 965 ↗ PDF</a>
+
+<p>Bất kỳ sự dịch chuyển nào của thanh dầm tiến lại gần vòi phun đều sẽ làm tăng áp suất ngược tại vòi phun (nozzle backpressure), và áp suất này sau đó được đưa tới ống xếp cân bằng (balancing bellows) ở đầu bên kia của thanh dầm. Ống xếp đó tạo ra một lực hồi phục tác dụng lên thanh dầm để đưa nó trở về (gần như) vị trí ban đầu. Hiện tượng một lực đầu vào bị triệt tiêu bởi một lực cân bằng để đảm bảo chuyển động không đáng kể chính là đặc điểm nhận dạng của một hệ thống cân bằng lực (force-balance system). Đây là cùng một nguyên lý cơ bản được áp dụng trong bộ truyền tín hiệu áp suất chênh lệch (differential pressure transmitter) Foxboro model 13: một lực đầu vào được đối trọng bởi một lực đầu ra.</p>
+
+<p>Nếu bạn xem xét sơ đồ một cách cẩn thận, bạn sẽ nhận thấy rằng rơ-le khuếch đại (amplifying relay) của thiết bị này không nằm bên trong vòng hồi tiếp cân bằng lực (force-balance feedback loop). Áp suất ngược của vòi phun được đưa trực tiếp trở lại ống xếp cân bằng mà không qua bất kỳ sự khuếch đại nào. Thực tế vẫn có một rơ-le, nhưng mục đích của nó là cung cấp một hệ số khuếch đại áp suất khiêm tốn (xấp xỉ 2:1) để nâng áp suất ngược của vòi phun lên các mức tiêu chuẩn (3-15 PSI, hoặc 6-30 PSI).</p>
+
+<a class="page-marker" id="p966" href="../liii.pdf#page=993" target="_blank" rel="noopener" title="Mở trang gốc PDF 993 (Trang sách 966) trong liii.pdf">Trang 966 ↗ PDF</a>
+
+<p>Bức ảnh tiếp theo cho thấy cuộn dây solenoid, thanh lực (force beam) và vòi phun. Nếu nhìn kỹ, bạn có thể thấy các vòng dây đồng của cuộn dây nằm ẩn bên trong cơ cấu. Lò xo chỉnh điểm không (zero-adjustment spring) nằm phía trên thanh dầm, đồng tâm với vòi phun (nằm bên dưới thanh dầm):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0993_f01"><img src="../assets/images/ch14/p0993_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 966" /><figcaption>Hình minh họa — Trang sách 966</figcaption></figure>
+
+<p>Fisher sản xuất các bộ chuyển đổi I/P này với hai dải khí nén (pneumatic range) khác nhau: 3-15 PSI và 6-30 PSI. Sự khác biệt cơ khí giữa hai phiên bản là kích thước của ống xếp hồi tiếp (feedback bellows) được sử dụng trong mỗi loại. Để đạt được dải áp suất lớn hơn (6-30 PSI), một ống xếp hồi tiếp nhỏ hơn đã được sử dụng. Điều này thoạt nghe có vẻ ngược đời, nhưng hoàn toàn hợp lý nếu bạn hình dung theo nguyên lý hoạt động của cơ cấu cân bằng lực. Để tạo ra một áp suất khí lớn hơn ứng với một dòng điện nhất định chạy qua cuộn dây, chúng ta phải đặt áp suất khí vào một bất lợi cơ học (mechanical disadvantage) nhằm buộc nó phải tăng cao hơn mức thông thường để đạt được trạng thái cân bằng. Một cách để làm điều này là giảm diện tích hiệu dụng (effective area) của ống xếp<sup>14</sup>, sao cho cần một áp suất khí lớn hơn để tạo ra cùng một lượng lực cân bằng tác dụng lên thanh dầm.</p>
+
+<aside class="footnote"><sup>14</sup> Hãy nhớ lại mối quan hệ toán học giữa lực, áp suất và diện tích: \(F = PA\). Nếu chúng ta mong muốn một áp suất (\(P\)) lớn hơn để tạo ra cùng một lực (\(F\)) như trước, chúng ta phải giảm diện tích (\(A\)) mà áp suất đó tác dụng lên.</aside>
+
+<a class="page-marker" id="p967" href="../liii.pdf#page=994" target="_blank" rel="noopener" title="Mở trang gốc PDF 994 (Trang sách 967) trong liii.pdf">Trang 967 ↗ PDF</a>
+
+<p>Một ống xếp dải 3-15 PSI (bên trái) được đối chiếu với một ống xếp dải 6-30 PSI (bên phải) trong cặp ảnh sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0994_f01"><img src="../assets/images/ch14/p0994_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 967" /><figcaption>Hình minh họa — Trang sách 967</figcaption></figure>
+
+<p>Bộ phận chỉnh dải đo (span adjustment) cho bộ chuyển đổi I/P này hoạt động bằng cách thay đổi cường độ từ trường nam châm vĩnh cửu tác dụng ngược lại với từ trường điện từ của thanh dầm. Việc điều chỉnh diễn ra thông qua việc sử dụng một tấm phân mạch từ (magnetic shunt): một tấm kim loại chứa sắt được dịch chuyển lại gần hoặc ra xa các nam châm vĩnh cửu, tạo ra một đường dẫn thay thế (nhánh rẽ hay đường vòng - shunt / bypass) cho từ thông (magnetic flux) đi tránh khỏi thanh lực. Việc dịch chuyển tấm phân mạch ra xa các nam châm hơn sẽ làm tăng cường từ trường mà thanh dầm “nhìn thấy”, dẫn đến sự nhân lên của lực tác dụng lên thanh dầm và do đó làm tăng hệ số nhân của áp suất đầu ra. Việc dịch chuyển tấm phân mạch lại gần các nam châm hơn sẽ rẽ nhánh nhiều từ thông hơn, làm suy yếu từ trường mà thanh dầm “nhìn thấy” và qua đó làm giảm phản lực cũng như áp suất đầu ra.</p>
+
+<p>Góc nhìn từ phía bên kia của cơ cấu cho thấy tấm phân mạch từ, kèm theo mũi tên hướng dẫn chỉ đúng chiều xoay vít điều chỉnh để tăng dải đầu ra (output span):</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0994_f02"><img src="../assets/images/ch14/p0994_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 967" /><figcaption>Hình minh họa — Trang sách 967</figcaption></figure>
+
+<a class="page-marker" id="p968" href="../liii.pdf#page=995" target="_blank" rel="noopener" title="Mở trang gốc PDF 995 (Trang sách 968) trong liii.pdf">Trang 968 ↗ PDF</a>
+
+<h3 id="s-14-5-4">14.5.4 Bộ chuyển đổi điện-khí nén (electro-pneumatic transducer) Fisher-Rosemount model 846 “I/P”</h3>
+
+<p>Fisher-Rosemount model 846 là một bộ chuyển đổi I/P hiện đại hơn so với cả Foxboro model E69 lẫn Fisher model 546. Thiết bị này không sử dụng nguyên lý cân bằng lực (force-balance) hay cân bằng chuyển động (motion-balance) trong hoạt động của nó, điều khiến việc phân tích nó trở nên rất độc đáo. Bộ I/P này cũng đặc biệt ở chỗ nó có thiết kế dạng mô-đun (modular design) cho phép thay thế các bộ phận bên trong rất thuận tiện khi đang vận hành.</p>
+
+<p>Bức ảnh tiếp theo cho thấy ba bộ chuyển đổi I/P model 846 được gắn trên một bảng kim loại, bên dưới một nhóm năm bộ truyền áp suất (pressure transmitter) Rosemount model 1151:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0995_f01"><img src="../assets/images/ch14/p0995_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 968" /><figcaption>Hình minh họa — Trang sách 968</figcaption></figure>
+
+<a class="page-marker" id="p969" href="../liii.pdf#page=996" target="_blank" rel="noopener" title="Mở trang gốc PDF 996 (Trang sách 969) trong liii.pdf">Trang 969 ↗ PDF</a>
+
+<p>Khi tháo một trong các nắp đầu (end-cover), toàn bộ cơ cấu bên trong của bộ I/P có thể được rút ra thành một mô-đun duy nhất. Cả mô-đun đã tháo rời và vỏ thiết bị (housing) đều được thể hiện trong bức ảnh này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0996_f01"><img src="../assets/images/ch14/p0996_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 969" /><figcaption>Hình minh họa — Trang sách 969</figcaption></figure>
+
+<p>Khi tách rời ra, bạn có thể thấy vị trí các đầu nối ngõ vào dòng điện của mô-đun khớp với các chân tiếp xúc tương ứng trong vỏ thiết bị. Ngay cả các biến trở chỉnh điểm không và chỉnh dải đo (zero and span adjustment potentiometers) trên bảng mạch của mô-đun cũng được trang bị các miếng dán nhám Velcro (hook and loop), khớp với các miếng dán gắn trên các vít hiệu chuẩn (calibration screws) ở vỏ ngoài. Khớp nối cơ khí đơn giản nhưng hiệu quả này cho phép các vít nằm trên vỏ ngoài điều chỉnh điện trở trên bảng mạch của mô-đun để hiệu chuẩn điểm không và dải đo, mà vẫn không làm lộ các biến trở tinh vi đó ra ngoài điều kiện thời tiết môi trường:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0996_f02"><img src="../assets/images/ch14/p0996_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 969" /><figcaption>Hình minh họa — Trang sách 969</figcaption></figure>
+
+<p>Các kết nối khí nén (pneumatic connections) được thực hiện với vỏ thiết bị thông qua ren ống côn cái tiêu chuẩn 1/4 inch NPT (1/4 inch female NPT pipe threads). Khí nén đi vào mô-đun (và từ mô-đun quay trở ra vỏ thiết bị) qua các cổng, được làm kín tách biệt với nhau bằng các vòng đệm chữ O (O-rings<sup>15</sup>) lắp trên mô-đun.</p>
+
+<p>Lợi ích chính của thiết kế dạng mô-đun này là sự dễ dàng bảo trì tại hiện trường. Nếu một mô-đun bị hỏng vì bất kỳ lý do gì, nó có thể được tháo ra và thay thế rất nhanh chóng, mà không cần phải ngắt kết nối và đấu nối lại dây tín hiệu hay ống dẫn khí nén.</p>
+
+<aside class="footnote"><sup>15</sup> Rất dễ làm tuột các vòng đệm chữ O có tiết diện nhỏ, đường kính lớn này ra khỏi rãnh tương ứng của chúng trong quá trình lắp ráp lại thiết bị. Hãy thật cẩn thận khi lắp mô-đun trở lại vào vỏ!</aside>
+
+<a class="page-marker" id="p970" href="../liii.pdf#page=997" target="_blank" rel="noopener" title="Mở trang gốc PDF 997 (Trang sách 970) trong liii.pdf">Trang 970 ↗ PDF</a>
+
+<p>Như đã đề cập trước đó, cơ cấu hồi tiếp (feedback mechanism) của bộ chuyển đổi I/P đặc biệt này không sử dụng nguyên lý cân bằng lực hay cân bằng chuyển động. Thay vào đó, quá trình hồi tiếp âm (negative feedback) và cân bằng của thiết bị này được thực hiện bằng điện tử (electronically) chứ không phải bằng cơ khí (mechanically). Sơ đồ sau đây cho thấy cách thức hoạt động này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch14_p0997_f01"><img src="../assets/images/ch14/p0997_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 970" /><figcaption>Hình minh họa — Trang sách 970</figcaption></figure>
+
+<p>Một cảm biến áp suất điện tử (electronic pressure sensor) liên tục giám sát áp suất đầu ra, với tín hiệu của nó được mạch điều khiển (control circuit) so sánh bằng điện tử với tín hiệu đầu vào (4-20 mA) để kiểm tra sự tương đương. Nếu đầu ra không khớp với đầu vào, mạch điều khiển sẽ cấp cho mô-tơ làm lệch hướng (deflector motor) nhiều hay ít dòng điện hơn tùy nhu cầu, nhằm làm lệch tia khí (air jet) nhiều hay ít khi nó thoát ra từ một vòi phun và được vòi phun đối diện hứng lấy để kích thích rơ-le khuếch đại khí nén (pneumatic amplifying relay). Như vậy, chúng ta thấy quá trình “cân bằng” bên trong bộ I/P này được thực hiện bằng điện tử thay vì bằng cơ khí như ở các rơ-le I/P khác (Foxboro model E69, Fisher model 546) đã khảo sát trong phần này.</p>
+
+<p>Các linh kiện điện tử ít có khả năng bị trôi điểm hiệu chuẩn (drift in their calibration), và ít nhạy cảm với các tác động của rung động cơ học cũng như hướng lắp đặt (mounting orientation) hơn so với các bộ phận cân bằng cơ khí.</p>
+
+<a class="page-marker" id="p971" href="../liii.pdf#page=998" target="_blank" rel="noopener" title="Mở trang gốc PDF 998 (Trang sách 971) trong liii.pdf">Trang 971 ↗ PDF</a>
+
+<h2 id="s-14-6">14.6 Chăm sóc và cấp khí đúng cách cho thiết bị khí nén (Proper care and feeding of pneumatic instruments)</h2>
+
+<p>Có lẽ quy tắc quan trọng nhất cần tuân thủ khi sử dụng các thiết bị khí nén là duy trì nguồn khí điều khiển (instrument air) sạch và khô. Khí nén chứa bụi bẩn, gỉ sét, dầu, nước hoặc các chất gây ô nhiễm khác sẽ gây ra các sự cố vận hành cho thiết bị khí nén. Mối lo ngại hàng đầu là các lỗ tiết lưu (orifices) và vòi phun (nozzles) siêu nhỏ bên trong các cơ cấu khí nén sẽ bị tắc nghẽn theo thời gian. Lỗ tiết lưu bị tắc có xu hướng dẫn đến giảm áp suất đầu ra, trong khi vòi phun bị tắc có xu hướng dẫn đến tăng áp suất đầu ra. Trong cả hai trường hợp, biện pháp sửa chữa “sơ cứu” là luồn một que thông đầu mỏ hàn (welding torch tip cleaner) qua lỗ bị tắc để phá vỡ cặn bẩn hoặc mảnh vụn đang bít kín nó.</p>
+
+<p>Hơi ẩm trong khí nén có xu hướng ăn mòn các chi tiết kim loại bên trong cơ cấu khí nén. Sự ăn mòn này có thể bong ra tạo thành mảnh vụn làm tắc lỗ tiết lưu và vòi phun, hoặc đơn giản là ăn thủng các màng ngăn (diaphragms) và ống xếp (bellows) mỏng cho đến khi phát sinh rò rỉ khí. Lượng ẩm quá mức nghiêm trọng sẽ gây ra hoạt động thất thường khi các “nút” chất lỏng (liquid plugs) di chuyển qua các ống dẫn, lỗ tiết lưu và vòi phun mảnh vốn chỉ được thiết kế cho dòng khí đi qua.</p>
+
+<p>Một sai lầm phổ biến khi lắp đặt thiết bị khí nén là đấu nối chúng vào nguồn cấp khí nén thông dụng (“khí tiện ích” - utility compressed air supply) thay vì một hệ thống khí nén chuyên dụng cho thiết bị đo (instrument-service compressed air system). Hệ thống khí tiện ích được thiết kế để cấp nguồn khí nén cho các dụng cụ cầm tay dùng khí và các cơ cấu chấp hành khí nén (air-powered actuators) cỡ lớn. Những hệ thống khí nén lưu lượng cao này thường được pha thêm chất chống đóng băng và/hoặc hóa chất bôi trơn để kéo dài tuổi thọ hoạt động của đường ống và các thiết bị tiêu thụ khí, nhưng chính những chất lỏng đó sẽ gây ra thảm họa cho thiết bị đo lường nhạy cảm. Nguồn khí điều khiển phải được cấp từ (các) máy nén khí chuyên dụng riêng, trang bị đầy đủ thiết bị sấy khí tự động (automatic air-dryer equipment), và được phân phối qua ống thép không gỉ, ống đồng hoặc ống nhựa (tuyệt đối không dùng ống sắt đen hay ống sắt mạ kẽm!).</p>
+
+<p>Ví dụ tồi tệ nhất về hơi ẩm trong hệ thống khí điều khiển mà tôi từng chứng kiến là một sự cố xảy ra tại một nhà máy lọc dầu nơi tôi từng làm kỹ thuật viên thiết bị đo lường (instrument technician). Ai đó trong đội ngũ vận hành đã quyết định sử dụng khí điều khiển 100 PSI để thổi sạch (purge) một đường ống công nghệ đang chứa đầy axit. Không may là áp suất axit trong đường ống công nghệ vượt quá 100 PSI, và kết quả là axit đã tràn ngược vào hệ thống khí điều khiển. Chỉ trong vài ngày, hầu hết các thiết bị khí nén trong phân khu đó của nhà máy lọc dầu đều hỏng hóc do sự ăn mòn tăng tốc các chi tiết kim loại bên trong thiết bị. Việc hư hỏng hàng loạt thiết bị trong một thời gian ngắn như vậy lẽ ra đã có thể dẫn đến một thảm họa, nhưng may mắn là cuộc khủng hoảng đã được giảm thiểu. Ngay sau khi một vài thiết bị lỗi đầu tiên được tháo rời sau khi gỡ xuống, nguyên nhân hỏng hóc trở nên rõ ràng và các kỹ thuật viên đã hành động để súc rửa axit khỏi đường ống trước khi có thêm nhiều thiết bị khác chịu chung số phận.</p>
+
+<p>Thiết bị khí nén cũng phải được cấp khí nén ở đúng áp suất quy định. Giống như các mạch điện tử yêu cầu điện áp nguồn nằm trong giới hạn cho phép, thiết bị khí nén sẽ không hoạt động tốt nếu áp suất khí cấp (air supply pressure) quá thấp hoặc quá cao. Nếu áp suất cấp quá thấp, thiết bị không thể tạo ra tín hiệu đầu ra toàn dải (full-scale output signal). Nếu áp suất cấp quá cao, hỏng hóc bên trong có thể xảy ra do rách vỡ màng ngăn, phớt làm kín (seals) hoặc ống xếp. Nhiều thiết bị khí nén được trang bị sẵn bộ điều áp cục bộ (local pressure regulators) gắn trực tiếp để đảm bảo mỗi thiết bị nhận được đúng áp suất bất chấp các dao động áp suất trong đường ống cấp.</p>
+
+<p>Một “sát thủ” khác đối với thiết bị khí nén là rung động cơ học (mechanical vibration). Đây là những thiết bị cơ khí chính xác, nên nhìn chung chúng không chịu đựng tốt sự rung lắc lặp đi lặp lại. Ở mức nhẹ nhất, các vít chỉnh hiệu chuẩn có thể bị lỏng và trôi đi, làm ảnh hưởng đến độ chính xác của thiết bị. Ở mức tệ nhất, hư hỏng thực sự có thể xảy ra do gãy vỡ linh kiện<sup>16</sup>.</p>
+
+<aside class="footnote"><sup>16</sup> Dù nói vậy, thiết bị khí nén vẫn có thể là những thiết bị bền bỉ đáng kinh ngạc. Tôi từng làm việc trên một bộ điều khiển khí nén (pneumatic controller) gắn tại hiện trường trên cùng kết cấu giá đỡ với một van điều khiển (control valve) đang bị xâm thực (cavitating) nghiêm trọng. Rung động của van điều khiển truyền sang bộ điều khiển qua giá đỡ, khiến tấm chắn (baffle) đập liên tục vào vòi phun cho đến khi đầu vòi phun bị mòn vẹt thành hình dạng phẳng dẹt. Đáng kinh ngạc là dấu hiệu duy nhất của vấn đề này chỉ là việc bộ điều khiển gặp đôi chút khó khăn trong việc duy trì giá trị đặt (setpoint). Ngoài ra, nó dường như vẫn hoạt động đạt yêu cầu! Tôi nghi ngờ rằng bất kỳ thiết bị điện tử nào có thể trụ vững tốt như vậy, trừ khi được “đổ keo” (potted) hoàn toàn bằng epoxy.</aside>
+
+<a class="page-marker" id="p972" href="../liii.pdf#page=999" target="_blank" rel="noopener" title="Mở trang gốc PDF 999 (Trang sách 972) trong liii.pdf">Trang 972 ↗ PDF</a>
+
+<h2 id="s-14-7">14.7 Ưu điểm và nhược điểm của thiết bị khí nén (Advantages and disadvantages of pneumatic instruments)</h2>
+
+<p>Những nhược điểm của thiết bị khí nén hiện lên rõ ràng đến mức ai quen thuộc với cả thiết bị khí nén và thiết bị điện tử đều dễ dàng nhận thấy. Độ nhạy với rung động, thay đổi nhiệt độ, vị trí lắp đặt và các yếu tố tương tự ảnh hưởng đến độ chính xác hiệu chuẩn của thiết bị khí nén ở mức độ lớn hơn nhiều so với thiết bị điện tử. Khí nén là một tiện ích đắt đỏ – đắt hơn nhiều tính trên mỗi watt-giờ tương đương so với điện năng – làm cho chi phí vận hành của thiết bị khí nén cao hơn nhiều so với thiết bị điện tử. Chi phí lắp đặt của thiết bị khí nén cũng có thể khá cao, do đòi hỏi các đường ống chuyên dụng (thép không gỉ, đồng hoặc nhựa chịu lực) để dẫn khí cấp và tín hiệu khí nén tới các vị trí ở xa. Thể tích của các ống dẫn khí dùng để truyền tín hiệu khí nén đi xa đóng vai trò như một bộ lọc thông thấp (low-pass filter), làm giảm chấn tự nhiên đáp ứng của thiết bị và qua đó làm giảm khả năng đáp ứng nhanh trước các điều kiện công nghệ thay đổi. Thiết bị khí nén cũng không thể được chế tạo thành loại “thông minh” (smart) như thiết bị điện tử. Với tất cả những nhược điểm này, người ta có thể tự hỏi tại sao thiết bị khí nén vẫn còn được sử dụng trong công nghiệp hiện đại.</p>
+
+<p>Một phần câu trả lời nằm ở tính kế thừa (legacy). Đối với một cơ sở công nghiệp được xây dựng từ nhiều thập kỷ trước, việc thay thế các thiết bị vẫn đang hoạt động hoàn toàn bình thường là điều ít hợp lý. Chi phí nhân công để tháo bỏ đường ống cũ, lắp đặt ống luồn dây và cáp điện mới, cũng như cấu hình các thiết bị điện tử mới (đắt tiền) thường không tương xứng với lợi ích thu lại.</p>
+
+<p>Tuy nhiên, thiết bị khí nén thực sự sở hữu một số ưu điểm kỹ thuật rõ rệt giúp đảm bảo việc tiếp tục sử dụng chúng trong một số ứng dụng nhất định ngay cả trong thế kỷ 21. Một ưu điểm nổi bật là tính an toàn nội tại (intrinsic safety) của các thiết bị khí nén tại hiện trường. Các thiết bị không chạy bằng điện thì không thể phát sinh tia lửa điện. Điều này có tầm quan trọng tối cao trong các môi trường công nghiệp “được phân vùng nguy hiểm” (classified industrial environments) nơi tồn tại khí, chất lỏng, bụi và bột dễ cháy nổ. Thiết bị khí nén cũng có khả năng tự thổi sạch (self-purging). Việc xả liên tục khí nén từ các lỗ thông hơi trong rơ-le khí nén và vòi phun đóng vai trò như một dòng khí sạch thổi rửa tự nhiên cho bên trong thiết bị, ngăn chặn sự xâm nhập của bụi và hơi từ bên ngoài nhờ áp suất dương nhẹ bên trong vỏ thiết bị. Không hiếm trường hợp bắt gặp một thiết bị khí nén lắp ngoài hiện trường bị đóng cặn ăn mòn và bẩn thỉu ở bên ngoài, nhưng lại sạch như mới xuất xưởng ở bên trong nhờ dòng thổi sạch liên tục bằng khí sạch này. Các thiết bị khí nén được lắp đặt bên trong các tủ lớn hơn cùng với các thiết bị khác cũng có xu hướng bảo vệ tất cả chúng bằng cách tạo ra dòng khí thổi rửa áp suất dương (positive-pressure air purge) cho toàn bộ tủ.</p>
+
+<p>Một số thiết bị khí nén cũng có thể hoạt động trong các môi trường nhiệt độ cao và bức xạ cao vốn sẽ làm hỏng thiết bị điện tử. Mặc dù thường có thể “gia cố” (harden) các thiết bị điện tử hiện trường để chịu được các điều kiện khắc nghiệt như vậy, thiết bị khí nén về bản chất hầu như miễn nhiễm với chúng.</p>
+
+<p>Một đặc điểm thú vị của thiết bị khí nén là chúng có thể vận hành bằng các loại khí nén khác ngoài không khí. Đây là một ưu điểm tại các trạm khí tự nhiên (natural gas installations) ở vùng sâu vùng xa, nơi bản thân khí tự nhiên đôi khi được dùng làm nguồn “năng lượng” khí nén cho các thiết bị. Chừng nào vẫn còn khí tự nhiên nén trong đường ống để đo lường và điều khiển, các thiết bị vẫn sẽ hoạt động. Không cần máy nén khí hay nguồn điện nào tại những công trình này. Tuy nhiên, điều cần thiết là,</p>
+
+<a class="page-marker" id="p973" href="../liii.pdf#page=1000" target="_blank" rel="noopener" title="Mở trang gốc PDF 1000 (Trang sách 973) trong liii.pdf">Trang 973 ↗ PDF</a>
+<p>là thiết bị lọc tốt để ngăn chặn các tạp chất trong khí tự nhiên (bụi bẩn, mảnh vụn, chất lỏng) gây ra sự cố bên trong các cơ cấu thiết bị đo nhạy cảm.</p>
+
+<h2 id="s-14-8">14.8 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách một phần các nguyên lý được áp dụng trong nội dung của chương này, được trình bày nhằm mục đích mở rộng góc nhìn của người đọc về các khái niệm trong chương này cũng như mối liên hệ tổng thể của chúng với các khái niệm ở những phần khác trong sách. Khả năng giải quyết vấn đề và năng lực tự học suốt đời của bạn sẽ được nâng cao đáng kể khi làm chủ được việc ứng dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng đa dạng càng tốt.</p>
+
+<ul>
+  <li><strong>Phương trình tuyến tính (Linear equations):</strong> bất kỳ hàm số nào được biểu diễn bằng một đường thẳng trên đồ thị đều có thể được biểu diễn bằng ký hiệu theo công thức hệ số góc – tung độ gốc (slope-intercept formula) \(y = mx + b\). Có liên quan đến việc quy đổi tỷ lệ đầu vào/đầu ra của thiết bị đo (instrument input/output scaling).</li>
+  <li><strong>Nguyên lý Pascal (Pascal’s principle):</strong> các thay đổi về áp suất chất lưu được truyền đi đồng đều trong toàn bộ thể tích chất lưu kín. Có liên quan đến truyền tín hiệu khí nén (pneumatic signaling), trong đó áp suất không khí được phân bố đồng đều dọc theo ống dẫn tín hiệu sao cho áp suất ở một đầu sẽ bằng áp suất ở đầu kia.</li>
+  <li><strong>Sự khuếch đại (Amplification):</strong> việc điều khiển một tín hiệu tương đối lớn bằng một tín hiệu tương đối nhỏ. Có liên quan đến vai trò của các rơ-le khí nén (pneumatic relays), điều khiển các mức áp suất và lưu lượng không khí tương đối lớn dựa trên lệnh từ một tín hiệu áp suất không khí nhỏ hơn nhiều do cụm tấm chắn/vòi phun (baffle/nozzle assembly) tạo ra.</li>
+  <li><strong>Hồi tiếp âm (Negative feedback):</strong> khi đầu ra của một hệ thống được đưa ngược trở lại theo kiểu suy giảm về đầu vào của chính hệ thống đó, kết quả là độ lợi tổng thể (overall gain) giảm xuống và độ ổn định (stability) cao hơn. Có liên quan đến cấu tạo bên trong của các thiết bị đo khí nén, nơi hồi tiếp âm được sử dụng dưới dạng cân bằng lực (force-balance) hoặc cân bằng chuyển động (motion-balance) để đạt được đáp ứng tuyến tính cao giữa đầu vào và đầu ra.</li>
+  <li><strong>Các cơ cấu khí nén tự cân bằng (Self-balancing pneumatic mechanisms):</strong> tất cả các thiết bị đo khí nén tự cân bằng đều hoạt động dựa trên nguyên lý hồi tiếp âm nhằm duy trì một khe hở tấm chắn–vòi phun (baffle-nozzle gap) gần như không đổi. Các cơ cấu cân bằng lực (force-balance mechanisms) duy trì khe hở không đổi này bằng cách cân bằng lực này với lực khác với chuyển động không đáng kể, giống như một trò kéo co. Các cơ cấu cân bằng chuyển động (motion-balance mechanisms) duy trì khe hở không đổi này bằng cách cân bằng một chuyển động này với một chuyển động khác, giống như hai vũ công di chuyển nhịp nhàng cùng nhau.</li>
+  <li><strong>Các mạch khuếch đại thuật toán tự cân bằng (Self-balancing opamp circuits):</strong> tất cả các mạch khuếch đại thuật toán (operational amplifier - opamp) tự cân bằng đều hoạt động dựa trên nguyên lý hồi tiếp âm nhằm duy trì điện áp đầu vào vi sai (differential input voltage) của opamp gần như bằng không. Việc đưa ra “giả thiết đơn giản hóa” (simplifying assumption) rằng điện áp đầu vào vi sai của opamp bằng đúng không giúp ích cho việc phân tích mạch điện (circuit analysis), cũng tương tự như giả thiết rằng các cực đầu vào (input terminals) tiêu thụ dòng điện không đáng kể.</li>
+</ul>
+
+<a class="page-marker" id="p974" href="../liii.pdf#page=1001" target="_blank" rel="noopener" title="Mở trang gốc PDF 1001 (Trang sách 974) trong liii.pdf">Trang 974 ↗ PDF</a>
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>“13A d/p Cell Transmitter”, tài liệu hướng dẫn sử dụng (tài liệu MI 022-310), The Foxboro Company, Foxboro, MA, 1999.</p>
+
+<p>“ASCO Nuclear Catalog”, ASCO Valve, Inc.</p>
+
+<p>Black, Harold S., “Wave Translation System”, Bằng sáng chế Hoa Kỳ (US Patent) số 2,102,671, nộp ngày 22 tháng 4 năm 1932, cấp cho Bell Labs vào ngày 21 tháng 12 năm 1937.</p>
+
+<p>“E69 Current-to-Pneumatic Signal Converter”, tài liệu hướng dẫn sử dụng (tài liệu MI 018-430), The Foxboro Company, Foxboro, MA, 1995.</p>
+
+<p>Patrick, Dale R. và Patrick, Steven R., <em>Pneumatic Instrumentation</em>, Delmar Publishers, Inc., Albany, NY, 1993.</p>
+
+<p>“Type 546, 546S, and 546NS Electro-Pneumatic Transducers”, tài liệu hướng dẫn sử dụng mẫu 1783, Fisher Controls International, Marshalltown, IA, 1997.</p></div><div class="chapter-nav"><a class="btn" href="ch13.html">← Chương 13: Thiết bị Đo lường Điện tử Tương tự</a><a class="btn" href="ch15.html">Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông →</a></div></article>
+  </main>
+</body>
+</html>

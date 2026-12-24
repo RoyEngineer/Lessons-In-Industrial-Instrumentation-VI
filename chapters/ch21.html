@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 21: Đo Nhiệt độ Liên tục — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch21" data-unit-file="ch21.html" data-unit-title="Chương 21: Đo Nhiệt độ Liên tục">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-21">Chương 21: Đo nhiệt độ liên tục (Continuous temperature measurement)</a></li>
+<li class="lvl-3"><a href="#s-21-1">21.1 Cảm biến nhiệt độ lưỡng kim (Bi-metal temperature sensors)</a></li>
+<li class="lvl-3"><a href="#s-21-2">21.2 Cảm biến nhiệt độ bầu điền đầy (Filled-bulb temperature sensors)</a></li>
+<li class="lvl-3"><a href="#s-21-3">21.3 Nhiệt điện trở bán dẫn (Thermistors) và Nhiệt điện trở kim loại (Resistance Temperature Detectors - RTDs)</a></li>
+<li class="lvl-3"><a href="#s-21-3-1">21.3.1 Hệ số nhiệt điện trở (Temperature coefficient of resistance - \(\alpha\))</a></li>
+<li class="lvl-3"><a href="#s-21-3-2">21.3.2 Mạch RTD hai dây (Two-wire RTD circuits)</a></li>
+<li class="lvl-3"><a href="#s-21-3-3">21.3.3 Mạch RTD bốn dây (Four-wire RTD circuits)</a></li>
+<li class="lvl-3"><a href="#s-21-3-4">21.3.4 Mạch RTD ba dây (Three-wire RTD circuits)</a></li>
+<li class="lvl-3"><a href="#s-21-3-5">21.3.5 Đấu nối cảm biến RTD đúng cách (Proper RTD sensor connections)</a></li>
+<li class="lvl-3"><a href="#s-21-3-6">21.3.6 Sai số tự phát nhiệt (Self-heating error)</a></li>
+<li class="lvl-2"><a href="#s-21-4">21.4 Cặp nhiệt điện (Thermocouples)</a></li>
+<li class="lvl-3"><a href="#s-21-4-1">21.4.1 Mối nối kim loại khác loại (Dissimilar metal junctions)</a></li>
+<li class="lvl-3"><a href="#s-21-4-2">21.4.2 Các loại cặp nhiệt điện (Thermocouple types)</a></li>
+<li class="lvl-3"><a href="#s-21-4-3">21.4.3 Các kiểu đầu nối và đầu đo (Connector and tip styles)</a></li>
+<li class="lvl-3"><a href="#s-21-4-4">21.4.4 Diễn giải thủ công điện áp cặp nhiệt điện (Manually interpreting thermocouple voltages)</a></li>
+<li class="lvl-3"><a href="#s-21-4-5">21.4.5 Bù điểm nối tham chiếu (Reference junction compensation)</a></li>
+<li class="lvl-3"><a href="#s-21-4-6">21.4.6 Định luật kim loại trung gian (Law of Intermediate Metals)</a></li>
+<li class="lvl-3"><a href="#s-21-4-7">21.4.7 Bù bằng phần mềm (Software compensation)</a></li>
+<li class="lvl-3"><a href="#s-21-4-8">21.4.8 Dây bù nhiệt / Dây nối dài cặp nhiệt điện (Extension wire)</a></li>
+<li class="lvl-3"><a href="#s-21-4-9">21.4.9 Các tác dụng phụ của cơ chế bù mối nối tham chiếu (Side-effects of reference junction compensation)</a></li>
+<li class="lvl-3"><a href="#s-21-4-10">21.4.10 Phát hiện đứt mạch (Burnout detection)</a></li>
+<li class="lvl-2"><a href="#s-21-5">21.5 Cảm biến nhiệt độ không tiếp xúc (Non-contact temperature sensors)</a></li>
+<li class="lvl-3"><a href="#s-21-5-1">21.5.1 Hỏa kế hội tụ (Concentrating pyrometers)</a></li>
+<li class="lvl-3"><a href="#s-21-5-2">21.5.2 Các yếu tố về khoảng cách (Distance considerations)</a></li>
+<li class="lvl-3"><a href="#s-21-5-3">21.5.3 Hệ số phát xạ (Emissivity)</a></li>
+<li class="lvl-3"><a href="#s-21-5-4">21.5.4 Chụp ảnh nhiệt (Thermal imaging)</a></li>
+<li class="lvl-2"><a href="#s-21-6">21.6 Phụ kiện cảm biến nhiệt độ (Temperature sensor accessories)</a></li>
+<li class="lvl-2"><a href="#s-21-7">21.7 Mức độ phù hợp giữa quy trình và thiết bị đo (Process/instrument suitability)</a></li>
+<li class="lvl-2"><a href="#s-21-8">21.8 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 1513–1584 (PDF 1540–1611)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=1540" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.1540)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 21: Đo Nhiệt độ Liên tục</h1>  <p class="chapter-subtitle">Continuous temperature measurement</p></div><div class="reader-content"><a class="page-marker" id="p1513" href="../liii.pdf#page=1540" target="_blank" rel="noopener" title="Mở trang gốc PDF 1540 (Trang sách 1513) trong liii.pdf">Trang 1513 ↗ PDF</a>
+
+<h2 id="ch-21">Chương 21: Đo nhiệt độ liên tục (Continuous temperature measurement)</h2>
+
+<p>Nhiệt độ (temperature) là thước đo động năng phân tử trung bình (average molecular kinetic energy) bên trong một chất. Khái niệm này dễ hiểu nhất đối với chất khí ở áp suất thấp, nơi các phân tử khí chuyển động hỗn loạn ngẫu nhiên. Động năng trung bình (năng lượng chuyển động) của các phân tử khí này định nghĩa nhiệt độ cho lượng khí đó. Thậm chí còn có một công thức biểu diễn mối liên hệ giữa động năng trung bình (\(E_k\)) và nhiệt độ (\(T\)) đối với khí đơn nguyên tử (monatomic gas — phân tử chỉ gồm một nguyên tử):</p>
+
+\[E_k = \frac{3kT}{2}\]
+
+<p>Trong đó,</p>
+
+<ul>
+  <li>\(E_k\) = Động năng trung bình của các phân tử khí (joules)</li>
+  <li>\(k\) = Hằng số Boltzmann (Boltzmann’s constant) (\(1.38 \times 10^{-23}\text{ joules/Kelvin}\))</li>
+  <li>\(T\) = Nhiệt độ tuyệt đối (absolute temperature) của khí (Kelvin)</li>
+</ul>
+
+<p>Nhiệt năng (thermal energy) là một khái niệm khác: lượng tổng động năng của chuyển động phân tử hỗn loạn này. Nếu động năng trung bình được định nghĩa là \(\frac{3kT}{2}\), thì tổng động năng của toàn bộ các phân tử trong một chất khí đơn nguyên tử phải bằng đại lượng này nhân với tổng số phân tử (\(N\)) có trong mẫu khí:</p>
+
+\[E_{\text{thermal}} = \frac{3NkT}{2}\]
+
+<a class="page-marker" id="p1514" href="../liii.pdf#page=1541" target="_blank" rel="noopener" title="Mở trang gốc PDF 1541 (Trang sách 1514) trong liii.pdf">Trang 1514 ↗ PDF</a>
+
+<p>Công thức này có thể được biểu diễn tương đương theo số mol (moles) khí thay vì số lượng phân tử (một con số lớn đến kinh ngạc đối với bất kỳ mẫu thực tế nào):</p>
+
+\[E_{\text{thermal}} = \frac{3nRT}{2}\]
+
+<p>Trong đó,</p>
+
+<ul>
+  <li>\(E_{\text{thermal}}\) = Tổng nhiệt năng của mẫu khí (joules)</li>
+  <li>\(n\) = Lượng khí trong mẫu (moles)</li>
+  <li>\(R\) = Hằng số khí lý tưởng (ideal gas constant) (\(8.315\text{ joules trên mỗi mole-Kelvin}\))</li>
+  <li>\(T\) = Nhiệt độ tuyệt đối của khí (Kelvin)</li>
+</ul>
+
+<p>Nhiệt (heat) được định nghĩa là sự trao đổi nhiệt năng từ mẫu này sang mẫu khác thông qua dẫn nhiệt (conduction — tiếp xúc trực tiếp), đối lưu (convection — truyền qua lưu chất chuyển động), hoặc bức xạ (radiation — năng lượng phát xạ); mặc dù bạn sẽ thường thấy các thuật ngữ nhiệt năng (thermal energy) và nhiệt (heat) được dùng thay thế cho nhau.</p>
+
+<p>Lấy ví dụ minh họa: một phân tử khí đơn lẻ chuyển động với vận tốc không đổi sẽ có một nhiệt độ xác định. Hai hoặc ba phân tử chuyển động với cùng tốc độ đó sẽ có cùng nhiệt độ, nhưng gộp lại chúng đại diện cho một nhiệt năng lớn hơn bất kỳ phân tử đơn lẻ nào khi xét riêng. Nhiệt là sự giảm đi hoặc tăng lên của nhiệt năng thông qua quá trình truyền năng lượng. Nếu các phân tử khí này tình cờ va chạm với các phân tử khí chuyển động chậm hơn, các phân tử nhanh hơn sẽ mất bớt vận tốc trong khi các phân tử chậm hơn sẽ tăng vận tốc. Do đó, các phân tử có nhiệt độ cao hơn sẽ nguội đi còn các phân tử có nhiệt độ thấp hơn sẽ nóng lên: đó là sự truyền nhiệt (transfer of heat).</p>
+
+<p>Nhiệt độ là đại lượng dễ phát hiện hơn so với nhiệt năng hay nhiệt. Thực tế, khi cần đo nhiệt năng hoặc nhiệt, chúng ta thực hiện bằng cách đo nhiệt độ rồi suy ra biến cần tìm dựa trên các định luật nhiệt động lực học (laws of thermodynamics).</p>
+
+<p>Có nhiều phương pháp khác nhau để đo nhiệt độ, từ nhiệt kế thủy ngân bầu thủy tinh (glass-bulb mercury thermometer) đơn giản đến các hệ thống cảm biến quang học hồng ngoại (infrared optical sensor) tinh vi. Giống như mọi lĩnh vực đo lường khác, không có một công nghệ đơn lẻ nào là tốt nhất cho mọi ứng dụng. Mỗi kỹ thuật đo nhiệt độ đều có những ưu điểm và nhược điểm riêng. Một trong những trách nhiệm của kỹ thuật viên thiết bị đo (instrument technician) là nắm vững những ưu nhược điểm này để lựa chọn công nghệ phù hợp nhất cho ứng dụng, và kiến thức này đạt được tốt nhất thông qua việc hiểu rõ nguyên lý hoạt động của từng công nghệ.</p>
+
+<a class="page-marker" id="p1515" href="../liii.pdf#page=1542" target="_blank" rel="noopener" title="Mở trang gốc PDF 1542 (Trang sách 1515) trong liii.pdf">Trang 1515 ↗ PDF</a>
+
+<h3 id="s-21-1">21.1 Cảm biến nhiệt độ lưỡng kim (Bi-metal temperature sensors)</h3>
+
+<p>Chất rắn có xu hướng giãn nở khi bị nung nóng. Mức độ giãn nở của một mẫu chất rắn khi nhiệt độ tăng phụ thuộc vào kích thước của mẫu, vật liệu cấu tạo nên nó và mức tăng nhiệt độ. Công thức sau liên hệ độ giãn nở dài (linear expansion) với sự thay đổi nhiệt độ:</p>
+
+\[l = l_0(1 + \alpha \Delta T)\]
+
+<p>Trong đó,</p>
+
+<ul>
+  <li>\(l\) = Chiều dài vật liệu sau khi nung nóng</li>
+  <li>\(l_0\) = Chiều dài ban đầu của vật liệu</li>
+  <li>\(\alpha\) = Hệ số giãn nở dài (coefficient of linear expansion)</li>
+  <li>\(\Delta T\) = Độ biến thiên nhiệt độ</li>
+</ul>
+
+<p>Dưới đây là một số giá trị \(\alpha\) điển hình của các kim loại thông dụng:</p>
+
+<ul>
+  <li>Nhôm (Aluminum) = \(25 \times 10^{-6}\) trên mỗi độ C</li>
+  <li>Đồng (Copper) = \(16.6 \times 10^{-6}\) trên mỗi độ C</li>
+  <li>Sắt (Iron) = \(12 \times 10^{-6}\) trên mỗi độ C</li>
+  <li>Thiếc (Tin) = \(20 \times 10^{-6}\) trên mỗi độ C</li>
+  <li>Titan (Titanium) = \(8.5 \times 10^{-6}\) trên mỗi độ C</li>
+</ul>
+
+<p>Như bạn có thể thấy, các giá trị \(\alpha\) khá nhỏ. Điều này có nghĩa là mức độ giãn nở (hoặc co lại) đối với những thay đổi nhiệt độ vừa phải gần như quá nhỏ để quan sát trừ khi kích thước mẫu (\(l_0\)) rất lớn. Chúng ta có thể dễ dàng nhận thấy tác động của giãn nở nhiệt (thermal expansion) ở các công trình như cầu, nơi các khe co giãn (expansion joints) phải được thiết kế tích hợp để ngăn ngừa các sự cố nghiêm trọng do sự thay đổi nhiệt độ môi trường xung quanh (ambient temperature). Tuy nhiên, đối với một mẫu có kích thước bằng bàn tay, sự thay đổi chiều dài từ một ngày lạnh sang một ngày ấm sẽ nhỏ ở mức vi mô.</p>
+
+<p>Một cách để khuếch đại chuyển động sinh ra từ sự giãn nở nhiệt là ghép dính hai dải kim loại khác nhau lại với nhau, chẳng hạn như đồng và sắt. Nếu ta lấy hai dải đồng và sắt có kích thước bằng nhau, đặt chúng cạnh nhau rồi nung nóng cả hai lên nhiệt độ cao hơn, ta sẽ thấy dải đồng dài ra nhiều hơn một chút so với dải sắt:</p>
+
+<pre><code>đồng (copper)
+Sự giãn nở (Expansion)
+sắt (iron)</code></pre>
+
+<p>Nếu ta ghép dính hai dải kim loại này lại với nhau, sự giãn nở chênh lệch (differential growth) này sẽ tạo ra chuyển động uốn cong lớn hơn rất nhiều so với độ giãn nở dài. Thiết bị này được gọi là thanh lưỡng kim (bi-metal strip):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1542_f01"><img src="../assets/images/ch21/p1542_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1515" /><figcaption>Hình minh họa — Trang sách 1515</figcaption></figure>
+
+<a class="page-marker" id="p1516" href="../liii.pdf#page=1543" target="_blank" rel="noopener" title="Mở trang gốc PDF 1543 (Trang sách 1516) trong liii.pdf">Trang 1516 ↗ PDF</a>
+
+<p>Chuyển động uốn cong này đủ lớn để dẫn động cơ cấu kim chỉ thị (pointer mechanism), kích hoạt công tắc cơ điện (electromechanical switch), hoặc thực hiện bất kỳ tác vụ cơ khí nào khác, khiến nó trở thành phần tử cảm biến sơ cấp (primary sensing element) đo nhiệt độ rất đơn giản và hữu ích. Các bộ điều nhiệt dân dụng (home thermostats) đời cũ thường dùng nguyên lý này để vừa chỉ thị nhiệt độ phòng vừa tác động các công tắc điện nhằm điều khiển nhiệt độ phòng. Các máy nước nóng dùng điện vẫn sử dụng loại thiết bị này (thường ở dạng đĩa lưỡng kim lồi — convex bi-metal disk) để cảm nhận tình trạng quá nhiệt và tự động ngắt nguồn cấp cho bộ gia nhiệt nếu nhiệt độ nước vượt quá giới hạn đặt trước.</p>
+
+<p>Nếu một thanh lưỡng kim được xoắn dọc theo một chiều dài lớn, nó sẽ có xu hướng tự tháo xoắn khi nóng lên. Chuyển động xoắn này có thể được dùng để dẫn động trực tiếp kim của đồng hồ đo nhiệt độ (temperature gauge). Đây là nguyên lý hoạt động của đồng hồ đo nhiệt độ được minh họa trong bức ảnh sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1543_f01"><img src="../assets/images/ch21/p1543_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1516" /><figcaption>Hình minh họa — Trang sách 1516</figcaption></figure>
+
+<a class="page-marker" id="p1517" href="../liii.pdf#page=1544" target="_blank" rel="noopener" title="Mở trang gốc PDF 1544 (Trang sách 1517) trong liii.pdf">Trang 1517 ↗ PDF</a>
+
+<h3 id="s-21-2">21.2 Cảm biến nhiệt độ bầu điền đầy (Filled-bulb temperature sensors)</h3>
+
+<p>Các hệ thống bầu điền đầy (filled-bulb systems) khai thác nguyên lý giãn nở lưu chất (fluid expansion) để đo nhiệt độ. Nếu một lưu chất được chứa trong một hệ thống kín rồi được gia nhiệt, các phân tử trong lưu chất đó sẽ tác dụng một áp suất lớn hơn lên thành bình chứa. Bằng cách đo áp suất này, và/hoặc bằng cách cho phép lưu chất giãn nở ở áp suất không đổi, ta có thể suy ra nhiệt độ của lưu chất.</p>
+
+<p>Hệ thống Cấp I (Class I) và Cấp V (Class V) sử dụng lưu chất điền đầy dạng lỏng (Cấp V là thủy ngân). Ở đây, sự giãn nở thể tích của chất lỏng dẫn động cơ cấu chỉ thị để hiển thị nhiệt độ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1544_f01"><img src="../assets/images/ch21/p1544_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1517" /><figcaption>Hình minh họa — Trang sách 1517</figcaption></figure>
+
+<a class="page-marker" id="p1518" href="../liii.pdf#page=1545" target="_blank" rel="noopener" title="Mở trang gốc PDF 1545 (Trang sách 1518) trong liii.pdf">Trang 1518 ↗ PDF</a>
+
+<p>Hệ thống Cấp III (Class III) sử dụng lưu chất điền đầy dạng khí thay cho chất lỏng. Ở đây, sự thay đổi áp suất theo nhiệt độ (như được mô tả bởi Định luật Khí Lý tưởng — Ideal Gas Law) cho phép chúng ta cảm nhận nhiệt độ của bầu cảm biến:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1545_f01"><img src="../assets/images/ch21/p1545_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1518" /><figcaption>Hình minh họa — Trang sách 1518</figcaption></figure>
+
+<p>Trong các hệ thống này, việc ống dẫn nối từ bầu cảm biến (sensing bulb) đến phần tử chỉ thị (indicating element) có thể tích tối thiểu là hết sức quan trọng, sao cho sự giãn nở lưu chất chủ yếu là do sự thay đổi nhiệt độ tại bầu cảm biến chứ không phải do sự thay đổi nhiệt độ dọc theo chiều dài ống. Cũng cần nhận thức rằng thể tích lưu chất chứa trong ống xếp (bellows — hoặc ống Bourdon hay màng ngăn . . .) cũng chịu ảnh hưởng của sự giãn nở và co lại do thay đổi nhiệt độ tại bộ chỉ thị. Điều này khiến giá trị chỉ thị nhiệt độ bị biến thiên phần nào khi nhiệt độ tại bộ chỉ thị thay đổi, điều vốn không mong muốn vì mục đích của chúng ta là dùng thiết bị để đo nhiệt độ (duy nhất) tại bầu cảm biến. Có nhiều phương pháp bù (compensation) cho hiệu ứng này (ví dụ: một lò xo lưỡng kim bên trong cơ cấu chỉ thị để tự động bù trừ chỉ thị khi nhiệt độ môi trường thay đổi), nhưng cũng có thể bù lệch cố định thông qua việc hiệu chỉnh “điểm không” (“zero” adjustment) đơn giản với điều kiện nhiệt độ môi trường tại bộ chỉ thị không thay đổi nhiều.</p>
+
+<a class="page-marker" id="p1519" href="../liii.pdf#page=1546" target="_blank" rel="noopener" title="Mở trang gốc PDF 1546 (Trang sách 1519) trong liii.pdf">Trang 1519 ↗ PDF</a>
+
+<p>Một cấp hệ thống bầu điền đầy khác biệt về mặt nguyên lý là Cấp II (Class II), sử dụng tổ hợp lỏng/hơi dễ bay hơi (volatile liquid/vapor combination) để tạo ra sự giãn nở lưu chất phụ thuộc nhiệt độ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1546_f01"><img src="../assets/images/ch21/p1546_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1519" /><figcaption>Hình minh họa — Trang sách 1519</figcaption></figure>
+
+<p>Do chất lỏng và hơi tiếp xúc trực tiếp với nhau, áp suất trong hệ thống sẽ bằng chính xác áp suất hơi bão hòa (saturated vapor pressure) tại bề mặt phân cách hơi/lỏng. Điều này làm cho hệ thống Cấp II chỉ nhạy với nhiệt độ tại bầu cảm biến mà không nhạy ở bất kỳ vị trí nào khác dọc theo thể tích hệ thống. Nhờ hiện tượng này, hệ thống bầu điền đầy Cấp II không cần bù đối với sự thay đổi nhiệt độ tại bộ chỉ thị.</p>
+
+<p>Tuy nhiên, các hệ thống Cấp II có một đặc tính dị biệt đáng chú ý: chúng có xu hướng chuyển đổi từ Cấp IIA (Class IIA) sang Cấp IIB (Class IIB) khi nhiệt độ của bầu cảm biến vượt qua (cắt ngang) nhiệt độ môi trường tại bộ chỉ thị. Nói một cách đơn giản, chất lỏng có xu hướng tìm đến phần lạnh hơn của hệ thống Cấp II trong khi hơi có xu hướng tìm đến phần nóng hơn. Điều này gây ra sự cố khi bộ chỉ thị và bầu cảm biến hoán đổi vai trò nóng hơn/lạnh hơn cho nhau. Dòng chất lỏng dồn lên (hoặc tụt xuống) trong ống mao dẫn (capillary tubing) khi hệ thống cố gắng đạt trạng thái cân bằng mới sẽ gây ra sai số đo gián đoạn. Các hệ thống bầu điền đầy Cấp II được thiết kế để hoạt động ở cả chế độ IIA lẫn IIB được phân loại là Cấp IIC (Class IIC).</p>
+
+<p>Một vấn đề hiệu chuẩn (calibration) phổ biến ở tất cả các hệ thống có ống mao dẫn điền đầy chất lỏng là độ lệch (offset) trong phép đo nhiệt độ do áp suất thủy tĩnh (hydrostatic pressure — hoặc lực hút) phát sinh từ sự chênh lệch độ cao giữa bầu đo và bộ chỉ thị. Đây là sự dịch chuyển “điểm không” (“zero” shift) trong hiệu chuẩn, có thể được bù lệch cố định bằng cách hiệu chỉnh “điểm không” tại thời điểm lắp đặt. Tất nhiên, các hệ thống Cấp III (điền đầy khí) và Cấp IIB (điền đầy hơi) không gặp vấn đề này vì không có chất lỏng trong ống mao dẫn để tạo ra áp suất theo độ cao.</p>
+
+<a class="page-marker" id="p1520" href="../liii.pdf#page=1547" target="_blank" rel="noopener" title="Mở trang gốc PDF 1547 (Trang sách 1520) trong liii.pdf">Trang 1520 ↗ PDF</a>
+
+<p>Hình ảnh của một bộ truyền tín hiệu nhiệt độ khí nén (pneumatic temperature transmitter) sử dụng bầu điền đầy làm phần tử cảm biến được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1547_f01"><img src="../assets/images/ch21/p1547_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1520" /><figcaption>Hình minh họa — Trang sách 1520</figcaption></figure>
+
+<p>Bộ truyền tín hiệu này tình cờ là mẫu “Nullmatic” của hãng Moore Products. Ống mao dẫn nối bầu điền đầy lưu chất với cơ cấu bộ truyền tín hiệu được bảo vệ bởi một lớp vỏ bọc kim loại xoắn ốc. Bản thân bầu cảm biến nằm ở tận đầu mút của “ống đũa” (wand) bằng thép không gỉ cắm vào lưu chất quá trình (process fluid) cần đo:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1547_f02"><img src="../assets/images/ch21/p1547_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1520" /><figcaption>Hình minh họa — Trang sách 1520</figcaption></figure>
+
+<p>Thay vì tác động trực tiếp lên cơ cấu kim chỉ thị, áp suất lưu chất trong thiết bị này tác động lên một cơ cấu khí nén tự cân bằng (self-balancing pneumatic mechanism) để tạo ra tín hiệu áp suất khí từ \(3\) đến \(15\text{ PSI}\) biểu thị nhiệt độ quá trình.</p>
+
+<p>Các cảm biến nhiệt độ bầu điền đầy ngày nay hiếm khi được sử dụng trong các ứng dụng công nghiệp, chủ yếu do sự vượt trội của các cảm biến điện. Ưu điểm đáng kể duy nhất mà cảm biến bầu điền đầy giữ được so với cảm biến điện là không cần điện năng<sup>1</sup> để hoạt động, nhưng đây thường không phải là mối bận tâm nghiêm trọng trong một cơ sở công nghiệp hiện đại.</p>
+
+<aside class="footnote">
+<p><sup>1</sup>Ngay cả ưu điểm này cũng không phải lúc nào cũng đúng. Có thể chế tạo các bộ chỉ thị nhiệt độ cặp nhiệt điện tự cấp nguồn (self-powered thermocouple temperature indicators), trong đó cơ cấu đồng hồ đo tương tự (analog meter movement) được dẫn động bởi năng lượng điện do mối nối cảm biến của cặp nhiệt điện (thermocouple sensing junction) phát ra. Ở đây, không cần nguồn điện bên ngoài! Tuy nhiên, độ chính xác của các hệ thống cặp nhiệt điện tự cấp nguồn kém, cũng như khả năng đo các dải nhiệt độ nhỏ bị hạn chế.</p>
+</aside>
+
+<a class="page-marker" id="p1521" href="../liii.pdf#page=1548" target="_blank" rel="noopener" title="Mở trang gốc PDF 1548 (Trang sách 1521) trong liii.pdf">Trang 1521 ↗ PDF</a>
+
+<h3 id="s-21-3">21.3 Nhiệt điện trở bán dẫn (Thermistors) và Nhiệt điện trở kim loại (Resistance Temperature Detectors - RTDs)</h3>
+
+<p>Một trong những lớp cảm biến nhiệt độ đơn giản nhất là loại mà nhiệt độ gây ra sự thay đổi điện trở (electrical resistance). Với loại phần tử cảm biến sơ cấp này, một đồng hồ đo điện trở (ohmmeter) đơn giản có thể hoạt động như một nhiệt kế, diễn giải giá trị điện trở thành phép đo nhiệt độ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1548_f01"><img src="../assets/images/ch21/p1548_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1521" /><figcaption>Hình minh họa — Trang sách 1521</figcaption></figure>
+
+<p>Nhiệt điện trở bán dẫn (Thermistors) là các linh kiện được chế tạo từ oxit kim loại (metal oxide), có điện trở tăng khi nhiệt độ tăng (hệ số nhiệt dương — positive temperature coefficient) hoặc giảm khi nhiệt độ tăng (hệ số nhiệt âm — negative temperature coefficient). Nhiệt điện trở kim loại (RTDs) là các linh kiện được chế tạo từ dây kim loại nguyên chất (thường là bạch kim — platinum hoặc đồng — copper) mà điện trở luôn tăng khi nhiệt độ tăng. Sự khác biệt chính giữa thermistor và RTD nằm ở độ tuyến tính (linearity): thermistor có độ nhạy cao và phi tuyến (nonlinear), trong khi RTD tương đối kém nhạy hơn nhưng rất tuyến tính (linear). Vì lý do này, thermistor thường được sử dụng ở những nơi không đòi hỏi độ chính xác cao. Nhiều thiết bị cấp dân dụng sử dụng thermistor làm cảm biến nhiệt độ.</p>
+
+<a class="page-marker" id="p1522" href="../liii.pdf#page=1549" target="_blank" rel="noopener" title="Mở trang gốc PDF 1549 (Trang sách 1522) trong liii.pdf">Trang 1522 ↗ PDF</a>
+
+<h3 id="s-21-3-1">21.3.1 Hệ số nhiệt điện trở (Temperature coefficient of resistance - \(\alpha\))</h3>
+
+<p>Cảm biến nhiệt điện trở (Resistive Temperature Detector - RTD) là một phần tử cảm biến nhiệt độ (temperature-sensing element) đặc biệt được chế tạo từ dây kim loại mảnh, có điện trở (electrical resistance) thay đổi theo nhiệt độ được xấp xỉ bằng công thức sau:</p>
+
+\[R_T = R_{\text{ref}}[1 + \alpha(T - T_{\text{ref}})]\]
+
+<p>Trong đó,</p>
+
+<ul>
+<li>\(R_T\) = Điện trở của RTD tại nhiệt độ \(T\) đã cho (ohm, \(\Omega\))</li>
+<li>\(R_{\text{ref}}\) = Điện trở của RTD tại nhiệt độ tham chiếu (reference temperature) \(T_{\text{ref}}\) (ohm, \(\Omega\))</li>
+<li>\(\alpha\) = Hệ số nhiệt điện trở (temperature coefficient of resistance) (ohm trên mỗi ohm/độ, \(\Omega/\Omega\cdot^\circ\text{C}\))</li>
+</ul>
+
+<p>Ví dụ sau đây minh họa cách sử dụng công thức này để tính điện trở của một RTD platin (platinum) “100 ohm” có giá trị hệ số nhiệt là \(0{,}00392\) ở nhiệt độ \(35\) độ C:</p>
+
+\[R_T = 100\ \Omega[1 + (0{,}00392)(35^\circ\text{C} - 0^\circ\text{C})]\]
+
+\[R_T = 100\ \Omega[1 + 0{,}1372]\]
+
+\[R_T = 100\ \Omega[1{,}1372]\]
+
+\[R_T = 113{,}72\ \Omega\]
+
+<p>Do tính phi tuyến (nonlinearities) trong đặc tính của RTD, công thức RTD tuyến tính (linear RTD formula) này chỉ là một phép xấp xỉ. Một phép xấp xỉ chính xác hơn là công thức Callendar-van Dusen (Callendar-van Dusen formula), vốn bổ sung các số hạng bậc hai, bậc ba và bậc bốn để khớp đường cong tốt hơn: \(R_T = R_{\text{ref}}(1 + AT + BT^2 - 100CT^3 + CT^4)\) đối với dải nhiệt độ \(-200^\circ\text{C} < T < 0^\circ\text{C}\) và \(R_T = R_{\text{ref}}(1 + AT + BT^2)\) đối với dải nhiệt độ \(0^\circ\text{C} < T < 661^\circ\text{C}\), cả hai đều giả định \(T_{\text{ref}} = 0^\circ\text{C}\). Các hệ số \(A\), \(B\) và \(C\) thay đổi tùy theo loại RTD cụ thể, đóng vai trò tương đương với \(\alpha\) trong công thức RTD tuyến tính.</p>
+
+<p>Điểm nóng chảy/đóng băng của nước là nhiệt độ tham chiếu tiêu chuẩn đối với hầu hết các RTD. Dưới đây là một số giá trị \(\alpha\) điển hình của các kim loại thông dụng:</p>
+
+<ul>
+<li>Niken (Nickel) = \(0{,}00672\ \Omega/\Omega^\circ\text{C}\)</li>
+<li>Vonfram (Tungsten) = \(0{,}0045\ \Omega/\Omega^\circ\text{C}\)</li>
+<li>Bạc (Silver) = \(0{,}0041\ \Omega/\Omega^\circ\text{C}\)</li>
+<li>Vàng (Gold) = \(0{,}0040\ \Omega/\Omega^\circ\text{C}\)</li>
+<li>Platin (Platinum) = \(0{,}00392\ \Omega/\Omega^\circ\text{C}\)</li>
+<li>Đồng (Copper) = \(0{,}0038\ \Omega/\Omega^\circ\text{C}\)</li>
+</ul>
+
+<a class="page-marker" id="p1523" href="../liii.pdf#page=1550" target="_blank" rel="noopener" title="Mở trang gốc PDF 1550 (Trang sách 1523) trong liii.pdf">Trang 1523 ↗ PDF</a>
+
+<p>Như đã đề cập trước đó, platin là vật liệu dây dẫn phổ biến để chế tạo RTD công nghiệp. Giá trị alpha (\(\alpha\)) của platin thay đổi tùy theo tỷ lệ hợp kim hóa của kim loại. Đối với dây platin “cấp tham chiếu” (reference grade), giá trị alpha phổ biến nhất là \(0{,}003902\). Dây RTD hợp kim platin cấp công nghiệp thường có sẵn với hai giá trị hệ số khác nhau: \(0{,}00385\) (giá trị alpha “châu Âu”) và \(0{,}00392\) (giá trị alpha “Mỹ”), trong đó giá trị “châu Âu” \(0{,}00385\) được sử dụng phổ biến nhất (ngay cả tại Hoa Kỳ!).</p>
+
+<p>Một phương án thay thế cho việc dự đoán điện trở của RTD bằng toán học là chỉ cần tra cứu điện trở dự đoán theo nhiệt độ trong bảng giá trị (table of values) được công bố cho loại RTD đó. Các bảng tra ghi nhận đầy đủ những sắc thái phi tuyến của RTD mà không làm tăng thêm độ phức tạp toán học: bạn chỉ cần tra điện trở tương ứng với một nhiệt độ cho trước, hoặc ngược lại. Nếu một giá trị nằm giữa hai mục gần nhất trong bảng, bạn có thể nội suy (interpolate) để tìm giá trị mong muốn, bằng cách xem hai mục gần nhất trong bảng như hai điểm đầu mút xác định một đoạn thẳng và tính toán điểm bạn cần dọc theo đường thẳng đó.</p>
+
+<p>\(100\ \Omega\) là một điện trở tham chiếu (reference resistance - \(R_{\text{ref}}\) tại \(0\) độ C) rất phổ biến đối với RTD công nghiệp. \(1000\ \Omega\) là một điện trở tham chiếu phổ biến khác, và một số RTD công nghiệp có điện trở tham chiếu thấp tới \(10\ \Omega\). So với nhiệt điện trở (thermistor) có điện trở lên tới hàng chục hoặc thậm chí hàng trăm nghìn ohm, điện trở của RTD tương đối nhỏ. Điều này có thể gây ra vấn đề cho phép đo, bởi vì các dây dẫn nối RTD với ôm kế (ohmmeter) tự bản thân chúng cũng có điện trở riêng, và điện trở này sẽ chiếm một tỷ lệ phần trăm đáng kể hơn trong tổng điện trở mạch (total circuit resistance) so với trường hợp dùng nhiệt điện trở.</p>
+
+<a class="page-marker" id="p1524" href="../liii.pdf#page=1551" target="_blank" rel="noopener" title="Mở trang gốc PDF 1551 (Trang sách 1524) trong liii.pdf">Trang 1524 ↗ PDF</a>
+
+<h3 id="s-21-3-2">21.3.2 Mạch RTD hai dây (Two-wire RTD circuits)</h3>
+
+<p>Các sơ đồ nguyên lý (schematic diagrams) sau đây cho thấy ảnh hưởng tương đối của tổng điện trở dây dẫn \(2\ \Omega\) lên một mạch nhiệt điện trở (thermistor circuit) và lên một mạch RTD:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1551_f01"><img src="../assets/images/ch21/p1551_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1524" /><figcaption>Hình minh họa — Trang sách 1524</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1551_f02"><img src="../assets/images/ch21/p1551_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1524" /><figcaption>Hình minh họa — Trang sách 1524</figcaption></figure>
+
+<p>Như bạn có thể thấy, điện trở dây dẫn (wire resistance) cộng thêm vào điện trở của phần tử cảm biến tạo ra một tổng điện trở mạch lớn hơn, khiến thiết bị thu nhận (ôm kế) hiểu nhầm thành một giá trị nhiệt độ cao sai lệch, giả sử phần tử cảm biến có hệ số nhiệt điện trở dương (positive temperature coefficient of resistance).</p>
+
+<p>Rõ ràng, điện trở dây dẫn gây rắc rối nhiều hơn cho các RTD điện trở thấp so với các nhiệt điện trở có điện trở cao. Trong mạch RTD, điện trở dây dẫn chiếm \(1{,}96\%\) tổng điện trở mạch. Trong mạch nhiệt điện trở, cũng chính \(2\ \Omega\) điện trở dây dẫn đó chỉ chiếm \(0{,}004\%\) tổng điện trở mạch. Giá trị điện trở tham chiếu khổng lồ của nhiệt điện trở “lấn át” (swamps)<sup>2</sup> điện trở dây dẫn đến mức điện trở dây trở nên không đáng kể khi so sánh.</p>
+
+<p>Trong các hệ thống HVAC (Heating, Ventilation, and Air Conditioning - Sưởi ấm, Thông gió và Điều hòa không khí), nơi dải đo nhiệt độ tương đối hẹp, tính phi tuyến của nhiệt điện trở không phải là mối lo ngại nghiêm trọng và khả năng miễn nhiễm tương đối của chúng đối với sai số điện trở dây dẫn (wire resistance error) là một lợi thế rõ rệt so với RTD. Trong các ứng dụng đo nhiệt độ công nghiệp nơi dải nhiệt độ thường rộng hơn nhiều, tính phi tuyến của nhiệt điện trở trở thành một vấn đề lớn, vì vậy chúng ta phải tìm cách sử dụng RTD điện trở thấp và giải quyết vấn đề (nhỏ hơn) của điện trở dây dẫn.</p>
+
+<aside class="footnote">
+<p><sup>2</sup> “Swamping” (lấn át/át đi) là thuật ngữ chỉ việc một hiệu ứng này che khuất hoàn toàn một hiệu ứng khác. Ở đây, điện trở bình thường của nhiệt điện trở lớn hơn rất nhiều (“lấn át”) bất kỳ điện trở dây dẫn nào trong mạch, đến mức điện trở dây dẫn trở nên có thể bỏ qua.</p>
+</aside>
+
+<a class="page-marker" id="p1525" href="../liii.pdf#page=1552" target="_blank" rel="noopener" title="Mở trang gốc PDF 1552 (Trang sách 1525) trong liii.pdf">Trang 1525 ↗ PDF</a>
+
+<h3 id="s-21-3-3">21.3.3 Mạch RTD bốn dây (Four-wire RTD circuits)</h3>
+
+<p>Một kỹ thuật đo lường điện rất lâu đời được gọi là phương pháp Kelvin hay phương pháp bốn dây (Kelvin or four-wire method) là một giải pháp thực tiễn cho bài toán điện trở dây dẫn. Thường được dùng để thực hiện các phép đo điện trở chính xác cho thí nghiệm khoa học trong điều kiện phòng thí nghiệm, kỹ thuật bốn dây sử dụng bốn dây dẫn để nối điện trở cần đo (trong trường hợp này là RTD) tới thiết bị đo, vốn bao gồm một vôn kế (voltmeter) và một nguồn dòng chính xác (precision current source). Hai dây dẫn dòng “kích thích” (excitation current) từ nguồn dòng tới RTD, trong khi hai dây còn lại chỉ “cảm nhận” (sense) sụt áp (voltage drop) qua phần tử điện trở RTD và đưa tín hiệu điện áp đó về vôn kế. Điện trở RTD được tính bằng Định luật Ohm (Ohm’s Law): lấy điện áp đo được hiển thị trên vôn kế chia cho giá trị dòng điện được điều chỉnh ổn định của nguồn dòng. Một mạch RTD 4 dây đơn giản được minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1552_f01"><img src="../assets/images/ch21/p1552_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1525" /><figcaption>Hình minh họa — Trang sách 1525</figcaption></figure>
+
+<p>Điện trở dây dẫn hoàn toàn không có ảnh hưởng gì trong mạch này. Hai dây “kích thích” mang dòng điện tới RTD sẽ bị sụt một phần điện áp dọc theo chiều dài của chúng, nhưng sụt áp này chỉ bị “nhìn thấy” bởi nguồn dòng chứ không phải bởi vôn kế. Hai dây “cảm nhận” (sense wires) nối vôn kế với RTD cũng có điện trở, nhưng chúng gây ra sụt áp không đáng kể vì vôn kế rút một dòng điện cực kỳ nhỏ qua chúng<sup>3</sup>. Như vậy, điện trở của các dây mang dòng không gây ảnh hưởng vì vôn kế không bao giờ đo sụt áp của chúng, và điện trở của các dây đo của vôn kế cũng không gây ảnh hưởng vì chúng hầu như không mang dòng điện.</p>
+
+<p>Lưu ý cách mã màu dây (trắng và đỏ) chỉ ra cặp dây nào nối chung tại RTD. Bản thân RTD không phân cực (polarity-insensitive) vì nó chẳng qua chỉ là một điện trở, đó là lý do tại sao màu nào là cực dương và màu nào là cực âm không quan trọng.</p>
+
+<p>Nhược điểm duy nhất của phương pháp bốn dây là số lượng dây dẫn cần thiết quá lớn. Bốn dây cho mỗi RTD có thể cộng dồn thành một lượng dây khổng lồ khi có nhiều RTD khác nhau được lắp đặt trong một khu vực quy trình (process area).</p>
+
+<aside class="footnote">
+<p><sup>3</sup> Hãy nhớ rằng một vôn kế lý tưởng có trở kháng đầu vào (input impedance) vô cùng lớn, và các vôn kế khuếch đại bán dẫn hiện đại có trở kháng lên tới vài mega-ohm trở lên.</p>
+</aside>
+
+<a class="page-marker" id="p1526" href="../liii.pdf#page=1553" target="_blank" rel="noopener" title="Mở trang gốc PDF 1553 (Trang sách 1526) trong liii.pdf">Trang 1526 ↗ PDF</a>
+
+<h3 id="s-21-3-4">21.3.4 Mạch RTD ba dây (Three-wire RTD circuits)</h3>
+
+<p>Một giải pháp dung hòa giữa đấu nối RTD hai dây và bốn dây là đấu nối ba dây (three-wire connection), có sơ đồ như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1553_f01"><img src="../assets/images/ch21/p1553_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1526" /><figcaption>Hình minh họa — Trang sách 1526</figcaption></figure>
+
+<p>Trong mạch RTD ba dây, vôn kế “A” đo sụt áp qua RTD cộng với sụt áp qua dây mang dòng phía dưới. Vôn kế “B” chỉ đo sụt áp qua dây mang dòng phía trên. Giả sử cả hai dây mang dòng có điện trở (rất gần như) bằng nhau, việc lấy số chỉ của vôn kế “A” trừ đi số chỉ của vôn kế “B” sẽ cho ra sụt áp qua RTD:</p>
+
+\[V_{\text{RTD}} = V_{\text{meter(A)}} - V_{\text{meter(B)}}\]
+
+<p>Một lần nữa, điện trở RTD được tính từ điện áp RTD và giá trị nguồn dòng đã biết bằng Định luật Ohm, giống như trong mạch 4 dây.</p>
+
+<p>Nếu điện trở của hai dây mang dòng hoàn toàn giống hệt nhau (bao gồm cả điện trở tiếp xúc điện của bất kỳ mối nối nào trên các đường mang dòng đó, chẳng hạn như cầu đấu dây - terminal blocks), điện áp RTD tính toán được sẽ bằng đúng điện áp RTD thực tế, và sẽ không xuất hiện sai số điện trở dây dẫn. Tuy nhiên, nếu một trong hai dây mang dòng đó có điện trở lớn hơn dây kia, điện áp RTD tính toán được sẽ không còn bằng điện áp RTD thực tế, và sai số đo lường (measurement error) sẽ xảy ra.</p>
+
+<p>Như vậy, ta thấy rằng mạch RTD ba dây giúp tiết kiệm chi phí dây dẫn so với mạch bốn dây, nhưng phải “đánh đổi” bằng một sai số đo lường tiềm ẩn. Vẻ đẹp của thiết kế bốn dây nằm ở chỗ điện trở dây dẫn hoàn toàn không liên quan: việc xác định chính xác điện áp RTD (và từ đó là điện trở RTD) có thể thực hiện được bất kể mỗi dây có điện trở lớn đến đâu, hay thậm chí khi điện trở các dây khác nhau. Ngược lại, đặc tính triệt tiêu sai số (error-canceling property) của mạch ba dây phụ thuộc vào giả định rằng hai dây mang dòng có điện trở hoàn toàn bằng nhau, điều mà trên thực tế có thể đúng hoặc không đúng.</p>
+
+<p>Cần hiểu rằng các thiết bị đo RTD ba dây thực tế không sử dụng các vôn kế chỉ thị trực tiếp như minh họa trong những ví dụ đơn giản hóa này. Các thiết bị RTD thực tế sử dụng mạch “điều hòa” tín hiệu (conditioning circuits) dạng tương tự (analog) hoặc số (digital) để đo các sụt áp và thực hiện các phép tính cần thiết
+<a class="page-marker" id="p1527" href="../liii.pdf#page=1554" target="_blank" rel="noopener" title="Mở trang gốc PDF 1554 (Trang sách 1527) trong liii.pdf">Trang 1527 ↗ PDF</a>
+nhằm bù trừ điện trở dây dẫn (compensate for wire resistance). Các vôn kế được vẽ trong sơ đồ bốn dây và ba dây chỉ nhằm minh họa các khái niệm cơ bản, chứ không phải để trình bày thiết kế thiết bị thực tế.</p>
+
+<p>Một mạch điện tử thực tế cho cảm biến RTD 3 dây được minh họa dưới đây (các điện áp vi sai - differential voltages - được thể hiện bằng màu xanh dương, các điện áp quy chiếu theo đất - ground-referenced voltages - được thể hiện bằng màu đỏ):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1554_f01"><img src="../assets/images/ch21/p1554_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1527" /><figcaption>Hình minh họa — Trang sách 1527</figcaption></figure>
+
+<p>Lưu ý rằng điện áp xuất hiện tại điểm B so với đất là điện áp của RTD cộng với điện áp sụt trên dây mang dòng phía dưới: \(V_{\text{RTD}} + V_{\text{error}}\). Chính điện áp “sai số” (error voltage) này là thứ chúng ta phải loại bỏ để đạt được phép đo chính xác sụt áp trên RTD, yếu tố thiết yếu để suy ra chính xác nhiệt độ của RTD. Điện áp xuất hiện tại điểm A lớn hơn một lượng bằng sụt áp của dây phía trên (\(V_{\text{error}} + V_{\text{RTD}} + V_{\text{error}}\)) bởi vì điểm đó đi qua thêm một điện trở dây dẫn nữa trong mạch so với điểm B<sup>4</sup>.</p>
+
+<aside class="footnote">
+<p><sup>4</sup> Lưu ý rằng điện trở của dây ở giữa không có ảnh hưởng vì nó không mang dòng điện của RTD. Lượng dòng điện đi vào hoặc đi ra khỏi một bộ khuếch đại thuật toán (operational amplifier) được coi là bằng không cho mọi mục đích thực tế.</p>
+</aside>
+
+<p>Giống như mọi mạch khuếch đại thuật toán hồi tiếp âm (negative-feedback operational amplifier circuits), bộ khuếch đại luôn cố gắng giữ cho hai cực đầu vào ở mức điện áp (gần như) bằng nhau. Do đó, điện áp tại điểm B được sao chép sang cực đầu vào đảo (inverting input terminal) nhờ tác động hồi tiếp của bộ khuếch đại. Từ đây ta có thể thấy sụt áp qua điện trở \(100\ \text{k}\Omega\) bên trái chính là \(V_{\text{error}}\): hiệu điện thế giữa điểm A và điểm B. Dòng hồi tiếp chạy qua điện trở này cũng đi qua điện trở hồi tiếp \(100\ \text{k}\Omega\) kia một cách tương đương, làm xuất hiện cùng một sụt áp tại đó (\(V_{\text{error}}\)). Ta thấy rằng cực tính của sụt áp trên điện trở thứ hai này rốt cuộc sẽ trừ đi lượng đó khỏi điện áp xuất hiện tại cực đầu vào đảo. Điện áp tại cực đảo (\(V_{\text{RTD}} + V_{\text{error}}\)) trừ đi sụt áp trên điện trở \(100\ \text{k}\Omega\) bên phải (\(V_{\text{error}}\)) đơn giản chỉ còn \(V_{\text{RTD}}\), và vì thế vôn kế ghi nhận được đúng sụt áp thực của RTD mà không có bất kỳ sai số điện trở dây dẫn nào.</p>
+
+<p>Giống như mạch hai vôn kế đã trình bày trước đó, mạch cảm biến RTD 3 dây có khuếch đại này “giả định” rằng hai dây mang dòng sẽ có điện trở hoàn toàn bằng nhau và do đó gây ra
+<a class="page-marker" id="p1528" href="../liii.pdf#page=1555" target="_blank" rel="noopener" title="Mở trang gốc PDF 1555 (Trang sách 1528) trong liii.pdf">Trang 1528 ↗ PDF</a>
+cùng một lượng sụt áp. Nếu điều này không đúng, và một trong các dây này sụt áp nhiều hơn dây kia, mạch sẽ không thể cho ra đúng điện áp RTD (\(V_{\text{RTD}}\)) ở đầu ra của bộ khuếch đại. Đây là hạn chế cố hữu của bất kỳ mạch RTD 3 dây nào: khả năng triệt tiêu điện trở dây dẫn chỉ tốt tương xứng với mức độ bằng nhau chính xác của điện trở các dây dẫn với nhau.</p>
+
+<p>Ảnh chụp một bộ chuyển đổi/truyền tín hiệu nhiệt độ (temperature transmitter) hiện đại có khả năng nhận tín hiệu đầu vào từ RTD 2 dây, 3 dây hoặc 4 dây (cũng như cặp nhiệt điện - thermocouples, một loại cảm biến nhiệt độ hoàn toàn khác) cho thấy các điểm đấu nối và nhãn ghi mô tả cách thức kết nối cảm biến vào các đầu cực (terminals) tương ứng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1555_f01"><img src="../assets/images/ch21/p1555_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1528" /><figcaption>Hình minh họa — Trang sách 1528</figcaption></figure>
+
+<p>Ký hiệu hình chữ nhật hiển thị trên nhãn đại diện cho phần tử điện trở của RTD. Ký hiệu có dấu “\(+\)” và “\(-\)” đại diện cho mối nối cặp nhiệt điện (thermocouple junction), và có thể bỏ qua trong phạm vi thảo luận này. Như sơ đồ chỉ ra, một RTD hai dây sẽ đấu giữa các đầu cực 2 và 3. Tương tự, một RTD ba dây sẽ đấu vào các đầu cực 1, 2 và 3 (với đầu cực 1 và 2 là các điểm đấu nối cho hai dây chung của RTD). Cuối cùng, một RTD bốn dây sẽ đấu vào các đầu cực 1, 2, 3 và 4 (đầu cực 1 và 2 nối chung với nhau, và đầu cực 3 và 4 nối chung với nhau tại RTD).</p>
+
+<p>Một khi RTD đã được đấu nối vào đúng các đầu cực của bộ truyền tín hiệu nhiệt độ, bộ truyền tín hiệu cần được cấu hình điện tử cho loại RTD đó. Trong trường hợp bộ truyền tín hiệu nhiệt độ cụ thể này, việc cấu hình được thực hiện bằng một thiết bị giao tiếp “thông minh” (smart communicator) sử dụng giao thức số HART (HART digital protocol) để truy cập các thiết lập dựa trên vi xử lý (microprocessor-based settings) của bộ truyền tín hiệu. Tại đây, kỹ thuật viên sẽ cấu hình bộ truyền tín hiệu cho kiểu đấu nối RTD 2 dây, 3 dây hoặc 4 dây.</p>
+
+<a class="page-marker" id="p1529" href="../liii.pdf#page=1556" target="_blank" rel="noopener" title="Mở trang gốc PDF 1556 (Trang sách 1529) trong liii.pdf">Trang 1529 ↗ PDF</a>
+
+<h3 id="s-21-3-5">21.3.5 Đấu nối cảm biến RTD đúng cách (Proper RTD sensor connections)</h3>
+
+<p>Cách đấu nối đúng cho cả ba loại cảm biến RTD (2 dây, 3 dây và 4 dây) vào một bộ chuyển đổi tín hiệu (transmitter) có thể cấu hình bởi người dùng được minh họa trong các hình vẽ sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1556_f01"><img src="../assets/images/ch21/p1556_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1529" /><figcaption>Hình minh họa — Trang sách 1529</figcaption></figure>
+
+<p>Điều cực kỳ quan trọng cần lưu ý là các điểm nối chung được thể hiện trên ký hiệu của cảm biến RTD 3 dây và 4 dây đại diện cho các điểm đấu nối ngay tại cảm biến; không phải các cực đấu dây được kỹ thuật viên đấu tắt (jumper) tại thời điểm lắp đặt, và cũng không phải các cầu nối nội bộ bên trong bộ chuyển đổi tín hiệu. Toàn bộ mục đích của việc sử dụng mạch RTD 3 dây và 4 dây là để loại bỏ sai số do sụt áp (voltage drop) dọc theo các dây dẫn mang dòng điện, và điều này chỉ có thể thực hiện được nếu dây (hoặc các dây) “đo cảm biến” (sensing wire) kéo dài ra tận chính phần tử RTD và kết nối tại đó. Nếu các cực đo cảm biến của bộ chuyển đổi tín hiệu chỉ được đấu tắt sang một cực mang dòng điện, bộ chuyển đổi tín hiệu sẽ đo điện áp rơi trên RTD cộng với điện áp rơi trên dây (hoặc các dây) mang dòng điện, dẫn đến giá trị chỉ thị nhiệt độ cao giả tạo.</p>
+
+<p>Đáng tiếc là những hiểu lầm xoay quanh việc đấu nối RTD đúng cách xuất hiện rất phổ biến ở cả sinh viên lẫn các kỹ sư, kỹ thuật viên đang làm việc trong ngành công nghiệp. Hy vọng rằng phần trình bày sau đây sẽ giúp bạn tránh được những sai lầm như vậy, và quan trọng hơn là giúp bạn hiểu vì sao các cách đấu nối đúng lại là tối ưu nhất.</p>
+
+<a class="page-marker" id="p1530" href="../liii.pdf#page=1557" target="_blank" rel="noopener" title="Mở trang gốc PDF 1557 (Trang sách 1530) trong liii.pdf">Trang 1530 ↗ PDF</a>
+
+<p>Hãy luôn ghi nhớ mục đích của việc đấu nối RTD 3 dây hoặc 4 dây: nhằm tránh các sai lệch do sụt áp dọc theo các dây dẫn mang dòng điện. Cách duy nhất để làm điều này là đảm bảo dây (hoặc các dây) đo cảm biến (không mang dòng điện — non-current-carrying) phải kéo dài từ các cực của bộ chuyển đổi tín hiệu đến tận chính cảm biến. Bằng cách này, bộ chuyển đổi tín hiệu có thể “nhìn xuyên qua” phần sụt áp của các dây mang dòng để chỉ “nhìn thấy” điện áp rơi trên chính bản thân RTD.</p>
+
+<p>Các hình minh họa sau đây cho thấy cả cách đấu nối đúng và cách đấu nối sai khi kết nối một cảm biến RTD 2 dây vào bộ chuyển đổi tín hiệu 3 dây hoặc 4 dây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1557_f01"><img src="../assets/images/ch21/p1557_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1530" /><figcaption>Hình minh họa — Trang sách 1530</figcaption></figure>
+
+<p>Các cầu nối (jumper) đặt tại các cực của bộ chuyển đổi tín hiệu sẽ làm mất tác dụng của khả năng hỗ trợ 3 dây hoặc 4 dây ở bộ chuyển đổi tín hiệu, hạ cấp hiệu năng của nó xuống ngang với hệ thống 2 dây.</p>
+
+<a class="page-marker" id="p1531" href="../liii.pdf#page=1558" target="_blank" rel="noopener" title="Mở trang gốc PDF 1558 (Trang sách 1531) trong liii.pdf">Trang 1531 ↗ PDF</a>
+
+<p>Một vấn đề tương tự xảy ra khi ai đó cố gắng kết nối một cảm biến RTD 3 dây với bộ chuyển đổi tín hiệu 3 dây bằng cách sử dụng một sợi cáp 4 dây sẵn có tiện tay:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1558_f01"><img src="../assets/images/ch21/p1558_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1531" /><figcaption>Hình minh họa — Trang sách 1531</figcaption></figure>
+
+<p>Phép đo RTD 3 dây dựa trên giả định rằng cả hai dây mang dòng điện đều có điện trở (electrical resistance) hoàn toàn bằng nhau. Bằng cách mắc song song hai trong số bốn dây của cáp 4 dây, bạn sẽ tạo ra các giá trị điện trở không bằng nhau trong đường dẫn dòng điện, từ đó dẫn đến sai số đo lường tại bộ chuyển đổi tín hiệu<sup>5</sup>.</p>
+
+<aside class="footnote">
+<p><sup>5</sup> Các sai số này sẽ chỉ xảy ra nếu các dây được mắc song song có mang dòng điện. Nếu hai dây bạn mắc song song tình cờ nối cực đo cảm biến của bộ chuyển đổi tín hiệu với RTD (dây không mang dòng điện), sẽ không có sai số nào xảy ra. Tuy nhiên, nhiều bộ chuyển đổi tín hiệu RTD không ghi rõ trong tài liệu cực nào là cực đo (không mang dòng) so với cực nào là cực kích thích (excite — mang dòng điện tới RTD), do đó có khả năng bạn sẽ đoán sai nếu chỉ phán đoán cảm tính. Xét thấy không có lợi ích thực tế nào từ việc mắc song song hai dây để nối cực đo cảm biến của bộ chuyển đổi tín hiệu tới RTD, lời khuyên của tôi là hoặc sử dụng cả bốn dây và cấu hình bộ chuyển đổi tín hiệu sang chế độ 4 dây, hoặc hoàn toàn không dùng đến dây thứ tư.</p>
+</aside>
+
+<a class="page-marker" id="p1532" href="../liii.pdf#page=1559" target="_blank" rel="noopener" title="Mở trang gốc PDF 1559 (Trang sách 1532) trong liii.pdf">Trang 1532 ↗ PDF</a>
+
+<p>Các giải pháp tốt hơn cho tình huống RTD 3 dây và cáp 4 dây bao gồm việc cấu hình bộ chuyển đổi tín hiệu cho ngõ vào RTD 4 dây và thực sự sử dụng cả bốn cực (minh họa bên trái), hoặc giữ nguyên cấu hình bộ chuyển đổi tín hiệu cho ngõ vào RTD 3 dây và hoàn toàn không sử dụng dây thứ tư trong cáp (minh họa bên phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1559_f01"><img src="../assets/images/ch21/p1559_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1532" /><figcaption>Hình minh họa — Trang sách 1532</figcaption></figure>
+
+<h3 id="s-21-3-6">21.3.6 Sai số tự phát nhiệt (Self-heating error)</h3>
+
+<p>Một vấn đề cố hữu đối với cả nhiệt điện trở (thermistor) và RTD là hiện tượng tự phát nhiệt (self-heating). Để đo điện trở của bất kỳ thiết bị nào trong hai loại này, chúng ta phải cho một dòng điện chạy qua nó. Đáng tiếc là điều này dẫn đến việc sinh nhiệt tại điện trở theo Định luật Joule (Joule’s Law):</p>
+
+\[P = I^2 R\]
+
+<p>Công suất tiêu tán (dissipated power) này làm cho nhiệt độ của nhiệt điện trở hoặc RTD tăng lên cao hơn so với môi trường xung quanh, gây ra một sai số đo dương. Hiệu ứng này có thể được giảm thiểu bằng cách giới hạn dòng điện kích thích (excitation current) xuống mức tối thiểu cần thiết, nhưng điều này lại làm giảm điện áp rơi trên thiết bị. Điện áp tạo ra càng nhỏ thì thiết bị đo điện áp càng phải nhạy hơn để cảm nhận chính xác trạng thái của phần tử điện trở. Hơn nữa, điện áp tín hiệu giảm đi đồng nghĩa với việc tỷ số tín hiệu trên nhiễu (signal-to-noise ratio) sẽ bị giảm xuống đối với bất kỳ lượng nhiễu nào cảm ứng vào mạch từ các nguồn bên ngoài.</p>
+
+<p>Một cách khéo léo để khắc phục vấn đề tự phát nhiệt mà không làm giảm dòng kích thích đến mức vô dụng là cấp dòng điện dạng xung (pulse current) qua cảm biến điện trở và lấy mẫu số (digitally sample) điện áp chỉ trong những khoảng thời gian ngắn ngủi khi nhiệt điện trở hoặc RTD đang được cấp nguồn. Kỹ thuật này hoạt động hiệu quả khi chúng ta có thể chấp nhận tốc độ lấy mẫu chậm từ thiết bị đo nhiệt độ, vốn là trường hợp phổ biến vì hầu hết các ứng dụng đo nhiệt độ về bản chất đều biến thiên chậm. Kỹ thuật dòng xung còn mang lại thêm ưu điểm là giảm mức tiêu thụ điện năng cho thiết bị đo, một yếu tố quan trọng trong các ứng dụng đo nhiệt độ dùng nguồn pin.</p>
+
+<a class="page-marker" id="p1533" href="../liii.pdf#page=1560" target="_blank" rel="noopener" title="Mở trang gốc PDF 1560 (Trang sách 1533) trong liii.pdf">Trang 1533 ↗ PDF</a>
+
+<h2 id="s-21-4">21.4 Cặp nhiệt điện (Thermocouples)</h2>
+
+<p>RTD là các phần tử cảm biến hoàn toàn thụ động (passive sensing elements), đòi hỏi phải cấp một dòng điện từ nguồn bên ngoài để có thể hoạt động như một cảm biến nhiệt độ. Tuy nhiên, cặp nhiệt điện (thermocouple) lại tự tạo ra điện thế (electric potential) của riêng nó. Ở một số khía cạnh, điều này giúp các hệ thống cặp nhiệt điện đơn giản hơn vì thiết bị tiếp nhận tín hiệu của cặp nhiệt điện không phải cấp nguồn điện cho cặp nhiệt điện. Nó cũng khiến các hệ thống cặp nhiệt điện có tiềm năng an toàn hơn so với RTD trong các ứng dụng có thể tồn tại các hợp chất dễ cháy nổ trong khí quyển, vì mức công suất do cặp nhiệt điện tạo ra thường nhỏ hơn mức công suất tiêu tán bởi một RTD. Bản chất tự cấp nguồn (self-powering) của cặp nhiệt điện cũng có nghĩa là chúng không gặp phải hiệu ứng “tự phát nhiệt” như ở RTD.</p>
+
+<p>Tuy nhiên, ở những khía cạnh khác, mạch cặp nhiệt điện lại phức tạp và gây rắc rối hơn mạch RTD vì quá trình sinh điện áp thực chất xảy ra tại hai vị trí khác nhau trong mạch, chứ không chỉ đơn thuần tại điểm đo. Điều này có nghĩa là mạch tiếp nhận tín hiệu phải “bù” (compensate) cho nhiệt độ tại một vị trí khác để có thể đo chính xác nhiệt độ tại vị trí mong muốn.</p>
+
+<p>Mặc dù nhìn chung không chính xác bằng RTD, cặp nhiệt điện bền bỉ hơn, có dải đo (measurement span) nhiệt độ rộng hơn và dễ chế tạo dưới nhiều hình dạng vật lý khác nhau hơn.</p>
+
+<a class="page-marker" id="p1534" href="../liii.pdf#page=1561" target="_blank" rel="noopener" title="Mở trang gốc PDF 1561 (Trang sách 1534) trong liii.pdf">Trang 1534 ↗ PDF</a>
+
+<h3 id="s-21-4-1">21.4.1 Mối nối kim loại khác loại (Dissimilar metal junctions)</h3>
+
+<p>Khi hai dây kim loại khác loại (dissimilar metal) được nối với nhau tại một đầu, một điện áp xấp xỉ tỷ lệ thuận với nhiệt độ sẽ được tạo ra ở đầu kia. Nói cách khác, mối nối của hai kim loại khác nhau hoạt động giống như một viên pin nhạy nhiệt. Dạng cảm biến nhiệt độ điện này được gọi là cặp nhiệt điện (thermocouple):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1561_f01"><img src="../assets/images/ch21/p1561_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1534" /><figcaption>Hình minh họa — Trang sách 1534</figcaption></figure>
+
+<p>Hiện tượng này cung cấp cho chúng ta một cách đơn giản để suy ra nhiệt độ bằng điện: chỉ cần đo điện áp do mối nối tạo ra, bạn có thể biết được nhiệt độ của mối nối đó. Và mọi chuyện đã đơn giản như vậy, nếu không có một hệ quả tất yếu của mạch điện: khi chúng ta kết nối bất kỳ loại thiết bị điện nào vào các dây của cặp nhiệt điện, chúng ta chắc chắn sẽ tạo ra thêm một mối nối kim loại khác loại nữa. Sơ đồ nguyên lý sau đây minh họa thực tế này, trong đó mối nối sắt-đồng \(J_1\) tất yếu đi kèm với một mối nối sắt-đồng thứ hai \(J_2\) có cực tính ngược lại:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1561_f02"><img src="../assets/images/ch21/p1561_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1534" /><figcaption>Hình minh họa — Trang sách 1534</figcaption></figure>
+
+<p>Mối nối \(J_1\) là mối nối giữa sắt và đồng – hai kim loại khác loại – sẽ tạo ra một điện áp liên quan đến nhiệt độ. Lưu ý rằng mối nối \(J_2\), vốn tất yếu tồn tại vì thực tế đơn giản là chúng ta bằng cách nào đó phải nối vôn kế (voltmeter) dùng dây đồng của mình vào dây sắt, cũng là một mối nối kim loại khác loại và cũng sẽ tạo ra một điện áp liên quan đến nhiệt độ. Lưu ý thêm rằng cực tính của mối nối \(J_2\) ngược với cực tính của mối nối \(J_1\) (sắt = dương; đồng = âm). Một mối nối thứ ba (\(J_3\)) cũng tồn tại giữa các dây dẫn, nhưng nó không gây ảnh hưởng gì vì đó là mối nối của hai kim loại giống hệt nhau nên hoàn toàn không tạo ra điện áp phụ thuộc nhiệt độ.</p>
+
+<p>Sự hiện diện của mối nối sinh điện áp thứ hai này (\(J_2\)) giúp giải thích tại sao vôn kế chỉ thị 0 volt khi toàn bộ hệ thống ở nhiệt độ phòng: bất kỳ điện áp nào do các mối nối sắt-đồng tạo ra đều sẽ có độ lớn bằng nhau và cực tính ngược nhau, dẫn đến điện áp tổng (tổng nối tiếp) bằng không. Chỉ khi hai mối nối \(J_1\) và \(J_2\) ở các nhiệt độ khác nhau thì vôn kế mới ghi nhận được điện áp.</p>
+
+<a class="page-marker" id="p1535" href="../liii.pdf#page=1562" target="_blank" rel="noopener" title="Mở trang gốc PDF 1562 (Trang sách 1535) trong liii.pdf">Trang 1535 ↗ PDF</a>
+
+<p>Chúng ta có thể biểu diễn mối quan hệ này về mặt toán học như sau:</p>
+
+\[V_{\text{meter}} = V_{J1} - V_{J2}\]
+
+<p>Với điện áp của mối nối đo (\(J_1\)) và mối nối tham chiếu (\(J_2\)) đối nghịch nhau, vôn kế chỉ “nhìn thấy” hiệu số giữa hai điện áp này.</p>
+
+<p>Vì vậy, về bản chất các hệ thống cặp nhiệt điện là cảm biến nhiệt độ vi sai (differential temperature sensors). Tức là chúng cung cấp một tín hiệu điện ngõ ra tỷ lệ với hiệu nhiệt độ giữa hai điểm khác nhau. Vì lý do này, mối nối dây mà chúng ta dùng để đo nhiệt độ cần quan tâm được gọi là mối nối đo (measurement junction), trong khi mối nối còn lại (mà chúng ta không thể loại bỏ khỏi mạch) được gọi là mối nối tham chiếu (reference junction) hoặc mối nối lạnh (cold junction), bởi vì nó thường ở nhiệt độ thấp hơn so với mối nối đo của quy trình.</p>
+
+<p>Phần lớn sự phức tạp của cặp nhiệt điện đều liên quan đến điện áp tại mối nối tham chiếu và cách chúng ta phải xử lý điện thế (không mong muốn) đó khi sử dụng cặp nhiệt điện làm thiết bị đo. Trong hầu hết các ứng dụng thực tế, chúng ta chỉ muốn đo nhiệt độ tại một vị trí, chứ không phải hiệu nhiệt độ giữa hai vị trí như bản chất tự nhiên của cặp nhiệt điện. Có một số kỹ thuật khác nhau để giải quyết vấn đề này – ép một cảm biến nhiệt độ vi sai hoạt động giống như một cảm biến nhiệt độ đơn điểm (single-point temperature sensor) – và chúng ta sẽ tìm hiểu các kỹ thuật phổ biến nhất trong mục này.</p>
+
+<p>Cả sinh viên lẫn các chuyên gia đang làm việc thường thấy khái niệm về mối nối tham chiếu và các tác động của nó vô cùng rối rắm. Lời khuyên của tôi dành cho những ai đang bối rối là hãy quay trở lại mạch dây sắt-đồng đơn giản đã trình bày ở trên như một “điểm xuất phát”, rồi suy luận hành vi của nó từ các nguyên lý cơ bản (first principles)<sup>6</sup>. Chúng ta biết rằng một mối nối kim loại khác loại tạo ra một điện áp theo nhiệt độ. Chúng ta cũng biết rằng để tạo thành một mạch kín với dây sắt và dây đồng, bắt buộc phải có một mối nối sắt-đồng thứ hai ở đâu đó trong chính mạch đó, với cực tính nhất thiết phải ngược với mối nối thứ nhất. Nếu gọi mối nối sắt-đồng thứ nhất là \(J_1\) và mối nối thứ hai là \(J_2\), chúng ta hoàn toàn phải kết luận rằng điện áp thực mà vôn kế ghi nhận trong mạch này sẽ là \(V_{J1} - V_{J2}\).</p>
+
+<p>Tất cả các mạch cặp nhiệt điện – bất kể đơn giản hay phức tạp – đều thể hiện đặc tính cơ bản này. Việc tự hình dung trong đầu một mạch đơn giản gồm hai dây kim loại khác loại rồi thực hiện các “thí nghiệm tư duy” (thought experiments) để xem mạch đó sẽ hoạt động ra sao khi các mối nối ở cùng nhiệt độ và khi ở các nhiệt độ khác nhau là cách tốt nhất tôi có thể gợi ý cho bất kỳ ai muốn thấu hiểu về cặp nhiệt điện. Sinh viên đặc biệt hay có xu hướng đối phó với sự phức tạp bằng cách học vẹt: ghi nhớ các câu khẩu quyết và công thức như \(V_{\text{meter}} = V_{J1} - V_{J2}\). Đây là một cách đối phó kém cỏi, vì nó tạo ra ảo giác về sự hiểu biết mà không có thực chất nào cả. Bí quyết thực sự là phải biết vì sao một mạch cặp nhiệt điện lại hoạt động như vậy, và điều đó chỉ có được thông qua việc rèn luyện tư duy suy luận. Trong suốt phần còn lại của mục này, khi chúng ta tìm hiểu về bù mối nối tham chiếu (reference junction compensation), cách diễn giải các phép đo điện áp trong mạch cặp nhiệt điện, và cách mô phỏng cặp nhiệt điện theo nhiệt độ, chúng ta sẽ liên tục quay trở lại mạch dây sắt-đồng đơn giản này để củng cố sự hiểu biết về cách thức và lý do hoạt động của các mạch cặp nhiệt điện. Nếu bạn hiểu được một khái niệm nền tảng này, phần còn lại sẽ trở nên dễ hiểu đối với bạn. Nếu bạn liên tục thấy mình bối rối trước các mạch cặp nhiệt điện, điều đó có nghĩa là bạn vẫn chưa hiểu thấu đáo mạch cơ bản này, và bạn cần quay lại suy ngẫm kỹ về nó cho đến khi thực sự nắm vững.</p>
+
+<aside class="footnote">
+<p><sup>6</sup> Ý của tôi khi nói “các nguyên lý cơ bản” (first principles) là các định luật cơ bản của mạch điện. Trong trường hợp này, định luật quan trọng nhất cần áp dụng là Định luật Điện áp Kirchhoff (Kirchhoff’s Voltage Law): tổng đại số các điện áp trong bất kỳ vòng kín nào cũng phải bằng không.</p>
+</aside>
+
+<a class="page-marker" id="p1536" href="../liii.pdf#page=1563" target="_blank" rel="noopener" title="Mở trang gốc PDF 1563 (Trang sách 1536) trong liii.pdf">Trang 1536 ↗ PDF</a>
+
+<h3 id="s-21-4-2">21.4.2 Các loại cặp nhiệt điện (Thermocouple types)</h3>
+
+<p>Cặp nhiệt điện (thermocouple) tồn tại với nhiều loại khác nhau, mỗi loại đều có mã màu (color codes) riêng cho các dây kim loại khác chất (dissimilar-metal wires). Dưới đây là bảng trình bày các loại cặp nhiệt điện phổ biến hơn cùng màu sắc tiêu chuẩn của chúng<sup>7</sup>, kèm theo một số đặc điểm nhận dạng của các loại kim loại nhằm hỗ trợ nhận biết cực tính (polarity identification) khi màu dây không thể nhìn thấy rõ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1563_f01"><img src="../assets/images/ch21/p1563_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1536" /><figcaption>Hình minh họa — Trang sách 1536</figcaption></figure>
+
+<p>Các loại S và B sử dụng dây bạch kim (platinum) hoặc hợp kim bạch kim-rhodi (platinum-rhodium alloy), với tỷ lệ hợp kim khác nhau để phân biệt dây dương với dây âm. Đôi khi loại B có màu xanh lục và đỏ thay vì màu xám và đỏ.</p>
+
+<p>Hãy lưu ý rằng dây âm (−) của mọi loại cặp nhiệt điện đều được quy định mã màu đỏ. Mặc dù điều này có vẻ ngược đời đối với những người quen thuộc với điện tử hiện đại (nơi màu đỏ và màu đen thường lần lượt đại diện cho cực dương và cực âm của nguồn điện một chiều (DC power supply)), hãy nhớ rằng hệ thống mã màu của cặp nhiệt điện thực tế ra đời trước cả quy ước màu dây của nguồn điện tử!</p>
+
+<p>Bên cạnh việc có các dải nhiệt độ sử dụng khác nhau, các loại cặp nhiệt điện này cũng khác nhau về môi trường khí quyển mà chúng có thể chịu được ở nhiệt độ cao. Chẳng hạn, cặp nhiệt điện loại J, do có một dây làm bằng sắt, sẽ bị ăn mòn nhanh chóng trong bất kỳ môi trường oxy hóa (oxidizing)<sup>8</sup> nào. Cặp nhiệt điện loại K bị tấn công bởi các môi trường khử (reducing)<sup>9</sup> cũng như lưu huỳnh và xyanua. Cặp nhiệt điện loại T bị giới hạn ở nhiệt độ trên do quá trình oxy hóa đồng (một kim loại rất dễ phản ứng khi nóng), nhưng lại chịu được cả môi trường oxy hóa lẫn môi trường khử khá tốt ở các mức nhiệt độ thấp hơn, ngay cả khi bị ẩm ướt.</p>
+
+<p>Một lưu ý cuối cùng về các loại cặp nhiệt điện được trình bày trong bảng này là các dải nhiệt độ nêu trên chỉ mang tính xấp xỉ và thay đổi tùy theo độ chính xác đo lường (measurement accuracy) mong muốn. Người dùng có thể phải giữ</p>
+
+<aside class="footnote">
+<p><sup>7</sup> Màu sắc trong bảng này chỉ áp dụng cho Hoa Kỳ và Canada. Một sự đa dạng đáng kinh ngạc về màu sắc đã được “tiêu chuẩn hóa” cho từng loại cặp nhiệt điện theo từng quốc gia. Người Anh và người Séc sử dụng mã màu riêng của họ, cũng như người Hà Lan và người Đức. Pháp cũng có mã màu độc nhất của riêng mình. Thậm chí còn có cả một mã màu “quốc tế” chẳng trùng khớp với bất kỳ mã màu nào khác. Ngoài ra còn có những sai lệch khác: chẳng hạn, màu dây cho cặp nhiệt điện loại R và S được tiêu chuẩn hóa cho dây cấp bù (extension-grade wire) chứ không phải cho dây cấp đo cặp nhiệt điện (thermocouple-grade wire).</p>
+<p><sup>8</sup> Thuật ngữ “oxy hóa” (oxidizing) dùng để chỉ bất kỳ môi trường khí nào chứa đủ các phân tử oxy hoặc phân tử của một nguyên tố tương tự như clo hoặc flo.</p>
+<p><sup>9</sup> “Khử” (reducing) dùng để chỉ các môi trường khí giàu các nguyên tố dễ bị oxy hóa. Hầu như bất kỳ loại khí nhiên liệu nào (hydro, metan, v.v.) cũng sẽ tạo ra môi trường khử khi đạt nồng độ đủ lớn.</p>
+</aside>
+
+<a class="page-marker" id="p1537" href="../liii.pdf#page=1564" target="_blank" rel="noopener" title="Mở trang gốc PDF 1564 (Trang sách 1537) trong liii.pdf">Trang 1537 ↗ PDF</a>
+
+<p>trong một dải nhiệt độ hẹp hơn so với mức thể hiện trong bảng này nếu cần đạt một mức độ chính xác tối thiểu nhất định từ cặp nhiệt điện. Hãy tham khảo tài liệu dữ liệu của nhà sản xuất để biết chi tiết!</p>
+
+<h3 id="s-21-4-3">21.4.3 Các kiểu đầu nối và đầu đo (Connector and tip styles)</h3>
+
+<p>Ở dạng đơn giản nhất, một cặp nhiệt điện không gì hơn là một cặp dây kim loại khác chất được nối lại với nhau. Tuy nhiên, trong thực tế công nghiệp, chúng ta thường phải đóng gói cặp nhiệt điện dưới dạng bền chắc hơn so với một mối nối kim loại trần. Chẳng hạn, hầu hết các cặp nhiệt điện công nghiệp được chế tạo sao cho hai dây kim loại khác chất được bảo vệ khỏi hư hỏng vật lý bằng một vỏ bọc thép không gỉ hoặc gốm (stainless steel or ceramic sheath), và chúng thường được trang bị phích cắm nhựa đúc (molded-plastic plugs) để kết nối và ngắt kết nối nhanh chóng với thiết bị đo dùng cặp nhiệt điện.</p>
+
+<p>Ảnh chụp một cặp nhiệt điện công nghiệp loại K (dài xấp xỉ 20 inches) cho thấy cấu trúc “có vỏ bọc” (sheathed) và “có đầu nối” (connectorized) này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1564_f01"><img src="../assets/images/ch21/p1564_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1537" /><figcaption>Hình minh họa — Trang sách 1537</figcaption></figure>
+
+<p>Vỏ bọc thép không gỉ của cặp nhiệt điện cụ thể này cho thấy các dấu hiệu biến màu do quá trình làm việc trước đó trong một quy trình nhiệt độ cao. Hãy lưu ý đường kính khác nhau của các chân cắm trên phích. Thiết kế “phân cực” (polarized) này giúp gây khó khăn<sup>10</sup> cho việc cắm ngược chiều vào ổ cắm tương ứng.</p>
+
+<aside class="footnote">
+<p><sup>10</sup> Cần lưu ý rằng không có bất kỳ kỹ thuật hay thiết kế nào có thể ngăn chặn hoàn toàn việc con người làm sai. Tôi đã từng chứng kiến kiểu phích cắm cặp nhiệt điện này bị ép cắm ngược chiều vào ổ cắm. Lực nhấn cần thiết để ép phích cắm lọt ngược vào ổ cắm là cực kỳ lớn, thế nhưng điều đó dường như vẫn không đủ để khiến cá nhân thiếu cẩn trọng kia dừng lại suy nghĩ.</p>
+</aside>
+
+<a class="page-marker" id="p1538" href="../liii.pdf#page=1565" target="_blank" rel="noopener" title="Mở trang gốc PDF 1565 (Trang sách 1538) trong liii.pdf">Trang 1538 ↗ PDF</a>
+
+<p>Một phiên bản thu nhỏ (miniature) của chính loại phích cắm này (được thiết kế để gắn vào dây cặp nhiệt điện bằng các đầu vít (screw terminals), thay vì đúc liền vào đầu của cụm vỏ bọc) được minh họa ở đây, đặt cạnh một cây bút bi để so sánh kích thước:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1565_f01"><img src="../assets/images/ch21/p1565_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1538" /><figcaption>Hình minh họa — Trang sách 1538</figcaption></figure>
+
+<p>Các cặp nhiệt điện cấp công nghiệp có sẵn tùy chọn đầu phích cắm đúc kiểu thu nhỏ này để thay thế cho phích cắm kích thước lớn hơn (tiêu chuẩn). Đầu phích cắm thu nhỏ thường là lựa chọn ưu tiên cho các ứng dụng phòng thí nghiệm, trong khi phích cắm kích thước tiêu chuẩn thường được ưu tiên cho các ứng dụng hiện trường.</p>
+
+<p>Một số cặp nhiệt điện công nghiệp hoàn toàn không có phích cắm đúc, mà chỉ kết thúc đơn giản bằng một cặp đầu dây hở. Bức ảnh sau đây cho thấy một cặp nhiệt điện loại J có cấu tạo như vậy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1565_f02"><img src="../assets/images/ch21/p1565_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1538" /><figcaption>Hình minh họa — Trang sách 1538</figcaption></figure>
+
+<p>Nếu thiết bị đo điện tử (ví dụ: bộ truyền tín hiệu nhiệt độ - temperature transmitter) được đặt đủ gần để các dây của cặp nhiệt điện vươn tới được các cọc đấu dây, thì hoàn toàn không cần đến phích cắm hay ổ cắm nào trong mạch. Tuy nhiên, nếu khoảng cách giữa cặp nhiệt điện và thiết bị đo quá xa để các dây của bản thân cặp nhiệt điện có thể nối tới, một kỹ thuật đấu nối phổ biến là gắn một khối đấu dây (terminal block) chuyên dụng và “đầu nối” (connection “head”) lên đỉnh của cặp nhiệt điện, cho phép nối một cặp dây bù cặp nhiệt điện (thermocouple extension wires) để truyền tín hiệu milivôn (millivoltage signal) về thiết bị đo.</p>
+
+<a class="page-marker" id="p1539" href="../liii.pdf#page=1566" target="_blank" rel="noopener" title="Mở trang gốc PDF 1566 (Trang sách 1539) trong liii.pdf">Trang 1539 ↗ PDF</a>
+
+<p>Bức ảnh tiếp theo cho thấy góc nhìn cận cảnh của một “đầu nối” (head) cặp nhiệt điện như vậy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1566_f01"><img src="../assets/images/ch21/p1566_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1539" /><figcaption>Hình minh họa — Trang sách 1539</figcaption></figure>
+
+<p>Như bạn có thể thấy từ bức ảnh này, các con vít ép trực tiếp lên các dây cặp nhiệt điện kim loại lõi đặc (solid metal) để tạo kết nối chắc chắn giữa từng dây và khối đấu dây bằng đồng thau (brass terminal block). Vì “đầu nối” gắn trực tiếp vào một đầu của cặp nhiệt điện, các dây của cặp nhiệt điện sẽ được cắt vừa đủ dài để ăn khớp với các vít đấu dây bên trong đầu nối. Cả hai khối đấu dây bằng đồng thau đều được lắp trên một đế gốm (ceramic base), mục đích của lớp gốm là giúp cân bằng nhiệt độ giữa hai khối đồng thau trong khi vẫn duy trì khả năng cách ly điện (electrical isolation). Cụm chi tiết này đôi khi được gọi là khối đấu dây đẳng nhiệt (isothermal terminal block) vì nó có tác dụng giữ cho tất cả các điểm đấu nối ở cùng một mức nhiệt độ (“iso-thermal” = “đồng nhiệt”). Một nắp vặn ren trên đầu nối giúp dễ dàng tiếp cận các điểm đấu nối này khi lắp đặt và bảo trì, đồng thời đảm bảo các mối nối được che chắn và bảo vệ khỏi điều kiện thời tiết môi trường xung quanh trong suốt thời gian còn lại.</p>
+
+<p>Dây cặp nhiệt điện thường được chế tạo ở dạng lõi đặc (solid form) thay vì dạng bện nhiều sợi (stranded form). Một sai lầm phổ biến đối với dây cặp nhiệt điện là các kỹ thuật viên bấm đầu cos kiểu ép (compression-style terminals / “lugs”) vào các dây lõi đặc. Mặc dù ban đầu việc này có thể tạo ra một kết nối dùng tạm được, nhưng các đầu cos bấm ép đơn giản là không thể duy trì đủ lực nén khi áp dụng cho bất kỳ loại dây lõi đặc nào, bao gồm cả dây cặp nhiệt điện. Theo thời gian, dây lõi đặc sẽ bị lỏng bên trong đầu cos bấm ép dẫn đến sự cố mạch điện. Trong trường hợp mạch cặp nhiệt điện, các mối nối dây kém dẫn đến tình huống thiết bị nhận tín hiệu “nghĩ” rằng cặp nhiệt điện đã bị hở mạch do hỏng. Tình huống này thường được gọi là cháy đứt mạch (burnout), ám chỉ hiện tượng mối nối cặp nhiệt điện bị hỏng hở mạch do bị “cháy đứt” bởi nhiệt độ quá cao.</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1566_f02"><img src="../assets/images/ch21/p1566_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1539" /><figcaption>Hình minh họa — Trang sách 1539</figcaption></figure>
+
+<a class="page-marker" id="p1540" href="../liii.pdf#page=1567" target="_blank" rel="noopener" title="Mở trang gốc PDF 1567 (Trang sách 1540) trong liii.pdf">Trang 1540 ↗ PDF</a>
+
+<p>Bạn sẽ thường thấy các đầu cos bấm ép bị lắp (sai quy cách) vào đầu dây cặp nhiệt điện lõi đặc tại những vị trí mà các dây đó phải đấu dưới đầu vít. Đầu cos bấm ép phù hợp để sử dụng trong các ứng dụng nơi dây bện nhiều sợi đấu vào đầu vít, chứ không phải dây lõi đặc. Kỹ thuật đấu nối đúng cho dây lõi đặc dưới đầu vít là uốn dây lõi đặc thành hình bán nguyệt và kẹp trực tiếp nó dưới đầu vít.</p>
+
+<p>Ở đầu kia của cặp nhiệt điện, chúng ta có nhiều lựa chọn về kiểu đầu đo (tip styles). Để đạt độ nhạy tối đa và thời gian đáp ứng nhanh nhất, mối nối kim loại khác chất có thể được để trần không vỏ bọc (unsheathed / bare). Tuy nhiên, thiết kế này làm cho cặp nhiệt điện dễ bị hư hỏng hơn. Đầu đo có vỏ bọc (sheathed tips) là kiểu điển hình cho các ứng dụng công nghiệp, có sẵn ở cả hai dạng nối đất (grounded) hoặc cách ly / không nối đất (ungrounded):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1567_f01"><img src="../assets/images/ch21/p1567_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1540" /><figcaption>Hình minh họa — Trang sách 1540</figcaption></figure>
+
+<p>Cặp nhiệt điện đầu đo nối đất (grounded-tip thermocouples) thể hiện thời gian đáp ứng nhanh hơn<sup>11</sup> và độ nhạy cao hơn so với cặp nhiệt điện đầu đo cách ly (ungrounded-tip thermocouples), nhưng chúng dễ bị ảnh hưởng bởi vòng lặp đất (ground loops): những đường dẫn vòng vèo cho dòng điện chạy giữa vỏ bọc dẫn điện của cặp nhiệt điện và một điểm nào đó khác trong mạch cặp nhiệt điện. Để tránh hiệu ứng có khả năng gây rắc rối này, hầu hết các cặp nhiệt điện công nghiệp đều thuộc loại thiết kế cách ly (ungrounded).</p>
+
+<aside class="footnote">
+<p><sup>11</sup> Cặp nhiệt điện nối đất thường có giá trị hằng số thời gian nhiệt (thermal time constant) nhỏ hơn một nửa so với cặp nhiệt điện cách ly tương đương. Cặp nhiệt điện đầu đo hở (exposed-tip thermocouples) thậm chí còn nhanh hơn cả loại đầu đo nối đất, thường với tỷ lệ chênh lệch còn lớn hơn nữa so với tỷ lệ giữa cặp nhiệt điện đầu đo nối đất và đầu đo cách ly.</p>
+</aside>
+
+<a class="page-marker" id="p1541" href="../liii.pdf#page=1568" target="_blank" rel="noopener" title="Mở trang gốc PDF 1568 (Trang sách 1541) trong liii.pdf">Trang 1541 ↗ PDF</a>
+
+<h3 id="s-21-4-4">21.4.4 Diễn giải thủ công điện áp cặp nhiệt điện (Manually interpreting thermocouple voltages)</h3>
+
+<p>Hãy nhớ lại rằng lượng điện áp hiển thị bởi một vôn kế (voltmeter) kết nối với cặp nhiệt điện (thermocouple) chính là hiệu số giữa điện áp sinh ra bởi điểm nối đo (measurement junction) (điểm mà hai kim loại khác nhau nối với nhau tại vị trí chúng ta muốn cảm nhận nhiệt độ) và điện áp sinh ra bởi điểm nối tham chiếu (reference junction) (điểm mà dây cặp nhiệt điện nối vào dây dẫn của vôn kế):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1568_f01"><img src="../assets/images/ch21/p1568_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1541" /><figcaption>Hình minh họa — Trang sách 1541</figcaption></figure>
+
+\[V_{\text{meter}} = V_{J1} - V_{J2}\]
+
+<p>Điều này làm cho cặp nhiệt điện về bản chất là thiết bị cảm biến vi sai (differential sensing devices): chúng tạo ra một điện áp đo được tỷ lệ với hiệu nhiệt độ giữa hai vị trí. Thực tế tất yếu này của mạch cặp nhiệt điện làm phức tạp nhiệm vụ diễn giải bất kỳ phép đo điện áp nào thu được từ cặp nhiệt điện.</p>
+
+<p>Để quy đổi phép đo điện áp thu được từ một vôn kế kết nối với cặp nhiệt điện, chúng ta phải cộng điện áp sinh ra bởi điểm nối tham chiếu (\(V_{J2}\)) vào điện áp do vôn kế chỉ thị để tìm ra điện áp đang được tạo ra bởi điểm nối đo (\(V_{J1}\)). Nói cách khác, chúng ta biến đổi phương trình trên thành dạng sau:</p>
+
+\[V_{J1} = V_{J2} + V_{\text{meter}}\]
+
+<p>Chúng ta có thể xác định điện áp điểm nối tham chiếu bằng cách đặt một nhiệt kế (thermometer) gần điểm nối đó (nơi dây cặp nhiệt điện gắn với dây đo của vôn kế) và tra cứu bảng cặp nhiệt điện (thermocouple table) thể hiện các mức nhiệt độ cùng điện áp tương ứng cho loại cặp nhiệt điện đó. Sau đó, chúng ta lấy tổng điện áp đối với \(V_{J1}\) và tra cứu lại chính bảng đó để tìm giá trị nhiệt độ tương ứng với điện áp điểm nối đo đã tính toán. Viện Tiêu chuẩn và Công nghệ Quốc gia Hoa Kỳ (National Institute of Standards and Technology - NIST) xuất bản các bảng thể hiện điện áp điểm nối</p>
+
+<a class="page-marker" id="p1542" href="../liii.pdf#page=1569" target="_blank" rel="noopener" title="Mở trang gốc PDF 1569 (Trang sách 1542) trong liii.pdf">Trang 1542 ↗ PDF</a>
+
+<p>và nhiệt độ cho các loại cặp nhiệt điện tiêu chuẩn hóa. Mặc dù hoàn toàn có thể mô hình hóa toán học điện áp của một điểm nối cặp nhiệt điện theo cách tương tự như mô hình hóa điện trở của nhiệt điện trở kim loại (Resistance Temperature Detector - RTD), nhưng các hàm toán học đối với cặp nhiệt điện kém tuyến tính (less linear) hơn so với RTD, do đó các bảng tra cứu được ưu tiên sử dụng hơn hẳn trong thực tế.</p>
+
+<p>Để minh họa, giả sử chúng ta nối một vôn kế vào cặp nhiệt điện loại K (type K thermocouple) và đo được \(14{,}30\text{ mV}\) (millivolts). Một nhiệt kế đặt gần vị trí nối giữa dây cặp nhiệt điện và vôn kế cho thấy nhiệt độ môi trường là \(73\text{ }^\circ\text{F}\) (độ Fahrenheit). Tra bảng điện áp dành cho cặp nhiệt điện loại K (trong trường hợp này là tiêu chuẩn tham chiếu “ITS-90” của NIST), ta thấy một điểm nối loại K ở \(73\text{ }^\circ\text{F}\) tương ứng với \(0{,}910\text{ mV}\). Cộng giá trị này với số đo của đồng hồ là \(14{,}30\text{ mV}\), ta thu được tổng là \(15{,}21\text{ mV}\) cho điểm nối đo (“điểm nóng” - hot junction). Quay lại chính bảng giá trị đó, ta thấy \(15{,}21\text{ mV}\) nằm giữa \(701\text{ }^\circ\text{F}\) và \(702\text{ }^\circ\text{F}\). Nội suy tuyến tính (linearly interpolating) giữa các giá trị trong bảng (\(15{,}203\text{ mV}\) tại \(701\text{ }^\circ\text{F}\) và \(15{,}226\text{ mV}\) tại \(702\text{ }^\circ\text{F}\)), ta có thể xác định chính xác hơn nhiệt độ của điểm nối đo là \(701{,}3\text{ }^\circ\text{F}\).</p>
+
+<p>Quy trình đo điện áp thủ công, tra bảng giá trị milivôn, thực hiện phép cộng, rồi tra lại chính bảng đó khá tẻ nhạt và tốn công. Việc bù cho sự hiện diện tất yếu của điểm nối tham chiếu trong mạch cặp nhiệt điện là điều chúng ta bắt buộc phải làm, nhưng không nhất thiết lúc nào cũng phải do con người thực hiện. Tiểu mục tiếp theo sẽ thảo luận các phương pháp tự động bù tác động của điểm nối tham chiếu, vốn là giải pháp khả thi duy nhất cho các thiết bị đo nhiệt độ liên tục dùng cặp nhiệt điện.</p>
+
+<a class="page-marker" id="p1543" href="../liii.pdf#page=1570" target="_blank" rel="noopener" title="Mở trang gốc PDF 1570 (Trang sách 1543) trong liii.pdf">Trang 1543 ↗ PDF</a>
+
+<h3 id="s-21-4-5">21.4.5 Bù điểm nối tham chiếu (Reference junction compensation)</h3>
+
+<p>Có nhiều kỹ thuật khác nhau để xử lý ảnh hưởng của nhiệt độ điểm nối tham chiếu<sup>12</sup>. Một kỹ thuật là cố định vật lý nhiệt độ của điểm nối đó tại một giá trị không đổi sao cho nó luôn ổn định. Bằng cách này, mọi thay đổi trong điện áp đo được chắc chắn phải do sự thay đổi nhiệt độ tại điểm nối đo gây ra, vì điểm nối tham chiếu đã bị giữ cố định không thể thay đổi nhiệt độ. Điều này có thể thực hiện bằng cách nhúng điểm nối tham chiếu vào một bể nước đá và nước (ice/water bath), hỗn hợp đá/nước đảm bảo nhiệt độ ổn định nhờ ẩn nhiệt nóng chảy (latent heat of fusion) của nước<sup>13</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1570_f01"><img src="../assets/images/ch21/p1570_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1543" /><figcaption>Hình minh họa — Trang sách 1543</figcaption></figure>
+
+<p>Trên thực tế, đây chính là cách các bảng nhiệt độ/điện áp cặp nhiệt điện được quy chiếu: mô tả lượng điện áp sinh ra ứng với các nhiệt độ cho trước tại điểm nối đo khi điểm nối tham chiếu được giữ ở điểm đóng băng (freezing point) của nước (\(0\text{ }^\circ\text{C} = 32\text{ }^\circ\text{F}\)). Với điểm nối tham chiếu được duy trì ở điểm đóng băng của nước, và các bảng cặp nhiệt điện được quy chiếu theo nhiệt độ điểm nối lạnh (cold junction) cụ thể đó, số chỉ của vôn kế sẽ tương ứng một cách đơn giản và trực tiếp với nhiệt độ của điểm nối đo \(J_1\) tại mọi thời điểm.</p>
+
+<p>Tuy nhiên, việc cố định điểm nối tham chiếu ở nhiệt độ đóng băng của nước là không khả thi đối với bất kỳ ứng dụng cặp nhiệt điện thực tế nào bên ngoài phòng thí nghiệm. Thay vào đó, chúng ta cần tìm một cách khác để bù cho những thay đổi của nhiệt độ điểm nối tham chiếu, sao cho chúng ta có thể diễn giải chính xác nhiệt độ của điểm nối đo bất chấp sự biến thiên ngẫu nhiên của nhiệt độ điểm nối tham chiếu.</p>
+
+<aside class="footnote">
+<p><sup>12</sup>Các tài liệu ban đầu về việc sử dụng cặp nhiệt điện mô tả nhiều kỹ thuật bù tự động cho điểm nối tham chiếu (“điểm nối lạnh” - cold junction). Một thiết kế đặt một nhiệt kế bầu thủy ngân (mercury bulb thermometer) tại điểm nối tham chiếu, với một vòng dây bạch kim (platinum wire) mảnh nhúng vào thủy ngân. Khi nhiệt độ điểm nối tăng lên, cột thủy ngân dâng lên và nối tắt qua một đoạn dài hơn của vòng dây bạch kim, khiến điện trở của nó giảm xuống, từ đó tạo thiên áp điện cho mạch đo nhằm triệt tiêu tác động của điện áp điểm nối tham chiếu. Một thiết kế khác sử dụng lò xo lưỡng kim (bi-metallic spring) để làm lệch kim chỉ thị của cơ cấu đo, sao cho những thay đổi nhiệt độ tại thiết bị chỉ thị (nơi đặt điểm nối tham chiếu) sẽ làm kim của đồng hồ kim (analog meter) dịch chuyển khỏi điểm “0” bình thường, qua đó bù cho độ lệch điện áp do điểm nối tham chiếu tạo ra.</p>
+<p><sup>13</sup>Đối với bất kỳ hỗn hợp hai pha (two-phase mixture) nào của một đơn chất (trong trường hợp này là \(\text{H}_2\text{O}\)), nhiệt độ của hỗn hợp đó sẽ là một hàm chặt chẽ theo áp suất, do hỗn hợp chỉ sở hữu một bậc tự do nhiệt động lực học (thermodynamic degree of freedom). Mọi sự cấp hoặc rút nhiệt khỏi hỗn hợp đá/nước đều dẫn đến sự chuyển pha (chẳng hạn hoặc nhiều đá tan thành nước hơn, hoặc nhiều nước đóng băng thành đá hơn) thay vì làm thay đổi nhiệt độ. Nếu muốn độ chính xác cao hơn nữa, có thể sử dụng bình điểm ba (triple point cell) để cố định nhiệt độ điểm nối tham chiếu, vì bất kỳ chất nào tại điểm ba (triple point) của nó sẽ có không bậc tự do nhiệt động lực học (tức là cả áp suất lẫn nhiệt độ của nó đều không thể thay đổi).</p>
+</aside>
+
+<a class="page-marker" id="p1544" href="../liii.pdf#page=1571" target="_blank" rel="noopener" title="Mở trang gốc PDF 1571 (Trang sách 1544) trong liii.pdf">Trang 1544 ↗ PDF</a>
+
+<p>Một cách thực tế để bù cho điện áp điểm nối tham chiếu là đưa thêm một nguồn điện áp bổ sung vào trong mạch cặp nhiệt điện có độ lớn bằng nhau và cực tính ngược chiều với điện áp điểm nối tham chiếu. Nếu điện áp bổ sung này được giữ liên tục bằng với điện thế của điểm nối tham chiếu, nó sẽ triệt tiêu chính xác điện áp điểm nối tham chiếu, dẫn đến toàn bộ điện áp (của điểm nối đo) xuất hiện tại các đầu cực của thiết bị đo. Mạch này được gọi là mạch bù điểm nối tham chiếu (reference junction compensation) hay mạch bù điểm nối lạnh (cold junction<sup>14</sup> compensation):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1571_f01"><img src="../assets/images/ch21/p1571_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1544" /><figcaption>Hình minh họa — Trang sách 1544</figcaption></figure>
+
+<p>Để chiến lược bù như vậy hoạt động được, điện áp bù phải liên tục bám theo điện áp sinh ra bởi điểm nối tham chiếu. Để làm được điều này, nguồn điện áp bù (\(V_{\text{rjc}}\) trong sơ đồ trên) sử dụng một thiết bị cảm biến nhiệt độ khác chẳng hạn như nhiệt điện trở bán dẫn (thermistor) hoặc RTD để cảm nhận nhiệt độ cục bộ tại khối đấu dây (terminal block) nơi hình thành điểm nối \(J_2\) và tạo ra một điện áp đối kháng chính xác bằng và ngược dấu với điện áp của \(J_2\) (\(V_{\text{rjc}} = V_{J2}\)) tại mọi thời điểm. Sau khi đã triệt tiêu tác động của điểm nối tham chiếu, vôn kế lúc này chỉ ghi nhận điện áp do điểm nối đo \(J_1\) sinh ra:</p>
+
+\[V_{\text{meter}} = V_{J1} - V_{J2} + V_{\text{rjc}}\]
+
+\[V_{\text{meter}} = V_{J1} + 0 \qquad (\text{Nếu } V_{\text{rjc}} = V_{J2})\]
+
+\[V_{\text{meter}} = V_{J1}\]
+
+<aside class="footnote">
+<p><sup>14</sup>Xin lưu ý rằng “điểm nối lạnh” (cold junction) chỉ là một tên gọi đồng nghĩa cho “điểm nối tham chiếu” (reference junction). Trên thực tế, điểm nối tham chiếu “lạnh” hoàn toàn có thể ở nhiệt độ ấm hơn so với cái gọi là điểm nối đo “nóng”! Không có điều gì ngăn cản việc sử dụng cặp nhiệt điện để đo các nhiệt độ dưới điểm đóng băng của nước.</p>
+</aside>
+
+<a class="page-marker" id="p1545" href="../liii.pdf#page=1572" target="_blank" rel="noopener" title="Mở trang gốc PDF 1572 (Trang sách 1545) trong liii.pdf">Trang 1545 ↗ PDF</a>
+
+<p>Một số nhà sản xuất thiết bị đo bán các mô-đun điểm băng điện tử (electronic ice point modules) được thiết kế để cung cấp tính năng bù điểm nối tham chiếu cho các thiết bị không có chức năng bù như vôn kế tiêu chuẩn. Mạch “điểm băng” (ice point) thực hiện chức năng được biểu diễn bởi \(V_{\text{rjc}}\) trong sơ đồ trước: nó chèn một điện áp đối kháng để triệt tiêu điện áp sinh ra bởi điểm nối tham chiếu, sao cho vôn kế chỉ “nhìn thấy” điện áp của điểm nối đo. Điện áp bù này được duy trì ở giá trị thích hợp theo nhiệt độ đầu cực nơi dây cặp nhiệt điện nối vào mô-đun điểm băng, được cảm nhận bởi một thermistor hoặc RTD:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1572_f01"><img src="../assets/images/ch21/p1572_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1545" /><figcaption>Hình minh họa — Trang sách 1545</figcaption></figure>
+
+<p>Trong ví dụ này, chúng ta thấy điểm nối đo (\(J_1\)) đang ở nhiệt độ \(570\text{ }^\circ\text{F}\), tạo ra điện áp \(16{,}266\text{ mV}\). Nếu cặp nhiệt điện này được nối trực tiếp vào đồng hồ, đồng hồ sẽ chỉ ghi nhận \(15{,}218\text{ mV}\), bởi vì điểm nối tham chiếu (\(J_2\), ở \(69\text{ }^\circ\text{F}\)) chống lại bằng điện áp riêng của nó là \(1{,}048\text{ mV}\). Tuy nhiên, khi đã lắp đặt mạch bù điểm băng, điện áp \(1{,}048\text{ mV}\) của điểm nối tham chiếu bị triệt tiêu bởi nguồn \(1{,}048\text{ mV}\) có độ lớn bằng và ngược cực tính của mạch điểm băng. Điều này cho phép toàn bộ tín hiệu \(16{,}266\text{ mV}\) từ điểm nối đo đi tới vôn kế, nơi nó có thể được đọc và đối chiếu sang nhiệt độ bằng bảng cặp nhiệt điện loại J (type J thermocouple table).</p>
+
+<p>Thoạt đầu, có vẻ như thật vô ích khi phải mất công xây dựng một mạch bù điểm nối tham chiếu (điểm băng), trong khi việc làm đó lại đòi hỏi phải sử dụng một phần tử cảm biến nhiệt độ khác như thermistor hoặc RTD. Suy cho cùng, tại sao phải bận tâm làm điều này chỉ để có thể dùng cặp nhiệt điện đo nhiệt độ một cách chính xác, trong khi chúng ta có thể đơn giản dùng chính thiết bị “khác” kia để đo trực tiếp nhiệt độ quá trình? Nói cách khác, chẳng phải tính hữu dụng của cặp nhiệt điện bị vô hiệu hóa nếu chúng ta phải dựa vào một loại cảm biến nhiệt độ bằng điện khác chỉ để bù</p>
+
+<a class="page-marker" id="p1546" href="../liii.pdf#page=1573" target="_blank" rel="noopener" title="Mở trang gốc PDF 1573 (Trang sách 1546) trong liii.pdf">Trang 1546 ↗ PDF</a>
+
+<p>cho một đặc tính cố hữu của cặp nhiệt điện hay sao?</p>
+
+<p>Câu trả lời cho câu hỏi rất hay này là cặp nhiệt điện sở hữu những ưu thế nhất định so với các loại cảm biến khác. Cặp nhiệt điện cực kỳ bền bỉ chịu va đập tốt (rugged) và có dải đo nhiệt độ lớn hơn nhiều so với thermistor, RTD, và các phần tử cảm biến sơ cấp (primary sensing elements) khác. Tuy nhiên, nếu ứng dụng không đòi hỏi độ bền bỉ khắc nghiệt hoặc dải đo rộng lớn, thì thermistor hoặc RTD rất có thể là lựa chọn tốt hơn!</p>
+
+<a class="page-marker" id="p1547" href="../liii.pdf#page=1574" target="_blank" rel="noopener" title="Mở trang gốc PDF 1574 (Trang sách 1547) trong liii.pdf">Trang 1547 ↗ PDF</a>
+
+<h3 id="s-21-4-6">21.4.6 Định luật kim loại trung gian (Law of Intermediate Metals)</h3>
+<p>Điều cốt yếu cần nhận ra là hiện tượng “mối nối tham chiếu” (reference junction) là một hệ quả tất yếu của việc phải khép kín vòng mạch điện trong một mạch được tạo thành từ các kim loại khác loại (dissimilar metals). Điều này đúng bất kể số lượng kim loại tham gia là bao nhiêu. Trong ví dụ trước, chỉ có hai kim loại tham gia: sắt (iron) và đồng (copper). Việc này tạo thành một mối nối sắt-đồng (\(J_1\)) ở đầu đo (measurement end) và một mối nối sắt-đồng (\(J_2\)) ở đầu chỉ thị (indicator end). Hãy nhớ lại rằng mối nối đồng-đồng \(J_3\) không gây ảnh hưởng gì vì thành phần kim loại đồng nhất của nó không sinh ra điện áp nhiệt (thermal voltage):</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1574_f01"><img src="../assets/images/ch21/p1574_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1547" /><figcaption>Hình minh họa — Trang sách 1547</figcaption></figure>
+<p>Nhưng còn các mạch cặp nhiệt điện (thermocouple) phức tạp hơn, liên quan đến nhiều hơn hai loại dây dẫn thì sao? Chúng ta định nghĩa thế nào là một “mối nối tham chiếu” (reference junction), hoặc nó hoạt động ra sao, khi chúng ta có nhiều hơn hai mối nối kim loại khác loại trong cùng một mạch? Hãy xem xét ví dụ về một cặp nhiệt điện loại J (type J thermocouple) sau đây:</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1574_f02"><img src="../assets/images/ch21/p1574_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1547" /><figcaption>Hình minh họa — Trang sách 1547</figcaption></figure>
+<p>Ở đây chúng ta có ba mối nối sinh điện áp: \(J_1\) giữa sắt và constantan, \(J_2\) giữa sắt và đồng, và \(J_3\) giữa đồng và constantan<sup>15</sup>. Thoạt nhìn, có vẻ như chúng ta đang gặp một tình huống phức tạp hơn nhiều so với khi chỉ có hai kim loại (sắt và đồng), nhưng may mắn thay, tình huống này cũng đơn giản hệt như trước miễn là nhiệt độ của \(J_2\) và \(J_3\) bằng nhau, điều này sẽ đúng nếu hai mối nối đó được đặt rất gần nhau (tại vôn kế - voltmeter).</p>
+<aside class="footnote"><p><sup>15</sup> Một mối nối giữa đồng và constantan tình cờ chính là mối nối của cặp nhiệt điện loại T (type T thermocouple).</p></aside>
+<a class="page-marker" id="p1548" href="../liii.pdf#page=1575" target="_blank" rel="noopener" title="Mở trang gốc PDF 1575 (Trang sách 1548) trong liii.pdf">Trang 1548 ↗ PDF</a>
+<p>Một nguyên lý của mạch nhiệt điện (thermo-electric circuit) được gọi là Định luật kim loại trung gian (Law of Intermediate Metals) giúp chúng ta thấy rõ điều này. Theo định luật này, các kim loại trung gian (intermediate metals) trong một chuỗi các mối nối nối tiếp không gây ảnh hưởng đến điện áp tổng (net voltage) miễn là tất cả các mối nối trung gian đó đều ở cùng một nhiệt độ. Biểu diễn điều này bằng hình ảnh, hiệu ứng tổng cộng của việc có bốn kim loại khác nhau (A, B, C và D) được ghép nối tiếp với nhau cũng giống như việc chỉ có kim loại đầu tiên và cuối cùng trong chuỗi đó (A và D) được nối với nhau bằng một mối nối duy nhất, nếu tất cả các mối nối trung gian đều ở cùng một nhiệt độ:</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1575_f01"><img src="../assets/images/ch21/p1575_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1548" /><figcaption>Hình minh họa — Trang sách 1548</figcaption></figure>
+<p>Một phép chứng minh đơn giản cho Định luật kim loại trung gian (Law of Intermediate Metals) có thể được xây dựng dựa trên Định luật bảo toàn năng lượng (Law of Energy Conservation), một trong những nguyên lý cơ bản nhất của toàn bộ ngành vật lý. Hãy xem điều gì sẽ xảy ra nếu chúng ta nối chuỗi dây dẫn kim loại khác loại nêu trên thành một vòng kín liên tục:</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1575_f02"><img src="../assets/images/ch21/p1575_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1548" /><figcaption>Hình minh họa — Trang sách 1548</figcaption></figure>
+<p>Trong sơ đồ này, chúng ta thấy dây dẫn làm bằng kim loại “A” nối với một chuỗi các mối nối kim loại được tạo thành bởi các kim loại “B”, “C” và “D”. Nếu tất cả các mối nối kim loại khác loại này ở cùng một nhiệt độ, sẽ không có sự chênh lệch nhiệt độ nào ở bất kỳ đâu trong mạch để thúc đẩy dòng điện chạy, và do đó chúng ta kỳ vọng dòng điện trong mạch này bằng không. Điều này phù hợp với Định luật bảo toàn năng lượng (Law of Energy Conservation), vốn không cho phép dòng điện chạy qua dây dẫn có điện trở mà không có nguồn động lực nào thúc đẩy nó. Do đó, dựa trên tiền đề rằng năng lượng phải được bảo toàn (tức là dòng điện không thể chạy qua bất kỳ điện trở nào mà không có nguồn cấp công suất), chúng ta phải kết luận rằng hiệu ứng tổng cộng của tất cả các mối nối kim loại mắc nối tiếp ở cùng một nhiệt độ đó phải bằng không. Nói cách khác, các mối nối A-B, B-C, C-D và D-A đều ở cùng một nhiệt độ và mắc nối tiếp nhau phải sinh ra điện áp bằng không, cứ như thể các mối nối đó đều được rút gọn về một mối nối A-A duy nhất mà tất nhiên không thể tạo ra bất kỳ suất điện động (electromotive force) (điện áp) nào vì nó không được cấu tạo từ các kim loại khác loại. Nếu Định luật kim loại trung gian sai, điều đó có nghĩa là các mối nối A-B-C-D không tương đương với mối nối đơn A-D, tức là chúng sẽ tạo ra một điện áp khác với mối nối D-A ở đầu bên phải của mạch này (khi ở cùng nhiệt độ), và do đó mạch này sẽ tạo ra một điện áp tổng nào đó để duy trì dòng điện chạy liên tục qua dây dẫn có điện trở, vi phạm Định luật bảo toàn năng lượng. Vì chúng ta biết Định luật bảo toàn năng lượng có cơ sở vững chắc (và chúng ta cũng có thể chế tạo các mạch vòng kim loại khác loại như vậy
+<a class="page-marker" id="p1549" href="../liii.pdf#page=1576" target="_blank" rel="noopener" title="Mở trang gốc PDF 1576 (Trang sách 1549) trong liii.pdf">Trang 1549 ↗ PDF</a>
+rồi xác định bằng thực nghiệm rằng dòng điện của chúng bằng không), chúng ta có thể hoàn toàn yên tâm rằng Định luật kim loại trung gian là đúng.</p>
+<p>Trong mạch cặp nhiệt điện loại J của chúng ta nơi sắt và constantan đều nối với đồng, chúng ta xem đồng là kim loại trung gian giữa các mối nối \(J_2\) và \(J_3\). Do nằm cạnh nhau trên thiết bị chỉ thị (indicating instrument), giả thiết nhiệt độ giống nhau cho \(J_2\) và \(J_3\) là hợp lý, nên chúng ta có thể áp dụng Định luật kim loại trung gian và đơn giản coi hai mối nối \(J_2\) và \(J_3\) như một mối nối tham chiếu sắt-constantan duy nhất. Nói cách khác, Định luật kim loại trung gian cho biết chúng ta có thể xử lý hai mạch sau đây một cách giống hệt nhau:</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1576_f01"><img src="../assets/images/ch21/p1576_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1549" /><figcaption>Hình minh họa — Trang sách 1549</figcaption></figure>
+<figure class="ebook-figure" data-fig-id="ch21_p1576_f02"><img src="../assets/images/ch21/p1576_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1549" /><figcaption>Hình minh họa — Trang sách 1549</figcaption></figure>
+<p>Tầm quan trọng thực tiễn của Định luật này là chúng ta luôn có thể coi (các) mối nối tham chiếu như một mối nối duy nhất được làm từ cùng hai loại kim loại với mối nối đo (measurement junction), miễn là tất cả các mối nối kim loại khác loại tại vị trí tham chiếu đều ở cùng một nhiệt độ.</p>
+<a class="page-marker" id="p1550" href="../liii.pdf#page=1577" target="_blank" rel="noopener" title="Mở trang gốc PDF 1577 (Trang sách 1550) trong liii.pdf">Trang 1550 ↗ PDF</a>
+<p>Thực tế này cực kỳ quan trọng trong kỷ nguyên của mạch bán dẫn (semiconductor circuitry), nơi việc kết nối một cặp nhiệt điện với một bộ khuếch đại điện tử (electronic amplifier) liên quan đến một chuỗi dài các mối nối vật liệu khác loại. Ở đây chúng ta thấy vô số mối nối tham chiếu, được hình thành bởi các kết nối cần thiết từ dây cặp nhiệt điện đến nền silicon (silicon substrate) bên trong chip khuếch đại:</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1577_f01"><img src="../assets/images/ch21/p1577_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1550" /><figcaption>Hình minh họa — Trang sách 1550</figcaption></figure>
+<p>Ở đây chúng ta thấy các kim loại của dây cặp nhiệt điện (loại J – sắt và constantan) nối vào một cặp ốc đấu dây bằng đồng thau (brass terminal screws), chúng lần lượt nối với các đường mạch đồng (copper traces) trên bảng mạch in (printed circuit board - PCB), nối với thiếc hàn chì/thiếc (lead/tin solder), nối với các dây mảnh làm bằng Kovar, kết thúc tại các đường mạch vàng (gold traces) trên chip silicon, và được gắn kết trực tiếp với chính silicon.</p>
+<p>Hiển nhiên là mỗi cặp mối nối bù trừ (complementary junction pair) trong vòng nối tiếp này tự triệt tiêu lẫn nhau nếu mỗi cặp ở cùng một nhiệt độ (ví dụ: mối nối vàng-silicon \(J_{12}\) triệt tiêu với mối nối silicon-vàng \(J_{13}\) vì chúng sinh ra lượng điện áp chính xác bằng nhau với cực tính ngược nhau; mối nối Kovar-vàng \(J_{10}\) triệt tiêu với mối nối vàng-Kovar \(J_{11}\) vì cùng lý do; v.v.). Định luật kim loại trung gian còn tiến xa hơn một bước khi cho chúng ta biết các mối nối từ \(J_2\) đến \(J_{13}\) xét gộp lại nối tiếp nhau có cùng hiệu ứng như một mối nối tham chiếu duy nhất gồm sắt và constantan. Việc bù mối nối tham chiếu tự động (automatic reference junction compensation) đơn giản là việc triệt tiêu ngược lại điện áp sinh ra bởi mối nối sắt-constantan tương đương này ở bất kỳ nhiệt độ nào mà các mối nối \(J_2\) đến \(J_{13}\) đang có.</p>
+<a class="page-marker" id="p1551" href="../liii.pdf#page=1578" target="_blank" rel="noopener" title="Mở trang gốc PDF 1578 (Trang sách 1551) trong liii.pdf">Trang 1551 ↗ PDF</a>
+<h3 id="s-21-4-7">21.4.7 Bù bằng phần mềm (Software compensation)</h3>
+<p>Trước đây, có đề xuất rằng việc bù tự động có thể được thực hiện bằng cách cố ý chèn một nguồn áp phụ thuộc nhiệt độ (temperature-dependent voltage source) mắc nối tiếp với mạch, được định hướng theo cách chống lại điện áp của mối nối tham chiếu:</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1578_f01"><img src="../assets/images/ch21/p1578_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1551" /><figcaption>Hình minh họa — Trang sách 1551</figcaption></figure>
+\[V_{\text{meter}} = V_{J1} - V_{J2} + V_{\text{rjc}}\]
+<p>Nếu nguồn áp nối tiếp \(V_{\text{rjc}}\) có độ lớn chính xác bằng điện áp của mối nối tham chiếu (\(V_{J2}\)), hai số hạng đó triệt tiêu nhau khỏi phương trình và dẫn đến việc vôn kế chỉ đo điện áp của mối nối đo \(J_1\):</p>
+\[V_{\text{meter}} = V_{J1} + 0\]
+\[V_{\text{meter}} = V_{J1}\]
+<p>Kỹ thuật này được gọi là bù bằng phần cứng (hardware compensation), và được sử dụng trong các thiết kế bộ truyền tín hiệu nhiệt độ cặp nhiệt điện tương tự (analog thermocouple temperature transmitter). Trước đó chúng ta đã thấy một ví dụ về kỹ thuật này gọi là điểm băng (ice point), với mục đích triệt tiêu về mặt điện đối với điện áp mối nối tham chiếu để làm cho điện áp của mối nối đó không còn ảnh hưởng, cứ như thể mối nối đó đang được nhúng trong một bể nước đá.</p>
+<a class="page-marker" id="p1552" href="../liii.pdf#page=1579" target="_blank" rel="noopener" title="Mở trang gốc PDF 1579 (Trang sách 1552) trong liii.pdf">Trang 1552 ↗ PDF</a>
+<p>Một kỹ thuật hiện đại hơn để bù mối nối tham chiếu (reference junction compensation) phù hợp hơn với các thiết kế bộ truyền tín hiệu số (digital transmitter) được gọi là bù bằng phần mềm (software compensation):</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1579_f01"><img src="../assets/images/ch21/p1579_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1552" /><figcaption>Hình minh họa — Trang sách 1552</figcaption></figure>
+<p>Thay vì triệt tiêu ảnh hưởng của mối nối tham chiếu về mặt điện, chúng ta triệt tiêu ảnh hưởng đó bằng phép tính số học bên trong bộ truyền tín hiệu dựa trên vi xử lý (microprocessor-based transmitter). Nói cách khác, chúng ta để mạch chuyển đổi tương tự-số (analog-digital converter - ADC) tiếp nhận nhìn thấy hiệu điện thế giữa mối nối đo và mối nối tham chiếu (\(V_{\text{input}} = V_{J1} - V_{J2}\)), nhưng sau đó, khi đã số hóa phép đo điện áp này, chúng ta cho vi xử lý (microprocessor) cộng thêm giá trị điện áp tương đương ứng với nhiệt độ môi trường xung quanh được cảm nhận bởi RTD hoặc nhiệt điện trở (thermistor) (\(V_{\text{rjc}}\)):</p>
+\[\text{Tổng đã bù (Compensated total)} = V_{\text{input}} + V_{\text{rjc}}\]
+\[\text{Tổng đã bù (Compensated total)} = (V_{J1} - V_{J2}) + V_{\text{rjc}}\]
+<p>Vì chúng ta biết giá trị tính toán của \(V_{\text{rjc}}\) phải bằng điện áp mối nối tham chiếu thực (\(V_{J2}\)), nên kết quả của phép cộng số này phải là một tổng đã bù chỉ bằng điện áp mối nối đo \(V_{J1}\):</p>
+\[\text{Tổng đã bù (Compensated total)} = V_{J1} - V_{J2} + V_{\text{rjc}}\]
+\[\text{Tổng đã bù (Compensated total)} = V_{J1} + 0\]
+\[\text{Tổng đã bù (Compensated total)} = V_{J1}\]
+<a class="page-marker" id="p1553" href="../liii.pdf#page=1580" target="_blank" rel="noopener" title="Mở trang gốc PDF 1580 (Trang sách 1553) trong liii.pdf">Trang 1553 ↗ PDF</a>
+<p>Sơ đồ khối của một bộ truyền tín hiệu nhiệt độ cặp nhiệt điện có bù bằng phần mềm được trình bày tại đây:</p>
+<figure class="ebook-figure" data-fig-id="ch21_p1580_f01"><img src="../assets/images/ch21/p1580_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1553" /><figcaption>Hình minh họa — Trang sách 1553</figcaption></figure>
+<p>Có lẽ ưu điểm lớn nhất của bù bằng phần mềm là tính linh hoạt để dễ dàng chuyển đổi qua lại giữa các loại cặp nhiệt điện khác nhau mà không cần sửa đổi phần cứng. Miễn là bộ nhớ của vi xử lý được lập trình với các bảng tra cứu (look-up tables) liên hệ giữa giá trị điện áp và giá trị nhiệt độ, nó có thể đo chính xác (và bù cho mối nối tham chiếu của) bất kỳ loại cặp nhiệt điện nào. Các phương pháp bù dựa trên phần cứng (ví dụ: một mạch “điểm băng” tương tự) đòi hỏi phải đấu dây lại hoặc thay thế để phù hợp với các loại cặp nhiệt điện khác nhau, vì mỗi mạch điểm băng được chế tạo để tạo ra điện áp bù cho một loại cặp nhiệt điện cụ thể.</p>
+
+<h3 id="s-21-4-8">21.4.8 Dây bù nhiệt / Dây nối dài cặp nhiệt điện (Extension wire)</h3>
+
+<p>Trong mọi mạch cặp nhiệt điện (thermocouple circuit), bắt buộc phải có cả mối nối đo (measurement junction) và mối nối tham chiếu (reference junction): đây là hệ quả tất yếu khi tạo thành một mạch kín (vòng mạch - loop) bằng các dây dẫn kim loại khác nhau (dissimilar-metal wires). Như chúng ta đã biết, điện áp mà thiết bị đo nhận được từ một cặp nhiệt điện sẽ là hiệu số giữa các điện áp do mối nối đo và mối nối tham chiếu tạo ra. Vì mục đích của hầu hết các thiết bị đo nhiệt độ là đo chính xác nhiệt độ tại một vị trí cụ thể, nên ảnh hưởng của điện áp mối nối tham chiếu phải được “bù” (compensated) bằng một phương thức nào đó—hoặc bằng một mạch chuyên dụng được thiết kế để cộng thêm một điện áp triệt tiêu, hoặc bằng một thuật toán phần mềm để khử kỹ thuật số ảnh hưởng của mối nối tham chiếu.</p>
+
+<p>Để việc bù mối nối tham chiếu (reference junction compensation) phát huy hiệu quả, cơ cấu bù bắt buộc phải “biết” được nhiệt độ của mối nối tham chiếu. Thực tế này hiển nhiên đến mức hầu như không cần phải nhắc tới. Tuy nhiên, điều không mấy hiển nhiên là cơ chế bù này có thể dễ dàng bị vô hiệu hóa ngoài ý muốn chỉ bằng việc lắp đặt một loại dây khác vào mạch cặp nhiệt điện.</p>
+
+<a class="page-marker" id="p1554" href="../liii.pdf#page=1581" target="_blank" rel="noopener" title="Mở trang gốc PDF 1581 (Trang sách 1554) trong liii.pdf">Trang 1554 ↗ PDF</a>
+
+<p>Để minh họa, hãy cùng khảo sát một hệ thống lắp đặt cặp nhiệt điện loại K (type K thermocouple) đơn giản, trong đó cặp nhiệt điện kết nối trực tiếp đến một bộ hiển thị nhiệt độ gắn trên bảng điều khiển (panel-mounted temperature indicator) thông qua các dây dẫn dài:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1581_f01"><img src="../assets/images/ch21/p1581_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1554" /><figcaption>Hình minh họa — Trang sách 1554</figcaption></figure>
+
+<p>Giống như mọi thiết bị cặp nhiệt điện hiện đại khác, bộ hiển thị gắn bảng chứa sẵn mạch bù mối nối tham chiếu nội bộ của riêng nó, nhờ đó nó có thể bù cho nhiệt độ của mối nối tham chiếu được hình thành ngay tại các đầu nối (connection terminals) của thiết bị—nơi các dây đồng (copper) bên trong bộ hiển thị nối với các dây chromel và alumel của cặp nhiệt điện. Bộ hiển thị cảm nhận nhiệt độ mối nối này bằng một điện trở nhiệt (thermistor) nhỏ được gắn kết nhiệt trực tiếp lên các đầu nối.</p>
+
+<a class="page-marker" id="p1555" href="../liii.pdf#page=1582" target="_blank" rel="noopener" title="Mở trang gốc PDF 1582 (Trang sách 1555) trong liii.pdf">Trang 1555 ↗ PDF</a>
+
+<p>Bây giờ hãy xét cùng hệ thống lắp đặt cặp nhiệt điện đó nhưng sử dụng một đoạn cáp đồng (hai dây dẫn) nối từ cặp nhiệt điện lắp ngoài hiện trường (field-mounted) về bộ hiển thị gắn trên bảng điều khiển:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1582_f01"><img src="../assets/images/ch21/p1582_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1555" /><figcaption>Hình minh họa — Trang sách 1555</figcaption></figure>
+
+<p>Mặc dù không có gì thay đổi trong mạch cặp nhiệt điện ngoại trừ loại dây nối giữa cặp nhiệt điện và bộ hiển thị, mối nối tham chiếu đã hoàn toàn dịch chuyển vị trí. Nơi từng là mối nối tham chiếu (tại các đầu nối của bộ hiển thị) nay không còn nữa, bởi vì giờ đây chúng ta có dây đồng nối với dây đồng. Ở đâu không có sự khác biệt về kim loại, ở đó không thể phát sinh điện thế nhiệt điện (thermoelectric potential). Tuy nhiên, tại “đầu nối” (connection “head”) của cặp nhiệt điện, chúng ta lại có sự tiếp xúc giữa dây chromel và alumel với dây đồng, từ đó hình thành một mối nối tham chiếu tại một vị trí mới ngay ở đầu cặp nhiệt điện. Tệ hơn nữa, vị trí mới này nhiều khả năng có nhiệt độ khác với nhiệt độ tại bộ hiển thị gắn bảng, điều đó có nghĩa là cơ chế bù mối nối tham chiếu của bộ hiển thị sẽ bù sai nhiệt độ.</p>
+
+<p>Cách thực tế duy nhất để tránh vấn đề này là giữ cho mối nối tham chiếu nằm đúng chỗ của nó: tại các đầu nối của thiết bị gắn bảng, nơi nhiệt độ môi trường xung quanh (ambient temperature) được đo và ảnh hưởng của mối nối tham chiếu được bù chính xác. Nếu bắt buộc phải lắp đặt dây “nối dài” / dây bù nhiệt (extension wire) để nối một cặp nhiệt điện đến một thiết bị đặt ở xa, loại dây đó phải là loại không tạo thêm một mối nối kim loại khác loại nào tại đầu cặp nhiệt điện, mà chỉ tạo ra một mối nối như vậy tại thiết bị thu tín hiệu.</p>
+
+<a class="page-marker" id="p1556" href="../liii.pdf#page=1583" target="_blank" rel="noopener" title="Mở trang gốc PDF 1583 (Trang sách 1556) trong liii.pdf">Trang 1556 ↗ PDF</a>
+
+<p>Một cách tiếp cận hiển nhiên là chỉ việc dùng dây cặp nhiệt điện cùng loại với cặp nhiệt điện đang lắp đặt để nối từ cặp nhiệt điện về bộ hiển thị. Đối với cặp nhiệt điện loại K giả định của chúng ta, điều này đồng nghĩa với việc lắp đặt một đoạn cáp loại K giữa đầu cặp nhiệt điện và bộ hiển thị gắn bảng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1583_f01"><img src="../assets/images/ch21/p1583_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1556" /><figcaption>Hình minh họa — Trang sách 1556</figcaption></figure>
+
+<p>Với chromel nối với chromel và alumel nối với alumel tại đầu đo, không có mối nối kim loại khác loại nào được tạo ra ở phía cặp nhiệt điện. Tuy nhiên, với việc chromel và alumel nối với đồng tại bộ hiển thị (một lần nữa), mối nối tham chiếu đã được đưa trở về đúng vị trí vốn có của nó. Điều này có nghĩa là nhiệt độ tại đầu cặp nhiệt điện sẽ không gây ảnh hưởng nào lên độ chính xác của hệ thống đo này, và bộ hiển thị sẽ có thể bù đúng cho mọi biến thiên nhiệt độ môi trường tại bảng điều khiển đúng như thiết kế ban đầu. Nhược điểm duy nhất của cách làm này là chi phí tiềm ẩn của cáp chuẩn cặp nhiệt điện (thermocouple-grade cable). Điều này đặc biệt đúng đối với một số loại cặp nhiệt điện sử dụng các kim loại khá đắt đỏ và hiếm (ví dụ: loại R, S và B).</p>
+
+<p>Tuy nhiên, một giải pháp kinh tế hơn là sử dụng loại dây gọi là dây cấp nối dài / dây bù (extension-grade wire) để thực hiện kết nối giữa cặp nhiệt điện và thiết bị thu tín hiệu. Dây cặp nhiệt điện “cấp nối dài” được chế tạo rẻ hơn dây “cấp cặp nhiệt điện” (thermocouple-grade) hoàn chỉnh bằng cách lựa chọn các hợp kim kim loại có đặc tính nhiệt điện tương đồng với dây cặp nhiệt điện thật trong các dải nhiệt độ vừa phải. Miễn là nhiệt độ tại đầu cặp nhiệt điện và tại các đầu nối của thiết bị thu không quá nóng hoặc quá lạnh, các kim loại của dây nối dài khi nối với dây cặp nhiệt điện và khi nối với dây đồng của thiết bị không nhất thiết phải giống hệt hoàn toàn với hợp kim dây cặp nhiệt điện thật. Điều này cho phép lựa chọn đa dạng hơn các loại kim loại, trong đó một số loại rẻ hơn đáng kể so với hợp kim cặp nhiệt điện cấp đo lường. Ngoài ra, dây cấp nối dài có thể sử dụng lớp cách điện có dải định mức nhiệt độ hẹp hơn so với dây cấp cặp nhiệt điện, giúp giảm chi phí hơn</p>
+
+<a class="page-marker" id="p1557" href="../liii.pdf#page=1584" target="_blank" rel="noopener" title="Mở trang gốc PDF 1584 (Trang sách 1557) trong liii.pdf">Trang 1557 ↗ PDF</a>
+
+<p>nữa.</p>
+
+<p>Một tài liệu lịch sử thú vị đề cập đến việc sử dụng dây cấp nối dài xuất hiện trong cuốn sách năm 1911 của Charles Robert Darling có nhan đề <em>Pyrometry – A Practical Treatise on the Measurement of High Temperatures</em> (Nhiệt kế bức xạ &amp; nhiệt độ cao – Luận văn thực hành về đo lường nhiệt độ cao). Ở trang 61, Darling mô tả “dây dẫn bù” (compensating leads) được tiếp thị dưới tên thương hiệu Peake, được thiết kế để dùng với các cặp nhiệt điện hợp kim bạch kim (platinum-alloy). Những dây “bù” này được làm từ hai hợp kim đồng-niken (copper-nickel) khác nhau, mỗi hợp kim đồng-niken được ghép cặp tương ứng với kim loại cặp nhiệt điện (trong trường hợp này là bạch kim nguyên chất và hợp kim bạch kim-iridi 90%-10%) nhằm tạo ra một điện áp milivôn bằng về độ lớn và ngược dấu ở bất kỳ mức nhiệt độ hợp lý nào tại đầu cặp nhiệt điện. Nhờ đó, mối nối tham chiếu duy nhất trong mạch cặp nhiệt điện là nơi các dây nối dài đồng-niken này đấu nối vào thiết bị chỉ thị, chứ không nằm tại đầu cặp nhiệt điện như trường hợp sử dụng dây đồng nối dài thông thường. Với việc bạch kim là một kim loại cực kỳ đắt đỏ (cả thời đó lẫn ngày nay!), khoản tiết kiệm chi phí thu được nhờ sử dụng dây nối dài rẻ hơn để kết nối cặp nhiệt điện bạch kim đến một thiết bị thu đặt ở xa là rất đáng kể.</p>
+
+<p>Cáp cấp nối dài được ký hiệu bằng chữ cái “X” theo sau chữ cái chỉ loại cặp nhiệt điện. Đối với hệ thống cặp nhiệt điện loại K giả định của chúng ta, điều này tương ứng với cáp nối dài loại “KX”:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1584_f01"><img src="../assets/images/ch21/p1584_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1557" /><figcaption>Hình minh họa — Trang sách 1557</figcaption></figure>
+
+<p>Cáp nối dài cặp nhiệt điện cũng khác với cáp cấp cặp nhiệt điện (cáp đo) ở màu sắc của lớp vỏ bọc ngoài. Trong khi cáp cấp cặp nhiệt điện thường<sup>16</sup> có màu nâu ở vỏ ngoài, thì cáp cấp nối dài thường được nhuộm màu<sup>17</sup> khớp với màu giắc cắm của loại cặp nhiệt điện đó (vàng cho loại K, đen cho loại J, xanh dương cho loại T, v.v.).</p>
+
+<aside class="footnote">
+<p><sup>16</sup>Tại Hoa Kỳ không có tiêu chuẩn mã màu nào cho dây cấp cặp nhiệt điện bằng bạch kim (ví dụ: loại R, S, v.v.).</p>
+<p><sup>17</sup>Các màu sắc tôi liệt kê ở đây áp dụng cho cặp nhiệt điện theo tiêu chuẩn tại Hoa Kỳ.</p>
+</aside>
+
+<a class="page-marker" id="p1558" href="../liii.pdf#page=1585" target="_blank" rel="noopener" title="Mở trang gốc PDF 1585 (Trang sách 1558) trong liii.pdf">Trang 1558 ↗ PDF</a>
+
+<h3 id="s-21-4-9">21.4.9 Các tác dụng phụ của cơ chế bù mối nối tham chiếu (Side-effects of reference junction compensation)</h3>
+
+<p>Bù mối nối tham chiếu là một thành phần tất yếu của mọi mạch cặp nhiệt điện chính xác, xuất phát từ thực tế không thể tránh khỏi về sự tồn tại của mối nối tham chiếu. Khi bạn tạo thành một mạch kín gồm các kim loại khác nhau, bạn sẽ luôn tạo ra cả một mối nối đo và một mối nối tham chiếu, với cực tính của hai mối nối này ngược nhau. Đây là lý do tại sao cơ chế bù mối nối tham chiếu—dù ở dạng mạch phần cứng hay thuật toán trong phần mềm—bắt buộc phải tồn tại bên trong mọi thiết bị đo cặp nhiệt điện chính xác.</p>
+
+<p>Sự hiện diện của cơ chế bù mối nối tham chiếu trong mọi thiết bị cặp nhiệt điện chính xác dẫn đến một hiện tượng thú vị: nếu bạn nối tắt (short-circuit) trực tiếp các đầu vào cặp nhiệt điện của một thiết bị như vậy, nó sẽ luôn hiển thị nhiệt độ môi trường xung quanh, bất kể thiết bị đó được chế tạo hay cấu hình cho loại cặp nhiệt điện nào. Hành vi này có thể được minh họa qua ví dụ, trước hết là một hệ thống đo nhiệt độ đang hoạt động bình thường và sau đó là chính hệ thống đó khi bị nối tắt. Ở đây ta thấy một bộ hiển thị nhiệt độ đang nhận tín hiệu dòng 4-20 mA từ một bộ chuyển đổi tín hiệu nhiệt độ (temperature transmitter), bộ chuyển đổi này lại nhận tín hiệu điện áp milivôn từ một cặp nhiệt điện loại “K” đang cảm nhận nhiệt độ quy trình là 780 độ Fahrenheit:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1585_f01"><img src="../assets/images/ch21/p1585_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1558" /><figcaption>Hình minh họa — Trang sách 1558</figcaption></figure>
+
+<p>Tính năng bù mối nối tham chiếu bên trong bộ chuyển đổi tín hiệu thực hiện bù cho nhiệt độ môi trường 68 độ Fahrenheit. Nếu nhiệt độ môi trường tăng hoặc giảm, mạch bù sẽ tự động điều chỉnh theo sự thay đổi của điện thế mối nối tham chiếu, sao cho tín hiệu đầu ra vẫn chỉ thị đúng nhiệt độ quy trình (mối nối đo) là 780 °F. Đây chính là nhiệm vụ mà cơ chế bù mối nối tham chiếu được thiết kế để thực hiện.</p>
+
+<a class="page-marker" id="p1559" href="../liii.pdf#page=1586" target="_blank" rel="noopener" title="Mở trang gốc PDF 1586 (Trang sách 1559) trong liii.pdf">Trang 1559 ↗ PDF</a>
+
+<p>Bây giờ, chúng ta ngắt kết nối cặp nhiệt điện khỏi bộ chuyển đổi tín hiệu nhiệt độ và nối tắt ngõ vào của bộ chuyển đổi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1586_f01"><img src="../assets/images/ch21/p1586_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1559" /><figcaption>Hình minh họa — Trang sách 1559</figcaption></figure>
+
+<p>Khi ngõ vào bị nối tắt, bộ chuyển đổi không “nhìn thấy” bất kỳ điện áp nào từ mạch cặp nhiệt điện nữa. Không hề có mối nối đo cũng chẳng có mối nối tham chiếu nào cần bù, chỉ có một đoạn dây làm cho hai cực ngõ vào đẳng thế với nhau. Điều này có nghĩa là cơ chế bù mối nối tham chiếu bên trong bộ chuyển đổi không còn thực hiện chức năng hữu ích nữa. Tuy nhiên, bộ chuyển đổi không “biết” rằng nó không còn được nối với cặp nhiệt điện, nên mạch bù vẫn tiếp tục hoạt động dù chẳng có gì để bù. Hãy nhớ lại phương trình điện áp liên hệ giữa điện áp đo, điện áp tham chiếu và điện áp bù trong một thiết bị cặp nhiệt điện bù bằng phần cứng:</p>
+
+\[V_{\text{meter}} = V_{J1} - V_{J2} + V_{\text{rjc}}\]
+
+<p>Việc ngắt dây cặp nhiệt điện và đấu một cầu nối tắt (shorting jumper) vào thiết bị đã triệt tiêu các số hạng \(V_{J1}\) và \(V_{J2}\), chỉ để lại duy nhất điện áp bù cho đồng hồ đo đọc được<sup>18</sup>:</p>
+
+\[V_{\text{meter}} = 0 + V_{\text{rjc}}\]
+
+\[V_{\text{meter}} = V_{\text{rjc}}\]
+
+<aside class="footnote">
+<p><sup>18</sup>Hiệu ứng này sẽ hoàn toàn giống hệt đối với một thiết bị sử dụng bù bằng phần mềm thay vì bù bằng phần cứng. Với bù phần mềm, không có nguồn áp \(V_{\text{rjc}}\) thực sự theo nghĩa đen, nhưng giá trị milivôn tương đương sẽ được cộng kỹ thuật số vào tín hiệu đầu vào bằng không đo được tại các đầu nối cặp nhiệt điện, dẫn đến kết quả tương tự là thiết bị đo ra nhiệt độ môi trường.</p>
+</aside>
+
+<a class="page-marker" id="p1560" href="../liii.pdf#page=1587" target="_blank" rel="noopener" title="Mở trang gốc PDF 1587 (Trang sách 1560) trong liii.pdf">Trang 1560 ↗ PDF</a>
+
+<p>Đây là lý do tại sao thiết bị lại hiển thị mức nhiệt độ tương đương do tính năng bù mối nối tham chiếu tạo ra: đó là tín hiệu duy nhất mà nó “nhìn thấy” khi ngõ vào bị nối tắt. Hiện tượng này đúng bất kể thiết bị được cấu hình cho loại cặp nhiệt điện nào, khiến nó trở thành một “bài kiểm tra nhanh” (quick test) tiện lợi đối với tình trạng hoạt động của thiết bị ngoài hiện trường. Nếu một kỹ thuật viên nối tắt các đầu vào của bất kỳ thiết bị cặp nhiệt điện nào, thiết bị đó phải phản hồi như thể nó đang cảm nhận nhiệt độ môi trường xung quanh.</p>
+
+<p>Mặc dù đặc tính thú vị này là một tác dụng phụ khá hữu ích của việc bù mối nối tham chiếu trong các thiết bị cặp nhiệt điện, nhưng vẫn có những hệ quả khác không mấy hữu ích như vậy. Chẳng hạn, sự hiện diện của cơ chế bù mối nối tham chiếu trở nên khá rắc rối nếu ai đó cố gắng mô phỏng (simulate) một cặp nhiệt điện bằng cách sử dụng một nguồn phát điện áp milivôn chính xác (precision millivoltage source). Việc chỉ đơn thuần cài đặt nguồn phát milivôn ở giá trị tương ứng với nhiệt độ mong muốn (cần mô phỏng) tra trong bảng cặp nhiệt điện sẽ cho ra kết quả sai lệch ở mọi nhiệt độ môi trường khác với điểm đóng băng của nước!</p>
+
+<p>Ví dụ, giả sử một kỹ thuật viên muốn mô phỏng một cặp nhiệt điện loại K ở 300 độ Fahrenheit bằng cách cài đặt một nguồn phát milivôn ở mức 6,094 milivôn (điện áp tương ứng với 300 °F cho cặp nhiệt điện loại K theo tiêu chuẩn ITS-90). Khi nối nguồn phát milivôn này vào thiết bị, thiết bị sẽ không cho ra đáp ứng đúng với 300 °F:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1587_f01"><img src="../assets/images/ch21/p1587_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1560" /><figcaption>Hình minh họa — Trang sách 1560</figcaption></figure>
+
+<p>Thay vào đó, thiết bị hiển thị 339 độ bởi vì tính năng bù mối nối tham chiếu nội bộ của nó vẫn đang hoạt động, thực hiện bù cho một điện áp mối nối tham chiếu vốn không hề tồn tại. Đầu ra 6,094 mV của nguồn phát milivôn bị cộng thêm với điện áp bù (bên trong bộ chuyển đổi) là 0,865 mV—giá trị milivôn cần thiết để bù cho mối nối tham chiếu loại K ở 71 °F—dẫn đến một điện áp milivôn tổng lớn hơn (6,959 mV) được bộ chuyển đổi diễn giải thành nhiệt độ 339 °F.</p>
+
+<a class="page-marker" id="p1561" href="../liii.pdf#page=1588" target="_blank" rel="noopener" title="Mở trang gốc PDF 1588 (Trang sách 1561) trong liii.pdf">Trang 1561 ↗ PDF</a>
+
+<p>Một cách để sử dụng nguồn phát milivôn nhằm mô phỏng một nhiệt độ mong muốn là kỹ thuật viên thiết bị phải “đi trước một bước” (out-think) so với tính năng bù của bộ chuyển đổi, bằng cách cài đặt một tín hiệu milivôn đã trừ đi phần điện áp tương đương do mạch bù của bộ chuyển đổi sinh ra. Nói cách khác, thay vì cài đặt nguồn phát milivôn ở giá trị 6,094 mV, kỹ thuật viên nên cài đặt nguồn chỉ ở mức 5,229 mV để khi mạch bù của bộ chuyển đổi cộng thêm 0,865 mV vào giá trị này sẽ đạt đúng 6,094 mV và hiển thị chính xác là 300 độ Fahrenheit:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1588_f01"><img src="../assets/images/ch21/p1588_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1561" /><figcaption>Hình minh họa — Trang sách 1561</figcaption></figure>
+
+<p>Nhiều năm trước, thiết bị thử nghiệm phù hợp duy nhất có sẵn để tạo ra các tín hiệu milivôn chính xác phục vụ hiệu chuẩn thiết bị cặp nhiệt điện là một thiết bị gọi là điện thế kế chính xác (precision potentiometer). Những “điện thế kế” này sử dụng một pin thủy ngân ổn định (đôi khi được gọi là pin chuẩn - standard cell) làm điện áp tham chiếu và một chiết áp với núm vặn đã được khắc vạch hiệu chuẩn để xuất ra các tín hiệu điện áp thấp. Ảnh chụp hai mẫu điện thế kế chính xác cổ điển được trình bày tại đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1588_f02"><img src="../assets/images/ch21/p1588_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1561" /><figcaption>Hình minh họa — Trang sách 1561</figcaption></figure>
+
+<a class="page-marker" id="p1562" href="../liii.pdf#page=1589" target="_blank" rel="noopener" title="Mở trang gốc PDF 1589 (Trang sách 1562) trong liii.pdf">Trang 1562 ↗ PDF</a>
+
+<p>Tất nhiên, các bộ hiệu chuẩn cặp nhiệt điện (thermocouple calibrator) hiện đại cũng cho phép nhập trực tiếp giá trị nhiệt độ và tự động bù trừ để “giải bù” (un-compensate) cho bộ chuyển đổi sao cho bất kỳ nhiệt độ mong muốn nào cũng có thể được mô phỏng dễ dàng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1589_f01"><img src="../assets/images/ch21/p1589_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1562" /><figcaption>Hình minh họa — Trang sách 1562</figcaption></figure>
+
+<p>Trong ví dụ này, khi kỹ thuật viên cài đặt bộ hiệu chuẩn ở mức 300 °F (loại K), thiết bị sẽ đo nhiệt độ môi trường xung quanh và tự động trừ đi 0,865 mV khỏi tín hiệu đầu ra, do đó chỉ có 5,229 mV được gửi đến các đầu nối của bộ chuyển đổi thay vì toàn bộ 6,094 mV. Cơ chế bù mối nối tham chiếu bên trong bộ chuyển đổi cộng thêm giá trị độ lệch 0,865 mV (vì cho rằng nó phải bù cho một mối nối tham chiếu mà trên thực tế không có ở đó) và “nhìn thấy” tổng điện áp tín hiệu là 6,094 mV, từ đó diễn giải chính xác thành 300 độ Fahrenheit.</p>
+
+<a class="page-marker" id="p1563" href="../liii.pdf#page=1590" target="_blank" rel="noopener" title="Mở trang gốc PDF 1590 (Trang sách 1563) trong liii.pdf">Trang 1563 ↗ PDF</a>
+
+<p>Bức ảnh dưới đây cho thấy màn hình của một thiết bị hiệu chuẩn cặp nhiệt điện hiện đại (một bộ hiệu chuẩn quy trình có chức năng ghi lưu Fluke model 744) đang được sử dụng để phát tín hiệu cặp nhiệt điện. Trong ví dụ cụ thể này, loại cặp nhiệt điện được cài đặt là loại “S” (Bạch kim-Rodi/Bạch kim) ở nhiệt độ 2650 độ Fahrenheit:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1590_f01"><img src="../assets/images/ch21/p1590_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1563" /><figcaption>Hình minh họa — Trang sách 1563</figcaption></figure>
+
+<p>Tiêu chuẩn cặp nhiệt điện ITS-90 quy định giá trị tín hiệu milivôn là 15,032 mV cho một mối nối cặp nhiệt điện loại S ở 2650 °F (với nhiệt độ mối nối tham chiếu ở 32 °F). Hãy lưu ý cách bộ hiệu chuẩn không xuất ra 15,032 mV mặc dù nhiệt độ mô phỏng đã được cài đặt là 2650 °F. Thay vào đó, nó xuất ra 14,910 mV, thấp hơn 0,122 mV so với 15,032 mV. Độ lệch 0,122 mV này tương ứng với nhiệt độ cục bộ tại bộ hiệu chuẩn là 70,8 °F (theo tiêu chuẩn ITS-90 cho cặp nhiệt điện loại S).</p>
+
+<p>Khi tín hiệu 14,910 mV của bộ hiệu chuẩn truyền đến thiết bị cặp nhiệt điện đang được hiệu chuẩn (dù đó là bộ hiển thị, bộ chuyển đổi tín hiệu hay thậm chí là một bộ điều khiển được trang bị ngõ vào cặp nhiệt điện loại S), cơ chế bù mối nối tham chiếu nội bộ của chính thiết bị đó sẽ cộng thêm 0,122 mV vào tín hiệu 14,910 mV nhận được, vì “cho rằng” nó cần bù cho một mối nối tham chiếu thực. Kết quả thu được sẽ là một tín hiệu mối nối đo cảm nhận được là 15,032 mV, đây chính xác là giá trị mà chúng ta muốn thiết bị “nghĩ” rằng nó đang nhận được nếu mục tiêu của chúng ta là mô phỏng kết nối tới một cặp nhiệt điện loại S thực ở nhiệt độ 2650 °F.</p>
+
+<a class="page-marker" id="p1564" href="../liii.pdf#page=1591" target="_blank" rel="noopener" title="Mở trang gốc PDF 1591 (Trang sách 1564) trong liii.pdf">Trang 1564 ↗ PDF</a>
+
+<h3 id="s-21-4-10">21.4.10 Phát hiện đứt mạch (Burnout detection)</h3>
+
+<p>Một yếu tố khác cần cân nhắc đối với cặp nhiệt điện (thermocouple) là chức năng phát hiện đứt mạch (burnout detection). Dạng hư hỏng phổ biến nhất của cặp nhiệt điện là hỏng hở mạch (fail open), còn được gọi là “đứt mạch” (burning out). Một cặp nhiệt điện bị hở mạch sẽ gây ra vấn đề cho bất kỳ thiết bị đo điện áp nào có trở kháng đầu vào cao (high input impedance), bởi vì việc thiếu một mạch kín ở đầu vào tạo điều kiện cho nhiễu điện (electrical noise) từ các nguồn xung quanh (đường dây điện, động cơ điện, bộ biến tần điều khiển động cơ (variable-frequency motor drives)) bị thiết bị thu nhận và hiểu nhầm thành một giá trị nhiệt độ biến thiên thất thường.</p>
+
+<p>Vì lý do này, việc thiết kế sẵn một cơ chế trong thiết bị đo cặp nhiệt điện để tạo ra một trạng thái nhất quán khi không có mạch kín là điều hết sức thận trọng. Cơ chế này được gọi là chế độ báo đứt mạch (burnout mode) của thiết bị cặp nhiệt điện. Một mạch cặp nhiệt điện đơn giản được trang bị chức năng phát hiện đứt mạch được minh họa trong sơ đồ sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1591_f01"><img src="../assets/images/ch21/p1591_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1564" /><figcaption>Hình minh họa — Trang sách 1564</figcaption></figure>
+
+<p>Điện trở (resistor) trong mạch này cung cấp một kết nối tới một điện áp ổn định<sup>19</sup> trong trường hợp cặp nhiệt điện bị hở mạch. Điện trở này được chọn cỡ mega-ohm (mega-ohm range) nhằm giảm thiểu ảnh hưởng của nó trong quá trình vận hành bình thường khi mạch cặp nhiệt điện còn kín. Chỉ khi cặp nhiệt điện bị hở mạch thì dòng điện rất nhỏ chạy qua điện trở mới gây ra tác động đáng kể lên số chỉ của vôn kế (voltmeter). Công tắc hai vị trí một cực (SPDT switch) cho phép lựa chọn chế độ báo đứt mạch: trong trường hợp cặp nhiệt điện bị đứt, ta có thể cấu hình đồng hồ đo hiển thị nhiệt độ cao (được cấp bởi nguồn milivôn nội bộ của thiết bị) hoặc nhiệt độ thấp (nối đất - grounded), tùy thuộc vào trạng thái hư hỏng nào mà ta đánh giá là an toàn nhất<sup>20</sup> cho ứng dụng.</p>
+
+<aside class="footnote">
+<p><sup>19</sup> Đối với những độc giả quen thuộc với mạch cổng logic số (digital logic gate circuits), điện trở này thực hiện chức năng tương tự như điện trở kéo lên (pullup resistor) hoặc điện trở kéo xuống (pulldown resistor) ở đầu vào của một cổng số: cung cấp một trạng thái logic ổn định trong trường hợp đầu vào bị thả nổi (floating input condition).</p>
+<p><sup>20</sup> Đây là một ứng dụng tốt của thiết kế an toàn khi hỏng hóc (fail-safe design), trong đó ta chọn chế độ hư hỏng của bộ truyền tín hiệu (transmitter) dựa trên kết quả an toàn nhất. Ví dụ, nếu bộ truyền nhiệt độ (temperature transmitter) của chúng ta được dùng để đo nhiệt độ của một lò nung mà ở đó nhiệt độ quá cao nguy hiểm hơn nhiệt độ quá thấp, ta sẽ muốn cấu hình nó ở chế độ báo đứt mức “cao” (high burnout). Bằng cách này, nếu cặp nhiệt điện bị hở mạch, bộ truyền sẽ báo cáo một giá trị đo nhiệt độ lò nung nguy hiểm (nhưng sai lệch) về bộ điều khiển (controller), và đến lượt mình bộ điều khiển sẽ tự động tác động để làm giảm nhiệt độ thực tế của lò nung (tức là trạng thái an toàn hơn).</p>
+</aside>
+
+<a class="page-marker" id="p1565" href="../liii.pdf#page=1592" target="_blank" rel="noopener" title="Mở trang gốc PDF 1592 (Trang sách 1565) trong liii.pdf">Trang 1565 ↗ PDF</a>
+
+<h2 id="s-21-5">21.5 Cảm biến nhiệt độ không tiếp xúc (Non-contact temperature sensors)</h2>
+
+<p>Hầu như mọi khối vật chất có nhiệt độ trên độ không tuyệt đối (absolute zero) đều phát ra bức xạ điện từ (electromagnetic radiation) (các photon, hay ánh sáng) như một hàm của nhiệt độ đó. Thực tế cơ bản này cho phép đo nhiệt độ bằng cách phân tích ánh sáng phát ra từ một vật thể. Định luật Stefan-Boltzmann về năng lượng bức xạ (Stefan-Boltzmann Law of radiated energy) định lượng thực tế này, khẳng định rằng tốc độ tổn thất nhiệt do phát xạ bức xạ từ một vật nóng tỷ lệ thuận với lũy thừa bậc bốn của nhiệt độ tuyệt đối:</p>
+
+\[ \frac{dQ}{dt} = e\sigma AT^4 \]
+
+<p>Trong đó,</p>
+
+<ul>
+<li>\(\frac{dQ}{dt} =\) Tốc độ tổn thất nhiệt bức xạ (Radiant heat loss rate) (watt)</li>
+<li>\(e =\) Hệ số phát xạ (Emissivity factor) (không thứ nguyên)</li>
+<li>\(\sigma =\) Hằng số Stefan-Boltzmann (Stefan-Boltzmann constant) (\(5.67 \times 10^{-8}\ \text{W} / \text{m}^2 \cdot \text{K}^4\))</li>
+<li>\(A =\) Diện tích bề mặt (Surface area) (mét vuông)</li>
+<li>\(T =\) Nhiệt độ tuyệt đối (Absolute temperature) (Kelvin)</li>
+</ul>
+
+<p>Ưu điểm chính của phép đo nhiệt độ không tiếp xúc (non-contact thermometry) (hay phép đo hỏa kế (pyrometry) như tên gọi thường dùng cho phép đo nhiệt độ cao) khá rõ ràng: do không cần đặt cảm biến tiếp xúc trực tiếp với quy trình công nghệ (process), có thể thực hiện được nhiều phép đo nhiệt độ mà nếu dùng bất kỳ công nghệ nào khác sẽ không thực tế hoặc không thể thực hiện được.</p>
+
+<p>Một nhược điểm lớn của phép đo nhiệt độ không tiếp xúc là nó chỉ cho biết nhiệt độ bề mặt của vật thể. Ví dụ, việc cảm nhận bức xạ nhiệt phát ra từ một đường ống chỉ cho bạn biết nhiệt độ bề mặt của đường ống đó chứ không phải nhiệt độ thực sự của lưu chất (fluid) bên trong đường ống. Một ví dụ khác là khi các bác sĩ sử dụng nhiệt kế không tiếp xúc để đánh giá các bất thường về thân nhiệt: thứ họ phát hiện được chỉ là nhiệt độ da. Mặc dù đúng là các “điểm nóng” (hot spots) nằm bên dưới bề mặt của một vật thể có thể phát hiện được theo cách này, nhưng điều đó chỉ xảy ra khi nhiệt độ bề mặt của vật thể đó thay đổi do hệ quả từ (các) điểm nóng bên dưới. Nếu một vùng có nhiệt độ cao hơn bình thường bên trong vật thể không truyền đủ nhiệt năng ra bề mặt để biểu hiện thành nhiệt độ bề mặt cao hơn, thì vùng đó sẽ hoàn toàn vô hình đối với phép đo nhiệt độ không tiếp xúc.</p>
+
+<p>Có thể một số độc giả sẽ ngạc nhiên khi biết rằng phép đo hỏa kế không tiếp xúc (non-contact pyrometry) có lịch sử gần như lâu đời tương đương công nghệ cặp nhiệt điện<sup>21</sup>, với chiếc hỏa kế không tiếp xúc đầu tiên được chế tạo vào năm 1892.</p>
+
+<aside class="footnote">
+<p><sup>21</sup> Mặc dù Seebeck đã khám phá ra hiện tượng nhiệt điện (thermo-electricity) vào năm 1822, kỹ thuật đo nhiệt độ bằng cách cảm nhận điện áp sinh ra tại một mối nối kim loại khác loại (dissimilar-metal junction) đã bị trì hoãn trong quá trình phát triển thực tế cho đến năm 1886, khi các đồng hồ đo điện bền bỉ và chính xác trở nên sẵn có cho mục đích công nghiệp.</p>
+</aside>
+
+<a class="page-marker" id="p1566" href="../liii.pdf#page=1593" target="_blank" rel="noopener" title="Mở trang gốc PDF 1593 (Trang sách 1566) trong liii.pdf">Trang 1566 ↗ PDF</a>
+
+<h3 id="s-21-5-1">21.5.1 Hỏa kế hội tụ (Concentrating pyrometers)</h3>
+
+<p>Một thiết kế kinh điển đối với hỏa kế không tiếp xúc là hội tụ<sup>22</sup> ánh sáng tới từ bề mặt của một vật được nung nóng lên một phần tử cảm biến nhiệt độ kích thước nhỏ. Sự gia tăng nhiệt độ tại cảm biến cho thấy cường độ của năng lượng quang học hồng ngoại (infrared optical energy) chiếu lên nó, mà như đã thảo luận trước đó, đại lượng này là một hàm của nhiệt độ bề mặt vật thể mục tiêu (lũy thừa bậc bốn của nhiệt độ tuyệt đối):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1593_f01"><img src="../assets/images/ch21/p1593_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1566" /><figcaption>Hình minh họa — Trang sách 1566</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1593_f02"><img src="../assets/images/ch21/p1593_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1566" /><figcaption>Hình minh họa — Trang sách 1566</figcaption></figure>
+
+<p>Đặc tính lũy thừa bậc bốn của định luật Stefan-Boltzmann có nghĩa là khi nhiệt độ tuyệt đối tại vật nóng tăng gấp đôi thì năng lượng bức xạ chiếu lên cảm biến sẽ tăng gấp mười sáu lần, và do đó độ tăng nhiệt độ của cảm biến so với môi trường xung quanh cũng tăng gấp mười sáu lần. Việc tăng gấp ba lần nhiệt độ (tuyệt đối) của mục tiêu sẽ tạo ra năng lượng bức xạ lớn gấp tám mươi mốt lần, và kéo theo độ tăng nhiệt độ của cảm biến tăng gấp 81 lần. Tính phi tuyến (nonlinearity) cực độ này giới hạn ứng dụng thực tế của phép đo hỏa kế không tiếp xúc trong các dải nhiệt độ mục tiêu tương đối hẹp ở bất cứ nơi nào đòi hỏi độ chính xác tốt.</p>
+
+<p>Cặp nhiệt điện là loại cảm biến đầu tiên được sử dụng trong các hỏa kế không tiếp xúc, và chúng vẫn có mặt trong các phiên bản hiện đại của cùng công nghệ này. Do cảm biến không thể nóng lên gần bằng vật thể mục tiêu, tín hiệu đầu ra của bất kỳ một mối nối cặp nhiệt điện đơn lẻ nào tại vùng cảm biến sẽ rất nhỏ. Vì lý do này, các nhà sản xuất thiết bị thường sử dụng một dãy các cặp nhiệt điện mắc nối tiếp được gọi là pin nhiệt điện (thermopile) để tạo ra tín hiệu điện mạnh hơn.</p>
+
+<aside class="footnote">
+<p><sup>22</sup> Bất kỳ ai từng sử dụng kính lúp (một thấu kính hội tụ - concentrating lens) để hội tụ ánh sáng mặt trời đều biết nguyên lý hoạt động của việc này. Nếu bạn dùng kính lúp để hội tụ ánh sáng mặt trời lên một cảm biến kiểu cặp nhiệt điện, bạn có thể (ít nhất là về mặt nguyên lý) suy ra nhiệt độ của mặt trời theo cách này.</p>
+</aside>
+
+<a class="page-marker" id="p1567" href="../liii.pdf#page=1594" target="_blank" rel="noopener" title="Mở trang gốc PDF 1594 (Trang sách 1567) trong liii.pdf">Trang 1567 ↗ PDF</a>
+
+<p>Khái niệm cơ bản của một pin nhiệt điện là mắc nối tiếp nhiều mối nối cặp nhiệt điện để các điện áp của chúng cộng dồn lại với nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1594_f01"><img src="../assets/images/ch21/p1594_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1567" /><figcaption>Hình minh họa — Trang sách 1567</figcaption></figure>
+
+<p>Khi xem xét các dấu cực tính (polarity marks) của từng mối nối (giả sử dùng dây cặp nhiệt điện loại E trong ví dụ này: chromel và constantan), ta thấy rằng điện áp của tất cả các mối nối “nóng” (hot junctions) đều hỗ trợ cộng hưởng lẫn nhau, và điện áp của tất cả các mối nối “lạnh” (cold junctions) cũng vậy. Tuy nhiên, giống như mọi mạch cặp nhiệt điện khác, mỗi điện áp ở mối nối “lạnh” lại đối nghịch với mỗi điện áp ở mối nối “nóng”. Pin nhiệt điện ví dụ được minh họa trong sơ đồ này, với bốn mối nối nóng và bốn mối nối lạnh, sẽ tạo ra hiệu điện thế (potential difference) lớn gấp bốn lần so với hiệu điện thế mà một cặp mối nối nóng/lạnh cặp nhiệt điện loại E đơn lẻ tạo ra, với giả thiết tất cả các mối nối nóng ở cùng một nhiệt độ và tất cả các mối nối lạnh ở cùng một nhiệt độ.</p>
+
+<p>Khi được dùng làm đầu dò (detector) cho một hỏa kế không tiếp xúc, pin nhiệt điện được định hướng sao cho toàn bộ ánh sáng hội tụ rơi vào các mối nối nóng (“tiêu điểm” - focal point nơi ánh sáng hội tụ thành một đốm nhỏ), trong khi các mối nối lạnh hướng ra xa khỏi tiêu điểm về phía một vùng có nhiệt độ môi trường. Nhờ vậy, pin nhiệt điện hoạt động như một cặp nhiệt điện được nhân bội, tạo ra điện áp lớn hơn so với mức mà một mối nối cặp nhiệt điện đơn lẻ có thể tạo ra trong cùng điều kiện nhiệt độ.</p>
+
+<a class="page-marker" id="p1568" href="../liii.pdf#page=1595" target="_blank" rel="noopener" title="Mở trang gốc PDF 1595 (Trang sách 1568) trong liii.pdf">Trang 1568 ↗ PDF</a>
+
+<p>Một thiết kế hỏa kế không tiếp xúc phổ biến được hãng Honeywell sản xuất trong nhiều năm là dòng Radiamatic<sup>23</sup>, sử dụng mười cặp mối nối cặp nhiệt điện xếp thành một vòng tròn. Tất cả các mối nối “nóng” được đặt tại tâm của vòng tròn này nơi tiêu điểm của ánh sáng hội tụ chiếu vào, trong khi tất cả các mối nối “lạnh” được bố trí xung quanh chu vi của vòng tròn tránh xa nguồn nhiệt của tiêu điểm. Bảng giá trị thể hiện mối quan hệ gần đúng giữa nhiệt độ mục tiêu và tín hiệu đầu ra milivôn (millivolt output) đối với một mẫu bộ cảm biến Radiamatic cho thấy rõ hàm bậc bốn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1595_f01"><img src="../assets/images/ch21/p1595_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1568" /><figcaption>Hình minh họa — Trang sách 1568</figcaption></figure>
+
+<p>Chúng ta có thể kiểm chứng tính đúng đắn cơ bản<sup>24</sup> của định luật Stefan-Boltzmann bằng cách tìm tỷ số giữa hai giá trị nhiệt độ bất kỳ trong bảng này, nâng tỷ số đó lên lũy thừa bậc bốn, và xem liệu các tín hiệu đầu ra milivôn tương ứng với hai nhiệt độ đó có khớp với tỷ số mới hay không. Lý thuyết vận hành ở đây là sự gia tăng nhiệt độ mục tiêu sẽ tạo ra sự gia tăng theo lũy thừa bậc bốn đối với độ tăng nhiệt độ của cảm biến, bởi vì độ tăng nhiệt độ của cảm biến phải là một hàm trực tiếp của công suất bức xạ (radiation power) chiếu lên nó.</p>
+
+<p>Ví dụ, nếu ta chọn \(4144\text{ K}\) và \(3033\text{ K}\) làm hai nhiệt độ thử nghiệm, ta thấy tỷ số của hai giá trị nhiệt độ này là \(1.3663\). Nâng tỷ số này lên lũy thừa bậc bốn cho ta giá trị \(3.485\) làm tỷ số dự đoán cho các giá trị milivôn. Nhân giá trị điện áp mili tại \(3033\text{ K}\) là \(9.9\text{ mV}\) với \(3.485\) sẽ cho ra \(34.5\text{ mV}\), rất gần với giá trị \(34.8\text{ mV}\) do Honeywell công bố:</p>
+
+\[ \frac{4144\text{ K}}{3033\text{ K}} = 1.3663 \]
+
+\[ \left(\frac{4144\text{ K}}{3033\text{ K}}\right)^4 = 1.3663^4 = 3.485 \]
+
+\[ (3.485)(9.9\text{ mV}) \approx 34.8\text{ mV} \]
+
+<p>Nếu độ chính xác không quá quan trọng và dải nhiệt độ đo của quy trình công nghệ khá khiêm tốn, chúng ta có thể lấy tín hiệu đầu ra milivôn của một cảm biến như vậy và diễn giải nó một cách tuyến tính. Khi được sử dụng theo cách này, một hỏa kế không tiếp xúc thường được gọi là cặp nhiệt điện hồng ngoại (infrared thermocouple), với điện áp đầu ra được thiết kế để kết nối trực tiếp tới một thiết bị nhận tín hiệu cặp nhiệt điện (thermocouple-input instrument) như bộ hiển thị (indicator), bộ truyền tín hiệu (transmitter), bộ ghi (recorder), hoặc bộ điều khiển (controller). Một ví dụ cho cách sử dụng này là dòng cặp nhiệt điện hồng ngoại OS-36 do hãng Omega sản xuất.</p>
+
+<aside class="footnote">
+<p><sup>23</sup> Các phiên bản sau này của Radiamatic (được đặt tên là Radiamatic II) không chỉ đơn thuần là một pin nhiệt điện trần và bộ hội tụ quang học (optical concentrator), mà còn chứa mạch điện tử để xuất ra tín hiệu tuyến tính hóa \(4\text{–}20\text{ mA}\) biểu diễn nhiệt độ mục tiêu.</p>
+<p><sup>24</sup> Việc so sánh tỷ số nhiệt độ với tỷ số điện áp mili của pin nhiệt điện giả định rằng đặc tính của cặp nhiệt điện là tuyến tính, điều mà chúng ta biết là không hoàn toàn đúng. Ngay cả khi nhiệt độ tại tiêu điểm của pin nhiệt điện tuân theo chính xác các tỷ số được dự đoán bởi định luật Stefan-Boltzmann, ta vẫn có thể gặp một số sai lệch do tính phi tuyến của điện áp cặp nhiệt điện. Cũng sẽ có những sai khác so với giá trị dự đoán do sự dịch chuyển tần số ánh sáng bức xạ, sự thay đổi của hệ số phát xạ, tổn thất nhiệt bên trong đầu cảm biến (sensing head), và các yếu tố khác không giữ nguyên giá trị không đổi trên các dải rộng của cường độ bức xạ thu nhận được. Bài học ở đây là đừng kỳ vọng sự trùng khớp hoàn hảo với lý thuyết!</p>
+</aside>
+
+<a class="page-marker" id="p1569" href="../liii.pdf#page=1596" target="_blank" rel="noopener" title="Mở trang gốc PDF 1596 (Trang sách 1569) trong liii.pdf">Trang 1569 ↗ PDF</a>
+
+<p>Các cặp nhiệt điện hồng ngoại được chế tạo cho một dải nhiệt độ hẹp (hầu hết các mẫu OS-36 bị giới hạn ở khoảng đo hiệu chuẩn (calibration span) từ \(100\ ^\circ\text{F}\) trở xuống), với pin nhiệt điện của chúng được thiết kế để tạo ra các tín hiệu milivôn tương ứng với một loại cặp nhiệt điện tiêu chuẩn (T, J, K, v.v.) trong dải hẹp đó.</p>
+
+<h3 id="s-21-5-2">21.5.2 Các yếu tố về khoảng cách (Distance considerations)</h3>
+
+<p>Một đặc tính thú vị và hữu ích của hỏa kế không tiếp xúc (non-contact pyrometer) là việc hiệu chuẩn (calibration) của chúng không phụ thuộc vào khoảng cách ngăn cách giữa cảm biến và bề mặt vật thể mục tiêu<sup>25</sup>. Điều này có vẻ trái ngược với trực giác của bất kỳ ai từng đứng gần một nguồn nhiệt bức xạ cường độ lớn: chẳng hạn, đứng sát một đống lửa trại sẽ khiến da cảm thấy nóng hơn nhiều so với khi đứng xa. Tại sao hỏa kế không tiếp xúc lại không ghi nhận nhiệt độ mục tiêu thấp hơn khi đặt ở xa, trong khi bức xạ hồng ngoại (infrared radiation) từ vật thể bị phân tán ra khi khoảng cách tăng lên? Việc hỏa kế hồng ngoại (infrared pyrometer) không chịu hạn chế này là điều rất có lợi cho mục đích đo nhiệt độ của chúng ta, nhưng thoạt đầu nghe có vẻ không hợp lý.</p>
+
+<p>Một chìa khóa để hiểu nghịch lý này là định lượng trải nghiệm với đống lửa trại, nơi nhiệt độ cảm nhận được giảm dần khi khoảng cách tăng lên. Trong vật lý, hiện tượng này được gọi là định luật nghịch đảo bình phương (inverse square law): cường độ bức xạ chiếu lên một vật thể từ một nguồn điểm (point-source) giảm tỷ lệ nghịch với bình phương khoảng cách giữa nguồn bức xạ và vật thể đó. Khi lùi ra xa gấp đôi khoảng cách tới đống lửa trại, lượng bức xạ hồng ngoại nhận được giảm đi bốn lần; khi lùi ra xa gấp ba lần, lượng bức xạ nhận được giảm đi chín lần.</p>
+
+<aside class="footnote"><sup>25</sup>Một lưu ý quan trọng đối với quy tắc này là nó chỉ đúng khi vật thể mục tiêu lấp đầy hoàn toàn trường nhìn (field of view - FOV) của cảm biến. Lý do của lưu ý này sẽ trở nên rõ ràng ở phần cuối của lời giải thích.</aside>
+
+<a class="page-marker" id="p1570" href="../liii.pdf#page=1597" target="_blank" rel="noopener" title="Mở trang gốc PDF 1597 (Trang sách 1570) trong liii.pdf">Trang 1570 ↗ PDF</a>
+
+<p>Việc đặt một cảm biến tại ba khoảng cách nguyên lần (\(x\), \(2x\) và \(3x\)) tính từ một nguồn điểm bức xạ sẽ cho các mức công suất tương đối chiếu lên cảm biến tại các vị trí đó lần lượt là \(100\%\), \(25\%\) (một phần tư) và \(11{,}1\%\) (một phần chín):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1597_f01"><img src="../assets/images/ch21/p1597_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1570" /><figcaption>Hình minh họa — Trang sách 1570</figcaption></figure>
+
+<p>Đây là một nguyên lý vật lý cơ bản đối với mọi loại bức xạ, bắt nguồn từ hình học đơn giản. Nếu khảo sát thông lượng bức xạ (radiation flux) phát ra từ một nguồn điểm, ta thấy nó phải tỏa rộng ra khi truyền đi theo các đường thẳng, và sự tỏa rộng này diễn ra với tốc độ tỷ lệ thuận với bình phương khoảng cách. Một phép tương tự cho hiện tượng này là hình dung một quả bóng bay cao su hình cầu giãn nở khi được thổi không khí vào. Diện tích bề mặt của quả bóng tỷ lệ thuận với bình phương bán kính của nó. Tương tự, thông lượng bức xạ phát ra từ một nguồn điểm tỏa ra theo đường thẳng về mọi hướng, đạt tới tổng diện tích tỷ lệ thuận với bình phương khoảng cách tính từ điểm nguồn (tâm). Tổng thông lượng đo được trên toàn bộ mặt cầu sẽ như nhau bất kể khoảng cách tới nguồn điểm là bao nhiêu, nhưng diện tích mà thông lượng đó chia đều lên lại tăng theo bình phương khoảng cách, vì vậy bất kỳ vật thể nào có diện tích cố định khi lùi ra xa nguồn bức xạ điểm sẽ hứng được một phần ngày càng nhỏ hơn của thông lượng đó.</p>
+
+<a class="page-marker" id="p1571" href="../liii.pdf#page=1598" target="_blank" rel="noopener" title="Mở trang gốc PDF 1598 (Trang sách 1571) trong liii.pdf">Trang 1571 ↗ PDF</a>
+
+<p>Nếu các hỏa kế không tiếp xúc thực sự “nhìn” vào một nguồn điểm bức xạ hồng ngoại, tín hiệu của chúng chắc chắn sẽ suy giảm theo khoảng cách. Điểm cứu cánh ở đây là hỏa kế không tiếp xúc là các thiết bị quang học hội tụ (focused-optic device) với một trường nhìn (field of view) xác định, và trường nhìn đó phải luôn được lấp đầy hoàn toàn bởi vật thể mục tiêu (giả sử có nhiệt độ đồng đều). Khi khoảng cách giữa hỏa kế và vật thể mục tiêu thay đổi, trường nhìn dạng hình nón sẽ bao phủ một diện tích bề mặt trên vật thể tỷ lệ thuận với bình phương khoảng cách<sup>26</sup>. Việc lùi hỏa kế ra xa gấp đôi khoảng cách sẽ làm diện tích quan sát trên vật thể mục tiêu tăng lên bốn lần; lùi ra xa gấp ba lần khoảng cách sẽ làm diện tích quan sát tăng lên chín lần:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1598_f01"><img src="../assets/images/ch21/p1598_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1571" /><figcaption>Hình minh họa — Trang sách 1571</figcaption></figure>
+
+<p>Vì vậy, mặc dù định luật nghịch đảo bình phương khẳng định chính xác rằng bức xạ phát ra từ bức tường nóng (có thể xem như một tập hợp các nguồn điểm) suy giảm cường độ theo bình phương khoảng cách, sự suy giảm này được bù trừ hoàn hảo bởi diện tích quan sát tăng lên của hỏa kế. Tăng gấp đôi khoảng cách làm thông lượng từ bất kỳ điểm nào trên tường tỏa rộng ra bốn lần, nhưng lúc này hỏa kế lại nhìn thấy số lượng điểm tương tự trên tường nhiều gấp bốn lần so với trước. Miễn là mọi điểm nằm trong trường nhìn đều có nhiệt độ đồng đều, kết quả thu được là sự triệt tiêu hoàn hảo giúp hỏa kế đưa ra giá trị đo nhiệt độ hoàn toàn giống nhau ở mọi khoảng cách tới mục tiêu.</p>
+
+<p>Nếu trường nhìn của cảm biến mở rộng đủ lớn để thu nhận thêm các vật thể khác ngoài vật thể mà ta dự định đo nhiệt độ, sai số đo lường sẽ xảy ra. Khi đó, cảm biến sẽ cho ra giá trị trung bình có trọng số (weighted average) của tất cả các vật thể nằm trong trường nhìn của nó, do đó điều quan trọng là phải đảm bảo trường nhìn được giới hạn để chỉ bao phủ đúng vật thể cần đo.</p>
+
+<aside class="footnote"><sup>26</sup>Trường nhìn (là một hình tròn nơi “hình nón” quan sát giao với bề mặt phẳng của vật thể) tăng tuyến tính về đường kính khi khoảng cách giữa cảm biến và vật thể tăng lên. Tuy nhiên, vì diện tích hình tròn tỷ lệ thuận với bình phương đường kính của nó (\(A = \frac{\pi D^2}{4}\) hoặc \(A = \pi r^2\)), ta có thể nói rằng diện tích quan sát tăng theo bình phương khoảng cách giữa cảm biến và vật thể.</aside>
+
+<a class="page-marker" id="p1572" href="../liii.pdf#page=1599" target="_blank" rel="noopener" title="Mở trang gốc PDF 1599 (Trang sách 1572) trong liii.pdf">Trang 1572 ↗ PDF</a>
+
+<p>Trường nhìn của cảm biến không tiếp xúc thường được quy định theo góc, theo tỷ số khoảng cách (distance ratio), hoặc cả hai. Ví dụ, hình minh họa dưới đây cho thấy một cảm biến nhiệt độ không tiếp xúc có trường nhìn \(5:1\) (xấp xỉ \(11^\circ\)):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1599_f01"><img src="../assets/images/ch21/p1599_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1572" /><figcaption>Hình minh họa — Trang sách 1572</figcaption></figure>
+
+<p>Mối quan hệ toán học giữa góc nhìn (viewing angle, \(\theta\)) và tỷ số khoảng cách (\(D/d\)) tuân theo hàm tang (tangent function):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1599_f02"><img src="../assets/images/ch21/p1599_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1572" /><figcaption>Hình minh họa — Trang sách 1572</figcaption></figure>
+
+<a class="page-marker" id="p1573" href="../liii.pdf#page=1600" target="_blank" rel="noopener" title="Mở trang gốc PDF 1600 (Trang sách 1573) trong liii.pdf">Trang 1573 ↗ PDF</a>
+
+<p>Lời giải thích lượng giác cho các phương trình này được minh họa trong sơ đồ sau, trong đó tam giác cân biểu thị trường nhìn được chia thành hai tam giác vuông, mỗi tam giác có cạnh kề dài \(D\) và cạnh đối dài \(d/2\) ứng với góc \(\theta/2\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1600_f01"><img src="../assets/images/ch21/p1600_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1573" /><figcaption>Hình minh họa — Trang sách 1573</figcaption></figure>
+
+<p>Vì ta biết hàm tang là tỷ số giữa độ dài cạnh đối và cạnh kề trong một tam giác vuông, điều này có nghĩa là tang của góc một nửa (\(\theta/2\)) sẽ bằng tỷ số giữa độ dài cạnh đối (\(d/2\)) và độ dài cạnh kề (\(D\)):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1600_f02"><img src="../assets/images/ch21/p1600_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1573" /><figcaption>Hình minh họa — Trang sách 1573</figcaption></figure>
+
+<p>Việc giải tìm góc nhìn (\(\theta\)) đòi hỏi một dạng biến đổi khác trên phương trình tang cơ bản, trong đó ta “khử” hàm tang bằng cách sử dụng hàm tang ngược (inverse tangent, hay “arctangent”):</p>
+
+\[\tan\left(\frac{\theta}{2}\right) = \frac{d}{2D}\]
+
+\[\tan^{-1}\left[\tan\left(\frac{\theta}{2}\right)\right] = \tan^{-1}\left(\frac{d}{2D}\right)\]
+
+\[\frac{\theta}{2} = \tan^{-1}\left(\frac{d}{2D}\right)\]
+
+\[\theta = 2 \tan^{-1}\left(\frac{d}{2D}\right)\]
+
+<a class="page-marker" id="p1574" href="../liii.pdf#page=1601" target="_blank" rel="noopener" title="Mở trang gốc PDF 1601 (Trang sách 1574) trong liii.pdf">Trang 1574 ↗ PDF</a>
+
+<h3 id="s-21-5-3">21.5.3 Hệ số phát xạ (Emissivity)</h3>
+
+<p>Bên cạnh tính phi tuyến (nonlinearity) vốn có, nhược điểm chính của các cảm biến nhiệt độ không tiếp xúc có lẽ là độ thiếu chính xác của chúng. Hệ số phát xạ (emissivity factor, \(e\)) trong phương trình Stefan-Boltzmann (Stefan-Boltzmann equation) thay đổi theo thành phần của vật chất, nhưng ngoài ra còn có nhiều yếu tố khác (độ bóng bề mặt, hình dạng, v.v.) ảnh hưởng đến lượng bức xạ mà cảm biến nhận được từ một vật thể. Vì lý do này, hệ số phát xạ (emissivity) không phải là thước đo thực tiễn lắm để đánh giá hiệu quả của hỏa kế không tiếp xúc. Thay vào đó, một thước đo toàn diện hơn cho “khả năng đo lường nhiệt-quang” của một vật thể là độ phát xạ (emittance).</p>
+
+<p>Một vật phát bức xạ nhiệt hoàn hảo được gọi là vật đen tuyệt đối (blackbody). Độ phát xạ của vật đen tuyệt đối bằng đơn vị (\(1\)), trong khi giá trị độ phát xạ đối với bất kỳ vật thể thực tế nào đều nằm trong khoảng từ \(1\) đến \(0\). Cách chắc chắn duy nhất để biết độ phát xạ của một vật thể là thử nghiệm bức xạ nhiệt của vật thể đó tại một nhiệt độ đã biết. Điều này giả định rằng ta có khả năng đo nhiệt độ của vật thể đó bằng tiếp xúc trực tiếp, điều mà tất nhiên làm mất đi một trong những mục đích chính của phép đo nhiệt độ không tiếp xúc: khả năng đo nhiệt độ của một vật thể mà không cần chạm vào nó. Tuy nhiên, không phải mọi hy vọng đều mất hết: tất cả những gì ta cần làm là xác định giá trị độ phát xạ cho vật thể đó một lần, sau đó ta có thể hiệu chuẩn bất kỳ hỏa kế không tiếp xúc nào theo độ phát xạ riêng của vật thể đó để đo nhiệt độ của nó trong tương lai mà không cần tiếp xúc.</p>
+
+<p>Ngoài vấn đề về độ phát xạ, các đặc tính dị biệt khác cũng gây khó khăn cho hỏa kế không tiếp xúc. Các vật thể cũng có khả năng phản xạ (reflect) và truyền qua (transmit) bức xạ từ các vật thể khác, làm sai lệch độ chính xác của bất kỳ thiết bị không tiếp xúc nào cảm nhận bức xạ từ vật thể đó. Một ví dụ về trường hợp phản xạ là cố gắng đo nhiệt độ của một chiếc gương bạc bằng hỏa kế quang học (optical pyrometer): bức xạ mà hỏa kế nhận được chủ yếu đến từ các vật thể khác, chỉ đơn thuần bị chiếc gương phản xạ lại. Một ví dụ về trường hợp truyền qua là cố gắng đo nhiệt độ của một chất khí hoặc chất lỏng trong suốt, nhưng thay vào đó lại chủ yếu đo nhầm nhiệt độ của vật thể rắn nằm ở phía sau (xuyên qua chất khí hoặc chất lỏng đó).</p>
+
+<p>Tuy vậy, hỏa kế không tiếp xúc vẫn đã và sẽ tiếp tục hữu ích trong những ứng dụng đặc thù mà các kỹ thuật đo nhiệt độ tiếp xúc khác không khả thi.</p>
+
+<h3 id="s-21-5-4">21.5.4 Chụp ảnh nhiệt (Thermal imaging)</h3>
+
+<p>Một ứng dụng rất hữu ích của công nghệ cảm biến không tiếp xúc (non-contact sensor technology) là chụp ảnh nhiệt (thermal imaging), trong đó một mảng dày đặc các cảm biến bức xạ hồng ngoại (infrared radiation sensors) cung cấp hình ảnh hiển thị đồ họa của các vật thể trong tầm nhìn theo nhiệt độ của chúng. Mỗi vật thể hiển thị trên màn hình kỹ thuật số của máy ảnh nhiệt (thermal imager) được tô màu nhân tạo theo thang màu sắc (chromatic scale) thay đổi theo nhiệt độ, với các vật thể nóng thường hiển thị bằng tông màu đỏ và các vật thể lạnh thường hiển thị bằng tông màu xanh lam. Chụp ảnh nhiệt rất hữu ích trong ngành phân phối điện năng (electric power distribution), nơi các kỹ thuật viên có thể kiểm tra các sứ cách điện đường dây tải điện (power line insulators) và các vật thể khác đang ở điện thế cao để tìm các “điểm nóng” (“hot spots”) mà không cần phải tiếp xúc vật lý với những vật thể đó. Chụp ảnh nhiệt cũng hữu ích khi thực hiện “kiểm toán năng lượng” (“energy audits”) cho các tòa nhà và các kết cấu được sưởi ấm khác, cung cấp phương tiện để phát hiện các vị trí thất thoát nhiệt qua tường, cửa sổ và mái nhà. Trong những ứng dụng như vậy, việc phát hiện sự chênh lệch nhiệt độ tương đối thường quan trọng hơn so với các giá trị nhiệt độ cụ thể. Các “điểm nóng” dễ dàng xuất hiện trên màn hình máy ảnh nhiệt và có thể cung cấp dữ liệu hữu ích về đối tượng kiểm tra ngay cả khi không đo được nhiệt độ chính xác tại bất kỳ một điểm nào.</p>
+
+<p>Một lần nữa, điều quan trọng cần nhấn mạnh là chụp ảnh nhiệt chỉ cung cấp đánh giá về nhiệt độ bề mặt của vật thể, chứ không phải nhiệt độ bên trong vật thể đó. Các biến thiên nhiệt độ bề mặt có thể phát hiện được bằng chụp ảnh nhiệt chỉ là hệ quả thứ cấp của sự biến thiên nhiệt độ bên trong vật thể, và do đó có thể không phản ánh chính xác (các) gradient nhiệt (thermal gradient(s)) thực sự bên trong vật thể.</p>
+
+<a class="page-marker" id="p1575" href="../liii.pdf#page=1602" target="_blank" rel="noopener" title="Mở trang gốc PDF 1602 (Trang sách 1575) trong liii.pdf">Trang 1575 ↗ PDF</a>
+
+<p>Một bức ảnh kỹ thuật số được chụp bằng thiết bị chụp ảnh nhiệt bởi nhân viên bảo trì tại một nhà máy xử lý nước đô thị cho thấy các “điểm nóng” trên một động cơ điện (electric motor). Một thang màu ở phía bên phải của bức ảnh đóng vai trò như một “chú giải” (“legend”) để diễn giải màu sắc thành nhiệt độ. Trong bức ảnh cụ thể này, màu xanh lam đậm là \(68.1^\circ\text{F}\) và màu trắng là \(152^\circ\text{F}\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1602_f01"><img src="../assets/images/ch21/p1602_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1575" /><figcaption>Hình minh họa — Trang sách 1575</figcaption></figure>
+
+<p>Động cơ điện cụ thể này được đặt theo phương thẳng đứng, với hộp đấu nối điện (electrical connection box) ở góc trên bên trái và hai điểm nóng nổi bật ở cả mặt gần và mặt hướng sang trái của vỏ động cơ. Một tay quay van thủ công (manual valve handle) xuất hiện ở tiền cảnh, hiện lên dưới dạng bóng màu xanh lam đậm trên nền xanh lam nhạt hơn (ấm hơn). Một “tai” nâng (lifting “eye”) trên vỏ động cơ xuất hiện dưới dạng hình màu xanh lục (mát hơn) nằm giữa một vùng màu trắng (ấm hơn). Hai “điểm nóng” tương ứng trực tiếp với các cuộn dây stato (stator windings) và các mặt cực từ (magnetic pole faces) bên trong động cơ, vốn nằm đủ gần vỏ động cơ để gây ra sự biến thiên nhiệt độ bề mặt.</p>
+
+<a class="page-marker" id="p1576" href="../liii.pdf#page=1603" target="_blank" rel="noopener" title="Mở trang gốc PDF 1603 (Trang sách 1576) trong liii.pdf">Trang 1576 ↗ PDF</a>
+
+<p>Chụp ảnh nhiệt đặc biệt hữu ích để phát hiện các điểm nóng trên thiết bị không an toàn khi chạm trực tiếp, như trường hợp của nhiều linh kiện điện “đang mang điện” (“live” electrical components). Bức ảnh nhiệt tiếp theo này cho thấy một bộ khởi động động cơ ba pha (three-phase motor starter) gồm công tắc tơ (contactor) và khối rơ-le quá tải (overload block) đang hoạt động:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1603_f01"><img src="../assets/images/ch21/p1603_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1576" /><figcaption>Hình minh họa — Trang sách 1576</figcaption></figure>
+
+<p>Điểm sáng ở chính giữa công tắc tơ là nhiệt độ cao hơn của cuộn dây điện từ (electromagnetic coil), bộ phận tạo ra lực từ để tác động cơ cấu công tắc tơ. Tuy nhiên, chi tiết nói lên nhiều điều nhất của bức ảnh nhiệt này có lẽ là sự chênh lệch nhiệt độ giữa các đầu nối bộ gia nhiệt quá tải (overload heater connections — sáu vít nằm gần phía dưới của cụm khởi động). Lưu ý rằng các vít của bộ gia nhiệt ở giữa ghi nhận nhiệt độ hơi cao hơn so với các vít trên hai phần tử gia nhiệt còn lại. Sự chênh lệch nhiệt độ lớn có thể cho thấy các mối nối điện kém (tức là điện trở lớn hơn) tại các điểm nóng, hoặc sự mất cân bằng dòng điện pha (phase current). Cũng có khả năng nhiệt độ cao hơn của bộ gia nhiệt quá tải cụ thể này đơn giản là do nó có ít diện tích bề mặt thoáng để bức xạ nhiệt hơn, vì hai bộ gia nhiệt quá tải nằm hai bên nó có lợi thế là được làm mát bằng không khí nhiều hơn. Nếu ba người ngồi chen chúc trên một chiếc ghế băng hẹp, người ngồi ở giữa chắc chắn sẽ ấm hơn hai người ngồi ở ngoài!</p>
+
+<p>Một chi tiết đáng chú ý khác trong hình ảnh này là phép đo “Chênh lệch điểm” (“Spot Difference”) được cung cấp bởi máy ảnh nhiệt.</p>
+
+<a class="page-marker" id="p1577" href="../liii.pdf#page=1604" target="_blank" rel="noopener" title="Mở trang gốc PDF 1604 (Trang sách 1577) trong liii.pdf">Trang 1577 ↗ PDF</a>
+
+<p>Một con trỏ chữ thập (cross-hair cursor) trên màn hình dùng để định vị một điểm cụ thể trong hình ảnh, trong trường hợp này được đối chiếu với một điểm tham chiếu (reference spot) đã được chọn ở bước trước đó. Thiết bị tự động lấy nhiệt độ tại điểm hiện tại trừ đi nhiệt độ tại điểm tham chiếu để đưa ra chỉ báo \(\Delta T\), trong trường hợp cụ thể này là \(84.7^\circ\text{F}\).</p>
+
+<p>Một bức ảnh nhiệt của cầu dao ba pha (three-phase circuit breaker) cho thấy sự phân bố nhiệt độ đồng đều hơn nhiều:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1604_f01"><img src="../assets/images/ch21/p1604_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1577" /><figcaption>Hình minh họa — Trang sách 1577</figcaption></figure>
+
+<p>Các vật thể nóng nhất trong bức ảnh này là ba đầu vít tải (load screw terminals), xuất hiện với màu trắng/đỏ trên nền xanh lam/xanh lục. Lưu ý phạm vi của thang nhiệt độ ở bên phải bức ảnh: bức ảnh cụ thể này chỉ trải dài trong khoảng nhiệt độ từ \(61.3^\circ\text{F}\) đến \(68.6^\circ\text{F}\). Khoảng nhiệt độ hẹp này cho chúng ta biết rằng những sự khác biệt về nhiệt độ thể hiện qua màu sắc trong bức ảnh này không có gì đáng lo ngại.</p>
+
+<p>Ở đây, thiết bị cung cấp phép đo nhiệt độ tại một điểm duy nhất là \(68.4^\circ\text{F}\) tại vị trí con trỏ (“Spot”) thay vì phép đo chênh lệch nhiệt độ giữa hai điểm.</p>
+
+<a class="page-marker" id="p1578" href="../liii.pdf#page=1605" target="_blank" rel="noopener" title="Mở trang gốc PDF 1605 (Trang sách 1578) trong liii.pdf">Trang 1578 ↗ PDF</a>
+
+<h2 id="s-21-6">21.6 Phụ kiện cảm biến nhiệt độ (Temperature sensor accessories)</h2>
+
+<p>Một trong những phụ kiện quan trọng nhất đối với bất kỳ phần tử cảm biến nhiệt độ (temperature-sensing element) nào là một vỏ bọc kín áp (pressure-tight sheath) được gọi là ống bảo vệ nhiệt (thermowell). Có thể hình dung đây là một phần nhô ra dẫn nhiệt tốt đi vào bên trong bồn chứa hoặc đường ống công nghệ (process vessel or pipe)<sup>27</sup>, cho phép thiết bị nhạy nhiệt phát hiện nhiệt độ quá trình mà không cần mở một lỗ hở thông trực tiếp vào bồn chứa hoặc đường ống. Ống bảo vệ nhiệt có tầm quan trọng sống còn đối với các hệ thống lắp đặt nơi phần tử nhiệt độ (nhiệt điện trở RTD, cặp nhiệt điện (thermocouple), nhiệt kế (thermometer), v.v.) phải có thể thay thế được mà không cần giảm áp suất của quá trình (de-pressurizing the process).</p>
+
+<p>Ống bảo vệ nhiệt có thể được chế tạo từ bất kỳ vật liệu nào dẫn nhiệt tốt, kín áp và không phản ứng hóa học với lưu chất quá trình. Hầu hết các ống bảo vệ nhiệt được gia công từ kim loại (thép không gỉ hoặc hợp kim khác) hoặc vật liệu gốm (ceramic materials). Một sơ đồ đơn giản minh họa ống bảo vệ nhiệt đang được sử dụng cùng với đồng hồ đo nhiệt độ (temperature gauge) được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1605_f01"><img src="../assets/images/ch21/p1605_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1578" /><figcaption>Hình minh họa — Trang sách 1578</figcaption></figure>
+
+<aside class="footnote"><sup>27</sup> Nhìn chung, lắp đặt ống bảo vệ nhiệt trong đường ống sẽ tốt hơn trong bồn chứa vì độ chảy rối (fluid turbulence) lớn hơn của dòng chảy trong đường ống giúp thúc đẩy quá trình truyền nhiệt bằng đối lưu (convection) cũng như giúp làm sạch lớp cặn bẩn rắn (solid fouling) khỏi bề mặt của ống bảo vệ nhiệt.</aside>
+
+<a class="page-marker" id="p1579" href="../liii.pdf#page=1606" target="_blank" rel="noopener" title="Mở trang gốc PDF 1606 (Trang sách 1579) trong liii.pdf">Trang 1579 ↗ PDF</a>
+
+<p>Nếu đồng hồ đo nhiệt độ được tháo ra để bảo trì hoặc thay thế, ống bảo vệ nhiệt vẫn duy trì tính toàn vẹn áp suất (pressure integrity) của đường ống (không có lưu chất quá trình rò rỉ ra ngoài, và cũng không có không khí rò rỉ vào trong):</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1606_f01"><img src="../assets/images/ch21/p1606_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1579" /><figcaption>Hình minh họa — Trang sách 1579</figcaption></figure>
+
+<a class="page-marker" id="p1580" href="../liii.pdf#page=1607" target="_blank" rel="noopener" title="Mở trang gốc PDF 1607 (Trang sách 1580) trong liii.pdf">Trang 1580 ↗ PDF</a>
+
+<p>Các bức ảnh chụp một ống bảo vệ nhiệt thực tế (bằng thép không gỉ) được trình bày ở đây, bức ảnh bên trái hiển thị toàn bộ chiều dài của ống bảo vệ nhiệt, và bức ảnh bên phải hiển thị đầu nơi thiết bị cảm biến nhiệt độ được luồn vào:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1607_f01"><img src="../assets/images/ch21/p1607_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1580" /><figcaption>Hình minh họa — Trang sách 1580</figcaption></figure>
+
+<p>Ảnh chụp một cụm RTD hoàn chỉnh (đầu nối dây (connection head), RTD và ống bảo vệ nhiệt) xuất hiện trong bức ảnh tiếp theo:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1607_f02"><img src="../assets/images/ch21/p1607_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1580" /><figcaption>Hình minh họa — Trang sách 1580</figcaption></figure>
+
+<a class="page-marker" id="p1581" href="../liii.pdf#page=1608" target="_blank" rel="noopener" title="Mở trang gốc PDF 1608 (Trang sách 1581) trong liii.pdf">Trang 1581 ↗ PDF</a>
+
+<p>Một bức ảnh khác cho thấy một cảm biến RTD được lắp đặt trong ống bảo vệ nhiệt ở thành bên của một tủ đông thương mại (commercial freezer), sử dụng bộ truyền tín hiệu nhiệt độ (temperature transmitter) Rosemount model 3044C để xuất tín hiệu 4–20 mA tới màn hình hiển thị của người vận hành:</p>
+
+<figure class="ebook-figure" data-fig-id="ch21_p1608_f01"><img src="../assets/images/ch21/p1608_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1581" /><figcaption>Hình minh họa — Trang sách 1581</figcaption></figure>
+
+<p>Tuy hữu ích như vậy, ống bảo vệ nhiệt không phải là không có những điểm cần lưu ý. Mọi ống bảo vệ nhiệt, bất kể được lắp đặt tốt đến đâu, đều làm tăng độ trễ thời gian bậc một (first-order time lag) của cảm biến nhiệt độ do khối lượng (mass) và nhiệt dung riêng (specific heat) của chúng. Điều hiển nhiên về mặt trực giác là vài pound kim loại sẽ không nóng lên và nguội đi nhanh bằng vài ounce của một cảm biến RTD hay cặp nhiệt điện, và do đó việc bổ sung ống bảo vệ nhiệt cho phần tử cảm biến sẽ làm giảm tốc độ đáp ứng (responsiveness) của bất kỳ phần tử cảm biến nhiệt độ nào. Điều ít hiển nhiên hơn là những độ trễ thời gian như vậy, nếu đủ nghiêm trọng, có thể làm suy giảm độ ổn định của điều khiển hồi tiếp (feedback control). Một hệ thống điều khiển nhận được phép đo nhiệt độ bị “trễ” sẽ không thấy được nhiệt độ tức thời của quá trình theo thời gian thực do độ trễ này.</p>
+
+<p>Một vấn đề tiềm ẩn khác với ống bảo vệ nhiệt là việc lắp đặt phần tử cảm biến nhiệt độ không đúng cách. Phần tử cảm biến phải được đưa vào sao cho tiếp xúc hoàn toàn với đáy của lỗ kín (blind hole) trong ống bảo vệ nhiệt. Nếu để tồn tại bất kỳ khe hở không khí (air gap) nào giữa đầu mút của phần tử nhiệt độ và đáy lỗ của ống bảo vệ nhiệt, điều này sẽ bổ sung thêm một độ trễ thời gian thứ hai vào hệ thống đo lường<sup>28</sup>. Một số ống bảo vệ nhiệt có tích hợp một kẹp lò xo (spring clip) ở đáy lỗ kín để giúp duy trì sự tiếp xúc kim loại với kim loại (metal-to-metal contact) liên tục giữa phần tử cảm biến và thành ống bảo vệ nhiệt.</p>
+
+<aside class="footnote"><sup>28</sup> Khe hở không khí đóng vai trò như một điện trở nhiệt (thermal resistance) trong khi khối lượng của bản thân phần tử cảm biến đóng vai trò như một điện dung nhiệt (thermal capacitance). Do đó, việc có khe hở không khí sẽ tạo thành một mạng trễ “hằng số thời gian RC” nhiệt (thermal “RC time constant” delay network) thứ cấp, cộng thêm vào độ trễ nhiệt do ống bảo vệ nhiệt gây ra. Điều này làm tăng thêm một “bậc” trễ (order of lag) cho hệ thống, chứ không chỉ đơn thuần làm tăng hằng số thời gian nhiệt (thermal time constant) của nó. Nói chung, nhiều bậc trễ là điều bất lợi cho điều khiển quá trình (process control) vì chúng làm tăng độ lệch pha (phase shift) trong vòng hồi tiếp (feedback loop) và có thể dẫn đến dao động (oscillation).</aside>
+
+<a class="page-marker" id="p1582" href="../liii.pdf#page=1609" target="_blank" rel="noopener" title="Mở trang gốc PDF 1609 (Trang sách 1582) trong liii.pdf">Trang 1582 ↗ PDF</a>
+
+<h2 id="s-21-7">21.7 Mức độ phù hợp giữa quy trình và thiết bị đo (Process/instrument suitability)</h2>
+
+<p>Yếu tố cân nhắc hàng đầu khi lựa chọn một phần tử cảm biến nhiệt độ (temperature sensing element) phù hợp cho bất kỳ ứng dụng nào là dải nhiệt độ dự kiến. Các cảm biến nhiệt độ cơ khí (lưỡng kim - bi-metal) và cảm biến hệ thống điền đầy (filled-system temperature sensors) bị giới hạn ở các mức nhiệt độ quy trình tương đối thấp và không thể truyền tín hiệu đi quá xa điểm đo.</p>
+
+<p>Cặp nhiệt điện (thermocouple) cho đến nay là loại bền bỉ nhất và có dải đo rộng nhất trong số các cảm biến nhiệt độ kiểu tiếp xúc (contact-type temperature sensors). Độ chính xác thay đổi tùy thuộc vào chủng loại cặp nhiệt điện và chất lượng lắp đặt.</p>
+
+<p>Nhiệt điện trở kim loại (Resistance Temperature Detector - RTD) dễ hỏng hơn so với cặp nhiệt điện, nhưng chúng không yêu cầu bù điểm tham chiếu (reference compensation) và về bản chất có độ tuyến tính cao hơn.</p>
+
+<p>Các cảm biến quang học (optical sensors) không có khả năng đo nhiệt độ của lưu chất bên trong bình chứa trừ khi bình chứa có trang bị một cửa sổ trong suốt để bức xạ ánh sáng truyền tới được cảm biến. Nếu không, điều tốt nhất mà cảm biến quang học có thể làm là báo cáo nhiệt độ bề mặt ngoài (skin temperature) của bình chứa. Đối với việc giám sát nhiệt độ bề mặt của các vật thể rắn, đặc biệt là những vật thể không thực tế hoặc thậm chí nguy hiểm khi tiếp xúc trực tiếp (ví dụ: các sứ cách điện trên đường dây truyền tải điện cao áp), cảm biến quang học là giải pháp phù hợp duy nhất.</p>
+
+<p>Khả năng phản ứng hóa học (chemical reactivity) là một mối lo ngại đối với các cảm biến kiểu tiếp xúc. Nếu phần tử cảm biến được đặt bên trong một ống bảo vệ nhiệt (thermowell), ống bảo vệ nhiệt đó phải được lựa chọn sao cho có mức độ phản ứng tối thiểu với (các) lưu chất quy trình. Các cặp nhiệt điện trần (bare thermocouples) đặc biệt dễ bị tổn thương trước các phản ứng hóa học do bản chất của hầu hết các kim loại làm cặp nhiệt điện (sắt, niken, đồng, v.v.), và phải được lựa chọn cẩn thận cho thành phần hóa học cụ thể của quy trình nhằm tránh các vấn đề về độ tin cậy về sau.</p>
+
+<a class="page-marker" id="p1583" href="../liii.pdf#page=1610" target="_blank" rel="noopener" title="Mở trang gốc PDF 1610 (Trang sách 1583) trong liii.pdf">Trang 1583 ↗ PDF</a>
+
+<h2 id="s-21-8">21.8 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách tóm tắt một phần các nguyên lý được áp dụng trong nội dung của chương này, nhằm mục đích mở rộng góc nhìn của người đọc về các khái niệm trong chương cũng như mối liên hệ tổng quát của chúng với các khái niệm ở những phần khác trong sách. Năng lực giải quyết vấn đề và khả năng tự học suốt đời của bạn sẽ được nâng cao đáng kể khi làm chủ việc áp dụng các nguyên lý này vào nhiều chủ đề đa dạng khác nhau — càng đa dạng càng tốt.</p>
+
+<ul>
+  <li><strong>Định luật điện áp Kirchhoff (Kirchhoff’s Voltage Law):</strong> tổng đại số của tất cả các điện áp trong một vòng kín bằng không. Nguyên lý này liên quan đến các phép tính mạch cặp nhiệt điện, nơi điện áp tại mối nối tham chiếu (reference junction) luôn ngược chiều với điện áp tại mối nối đo (measurement junction). Nó cũng liên quan đến các mạch RTD khi xác định lượng điện áp mà thiết bị đo cảm nhận được so với lượng điện áp sụt trên phần tử điện trở của RTD.</li>
+  <li><strong>Định luật khí lý tưởng (Ideal Gas Law):</strong> \(PV = nRT\), mô tả mối quan hệ giữa áp suất khí, thể tích buồng chứa, lượng khí (tính bằng mol) và nhiệt độ khí. Nguyên lý này liên quan đến các cảm biến nhiệt độ bầu điền đầy Loại III (Class III filled-bulb temperature sensors), nơi áp suất tăng lên của một lượng khí bị nhốt kín tương ứng với nhiệt độ của lượng khí đó.</li>
+  <li><strong>Mạch khuếch đại thuật toán tự cân bằng (Self-balancing opamp circuits):</strong> tất cả các mạch khuếch đại thuật toán (operational amplifier - opamp) tự cân bằng đều hoạt động dựa trên nguyên lý hồi tiếp âm (negative feedback) duy trì điện áp ngõ vào vi sai (differential input voltage) đưa vào opamp gần như bằng không. Việc đặt ra “giả thiết đơn giản hóa” rằng điện áp ngõ vào vi sai của opamp bằng đúng không giúp ích cho việc phân tích mạch, tương tự như giả thiết rằng các cực ngõ vào tiêu thụ dòng điện không đáng kể.</li>
+  <li><strong>Định luật Stefan-Boltzmann (Stefan-Boltzmann Law):</strong> \(\frac{dQ}{dt} = e\sigma A T^4\), phát biểu rằng mọi vật thể có nhiệt độ cao hơn độ không tuyệt đối (absolute zero) đều bức xạ năng lượng nhiệt (photon). Nguyên lý này liên quan đến phép đo hỏa kế không tiếp xúc (non-contact pyrometry), nơi cường độ bức xạ thu nhận được tỷ lệ thuận với lũy thừa bậc bốn của nhiệt độ tuyệt đối của vật thể.</li>
+  <li><strong>Hằng số thời gian (Time constant):</strong> \((\tau)\), được định nghĩa là khoảng thời gian cần thiết để một hệ thống thay đổi được 63.2% chặng đường từ trạng thái ban đầu đến trạng thái ổn định cuối cùng. Hệ thống sẽ đạt đến phạm vi sai lệch trong vòng 1% so với giá trị cuối cùng sau khi trôi qua khoảng thời gian bằng 5 hằng số thời gian (\(5\tau\)). Nguyên lý này liên quan đến độ trễ nhiệt độ (temperature lags) gây ra bởi khối lượng của cảm biến và các ống bảo vệ nhiệt.</li>
+  <li><strong>Định luật bình phương nghịch đảo (Inverse square law):</strong> cường độ của một trường bức xạ truyền ra xa từ một nguồn điểm (point-source) suy giảm tỷ lệ với bình phương khoảng cách tính từ nguồn đó. Nguyên lý này liên quan đến việc xác định lượng năng lượng bức xạ được cảm biến hứng nhận khi giám sát một nguồn nhiệt điểm.</li>
+</ul>
+
+<a class="page-marker" id="p1584" href="../liii.pdf#page=1611" target="_blank" rel="noopener" title="Mở trang gốc PDF 1611 (Trang sách 1584) trong liii.pdf">Trang 1584 ↗ PDF</a>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>Baker, Bonnie C., “Precision Temperature-Sensing With RTD Circuits”, application note AN687, Microchip Technology Incorporated, 2003.</p>
+
+<p>Beckerath, Alexander von; Eberlein, Anselm; Julien, Hermann; Kersten, Peter; and Kreutzer, Jochem, WIKA-Handbook, Pressure and Temperature Measurement, WIKA Alexander Wiegand GmbH &amp; Co., Klingenberg, Germany, 1995.</p>
+
+<p>Darling, Charles Robert, Pyrometry – A Practical Treatise on the Measurement of High Temperatures, E. &amp; F.N. Spon, Ltd, London, 1911.</p>
+
+<p>Fribance, Austin E., Industrial Instrumentation Fundamentals, McGraw-Hill Book Company, New York, NY, 1962.</p>
+
+<p>Irwin, J. David, The Industrial Electronics Handbook, CRC Press, Boca Raton, FL, 1997.</p>
+
+<p>Kallen, Howard P., Handbook of Instrumentation and Controls, McGraw-Hill Book Company, Inc., New York, NY, 1961.</p>
+
+<p>Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Measurement and Analysis Volume I, Fourth Edition, CRC Press, New York, NY, 2003.</p>
+
+<p>“Model 444 Alphaline Temperature Transmitters”, Document 00809-0100-4263, Revision AA, Rosemount, Inc., 1998</p>
+
+<p>“Radiamatic Detectors and Accessories”, Specification document 23-75-03-03, Honeywell, Inc., Fort Washington, PA, 1992.</p>
+
+<p>“Temperature - Electromotive Force (EMF) Tables for Standardized Thermocouples”, Pyromation, Inc.</p>
+
+<p>“Temperature Measurement – Thermocouples”, ISA-MC96.1-1982, Instrument Society of America, Research Triangle Park, NC, 1982.</p></div><div class="chapter-nav"><a class="btn" href="ch20.html">← Chương 20: Đo Mức Liên tục</a><a class="btn" href="ch22.html">Chương 22: Đo Lưu lượng Chất lưu Liên tục →</a></div></article>
+  </main>
+</body>
+</html>

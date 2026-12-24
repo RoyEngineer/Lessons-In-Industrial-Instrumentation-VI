@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 19: Đo Áp suất Liên tục — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch19" data-unit-file="ch19.html" data-unit-title="Chương 19: Đo Áp suất Liên tục">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-19">Chương 19: Đo áp suất liên tục (Continuous pressure measurement)</a></li>
+<li class="lvl-3"><a href="#s-19-1">19.1 Áp kế cột chất lỏng (Manometers)</a></li>
+<li class="lvl-3"><a href="#s-19-2">19.2 Các phần tử đo áp suất cơ học (Mechanical pressure elements)</a></li>
+<li class="lvl-2"><a href="#s-19-3">19.3 Các phần tử áp suất điện (Electrical pressure elements)</a></li>
+<li class="lvl-3"><a href="#s-19-3-1">19.3.1 Cảm biến áp điện trở (cảm biến biến dạng) (Piezoresistive / strain gauge sensors)</a></li>
+<li class="lvl-3"><a href="#s-19-3-2">19.3.2 Cảm biến điện dung vi sai (Differential capacitance sensors)</a></li>
+<li class="lvl-3"><a href="#s-19-3-3">19.3.3 Cảm biến phần tử cộng hưởng (Resonant element sensors)</a></li>
+<li class="lvl-3"><a href="#s-19-3-4">19.3.4 Các biến thể cơ khí (Mechanical adaptations)</a></li>
+<li class="lvl-2"><a href="#s-19-4">19.4 Bộ truyền áp suất cân bằng lực (Force-balance pressure transmitters)</a></li>
+<li class="lvl-2"><a href="#s-19-5">19.5 Bộ truyền áp suất chênh lệch (Differential pressure transmitters)</a></li>
+<li class="lvl-3"><a href="#s-19-5-1">19.5.1 Cấu tạo và đặc tính làm việc của bộ truyền DP (DP transmitter construction and behavior)</a></li>
+<li class="lvl-3"><a href="#s-19-5-2">19.5.2 Ứng dụng của bộ truyền tín hiệu chênh áp (DP transmitter applications)</a></li>
+<li class="lvl-3"><a href="#s-19-5-3">19.5.3 Ứng dụng đo lường suy diễn (Inferential measurement applications)</a></li>
+<li class="lvl-2"><a href="#s-19-6">19.6 Phụ kiện cảm biến áp suất (Pressure sensor accessories)</a></li>
+<li class="lvl-3"><a href="#s-19-6-1">19.6.1 Cụm van đa cổng (Valve manifolds)</a></li>
+<li class="lvl-3"><a href="#s-19-6-2">19.6.2 Đầu nối xả áp / xả khí (Bleed / vent fittings)</a></li>
+<li class="lvl-3"><a href="#s-19-6-3">19.6.3 Giảm chấn xung áp suất (Pressure pulsation damping)</a></li>
+<li class="lvl-3"><a href="#s-19-6-4">19.6.4 Màng ngăn từ xa và màng ngăn hóa chất (Remote and chemical seals)</a></li>
+<li class="lvl-3"><a href="#s-19-6-5">19.6.5 Đường ống xung điền đầy chất lỏng (Filled impulse lines)</a></li>
+<li class="lvl-3"><a href="#s-19-6-6">19.6.6 Đường ống xung thổi rửa (Purged impulse lines)</a></li>
+<li class="lvl-3"><a href="#s-19-6-7">19.6.7 Đường ống xung gia nhiệt (Heat-traced impulse lines)</a></li>
+<li class="lvl-3"><a href="#s-19-6-8">19.6.8 Đường ống xung tự xả khí (Self-purged impulse lines)</a></li>
+<li class="lvl-3"><a href="#s-19-6-9">19.6.9 Bẫy nước và ống xi-phông đuôi lợn (Water traps and pigtail siphons)</a></li>
+<li class="lvl-3"><a href="#s-19-6-10">19.6.10 Giá đỡ lắp đặt (Mounting brackets)</a></li>
+<li class="lvl-3"><a href="#s-19-6-11">19.6.11 Tủ vỏ gia nhiệt (Heated enclosures)</a></li>
+<li class="lvl-2"><a href="#s-19-7">19.7 Sự phù hợp giữa quy trình và thiết bị (Process/instrument suitability)</a></li>
+<li class="lvl-2"><a href="#s-19-8">19.8 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#s-references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 1311–1406 (PDF 1338–1433)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=1338" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.1338)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 19: Đo Áp suất Liên tục</h1>  <p class="chapter-subtitle">Continuous pressure measurement</p></div><div class="reader-content"><a class="page-marker" id="p1311" href="../liii.pdf#page=1338" target="_blank" rel="noopener" title="Mở trang gốc PDF 1338 (Trang sách 1311) trong liii.pdf">Trang 1311 ↗ PDF</a>
+
+<h2 id="ch-19">Chương 19: Đo áp suất liên tục (Continuous pressure measurement)</h2>
+
+<p>Theo nhiều khía cạnh, áp suất (pressure) là biến số cơ bản đối với một phạm vi rộng lớn các phép đo quy trình (process measurement). Nhiều loại phép đo công nghiệp thực chất được suy ra từ áp suất, chẳng hạn như:</p>
+
+<ul>
+  <li>Lưu lượng (flow) (đo độ sụt áp qua một đoạn thu hẹp (restriction))</li>
+  <li>Mức chất lỏng (liquid level) (đo áp suất tạo ra bởi một cột chất lỏng thẳng đứng)</li>
+  <li>Khối lượng riêng chất lỏng (liquid density) (đo độ chênh lệch áp suất qua một cột chất lỏng có chiều cao cố định)</li>
+  <li>Trọng lượng (weight) (cảm biến lực thủy lực (hydraulic load cell))</li>
+</ul>
+
+<p>Ngay cả nhiệt độ (temperature) cũng có thể được suy ra từ phép đo áp suất, như trong trường hợp một buồng chứa đầy lưu chất (fluid-filled chamber) nơi áp suất lưu chất và nhiệt độ lưu chất có mối liên hệ trực tiếp với nhau. Vì vậy, áp suất là một đại lượng rất quan trọng cần phải đo lường, và đo lường một cách chính xác. Phần này mô tả các công nghệ khác nhau dùng để đo áp suất.</p>
+
+<a class="page-marker" id="p1312" href="../liii.pdf#page=1339" target="_blank" rel="noopener" title="Mở trang gốc PDF 1339 (Trang sách 1312) trong liii.pdf">Trang 1312 ↗ PDF</a>
+
+<h3 id="s-19-1">19.1 Áp kế cột chất lỏng (Manometers)</h3>
+
+<p>Một thiết bị rất đơn giản được dùng để đo áp suất là áp kế cột chất lỏng (manometer): một ống chứa đầy chất lỏng, trong đó áp suất khí tác dụng vào làm cho chiều cao cột chất lỏng dịch chuyển một cách tỷ lệ thuận. Đây là lý do tại sao áp suất thường được đo bằng đơn vị chiều cao cột chất lỏng (ví dụ: inch nước (inches of water), inch thủy ngân (inches of mercury)). Như bạn có thể thấy, áp kế cột chất lỏng về cơ bản là một dụng cụ đo áp suất chênh lệch (differential pressure), biểu thị sự chênh lệch giữa hai áp suất thông qua sự dịch chuyển chiều cao cột chất lỏng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1339_f01"><img src="../assets/images/ch19/p1339_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1312" /><figcaption>Hình minh họa — Trang sách 1312</figcaption></figure>
+
+<p>Tất nhiên, hoàn toàn có thể chỉ cần thông khí (vent) một nhánh ống của áp kế cột chất lỏng ra môi trường và sử dụng nó như một dụng cụ đo áp suất dư (gauge pressure), so sánh áp suất tác dụng ở một ống với áp suất khí quyển (atmospheric pressure) ở ống còn lại.</p>
+
+<a class="page-marker" id="p1313" href="../liii.pdf#page=1340" target="_blank" rel="noopener" title="Mở trang gốc PDF 1340 (Trang sách 1313) trong liii.pdf">Trang 1313 ↗ PDF</a>
+
+<p>Chiều cao cột chất lỏng trong áp kế cột chất lỏng phải luôn được đọc tại đường tâm (centerline) của cột chất lỏng, bất kể hình dạng mặt khum (meniscus — bề mặt tiếp xúc cong giữa không khí và chất lỏng) của chất lỏng như thế nào:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1340_f01"><img src="../assets/images/ch19/p1340_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1313" /><figcaption>Hình minh họa — Trang sách 1313</figcaption></figure>
+
+<a class="page-marker" id="p1314" href="../liii.pdf#page=1341" target="_blank" rel="noopener" title="Mở trang gốc PDF 1341 (Trang sách 1314) trong liii.pdf">Trang 1314 ↗ PDF</a>
+
+<p>Áp kế cột chất lỏng có nhiều dạng khác nhau, phổ biến nhất là dạng ống chữ U (U-tube), dạng bình chứa (well — đôi khi gọi là cistern), dạng bình chứa nâng cao (raised well), và dạng ống nghiêng (inclined):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1341_f01"><img src="../assets/images/ch19/p1341_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1314" /><figcaption>Hình minh họa — Trang sách 1314</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1341_f02"><img src="../assets/images/ch19/p1341_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1314" /><figcaption>Hình minh họa — Trang sách 1314</figcaption></figure>
+
+<a class="page-marker" id="p1315" href="../liii.pdf#page=1342" target="_blank" rel="noopener" title="Mở trang gốc PDF 1342 (Trang sách 1315) trong liii.pdf">Trang 1315 ↗ PDF</a>
+
+<p>Áp kế ống chữ U rất rẻ tiền và thường được làm từ nhựa trong suốt (xem ảnh bên trái). Áp kế kiểu bình chứa (cistern-style manometer) là tiêu chuẩn cho các công việc trên bàn hiệu chuẩn (calibration bench), và thường được chế tạo từ bình chứa bằng kim loại và ống thủy tinh (xem ảnh bên phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1342_f01"><img src="../assets/images/ch19/p1342_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1315" /><figcaption>Hình minh họa — Trang sách 1315</figcaption></figure>
+
+<a class="page-marker" id="p1316" href="../liii.pdf#page=1343" target="_blank" rel="noopener" title="Mở trang gốc PDF 1343 (Trang sách 1316) trong liii.pdf">Trang 1316 ↗ PDF</a>
+
+<p>Áp kế ống nghiêng (inclined manometer) được sử dụng để đo các mức áp suất rất thấp nhờ độ nhạy (sensitivity) vượt trội của chúng (lưu ý thang đo phân số tính bằng inch cột nước trong bức ảnh dưới đây, trải dài từ 0 đến 1.5 inch trên thang đo, đọc từ trái sang phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1343_f01"><img src="../assets/images/ch19/p1343_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1316" /><figcaption>Hình minh họa — Trang sách 1316</figcaption></figure>
+
+<p>Lưu ý rằng việc thông khí một phía của áp kế cột chất lỏng là thông lệ tiêu chuẩn khi sử dụng nó làm thiết bị chỉ thị áp suất dư (đáp ứng với áp suất vượt quá áp suất khí quyển). Cả hai cổng áp suất (pressure port) sẽ được sử dụng nếu áp kế được áp dụng để đo áp suất chênh lệch, giống như trong trường hợp áp kế ống chữ U được trình bày đầu tiên trong mục này. Áp suất tuyệt đối (absolute pressure) cũng có thể được đo bằng áp kế cột chất lỏng, nếu một trong các cổng áp suất nối với một buồng chân không (vacuum chamber) được bịt kín. Đây chính là cách một khí áp kế thủy ngân (mercury barometer) được chế tạo để đo áp suất không khí môi trường tuyệt đối: bằng cách bịt kín một phía của áp kế và hút hết toàn bộ không khí ở phía đó, sao cho áp suất tác dụng (khí quyển) luôn được so sánh với môi trường chân không.</p>
+
+<p>Các áp kế tích hợp “bình chứa” (“well”) có ưu điểm là đọc tại một điểm duy nhất (single-point reading): người ta chỉ cần so sánh chiều cao của một cột chất lỏng, chứ không cần tính hiệu chiều cao giữa hai cột chất lỏng. Diện tích mặt cắt ngang của cột chất lỏng trong bình chứa lớn hơn rất nhiều so với bên trong ống áp kế trong suốt đến mức sự thay đổi chiều cao bên trong bình chứa thường không đáng kể. Trong những trường hợp mà sự chênh lệch này đáng kể, khoảng cách giữa các vạch chia trên thang đo áp kế có thể được chia lệch đi để bù trừ<sup>1</sup>.</p>
+
+<aside class="footnote">
+<p><sup>1</sup>Nếu bạn gặp khó khăn trong việc hiểu khái niệm này, hãy hình dung một áp kế ống chữ U đơn giản trong đó một trong hai ống bị đục (mờ), và do đó không thể nhìn thấy một trong hai cột chất lỏng. Để có thể đo áp suất chỉ bằng cách nhìn vào chiều cao của một cột chất lỏng, chúng ta sẽ phải tạo một thang đo tùy chỉnh sao cho mỗi inch chiều cao được ghi nhận là hai inch áp suất cột nước, bởi vì với mỗi inch thay đổi chiều cao ở cột chất lỏng mà ta nhìn thấy được, cột chất lỏng mà ta không nhìn thấy cũng thay đổi thêm một inch. Thang đo được chế tạo riêng cho áp kế kiểu bình chứa cũng dựa trên chính khái niệm đó, chỉ khác là thang đo không bị chia lệch nhiều đến vậy.</p>
+</aside>
+
+<p>Áp kế ống nghiêng có ưu điểm là tăng độ nhạy. Vì áp kế cột chất lỏng về cơ bản hoạt động dựa trên nguyên lý áp suất cân bằng bởi chiều cao cột chất lỏng, và chiều cao cột chất lỏng này luôn được đo song song với phương của lực hấp dẫn (hoàn toàn thẳng đứng), việc đặt nghiêng ống áp kế đồng nghĩa với việc chất lỏng phải di chuyển xa hơn dọc theo ống để tạo ra cùng một sự thay đổi về chiều cao (thuần túy)
+<a class="page-marker" id="p1317" href="../liii.pdf#page=1344" target="_blank" rel="noopener" title="Mở trang gốc PDF 1344 (Trang sách 1317) trong liii.pdf">Trang 1317 ↗ PDF</a>
+thẳng đứng so với trong ống áp kế thẳng đứng. Do đó, ống áp kế đặt nghiêng tạo ra sự khuếch đại chuyển động của chất lỏng đối với một lượng thay đổi áp suất nhất định, cho phép thực hiện các phép đo có độ phân giải (resolution) cao hơn.</p>
+
+<a class="page-marker" id="p1318" href="../liii.pdf#page=1345" target="_blank" rel="noopener" title="Mở trang gốc PDF 1345 (Trang sách 1318) trong liii.pdf">Trang 1318 ↗ PDF</a>
+
+<h3 id="s-19-2">19.2 Các phần tử đo áp suất cơ học (Mechanical pressure elements)</h3>
+
+<p>Các phần tử cảm biến áp suất cơ học (mechanical pressure-sensing elements) bao gồm ống xếp (bellows), màng ngăn (diaphragm), và ống Bourdon (bourdon tube). Mỗi thiết bị này chuyển đổi áp suất lưu chất thành một lực (force). Nếu không bị kiềm giữ, các đặc tính đàn hồi tự nhiên của phần tử sẽ tạo ra một chuyển động tỷ lệ thuận với áp suất tác dụng.</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1345_f01"><img src="../assets/images/ch19/p1345_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1318" /><figcaption>Hình minh họa — Trang sách 1318</figcaption></figure>
+
+<p>Ống xếp (bellows) có hình dạng giống như một chiếc đàn phong cầm (accordion) được chế tạo từ kim loại thay vì vải. Việc tăng áp suất bên trong một bộ ống xếp làm cho nó giãn dài ra. Dưới đây là ảnh chụp một ống xếp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1345_f02"><img src="../assets/images/ch19/p1345_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1318" /><figcaption>Hình minh họa — Trang sách 1318</figcaption></figure>
+
+<p>Màng ngăn (diaphragm) đơn giản là một đĩa vật liệu mỏng bị uốn phồng ra ngoài dưới tác dụng của áp suất lưu chất. Nhiều màng ngăn được chế tạo từ kim loại, mang lại cho chúng các đặc tính giống như lò xo. Một số màng ngăn được cố ý chế tạo từ các vật liệu có độ bền cơ học thấp, sao cho hiệu ứng đàn hồi lò xo là không đáng kể. Chúng được gọi là màng ngăn chùng (slack diaphragm), và được sử dụng kết hợp với
+<a class="page-marker" id="p1319" href="../liii.pdf#page=1346" target="_blank" rel="noopener" title="Mở trang gốc PDF 1346 (Trang sách 1319) trong liii.pdf">Trang 1319 ↗ PDF</a>
+các cơ cấu bên ngoài (ví dụ: lò xo) tạo ra lực cản cần thiết để ngăn ngừa hư hỏng do áp suất tác dụng.</p>
+
+<p>Bức ảnh sau đây cho thấy cơ cấu của một đồng hồ áp suất (pressure gauge) nhỏ sử dụng màng ngăn bằng đồng thau (brass diaphragm) làm phần tử cảm biến:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1346_f01"><img src="../assets/images/ch19/p1346_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1319" /><figcaption>Hình minh họa — Trang sách 1319</figcaption></figure>
+
+<p>Khi áp suất tác dụng vào mặt sau của màng ngăn, nó phồng lên phía trên (hướng ra xa mặt bàn nơi nó đang đặt như trong ảnh), làm cho một trục nhỏ xoắn lại để đáp ứng. Chuyển động xoắn này được truyền tới một đòn bẩy (lever) kéo một dây xích mắt xích nhỏ (link chain) quấn quanh trục kim chỉ thị (pointer shaft), làm trục này xoay và di chuyển kim chỉ (pointer needle) quanh thang đo của đồng hồ. Cả kim chỉ và mặt thang đo trên cơ cấu đồng hồ này đều đã được tháo ra để dễ quan sát màng ngăn và cơ cấu bên trong hơn.</p>
+
+<p>Ống Bourdon (bourdon tube) được làm từ các hợp kim kim loại có tính đàn hồi giống lò xo được uốn thành hình tròn. Dưới tác dụng của áp suất bên trong, ống Bourdon sẽ “cố gắng” duỗi thẳng trở lại hình dạng ban đầu trước khi bị uốn cong tại thời điểm chế tạo.</p>
+
+<p>Hầu hết các đồng hồ đo áp suất sử dụng ống Bourdon làm phần tử cảm biến áp suất. Hầu hết các bộ truyền tín hiệu áp suất (pressure transmitter) sử dụng màng ngăn làm phần tử cảm biến áp suất. Ống Bourdon có thể được chế tạo ở dạng xoắn ốc phẳng (spiral) hoặc dạng xoắn lò xo (helical) để tạo ra chuyển động lớn hơn (và do đó mang lại độ phân giải cao hơn cho đồng hồ).</p>
+
+<a class="page-marker" id="p1320" href="../liii.pdf#page=1347" target="_blank" rel="noopener" title="Mở trang gốc PDF 1347 (Trang sách 1320) trong liii.pdf">Trang 1320 ↗ PDF</a>
+
+<p>Phần tử áp suất ống Bourdon là một thiết kế rất bền bỉ và đã được kiểm chứng qua thời gian. Một hình minh họa lấy từ trang 471, tập 1 của tạp chí <em>Cassier’s Magazine</em> xuất bản năm 1891 cho thấy cơ cấu đồng hồ áp suất ống Bourdon hình chữ C (C-shaped bourdon tube) điển hình hoàn chỉnh với các bánh răng và kim chỉ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1347_f01"><img src="../assets/images/ch19/p1347_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1320" /><figcaption>Hình minh họa — Trang sách 1320</figcaption></figure>
+
+<p>Quan sát kỹ các bộ phận được chú thích của cơ cấu này, ta thấy một “bánh răng nhỏ” (“pinion”) hình tròn tiếp xúc với một “bánh răng rẻ quạt” (“sector”) hình cung. Cả hai đều là các bánh răng ăn khớp (meshing gear) với nhau, nhưng như thường lệ đối với các bản vẽ cơ khí, từng răng riêng lẻ của các bánh răng ăn khớp không được vẽ ra.</p>
+
+<p>Sẽ là một bài tập tư duy hữu ích khi hình dung các bộ phận của đồng hồ này chuyển động dưới tác dụng
+<a class="page-marker" id="p1321" href="../liii.pdf#page=1348" target="_blank" rel="noopener" title="Mở trang gốc PDF 1348 (Trang sách 1321) trong liii.pdf">Trang 1321 ↗ PDF</a>
+của áp suất lưu chất đang tăng lên. Ống Bourdon sẽ duỗi thẳng ra, dẫn đến phần đầu mút (tip) của nó vươn ra ngoài tính từ tâm (lên trên và sang phải) trong khi phần chân đế (socket) của nó vẫn đứng yên (được neo cố định vào thân đồng hồ). Điều này kéo thanh liên kết (link), từ đó làm cho bánh răng rẻ quạt (sector gear) quay ngược chiều kim đồng hồ trên trục ổ đỡ (bearing axis) của nó (trục này được neo cố định trên tấm đế sau của đồng hồ). Điều này làm cho bánh răng nhỏ (pinion gear) quay theo chiều kim đồng hồ, kéo theo kim chỉ (“indexing hand”) cũng quay theo chiều kim đồng hồ, sao cho đầu kim di chuyển lên trên dọc theo thang chia số được in trên mặt đồng hồ.</p>
+
+<p>Một bức ảnh chụp cơ cấu đồng hồ áp suất ống chữ C (chụp từ phía sau đồng hồ, phía sau kim chỉ và mặt thang đo) cho thấy rõ hoạt động cơ học của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1348_f01"><img src="../assets/images/ch19/p1348_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1321" /><figcaption>Hình minh họa — Trang sách 1321</figcaption></figure>
+
+<p>Ống hình chữ C sẫm màu là phần tử cảm biến ống Bourdon, trong khi các chi tiết kim loại sáng bóng là cụm thanh liên kết (linkage), đòn bẩy và bánh răng.</p>
+
+<a class="page-marker" id="p1322" href="../liii.pdf#page=1349" target="_blank" rel="noopener" title="Mở trang gốc PDF 1349 (Trang sách 1322) trong liii.pdf">Trang 1322 ↗ PDF</a>
+
+<p>Bức ảnh tiếp theo cho thấy một ống Bourdon xoắn ốc (spiral bourdon tube), được thiết kế để tạo ra phạm vi chuyển động rộng hơn so với ống Bourdon hình chữ C:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1349_f01"><img src="../assets/images/ch19/p1349_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1322" /><figcaption>Hình minh họa — Trang sách 1322</figcaption></figure>
+
+<p>Cần lưu ý rằng cả ống xếp, màng ngăn và ống Bourdon đều có thể được sử dụng để đo áp suất chênh lệch (differential pressure) và/hoặc áp suất tuyệt đối (absolute pressure) bên cạnh áp suất dư (gauge pressure). Tất cả những gì cần thiết cho các chức năng khác này là đưa phía còn lại của mỗi phần tử cảm biến áp suất tiếp xúc với một áp suất tác dụng khác (trong trường hợp đo chênh áp) hoặc với một buồng chân không (trong trường hợp đo áp suất tuyệt đối).</p>
+
+<a class="page-marker" id="p1323" href="../liii.pdf#page=1350" target="_blank" rel="noopener" title="Mở trang gốc PDF 1350 (Trang sách 1323) trong liii.pdf">Trang 1323 ↗ PDF</a>
+
+<p>Bộ hình minh họa tiếp theo này cho thấy cách ống xếp, màng ngăn và ống Bourdon có thể được sử dụng làm các phần tử cảm biến áp suất chênh lệch:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1350_f01"><img src="../assets/images/ch19/p1350_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1323" /><figcaption>Hình minh họa — Trang sách 1323</figcaption></figure>
+
+<p>Tất nhiên, thách thức khi thực hiện điều này là làm thế nào để truyền chuyển động cơ học của phần tử cảm biến áp suất ra một cơ cấu bên ngoài (chẳng hạn như kim chỉ) trong khi vẫn duy trì được độ kín áp suất (pressure seal) tốt. Trong các cơ cấu đo áp suất dư, điều này không phải là vấn đề vì dù sao một phía của phần tử cảm biến áp suất cũng phải tiếp xúc với áp suất khí quyển, và do đó phía này luôn sẵn sàng cho việc kết nối cơ khí.</p>
+
+<p>Một đồng hồ đo áp suất chênh lệch (differential pressure gauge) được thể hiện trong bức ảnh tiếp theo. Hai cổng áp suất hiện rõ ràng ở hai bên của đồng hồ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1350_f02"><img src="../assets/images/ch19/p1350_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1323" /><figcaption>Hình minh họa — Trang sách 1323</figcaption></figure>
+
+<a class="page-marker" id="p1324" href="../liii.pdf#page=1351" target="_blank" rel="noopener" title="Mở trang gốc PDF 1351 (Trang sách 1324) trong liii.pdf">Trang 1324 ↗ PDF</a>
+
+<h2 id="s-19-3">19.3 Các phần tử áp suất điện (Electrical pressure elements)</h2>
+<p>Có nhiều công nghệ khác nhau để chuyển đổi áp suất lưu chất (fluid pressure) thành đáp ứng tín hiệu điện (electrical signal response). Những công nghệ này tạo thành nền tảng cho các bộ truyền tín hiệu áp suất điện tử (electronic pressure transmitters): các thiết bị được thiết kế để đo áp suất lưu chất và truyền tải thông tin đó thông qua các tín hiệu điện như chuẩn tương tự 4-20 mA (4-20 mA analog standard), hoặc ở dạng số (digital form) như HART hay FOUNDATION Fieldbus.</p>
+<p>Một khảo sát ngắn về các bộ truyền tín hiệu áp suất điện tử đang được sử dụng hiện nay<sup>2</sup> cho thấy sự đa dạng của các phần tử cảm biến áp suất điện (electrical pressure-sensing elements):</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1351_f01"><img src="../assets/images/ch19/p1351_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1324" /><figcaption>Hình minh họa — Trang sách 1324</figcaption></figure>
+<aside class="footnote"><sup>2</sup>Tính đến thời điểm viết tài liệu này, năm 2008.</aside>
+<a class="page-marker" id="p1325" href="../liii.pdf#page=1352" target="_blank" rel="noopener" title="Mở trang gốc PDF 1352 (Trang sách 1325) trong liii.pdf">Trang 1325 ↗ PDF</a>
+<h3 id="s-19-3-1">19.3.1 Cảm biến áp điện trở (cảm biến biến dạng) (Piezoresistive / strain gauge sensors)</h3>
+<p>Áp điện trở (piezoresistive) có nghĩa là “điện trở nhạy áp suất” (pressure-sensitive resistance), hay một điện trở có giá trị thay đổi theo áp suất tác dụng. Cảm biến biến dạng (strain gauge) là một ví dụ kinh điển của phần tử áp điện trở; một phần tử cảm biến biến dạng điển hình được minh họa ở đây trên đầu ngón tay của tôi:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1352_f01"><img src="../assets/images/ch19/p1352_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1325" /><figcaption>Hình minh họa — Trang sách 1325</figcaption></figure>
+<p>Để có thể ứng dụng thực tế, cảm biến biến dạng phải được dán (liên kết) lên một mẫu thử lớn hơn có khả năng chịu được lực tác dụng (ứng suất – stress):</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1352_f02"><img src="../assets/images/ch19/p1352_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1325" /><figcaption>Hình minh họa — Trang sách 1325</figcaption></figure>
+<p>Khi mẫu thử bị kéo giãn hoặc bị nén do tác dụng của lực, các dây dẫn của cảm biến biến dạng cũng bị biến dạng tương tự. Điện trở (electrical resistance) của bất kỳ vật dẫn nào cũng tỉ lệ thuận với tỉ số giữa chiều dài trên diện tích mặt cắt ngang (\(R \propto \frac{l}{A}\)), điều đó có nghĩa là biến dạng kéo (tensile deformation – sự kéo giãn)</p>
+<a class="page-marker" id="p1326" href="../liii.pdf#page=1353" target="_blank" rel="noopener" title="Mở trang gốc PDF 1353 (Trang sách 1326) trong liii.pdf">Trang 1326 ↗ PDF</a>
+<p>sẽ làm tăng điện trở do đồng thời làm tăng chiều dài và giảm diện tích mặt cắt ngang, trong khi biến dạng nén (compressive deformation – sự nén ép) sẽ làm giảm điện trở do đồng thời làm giảm chiều dài và tăng diện tích mặt cắt ngang.</p>
+<p>Việc gắn một cảm biến biến dạng lên một màng ngăn (diaphragm) tạo ra một thiết bị thay đổi điện trở theo áp suất tác dụng. Áp suất ép màng ngăn biến dạng, từ đó làm cho cảm biến biến dạng thay đổi điện trở. Bằng cách đo sự thay đổi điện trở này, chúng ta có thể suy ra độ lớn của áp suất tác dụng lên màng ngăn.</p>
+<p>Hệ thống cảm biến biến dạng kinh điển được thể hiện trong hình minh họa trước được làm bằng kim loại (cả mẫu thử lẫn bản thân cảm biến biến dạng). Trong giới hạn đàn hồi (elastic limits) của mình, nhiều kim loại thể hiện đặc tính lò xo rất tốt. Tuy nhiên, kim loại chịu hiện tượng mỏi (fatigue) qua các chu kỳ biến dạng lặp đi lặp lại (kéo và nén), và chúng sẽ bắt đầu bị “chảy dẻo” (flow) nếu bị biến dạng vượt quá giới hạn đàn hồi. Đây là một nguồn gây sai số phổ biến ở các thiết bị đo áp suất áp điện trở bằng kim loại: nếu bị quá áp (overpressured), chúng có xu hướng mất độ chính xác do hư hỏng các phần tử lò xo và cảm biến biến dạng.<sup>3</sup></p>
+<p>Các kỹ thuật chế tạo hiện đại đã giúp sản xuất được các cảm biến biến dạng làm bằng silicon thay cho kim loại. Silicon thể hiện đặc tính lò xo rất tuyến tính trong phạm vi chuyển động hẹp của nó và có khả năng chống mỏi cao. Khi một cảm biến biến dạng silicon chịu ứng suất quá mức, nó bị phá hủy hoàn toàn chứ không bị “chảy dẻo” như trường hợp cảm biến biến dạng kim loại. Điều này nhìn chung được coi là kết quả tốt hơn, vì nó báo hiệu rõ ràng nhu cầu cần thay thế cảm biến (trong khi cảm biến biến dạng kim loại có thể gây ra ấn tượng sai lầm rằng nó vẫn tiếp tục hoạt động sau một sự cố quá tải ứng suất).</p>
+<aside class="footnote"><sup>3</sup>Để minh họa đơn giản cho hiện tượng mỏi kim loại và sự “chảy dẻo” của kim loại, chỉ cần lấy một chiếc kẹp giấy kim loại và bẻ qua bẻ lại nhiều lần cho đến khi bạn cảm thấy sợi dây kim loại yếu đi. Lực nhẹ tác dụng lên kẹp giấy sẽ làm nó biến dạng sao cho nó trở về hình dạng ban đầu khi lực được gỡ bỏ. Tuy nhiên, lực lớn hơn sẽ vượt quá giới hạn đàn hồi của kẹp giấy, gây ra biến dạng vĩnh viễn và cũng làm thay đổi đặc tính lò xo của chiếc kẹp.</aside>
+<a class="page-marker" id="p1327" href="../liii.pdf#page=1354" target="_blank" rel="noopener" title="Mở trang gốc PDF 1354 (Trang sách 1327) trong liii.pdf">Trang 1327 ↗ PDF</a>
+<p>Do đó, hầu hết các thiết bị đo áp suất dựa trên nguyên lý áp điện trở hiện đại đều sử dụng các phần tử cảm biến biến dạng silicon để cảm nhận sự biến dạng của màng ngăn do áp suất lưu chất tác dụng. Hình minh họa đơn giản hóa của một cảm biến áp suất màng ngăn / cảm biến biến dạng được trình bày dưới đây:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1354_f01"><img src="../assets/images/ch19/p1354_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1327" /><figcaption>Hình minh họa — Trang sách 1327</figcaption></figure>
+<p>Khi màng ngăn phồng ra ngoài dưới tác dụng của áp suất lưu chất, cảm biến biến dạng bị kéo giãn dài hơn, làm cho điện trở của nó tăng lên. Sự thay đổi điện trở này làm mất cân bằng mạch cầu (bridge circuit), tạo ra một điện áp (\(V_{\text{out}}\)) tỉ lệ thuận với độ lớn của áp suất tác dụng. Như vậy, cảm biến biến dạng hoạt động để chuyển đổi áp suất tác dụng thành một tín hiệu điện áp đo được, tín hiệu này có thể được khuếch đại và chuyển đổi thành tín hiệu dòng điện vòng lặp 4-20 mA (4-20 mA loop current signal) (hoặc thành tín hiệu “fieldbus” dạng số).</p>
+<a class="page-marker" id="p1328" href="../liii.pdf#page=1355" target="_blank" rel="noopener" title="Mở trang gốc PDF 1355 (Trang sách 1328) trong liii.pdf">Trang 1328 ↗ PDF</a>
+<p>Trong một số thiết kế, một phiến silicon (silicon wafer) duy nhất đóng vai trò vừa là màng ngăn vừa là cảm biến biến dạng nhằm khai thác tối đa các đặc tính cơ học xuất sắc của silicon (độ tuyến tính cao và độ mỏi thấp). Tuy nhiên, silicon không tương thích về mặt hóa học với nhiều lưu chất quy trình (process fluids), do đó áp suất phải được truyền tới màng ngăn/cảm biến silicon thông qua một chất lỏng điền đầy không phản ứng (non-reactive fill fluid – thường là chất lỏng gốc silicone hoặc gốc fluorocarbon). Một màng ngăn cách ly (isolating diaphragm) bằng kim loại truyền áp suất lưu chất quy trình tới chất lỏng điền đầy, chất lỏng này lần lượt truyền áp suất tới phiến silicon. Một hình minh họa đơn giản hóa khác cho thấy cơ chế hoạt động này:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1355_f01"><img src="../assets/images/ch19/p1355_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1328" /><figcaption>Hình minh họa — Trang sách 1328</figcaption></figure>
+<p>Màng ngăn cách ly được thiết kế mềm dẻo hơn nhiều (ít cứng hơn) so với màng ngăn silicon, vì mục đích của nó là truyền áp suất lưu chất một cách liền mạch từ lưu chất quy trình sang chất lỏng điền đầy, chứ không phải đóng vai trò như một phần tử lò xo. Bằng cách này, cảm biến silicon chịu cùng một mức áp suất như thể nó tiếp xúc trực tiếp với lưu chất quy trình, mà không cần phải tiếp xúc với lưu chất quy trình. Độ mềm dẻo của màng ngăn cách ly bằng kim loại cũng đồng nghĩa với việc nó chịu ứng suất nhỏ hơn nhiều so với màng ngăn cảm biến silicon, qua đó tránh được các vấn đề về mỏi kim loại vốn gặp phải ở các thiết kế bộ truyền tín hiệu sử dụng kim loại làm phần tử cảm biến (lò xo).</p>
+<p>Việc sử dụng chất lỏng điền đầy để truyền áp suất từ màng ngăn cách ly tới màng ngăn cảm biến bên trong bộ truyền tín hiệu được áp dụng ở hầu hết nếu không muốn nói là tất cả các thiết kế bộ truyền tín hiệu áp suất hiện đại, ngay cả những thiết bị không sử dụng nguyên lý áp điện trở.</p>
+<a class="page-marker" id="p1329" href="../liii.pdf#page=1356" target="_blank" rel="noopener" title="Mở trang gốc PDF 1356 (Trang sách 1329) trong liii.pdf">Trang 1329 ↗ PDF</a>
+<p>Một ví dụ về thiết bị đo áp suất sử dụng phần tử cảm biến biến dạng silicon là bộ truyền tín hiệu chênh áp (differential pressure transmitter) Foxboro model IDP10, được thể hiện trong bức ảnh sau:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1356_f01"><img src="../assets/images/ch19/p1356_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1329" /><figcaption>Hình minh họa — Trang sách 1329</figcaption></figure>
+<a class="page-marker" id="p1330" href="../liii.pdf#page=1357" target="_blank" rel="noopener" title="Mở trang gốc PDF 1357 (Trang sách 1330) trong liii.pdf">Trang 1330 ↗ PDF</a>
+<h3 id="s-19-3-2">19.3.2 Cảm biến điện dung vi sai (Differential capacitance sensors)</h3>
+<p>Một thiết kế cảm biến áp suất điện phổ biến khác hoạt động dựa trên nguyên lý điện dung vi sai (differential capacitance). Trong thiết kế này, phần tử cảm biến là một màng ngăn kim loại căng phẳng đặt cách đều giữa hai bề mặt kim loại cố định<sup>4</sup>, tạo thành ba bản cực cho một cặp tụ điện bổ trợ nhau. Một chất lỏng điền đầy cách điện (thường là hợp chất silicone lỏng) truyền chuyển động từ các màng ngăn cách ly tới màng ngăn cảm biến, đồng thời kiêm luôn vai trò chất điện môi (dielectric) hiệu quả cho hai tụ điện:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1357_f01"><img src="../assets/images/ch19/p1357_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1330" /><figcaption>Hình minh họa — Trang sách 1330</figcaption></figure>
+<p>Bất kỳ sự chênh lệch áp suất nào qua buồng cảm biến (cell) đều làm cho màng ngăn uốn cong về phía có áp suất nhỏ hơn. Màng ngăn cảm biến là một phần tử lò xo được chế tạo chính xác, nghĩa là độ dịch chuyển (displacement) của nó là một hàm dự đoán được của lực tác dụng. Lực tác dụng trong trường hợp này chỉ có thể là một hàm của chênh áp (differential pressure) tác động lên diện tích bề mặt của màng ngăn theo phương trình chuẩn giữa lực – áp suất – diện tích \(F = PA\). Trong trường hợp này, chúng ta có hai lực gây ra bởi hai áp suất lưu chất tác động ngược chiều nhau, vì vậy phương trình lực – áp suất – diện tích có thể được viết lại để mô tả hợp lực như một hàm của chênh áp \((P_1 - P_2)\) và diện tích màng ngăn: \(F = (P_1 - P_2)A\). Vì diện tích màng ngăn là hằng số, và lực liên hệ một cách dự đoán được với độ dịch chuyển của màng ngăn, tất cả những gì chúng ta cần làm lúc này để suy ra chênh áp là đo chính xác độ dịch chuyển của màng ngăn.</p>
+<aside class="footnote"><sup>4</sup>Trong sơ đồ sau đây, cả màng ngăn cảm biến và các bề mặt kim loại cố định đều được tô màu xanh lam, để phân biệt các phần tử điện này với các bộ phận kết cấu khác của thiết bị.</aside>
+<a class="page-marker" id="p1331" href="../liii.pdf#page=1358" target="_blank" rel="noopener" title="Mở trang gốc PDF 1358 (Trang sách 1331) trong liii.pdf">Trang 1331 ↗ PDF</a>
+<p>Chức năng thứ hai của màng ngăn là làm một bản cực chung của hai tụ điện, cung cấp một phương pháp thuận tiện để đo độ dịch chuyển. Vì điện dung (capacitance) giữa các vật dẫn tỉ lệ nghịch với khoảng cách ngăn cách giữa chúng, điện dung ở phía áp suất thấp sẽ tăng lên trong khi điện dung ở phía áp suất cao sẽ giảm xuống:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1358_f01"><img src="../assets/images/ch19/p1358_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1331" /><figcaption>Hình minh họa — Trang sách 1331</figcaption></figure>
+<p>Một mạch phát hiện điện dung (capacitance detector circuit) nối với buồng cảm biến này sử dụng tín hiệu kích thích xoay chiều (AC excitation signal) tần số cao để đo sự chênh lệch điện dung giữa hai nửa, chuyển đổi giá trị đó thành tín hiệu một chiều (DC signal) mà cuối cùng trở thành tín hiệu đầu ra của thiết bị biểu thị áp suất.</p>
+<p>Các cảm biến áp suất này có độ chính xác cao, ổn định và bền bỉ. Một đặc điểm thú vị của thiết kế này – sử dụng hai màng ngăn cách ly để truyền áp suất lưu chất quy trình tới một màng ngăn cảm biến duy nhất thông qua “chất lỏng điền đầy” bên trong – là khung kim loại cứng bao bọc và giới hạn chuyển động của hai màng ngăn cách ly sao cho không màng ngăn nào có thể ép màng ngăn cảm biến vượt quá giới hạn đàn hồi của nó. Như hình minh họa cho thấy, màng ngăn cách ly ở phía áp suất cao hơn bị đẩy về phía khung kim loại, truyền chuyển động của nó tới màng ngăn cảm biến qua chất lỏng điền đầy. Nếu áp suất tác dụng lên phía đó quá lớn, màng ngăn cách ly sẽ chỉ đơn giản “áp phẳng” vào khung cứng của hộp cảm biến (capsule) và ngừng chuyển động. Điều này giới hạn dứt khoát chuyển động của màng ngăn cách ly sao cho nó hoàn toàn không thể tác dụng thêm bất kỳ lực nào lên màng ngăn cảm biến, ngay cả khi có thêm áp suất lưu chất quy trình tác động vào. Việc sử dụng các màng ngăn cách ly và chất lỏng điền đầy để truyền chuyển động tới màng ngăn cảm biến – vốn cũng được áp dụng trong các kiểu cảm biến chênh áp khác – mang lại cho các thiết bị đo chênh áp hiện đại khả năng chống hư hỏng do quá áp (overpressure) tuyệt vời.</p>
+<p>Cần lưu ý rằng việc sử dụng chất lỏng điền đầy là chìa khóa cho thiết kế chống quá áp này. Để màng ngăn cảm biến chuyển đổi chính xác áp suất tác dụng thành điện dung tỉ lệ thuận, nó không được phép chạm vào khung kim loại dẫn điện bao quanh nó. Tuy nhiên, để bất kỳ màng ngăn nào được bảo vệ khỏi quá áp, nó phải chạm vào một điểm chặn cứng (solid backstop) để giới hạn hành trình tiếp theo. Do đó, yêu cầu không tiếp xúc (đo điện dung) và yêu cầu tiếp xúc (bảo vệ quá áp) loại trừ lẫn nhau, khiến việc thực hiện cả hai chức năng bằng một màng ngăn cảm biến duy nhất trở nên gần như bất khả thi. Việc sử dụng chất lỏng điền đầy để truyền áp suất từ các màng ngăn cách ly tới màng ngăn cảm biến cho phép chúng ta tách biệt chức năng đo điện dung (màng ngăn cảm biến) khỏi chức năng</p>
+<a class="page-marker" id="p1332" href="../liii.pdf#page=1359" target="_blank" rel="noopener" title="Mở trang gốc PDF 1359 (Trang sách 1332) trong liii.pdf">Trang 1332 ↗ PDF</a>
+<p>bảo vệ quá áp (các màng ngăn cách ly) để mỗi màng ngăn có thể được tối ưu hóa cho một mục đích riêng biệt.</p>
+<p>Một ví dụ kinh điển về thiết bị đo áp suất dựa trên cảm biến điện dung vi sai là bộ truyền tín hiệu chênh áp Rosemount model 1151, được thể hiện ở dạng lắp ráp hoàn chỉnh trong bức ảnh sau:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1359_f01"><img src="../assets/images/ch19/p1359_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1332" /><figcaption>Hình minh họa — Trang sách 1332</figcaption></figure>
+<a class="page-marker" id="p1333" href="../liii.pdf#page=1360" target="_blank" rel="noopener" title="Mở trang gốc PDF 1360 (Trang sách 1333) trong liii.pdf">Trang 1333 ↗ PDF</a>
+<p>Bằng cách tháo bốn bu-lông khỏi bộ truyền tín hiệu, chúng ta có thể tháo hai mặt bích (flanges) khỏi hộp áp suất, để lộ rõ các màng ngăn cách ly:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1360_f01"><img src="../assets/images/ch19/p1360_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1333" /><figcaption>Hình minh họa — Trang sách 1333</figcaption></figure>
+<p>Một bức ảnh chụp cận cảnh cho thấy cấu tạo của một trong các màng ngăn cách ly, vốn khác với màng ngăn cảm biến ở chỗ được thiết kế rất mềm dẻo. Các gợn sóng đồng tâm (concentric corrugations) trên bề mặt kim loại của màng ngăn cho phép nó dễ dàng uốn cong theo áp suất tác dụng, truyền áp suất lưu chất quy trình qua chất lỏng điền đầy silicone tới màng ngăn cảm biến căng phẳng bên trong buồng điện dung vi sai:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1360_f02"><img src="../assets/images/ch19/p1360_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1333" /><figcaption>Hình minh họa — Trang sách 1333</figcaption></figure>
+<a class="page-marker" id="p1334" href="../liii.pdf#page=1361" target="_blank" rel="noopener" title="Mở trang gốc PDF 1361 (Trang sách 1334) trong liii.pdf">Trang 1334 ↗ PDF</a>
+<p>Phần bên trong của chính cảm biến điện dung vi sai đó (được làm lộ ra bằng cách cắt đôi một cảm biến Rosemount model 1151 bằng máy cắt bàn đá mài – chop saw<sup>5</sup>) cho thấy các màng ngăn cách ly, màng ngăn cảm biến và các lỗ thông kết nối chúng với nhau:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1361_f01"><img src="../assets/images/ch19/p1361_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1334" /><figcaption>Hình minh họa — Trang sách 1334</figcaption></figure>
+<p>Ở đây, màng ngăn cách ly bên trái dễ nhìn thấy hơn màng ngăn cách ly bên phải. Một đặc điểm thể hiện rõ trong bức ảnh này là khe hở nhỏ giữa màng ngăn cách ly bên trái với khung kim loại bên trong, so với khoang rộng rãi nơi màng ngăn cảm biến nằm. Hãy nhớ rằng các không gian bên trong này bình thường được lấp đầy bởi chất lỏng điền đầy, có mục đích truyền áp suất từ các màng ngăn cách ly tới màng ngăn cảm biến. Như đã đề cập trước đó, khung kim loại cứng giới hạn hành trình của mỗi màng ngăn cách ly sao cho màng ngăn cách ly ở phía áp suất cao hơn “chạm đáy” (bottoms out) vào khung kim loại trước khi màng ngăn cảm biến có thể bị đẩy vượt quá giới hạn đàn hồi của nó. Bằng cách này, màng ngăn cảm biến được bảo vệ khỏi hư hỏng do quá áp bởi vì các màng ngăn cách ly đơn giản là không được phép dịch chuyển thêm nữa.</p>
+<aside class="footnote"><sup>5</sup>Phải thừa nhận rằng máy cắt bàn đá mài không phải là một dụng cụ tinh xảo, và nó đã làm biến dạng khá nhiều buồng điện dung vi sai xấu số này. Ban đầu tôi đã thử dùng cưa vòng (bandsaw), nhưng hầu như không cắt nổi loại thép không gỉ cứng của cụm hộp cảm biến. Đĩa mài của máy cắt bàn tạo ra rất nhiều nhiệt, làm đổi màu kim loại và biến chất lỏng điền đầy silicone thành một khối kết tinh mà sau đó phải cạy bỏ cẩn thận bằng tay dùng mũi dùi đục băng (ice pick) để không làm hỏng màng ngăn cảm biến kim loại mỏng manh. Bạn đọc thân mến, xin hãy nhớ đến những công sức này khi thưởng thức cuốn giáo trình này!</aside>
+<a class="page-marker" id="p1335" href="../liii.pdf#page=1362" target="_blank" rel="noopener" title="Mở trang gốc PDF 1362 (Trang sách 1335) trong liii.pdf">Trang 1335 ↗ PDF</a>
+<p>Cảm biến điện dung vi sai về bản chất đo sự chênh lệch áp suất tác dụng giữa hai phía của nó. Phù hợp với chức năng này, thiết bị đo áp suất này có hai cổng ren (threaded ports) để đưa áp suất lưu chất vào. Một mục sau trong chương này sẽ trình bày chi tiết về công dụng của các bộ truyền tín hiệu chênh áp (mục 19.5 bắt đầu từ trang 1345). Toàn bộ mạch điện tử cần thiết để chuyển đổi điện dung vi sai của cảm biến thành tín hiệu điện tử biểu thị áp suất được đặt trong khối cấu trúc màu xanh lam phía trên hộp cảm biến và các mặt bích.</p>
+<p>Một hiện thực hóa hiện đại hơn của nguyên lý cảm biến áp suất điện dung vi sai là bộ truyền tín hiệu chênh áp Rosemount model 3051:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1362_f01"><img src="../assets/images/ch19/p1362_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1335" /><figcaption>Hình minh họa — Trang sách 1335</figcaption></figure>
+<p>Cũng như mọi thiết bị đo chênh áp khác, thiết bị này có hai cổng để dẫn áp suất lưu chất tới cảm biến. Cảm biến, đến lượt mình, chỉ đáp ứng với hiệu áp suất giữa hai cổng đó.</p>
+<a class="page-marker" id="p1336" href="../liii.pdf#page=1363" target="_blank" rel="noopener" title="Mở trang gốc PDF 1363 (Trang sách 1336) trong liii.pdf">Trang 1336 ↗ PDF</a>
+<p>Cấu trúc cảm biến điện dung vi sai phức tạp hơn trong thiết bị đo áp suất cụ thể này, với mặt phẳng của màng ngăn cảm biến vuông góc với mặt phẳng của hai màng ngăn cách ly. Thiết kế “đồng phẳng” (coplanar) này nhỏ gọn hơn kiểu cảm biến cũ, và quan trọng hơn là nó cách ly màng ngăn cảm biến khỏi ứng suất bu-lông mặt bích (flange bolt stress) – một trong những nguồn gây sai số chính trong thiết kế trước đó<sup>6</sup>.</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1363_f01"><img src="../assets/images/ch19/p1363_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1336" /><figcaption>Hình minh họa — Trang sách 1336</figcaption></figure>
+<p>Hãy đặc biệt chú ý cách cụm cảm biến không bị gắn chìm trong khung kim loại cứng như trường hợp thiết kế Rosemount nguyên bản. Thay vào đó, cụm cảm biến được cách ly tương đối khỏi phần khung, chỉ kết nối bằng hai ống mao dẫn (capillary tubes) nối nó với các màng ngăn cách ly. Nhờ cách này, các ứng suất bên trong khung kim loại do bu-lông mặt bích gây ra hầu như không ảnh hưởng gì đến cảm biến.</p>
+<aside class="footnote"><sup>6</sup>Trong thiết kế model 1151 cũ hơn, không chỉ mô-men siết (torque) tác dụng lên bốn bu-lông hộp cảm biến ảnh hưởng đến độ chính xác phép đo, mà sự thay đổi nhiệt độ làm thay đổi lực căng bu-lông cũng gây tác động bất lợi đến độ chính xác. Hầu hết các thiết kế bộ truyền tín hiệu chênh áp hiện đại đều cố gắng cách ly cụm màng ngăn cảm biến khỏi ứng suất bu-lông mặt bích vì những lý do này.</aside>
+
+<a class="page-marker" id="p1337" href="../liii.pdf#page=1364" target="_blank" rel="noopener" title="Mở trang gốc PDF 1364 (Trang sách 1337) trong liii.pdf">Trang 1337 ↗ PDF</a>
+
+<p>Mô hình mặt cắt của bộ truyền tín hiệu chênh áp (differential pressure (DP) transmitter) Rosemount model 3051S (“supermodule”) cho thấy toàn bộ cấu tạo này trong thực tế:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1364_f01"><img src="../assets/images/ch19/p1364_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1337" /><figcaption>Hình minh họa — Trang sách 1337</figcaption></figure>
+
+<p>Áp suất lưu chất quy trình (process fluid) tác dụng lên (các) màng ngăn cách ly (isolating diaphragm) sẽ truyền sang chất lỏng điền đầy (fill fluid) bên trong các ống mao dẫn (capillary tube), dẫn áp suất tới màng căng (taut diaphragm) bên trong cảm biến điện dung vi sai (differential capacitance sensor). Tương tự thiết kế cổ điển của dòng Rosemount model 1151, ta thấy chất lỏng điền đầy đảm nhiệm nhiều chức năng:</p>
+
+<ul>
+<li>Chất lỏng điền đầy bảo vệ màng cảm biến (sensing diaphragm) mỏng manh khỏi tiếp xúc với các lưu chất quy trình bẩn hoặc có tính ăn mòn</li>
+<li>Chất lỏng điền đầy cho phép các màng ngăn cách ly cung cấp khả năng bảo vệ quá áp (overpressure protection) cho màng cảm biến</li>
+<li>Chất lỏng điền đầy cung cấp một môi trường có độ thấm điện môi (permittivity) không đổi để mạch điện dung vi sai hoạt động</li>
+</ul>
+
+<p>Dòng bộ truyền áp suất “supermodule” của Rosemount chia sẻ cùng thiết kế đồng phẳng (coplanar design) như các mẫu 3051 trước đó, nhưng bổ sung một đặc điểm thiết kế mới: tích hợp phần mạch điện tử ngay bên trong mô-đun thép không gỉ thay vì trong vỏ trên sơn màu xanh. Đặc điểm này cho phép giảm đáng kể kích thước của bộ truyền tín hiệu khi cần dùng cho các ứng dụng có không gian hạn chế.</p>
+
+<a class="page-marker" id="p1338" href="../liii.pdf#page=1365" target="_blank" rel="noopener" title="Mở trang gốc PDF 1365 (Trang sách 1338) trong liii.pdf">Trang 1338 ↗ PDF</a>
+
+<h3 id="s-19-3-3">19.3.3 Cảm biến phần tử cộng hưởng (Resonant element sensors)</h3>
+
+<p>Như bất kỳ nghệ sĩ guitar, violin hoặc nhạc công chơi nhạc cụ dây nào cũng có thể cho bạn biết, tần số tự nhiên (natural frequency) của một dây đàn được kéo căng sẽ tăng theo lực căng. Trên thực tế, đây chính là cách lên dây cho các nhạc cụ dây: lực căng trên mỗi dây được điều chỉnh chính xác để đạt được tần số cộng hưởng (resonant frequency) mong muốn.</p>
+
+<p>Về mặt toán học, tần số cộng hưởng của một sợi dây có thể được mô tả bằng công thức sau:</p>
+
+\[f = \frac{1}{2L}\sqrt{\frac{F_T}{\mu}}\]
+
+<p>Trong đó,</p>
+
+<p>\(f\) = Tần số cộng hưởng cơ bản (fundamental resonant frequency) của dây (Hertz)<br>
+\(L\) = Chiều dài dây (mét)<br>
+\(F_T\) = Lực căng dây (newton)<br>
+\(\mu\) = Khối lượng đơn vị (unit mass) của dây (kilôgam trên mét)</p>
+
+<p>Do đó, hoàn toàn hợp lý khi một sợi dây có thể đóng vai trò như một cảm biến lực (force sensor). Tất cả những gì cần thiết để hoàn thiện cảm biến là một mạch dao động (oscillator circuit) nhằm duy trì sợi dây rung ở tần số cộng hưởng của nó, và tần số đó trở thành đại lượng chỉ thị cho lực căng (lực). Nếu lực bắt nguồn từ áp suất tác dụng lên một phần tử cảm biến nào đó như ống xếp (bellows) hoặc màng cảm biến (diaphragm), tần số cộng hưởng của sợi dây sẽ biểu thị áp suất lưu chất. Một thiết bị kiểm chứng nguyên lý (proof-of-concept device) dựa trên nguyên lý này có thể trông như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1365_f01"><img src="../assets/images/ch19/p1365_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1338" /><figcaption>Hình minh họa — Trang sách 1338</figcaption></figure>
+
+<p>Cần lưu ý rằng nguyên lý đo lực này mang tính phi tuyến (nonlinear)<sup>7</sup>, như được thể hiện qua phương trình tần số cộng hưởng (lực căng \(F\) nằm bên trong dấu căn). Điều này có nghĩa là bộ truyền áp suất phải được thiết kế kèm theo một hàm đặc tuyến hóa điện tử (electronic characterizing function) để “tuyến tính hóa” (linearize) phép đo tần số thành phép đo áp suất.</p>
+
+<aside class="footnote">
+<p><sup>7</sup>Ví dụ, việc tăng gấp đôi lực chỉ làm tần số tăng thêm \(1{,}414\) lần (chính xác bằng \(\sqrt{2}\)). Cần phải tăng áp suất lên gấp bốn lần mới có thể làm tăng gấp đôi tần số cộng hưởng của dây. Dạng phi tuyến đặc biệt này, trong đó mức tăng đáp ứng giảm dần khi kích thích đầu vào tăng lên, mang lại khả năng mở rộng dải đo (rangeability) rất tốt. Nói cách khác, thiết bị về bản chất nhạy hơn với các thay đổi áp suất ở đầu thấp của dải đo và tự “giảm độ nhạy” về phía đầu cao của dải đo.</p>
+</aside>
+
+<a class="page-marker" id="p1339" href="../liii.pdf#page=1366" target="_blank" rel="noopener" title="Mở trang gốc PDF 1366 (Trang sách 1339) trong liii.pdf">Trang 1339 ↗ PDF</a>
+
+<p>Công ty Foxboro là đơn vị tiên phong ứng dụng khái niệm này trong thiết kế bộ truyền áp suất dùng dây cộng hưởng (resonant wire) đời đầu. Sau đó, tập đoàn Yokogawa của Nhật Bản đã áp dụng khái niệm này bằng cách sử dụng một cặp cấu trúc bộ cộng hưởng silicon (silicon resonator) được vi gia công (micro-machined)<sup>8</sup> gắn lên một màng cảm biến duy nhất, tạo nền tảng cho dòng bộ truyền áp suất “DPharp” rất thành công của họ.</p>
+
+<p>Ảnh chụp một bộ truyền áp suất Yokogawa model EJA110 sử dụng công nghệ này được minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1366_f01"><img src="../assets/images/ch19/p1366_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1339" /><figcaption>Hình minh họa — Trang sách 1339</figcaption></figure>
+
+<p>Áp suất quy trình đi vào qua các cổng trên hai mặt bích (flange), ép lên một cặp màng ngăn cách ly, truyền chuyển động tới một màng cảm biến duy nhất thông qua chất lỏng điền đầy, tại đây các phần tử cộng hưởng thay đổi tần số theo biến dạng của màng (diaphragm strain). Chuyển động của màng cảm biến theo bất kỳ hướng nào đều làm căng một phần tử cộng hưởng và nén phần tử còn lại, khiến tần số của chúng lệch khỏi nhau. Các mạch điện tử bên trong vỏ trên sẽ đo tần số của hai phần tử cộng hưởng và tạo ra tín hiệu ngõ ra tỷ lệ với độ chênh lệch tần số giữa chúng. Tất nhiên, đây chính là đại lượng biểu diễn áp suất chênh lệch (differential pressure) tác dụng vào.</p>
+
+<aside class="footnote">
+<p><sup>8</sup>Đây là một ví dụ về hệ thống vi cơ điện tử (micro-electro-mechanical system), hay MEMS.</p>
+</aside>
+
+<a class="page-marker" id="p1340" href="../liii.pdf#page=1367" target="_blank" rel="noopener" title="Mở trang gốc PDF 1367 (Trang sách 1340) trong liii.pdf">Trang 1340 ↗ PDF</a>
+
+<p>Ngay cả khi tháo rời, bộ truyền tín hiệu này trông cũng không khác nhiều so với thiết kế cảm biến điện dung vi sai phổ biến hơn.</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1367_f01"><img src="../assets/images/ch19/p1367_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1340" /><figcaption>Hình minh họa — Trang sách 1340</figcaption></figure>
+
+<p>Những khác biệt thiết kế quan trọng nằm ẩn khỏi tầm nhìn, bên trong hộp cảm biến (sensing capsule). Tuy nhiên, về mặt chức năng, bộ truyền tín hiệu này rất giống với các dòng anh em sử dụng nguyên lý điện dung vi sai và áp trở (piezoresistive). Thiết kế này thậm chí cũng sử dụng chất lỏng điền đầy để bảo vệ các bộ cộng hưởng silicon mỏng manh khỏi các lưu chất quy trình có khả năng gây hư hại, tương tự như cảm biến điện dung vi sai và hầu hết các thiết kế cảm biến áp trở.</p>
+
+<p>Một ưu điểm thú vị của cảm biến áp suất phần tử cộng hưởng là tín hiệu cảm biến rất dễ số hóa (digitized). Dao động của mỗi phần tử cộng hưởng được khối điện tử thu nhận dưới dạng tần số xoay chiều (AC frequency). Tín hiệu tần số này được “đếm” bởi một mạch đếm số (digital counter circuit) trong một khoảng thời gian xác định và chuyển đổi thành biểu diễn số nhị phân (binary digital representation) mà không cần bất kỳ mạch chuyển đổi tương tự sang số (analog-to-digital converter - ADC) nào. Các bộ dao động điện tử tinh thể thạch anh (quartz crystal electronic oscillator) có độ chính xác cực cao, cung cấp tần số tham chiếu ổn định cần thiết cho việc so sánh trong mọi thiết bị đo dựa trên tần số.</p>
+
+<p>Trong thiết kế “DPharp” của Yokogawa, hai phần tử cộng hưởng dao động ở tần số danh định (nominal frequency) xấp xỉ \(90\text{ kHz}\). Khi màng cảm biến biến dạng dưới tác dụng của chênh áp đặt vào, một bộ cộng hưởng chịu kéo trong khi bộ kia chịu nén, làm cho tần số của bộ thứ nhất dịch chuyển tăng lên và bộ thứ hai dịch chuyển giảm xuống (lên tới \(\pm 20\text{ kHz}\)). Mạch điện tử xử lý tín hiệu (signal conditioning electronics) bên trong bộ truyền đo độ chênh lệch tần số giữa các bộ cộng hưởng này để suy ra áp suất tác dụng.</p>
+
+<a class="page-marker" id="p1341" href="../liii.pdf#page=1368" target="_blank" rel="noopener" title="Mở trang gốc PDF 1368 (Trang sách 1341) trong liii.pdf">Trang 1341 ↗ PDF</a>
+
+<h3 id="s-19-3-4">19.3.4 Các biến thể cơ khí (Mechanical adaptations)</h3>
+
+<p>Hầu hết các cảm biến áp suất điện tử hiện đại đều chuyển đổi các chuyển vị rất nhỏ của màng cảm biến thành tín hiệu điện bằng cách sử dụng các kỹ thuật cảm biến chuyển động có độ nhạy cao (cảm biến biến dạng (strain gauge sensor), hộp cảm biến điện dung vi sai (differential capacitance cell), v.v.). Màng được chế tạo từ vật liệu đàn hồi hoạt động giống như lò xo, nhưng màng tròn thể hiện tính chất rất phi tuyến khi bị kéo giãn đáng kể, không giống các thiết kế lò xo cổ điển như lò xo xoắn (coil spring) và lò xo lá (leaf spring) vốn có tính tuyến tính trên một phạm vi chuyển động rộng. Do đó, để tạo ra đáp ứng tuyến tính với áp suất, cảm biến áp suất kiểu màng phải được thiết kế sao cho màng chỉ giãn ra rất ít trong dải làm việc bình thường. Việc giới hạn độ dịch chuyển của màng đòi hỏi phải có các kỹ thuật phát hiện chuyển động độ nhạy cao như cảm biến biến dạng, hộp cảm biến điện dung vi sai và cảm biến cộng hưởng cơ học (mechanical resonance sensor) để chuyển đổi chuyển động cực nhỏ đó của màng thành tín hiệu điện tử.</p>
+
+<p>Một cách tiếp cận khác để đo áp suất bằng điện tử là sử dụng các phần tử cảm biến áp suất cơ khí có đặc tuyến áp suất – độ dịch chuyển tuyến tính hơn – chẳng hạn như ống Bourdon (bourdon tube) và ống xếp có lò xo tải (spring-loaded bellows) – sau đó phát hiện chuyển động kích thước lớn của phần tử áp suất bằng một thiết bị cảm biến chuyển động điện ít phức tạp hơn như chiết áp (potentiometer), biến áp vi sai tuyến tính (LVDT) hoặc cảm biến hiệu ứng Hall (Hall Effect sensor). Nói cách khác, ta lấy cơ cấu thường thấy trong một đồng hồ đo áp suất đọc trực tiếp (direct-reading pressure gauge) rồi gắn nó vào một chiết áp (hoặc thiết bị tương tự) để thu được tín hiệu điện từ phép đo áp suất.</p>
+
+<p>Các bức ảnh sau đây cho thấy mặt trước và mặt sau của một bộ truyền áp suất điện tử sử dụng ống Bourdon hình chữ C kích thước lớn làm phần tử cảm biến (nhìn thấy ở bức ảnh bên trái):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1368_f01"><img src="../assets/images/ch19/p1368_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1341" /><figcaption>Hình minh họa — Trang sách 1341</figcaption></figure>
+
+<p>Cách tiếp cận thay thế này rõ ràng đơn giản hơn và ít tốn kém hơn để chế tạo so với các phương pháp tinh vi hơn dùng trong thiết bị đo áp suất kiểu màng, nhưng dễ gặp phải sai số lớn hơn. Ngay cả ống Bourdon và ống xếp cũng không phải là các phần tử lò xo tuyến tính hoàn hảo, và các chuyển động lớn liên quan đến việc sử dụng những phần tử áp suất như vậy làm phát sinh khả năng xảy ra sai số trễ (hysteresis error — khi thiết bị không đáp ứng chính xác trong quá trình đảo chiều áp suất, lúc cơ cấu đổi hướng chuyển động) do ma sát cơ cấu, cũng như sai số vùng chết (deadband error) do độ rơ (backlash) tại các khớp nối cơ khí.</p>
+
+<p>Bạn rất dễ bắt gặp kiểu thiết kế thiết bị đo áp suất này trong các đồng hồ đọc trực tiếp được trang bị thêm khả năng truyền tín hiệu điện tử. Nhà sản xuất thiết bị sẽ lấy một dòng sản phẩm đồng hồ đo áp suất đã được kiểm chứng và lắp thêm một thiết bị cảm biến chuyển động tạo ra tín hiệu điện tỷ lệ với chuyển động cơ khí bên trong đồng hồ, tạo nên một bộ truyền áp suất giá rẻ đồng thời kiêm luôn chức năng của một đồng hồ đo áp suất đọc trực tiếp.</p>
+
+<a class="page-marker" id="p1342" href="../liii.pdf#page=1369" target="_blank" rel="noopener" title="Mở trang gốc PDF 1369 (Trang sách 1342) trong liii.pdf">Trang 1342 ↗ PDF</a>
+
+<h2 id="s-19-4">19.4 Bộ truyền áp suất cân bằng lực (Force-balance pressure transmitters)</h2>
+
+<p>Một công nghệ truyền thống quan trọng cho mọi loại phép đo liên tục là hệ thống tự cân bằng (self-balancing system). Một hệ thống “tự cân bằng” liên tục cân bằng một đại lượng có thể điều chỉnh (adjustable quantity) với một đại lượng được cảm biến (sensed quantity), trong đó đại lượng có thể điều chỉnh sẽ trở thành giá trị chỉ thị cho đại lượng được cảm biến ngay khi đạt trạng thái cân bằng. Một hệ thống cân bằng thủ công (manual-balance system) phổ biến là loại cân đòn (balance scale) được sử dụng trong các phòng thí nghiệm để đo khối lượng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1369_f01"><img src="../assets/images/ch19/p1369_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1342" /><figcaption>Hình minh họa — Trang sách 1342</figcaption></figure>
+
+<p>Ở đây, khối lượng chưa biết là đại lượng được cảm biến, còn các quả cân đã biết khối lượng là đại lượng có thể điều chỉnh. Kỹ thuật viên phòng thí nghiệm đặt số lượng quả cân cần thiết lên đĩa cân bên trái cho đến khi đạt trạng thái cân bằng, sau đó cộng tổng khối lượng các quả cân đó để xác định giá trị của khối lượng chưa biết.</p>
+
+<p>Một hệ thống như vậy có tính tuyến tính (linear) hoàn hảo, đó là lý do tại sao các loại cân đòn này được sử dụng rộng rãi trong công tác khoa học. Bản thân cơ cấu cân chính là hình mẫu của sự đơn giản, và điều duy nhất mà kim chỉ thị cần cảm nhận chính xác là trạng thái cân bằng (sự bằng nhau giữa các khối lượng).</p>
+
+<p>Nếu nhiệm vụ cân bằng được giao cho một cơ cấu tự động, đại lượng có thể điều chỉnh sẽ liên tục thay đổi và thích ứng khi cần thiết để cân bằng với đại lượng được cảm biến, từ đó trở thành đại lượng biểu diễn cho đại lượng được cảm biến đó. Đối với các thiết bị đo áp suất, áp suất dễ dàng được chuyển đổi thành lực bằng cách tác động lên diện tích bề mặt của một phần tử cảm biến (sensing element) như màng ngăn (diaphragm) hoặc ống xếp (bellows). Một lực cân bằng có thể được tạo ra để triệt tiêu chính xác lực do áp suất quá trình (process pressure) gây ra, tạo nên một thiết bị đo áp suất cân bằng lực (force-balance pressure instrument). Tương tự như cân đòn trong phòng thí nghiệm, một thiết bị công nghiệp được chế tạo theo nguyên lý cân bằng đại lượng được cảm biến với đại lượng có thể điều chỉnh sẽ có tính tuyến tính nội tại (inherently linear), đây là một ưu điểm vượt trội cho mục đích đo lường.</p>
+
+<a class="page-marker" id="p1343" href="../liii.pdf#page=1370" target="_blank" rel="noopener" title="Mở trang gốc PDF 1370 (Trang sách 1343) trong liii.pdf">Trang 1343 ↗ PDF</a>
+
+<p>Dưới đây, chúng ta thấy sơ đồ của một bộ truyền áp suất khí nén cân bằng lực (force-balance pneumatic pressure transmitter)<sup>9</sup>, cân bằng một áp suất chênh lệch (differential pressure) được cảm biến với một áp suất không khí có thể điều chỉnh, và áp suất này trở thành tín hiệu đầu ra khí nén (pneumatic output signal):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1370_f01"><img src="../assets/images/ch19/p1370_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1343" /><figcaption>Hình minh họa — Trang sách 1343</figcaption></figure>
+
+<p>Áp suất chênh lệch được cảm biến bởi một hộp màng ngăn chứa đầy chất lỏng (liquid-filled diaphragm “capsule”), bộ phận này truyền lực đến một thanh lực (“force bar”). Nếu thanh lực bị dịch chuyển khỏi vị trí ban đầu do lực tác động này, một cơ cấu tấm chắn và vòi phun (“baffle” and “nozzle”) cực kỳ nhạy sẽ cảm nhận sự dịch chuyển đó và làm cho một bộ khuếch đại khí nén (pneumatic amplifier, gọi là rơ-le khí nén — “relay”) cấp một mức áp suất không khí khác tới cụm ống xếp (bellows unit). Ống xếp ép vào thanh dải đo (“range bar”), làm thanh này xoay quanh trục để chống lại chuyển động ban đầu của thanh lực. Khi hệ thống trở về trạng thái cân bằng, áp suất không khí bên trong ống xếp sẽ là đại lượng biểu diễn tuyến tính trực tiếp cho áp suất lưu chất quá trình (process fluid pressure) tác động lên hộp màng ngăn.</p>
+
+<aside class="footnote"><p><sup>9</sup>Dựa trên thiết kế của bộ truyền áp suất chênh lệch “DP cell” khí nén model 13A nổi tiếng của hãng Foxboro.</p></aside>
+
+<a class="page-marker" id="p1344" href="../liii.pdf#page=1371" target="_blank" rel="noopener" title="Mở trang gốc PDF 1371 (Trang sách 1344) trong liii.pdf">Trang 1344 ↗ PDF</a>
+
+<p>Chỉ với những điều chỉnh nhỏ đối với thiết kế của bộ truyền áp suất này<sup>10</sup>, chúng ta có thể chuyển đổi nó từ cân bằng lực khí nén sang cân bằng lực điện tử (electronic force-balancing):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1371_f01"><img src="../assets/images/ch19/p1371_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1344" /><figcaption>Hình minh họa — Trang sách 1344</figcaption></figure>
+
+<p>Áp suất chênh lệch được cảm biến bởi cùng một loại hộp màng ngăn chứa đầy chất lỏng, bộ phận này truyền lực đến thanh lực. Nếu thanh lực dịch chuyển khỏi vị trí do lực tác động này, một cảm biến điện từ (electromagnetic sensor) cực nhạy sẽ phát hiện và làm cho bộ khuếch đại điện tử (electronic amplifier) gửi một cường độ dòng điện khác tới cuộn dây tạo lực (force coil). Cuộn dây tạo lực ép vào thanh dải đo làm thanh xoay quanh trục để chống lại chuyển động ban đầu của thanh lực. Khi hệ thống trở về trạng thái cân bằng, dòng điện miliampe (milliampere) chạy qua cuộn dây tạo lực sẽ là đại lượng biểu diễn tuyến tính trực tiếp cho áp suất lưu chất quá trình tác động lên hộp màng ngăn.</p>
+
+<p>Một ưu điểm nổi bật của thiết bị đo áp suất cân bằng lực (bên cạnh tính tuyến tính nội tại) là khả năng hạn chế chuyển động của phần tử cảm biến.</p>
+
+<aside class="footnote"><p><sup>10</sup>Dựa một cách tương đối trên thiết kế của bộ truyền áp suất chênh lệch “DP cell” điện tử E13 hiện đã ngừng sản xuất của hãng Foxboro.</p></aside>
+
+<a class="page-marker" id="p1345" href="../liii.pdf#page=1372" target="_blank" rel="noopener" title="Mở trang gốc PDF 1372 (Trang sách 1345) trong liii.pdf">Trang 1345 ↗ PDF</a>
+
+<p>Khác với bộ truyền áp suất dùng màng ngăn hiện đại vốn dựa vào đặc tính đàn hồi (spring characteristics) của màng ngăn để chuyển đổi áp suất thành lực rồi thành chuyển động (độ dịch chuyển — displacement) được cảm biến và chuyển đổi thành tín hiệu điện tử, một bộ truyền cân bằng lực hoạt động tốt nhất khi màng ngăn ở trạng thái chùng và hoàn toàn không có đặc tính đàn hồi. Sự cân bằng với lực của áp suất lưu chất quá trình đạt được nhờ tác dụng của áp suất không khí điều chỉnh được hoặc dòng điện điều chỉnh được, chứ không phải nhờ sự căng tự nhiên của một phần tử đàn hồi. Điều này giúp thiết bị cân bằng lực ít bị sai số do mỏi kim loại (metal fatigue) hoặc bất kỳ sự suy giảm đặc tính đàn hồi nào khác.</p>
+
+<p>Đáng tiếc là các thiết bị cân bằng lực cũng có những nhược điểm đáng kể. Cơ cấu cân bằng lực thường cồng kềnh<sup>11</sup>, và chúng chuyển hóa rung động bên ngoài thành lực quán tính (inertial force), gây ra “nhiễu” (“noise”) cho tín hiệu đầu ra. Ngoài ra, lượng công suất điện cần thiết để tạo ra lực cân bằng đủ lớn trong một bộ truyền cân bằng lực điện tử lớn đến mức gần như không thể giới hạn xuống dưới ngưỡng cần thiết để đảm bảo an toàn nội tại (intrinsic safety — biện pháp bảo vệ chống lại sự kích nổ vô tình trong môi trường khí quyển dễ cháy nổ bằng cách giới hạn lượng năng lượng mà thiết bị có thể phóng ra thành tia lửa điện).</p>
+
+<aside class="footnote"><p><sup>11</sup>Một kỹ thuật viên thiết bị đo mà tôi quen đã gọi bộ truyền áp suất chênh lệch Foxboro E13 là “cục gang đúc” (“pig iron”) sau khi phải tự tay kéo nó lên đỉnh một tháp chưng cất.</p></aside>
+
+<a class="page-marker" id="p1346" href="../liii.pdf#page=1373" target="_blank" rel="noopener" title="Mở trang gốc PDF 1373 (Trang sách 1346) trong liii.pdf">Trang 1346 ↗ PDF</a>
+
+<h2 id="s-19-5">19.5 Bộ truyền áp suất chênh lệch (Differential pressure transmitters)</h2>
+
+<p>Một trong những thiết bị đo áp suất phổ biến nhất và hữu ích nhất trong công nghiệp là bộ truyền áp suất chênh lệch (differential pressure transmitter). Thiết bị này cảm nhận sự chênh lệch áp suất giữa hai cổng và xuất ra một tín hiệu biểu diễn áp suất đó tương ứng với một dải đo đã hiệu chuẩn (calibrated range). Bộ truyền áp suất chênh lệch có thể dựa trên bất kỳ công nghệ cảm biến áp suất nào đã thảo luận trước đó, vì vậy mục này tập trung vào ứng dụng thay vì lý thuyết.</p>
+
+<h3 id="s-19-5-1">19.5.1 Cấu tạo và đặc tính làm việc của bộ truyền DP (DP transmitter construction and behavior)</h3>
+
+<p>Các bộ truyền áp suất chênh lệch được chế tạo cho các ứng dụng đo lường công nghiệp thường bao gồm một thân vỏ chắc chắn (kim loại rèn — forged metal) chứa phần tử cảm biến, phía trên là khoang chứa các linh kiện cơ khí và/hoặc điện tử cần thiết để chuyển đổi áp suất được cảm biến thành tín hiệu đo lường tiêu chuẩn (standard instrumentation signal, ví dụ: 3-15 PSI, 4-20 mA, các mã truyền thông bus trường kỹ thuật số — digital fieldbus codes):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1373_f01"><img src="../assets/images/ch19/p1373_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1346" /><figcaption>Hình minh họa — Trang sách 1346</figcaption></figure>
+
+<p>Hai mẫu bộ truyền áp suất chênh lệch điện tử xuất hiện trong các bức ảnh sau đây là Rosemount model 1151 (bên trái) và model 3051 (bên phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1373_f02"><img src="../assets/images/ch19/p1373_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1346" /><figcaption>Hình minh họa — Trang sách 1346</figcaption></figure>
+
+<a class="page-marker" id="p1347" href="../liii.pdf#page=1374" target="_blank" rel="noopener" title="Mở trang gốc PDF 1374 (Trang sách 1347) trong liii.pdf">Trang 1347 ↗ PDF</a>
+
+<p>Hai mẫu bộ truyền áp suất chênh lệch điện tử khác được minh họa trong bức ảnh tiếp theo là Yokogawa EJA110 (bên trái) và Foxboro IDP10 (bên phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1374_f01"><img src="../assets/images/ch19/p1374_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1347" /><figcaption>Hình minh họa — Trang sách 1347</figcaption></figure>
+
+<p>Trong mỗi ví dụ về bộ truyền áp suất chênh lệch này, phần tử cảm biến áp suất được đặt ở nửa dưới của thiết bị (kết cấu thép rèn) trong khi mạch điện tử được đặt ở nửa trên (kết cấu nhôm đúc hình tròn có sơn màu).</p>
+
+<p>Bất kể hãng sản xuất hay model nào, mọi bộ truyền áp suất chênh lệch (“DP”, “d/p”, hoặc \(\Delta P\))<sup>12</sup> đều có hai cổng áp suất để cảm nhận các áp suất lưu chất quá trình khác nhau. Các cổng này thường có ren trong NPT kích thước \(\frac{1}{4}\) inch để kết nối thuận tiện với đường ống quá trình. Một trong các cổng này được ký hiệu là “cao” (“high”) và cổng còn lại được ký hiệu là “thấp” (“low”). Cách ký hiệu này không nhất thiết có nghĩa là cổng “high” phải luôn có áp suất lớn hơn cổng “low”. Ý nghĩa của các nhãn này là biểu thị chiều hướng thay đổi của tín hiệu đầu ra khi áp suất lưu chất tác động lên cổng tương ứng tăng lên.</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1374_f02"><img src="../assets/images/ch19/p1374_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1347" /><figcaption>Hình minh họa — Trang sách 1347</figcaption></figure>
+
+<aside class="footnote"><p><sup>12</sup>Theo như tôi được biết, các nhãn hiệu “D/P” và “DP cell” ban đầu là thương hiệu của Công ty Foxboro. Các mẫu bộ truyền đó trở nên phổ biến đến mức thuật ngữ “DP cell” đã được dùng để chỉ hầu hết mọi hãng sản xuất và model bộ truyền áp suất chênh lệch, giống như thương hiệu “Vise-Grip” thường được dùng để mô tả mọi loại kìm chết, hay “Band-Aid” thường được dùng để mô tả mọi loại băng cá nhân tự dính.</p></aside>
+
+<a class="page-marker" id="p1348" href="../liii.pdf#page=1375" target="_blank" rel="noopener" title="Mở trang gốc PDF 1375 (Trang sách 1348) trong liii.pdf">Trang 1348 ↗ PDF</a>
+
+<p>Phần tử cảm biến phổ biến nhất được sử dụng trong các bộ truyền DP hiện đại là màng ngăn (diaphragm). Một mặt của màng ngăn này tiếp nhận áp suất lưu chất quá trình từ cổng “high”, trong khi mặt kia tiếp nhận áp suất lưu chất quá trình từ cổng “low”. Bất kỳ sự chênh lệch áp suất nào giữa hai cổng đều làm màng ngăn uốn cong khỏi vị trí cân bằng (trung tâm) bình thường của nó. Độ uốn này sau đó được chuyển đổi thành tín hiệu đầu ra bằng nhiều công nghệ khác nhau, tùy thuộc vào nhà sản xuất và model của bộ truyền:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1375_f01"><img src="../assets/images/ch19/p1375_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1348" /><figcaption>Hình minh họa — Trang sách 1348</figcaption></figure>
+
+<p>Khái niệm ký hiệu cổng của thiết bị đo áp suất chênh lệch rất giống với các ký hiệu “đảo” (“inverting”) và “không đảo” (“noninverting”) được áp dụng cho các đầu vào của bộ khuếch đại thuật toán (operational amplifier):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1375_f02"><img src="../assets/images/ch19/p1375_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1348" /><figcaption>Hình minh họa — Trang sách 1348</figcaption></figure>
+
+<p>Các ký hiệu “+” và “−” không hàm ý cực tính của (các) điện áp đầu vào; tức là không có chuyện đầu vào “+” bắt buộc phải dương hơn đầu vào “−”. Các ký hiệu này đơn thuần biểu thị chiều hướng khác nhau mà mỗi đầu vào có xu hướng lái tín hiệu đầu ra. Điện thế tăng lên đặt vào đầu vào “+” sẽ kéo đầu ra của opamp lên mức dương, trong khi điện thế tăng lên đặt vào đầu vào “−” sẽ kéo đầu ra của opamp xuống mức âm. Diễn đạt điều này theo thuật ngữ phổ biến trong các hệ thống điều khiển vòng kín (closed-loop control systems), ta có thể nói rằng đầu vào “+” là tác động thuận (direct-acting) còn đầu vào “−” là tác động nghịch (reverse-acting).</p>
+
+<a class="page-marker" id="p1349" href="../liii.pdf#page=1376" target="_blank" rel="noopener" title="Mở trang gốc PDF 1376 (Trang sách 1349) trong liii.pdf">Trang 1349 ↗ PDF</a>
+
+<p>Tương tự, các ký hiệu “H” và “L” trên các cổng của bộ truyền DP không hàm ý độ lớn của áp suất đầu vào; tức là không có chuyện áp suất tại cổng “H” bắt buộc phải lớn hơn áp suất tại cổng “L”. Các ký hiệu này đơn thuần biểu thị các tác động khác nhau lên tín hiệu đầu ra khi áp suất được đặt vào từng cổng. Áp suất tăng lên đặt vào cổng “high” của bộ truyền DP sẽ kéo tín hiệu đầu ra lên mức cao hơn (tăng), trong khi áp suất tăng lên đặt vào cổng “low” của bộ truyền DP sẽ kéo tín hiệu đầu ra xuống mức thấp hơn (giảm)<sup>13</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1376_f01"><img src="../assets/images/ch19/p1376_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1349" /><figcaption>Hình minh họa — Trang sách 1349</figcaption></figure>
+
+<p>Khả năng kết nối tùy ý một bộ truyền DP với quá trình sao cho nó hoạt động ở chế độ tác động thuận (direct-acting) hoặc tác động nghịch (reverse-acting) là một lợi thế rất lớn, như chúng ta sẽ thấy ở phần sau.</p>
+
+<p>Trong lĩnh vực điện tử, chúng ta gọi khả năng của một cảm biến điện áp vi sai (differential voltage sensor, chẳng hạn như bộ khuếch đại thuật toán) trong việc cảm nhận những chênh lệch điện áp nhỏ đồng thời bỏ qua các điện thế lớn đo so với đất là khả năng loại bỏ chế độ chung / khử tín hiệu đồng pha (common-mode rejection). Một bộ khuếch đại thuật toán lý tưởng hoàn toàn bỏ qua lượng điện áp chung có ở cả hai đầu vào, chỉ đáp ứng với sự chênh lệch điện áp giữa hai đầu vào đó. Đây chính xác là những gì một thiết bị DP được thiết kế tốt thực hiện, ngoại trừ việc nó làm việc với áp suất lưu chất thay vì điện áp. Một thiết bị DP bỏ qua áp suất tương đối (gauge pressure) chung cho cả hai cổng, và chỉ đáp ứng với sự chênh lệch áp suất giữa hai cổng đó. Nói cách khác, một thiết bị đo áp suất chênh lệch (về mặt lý tưởng<sup>14</sup>) chỉ đáp ứng với áp suất chênh lệch trong khi bỏ qua áp suất chung / áp suất đồng pha (common-mode pressure).</p>
+
+<aside class="footnote"><p><sup>13</sup>Một nhà sản xuất bộ truyền mà tôi biết (ABB/Bailey) thực sự sử dụng các ký hiệu “+” và “−” để biểu thị các cổng áp suất cao và thấp thay vì các ký hiệu “H” và “L” thông dụng hơn trên các sản phẩm DP của các hãng khác.</p></aside>
+
+<aside class="footnote"><p><sup>14</sup>Khả năng loại bỏ chế độ chung hoàn hảo là bất khả thi đối với các thiết bị đo áp suất chênh lệch cũng như đối với các thiết bị đo điện áp điện tử, nhưng trong cả hai trường hợp, ảnh hưởng này thường là tối thiểu. Đối với bộ truyền áp suất chênh lệch, ảnh hưởng của áp suất chung lên tín hiệu đầu ra của thiết bị đôi khi được gọi là hiệu ứng áp suất đường ống (line pressure effect) hoặc hiệu ứng áp suất tĩnh (static pressure effect), thường được biểu thị bằng phần trăm của giới hạn trên của dải đo (upper range limit) trên mỗi đơn vị áp suất chung.</p></aside>
+
+<a class="page-marker" id="p1350" href="../liii.pdf#page=1377" target="_blank" rel="noopener" title="Mở trang gốc PDF 1377 (Trang sách 1350) trong liii.pdf">Trang 1350 ↗ PDF</a>
+
+<p>Để minh họa, chúng ta có thể nối thông cổng “high” và cổng “low” của một bộ truyền áp suất chênh lệch với nhau bằng ống dẫn, sau đó cho cả hai cổng tiếp xúc đồng thời với một nguồn áp suất lưu chất như khí nén từ máy nén khí. Nếu bộ truyền đang ở trạng thái làm việc tốt, nó sẽ tiếp tục chỉ thị giá trị chênh áp bằng không ngay cả khi chúng ta thay đổi mức áp suất tĩnh (static pressure) đặt vào cả hai cổng. Miễn là áp suất đặt vào mỗi cổng bằng nhau, màng ngăn cảm biến của bộ truyền sẽ chịu tổng hợp lực bằng không theo phương đẩy sang trái hoặc sang phải. Mọi lực tác động lên màng ngăn từ áp suất lưu chất ở cổng “high” sẽ được đối kháng (triệt tiêu) chính xác bởi lực tác động lên màng ngăn từ áp suất lưu chất ở cổng “low”.</p>
+
+<p>Một phép tương tự về điện đối với trường hợp này là nối cả hai que đo đỏ và đen của một vôn kế (voltmeter) vào cùng một điểm chung trong mạch điện, sau đó thay đổi giá trị điện áp giữa điểm đó và đất (earth ground). Vì vôn kế chỉ ghi nhận sự chênh lệch điện thế giữa hai que đo của nó, và hai que đo này lúc này đang nối chung về mặt điện với nhau, nên độ lớn của điện áp chế độ chung (common-mode voltage) giữa điểm đó của mạch điện và đất là không liên quan xét từ góc độ của vôn kế:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1377_f01"><img src="../assets/images/ch19/p1377_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1350" /><figcaption>Hình minh họa — Trang sách 1350</figcaption></figure>
+
+<p>Trong cả hai trường hợp, thiết bị đo vi sai đều loại bỏ giá trị chế độ chung (common-mode value), chỉ ghi nhận lượng chênh lệch (bằng không) giữa các điểm cảm biến của nó.</p>
+
+<a class="page-marker" id="p1351" href="../liii.pdf#page=1378" target="_blank" rel="noopener" title="Mở trang gốc PDF 1378 (Trang sách 1351) trong liii.pdf">Trang 1351 ↗ PDF</a>
+
+<p>Cùng nguyên lý loại bỏ chế độ chung đó cũng bộc lộ trong các mạch lưu chất và mạch điện phức tạp hơn. Hãy xét trường hợp một bộ truyền DP và một vôn kế, cả hai đều được sử dụng để đo các đại lượng vi sai trong một mạch “chia” (“divider” circuit)<sup>15</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1378_f01"><img src="../assets/images/ch19/p1378_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1351" /><figcaption>Hình minh họa — Trang sách 1351</figcaption></figure>
+
+<p>Trong mỗi trường hợp, thiết bị đo vi sai chỉ đáp ứng với sự chênh lệch giữa hai điểm đo, loại bỏ giá trị chế độ chung (97.5 PSI đối với bộ truyền áp suất, 97.5 vôn đối với vôn kế). Để làm cho ví dụ này thú vị hơn, phía “high” của mỗi thiết bị đo được nối vào điểm có giá trị nhỏ hơn, sao cho hiệu số đo được là một đại lượng âm. Giống như vôn kế kỹ thuật số (digital voltmeters), các bộ truyền DP hiện đại cũng có khả năng đo chính xác cả các chênh lệch áp suất âm lẫn chênh lệch áp suất dương.</p>
+
+<aside class="footnote"><p><sup>15</sup>Mạch điện bên phải sử dụng một cặp điện trở mắc nối tiếp để chia điện áp nguồn thành hai phần, 5 vôn và 95 vôn. Mạch khí nén bên trái sử dụng một cặp van tay mắc nối tiếp để chia áp suất nguồn thành hai phần, 5 PSI và 95 PSI.</p></aside>
+
+<a class="page-marker" id="p1352" href="../liii.pdf#page=1379" target="_blank" rel="noopener" title="Mở trang gốc PDF 1379 (Trang sách 1352) trong liii.pdf">Trang 1352 ↗ PDF</a>
+
+<p>Một sự tương phản rõ rệt giữa áp suất chênh lệch và áp suất chung đối với một thiết bị DP được thấy trong các thông số định mức áp suất ghi trên nhãn thông số (nameplate) của bộ truyền áp suất chênh lệch Foxboro model 13A:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1379_f01"><img src="../assets/images/ch19/p1379_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1352" /><figcaption>Hình minh họa — Trang sách 1352</figcaption></figure>
+
+<p>Nhãn thông số này cho chúng ta biết rằng bộ truyền có dải đo áp suất chênh lệch đã hiệu chuẩn là 50” H<sub>2</sub>O (50 inch cột nước — inches water column, tương đương chỉ khoảng 1.8 PSI). Tuy nhiên, nhãn thông số cũng cho biết bộ truyền có áp suất làm việc tối đa (maximum working pressure - MWP) là 1500 PSI. “Áp suất làm việc” (“Working pressure”) đề cập đến mức áp suất tương đối (gauge pressure) chung tác động lên mỗi cổng, chứ không phải áp suất chênh lệch giữa các cổng. Hiểu các con số này theo đúng nghĩa đen có nghĩa là bộ truyền này sẽ chỉ thị giá trị bằng không (không có chênh áp) ngay cả khi áp suất tương đối đặt đều lên cả hai cổng lên tới trọn vẹn 1500 PSI! Nói cách khác, bộ truyền áp suất chênh lệch này sẽ loại bỏ tới 1500 PSI áp suất tương đối chung, và chỉ đáp ứng với những chênh lệch áp suất nhỏ giữa hai cổng (chênh lệch 1.8 PSI đã đủ để kích thích bộ truyền đạt tín hiệu đầu ra toàn dải — full scale output).</p>
+
+<a class="page-marker" id="p1353" href="../liii.pdf#page=1380" target="_blank" rel="noopener" title="Mở trang gốc PDF 1380 (Trang sách 1353) trong liii.pdf">Trang 1353 ↗ PDF</a>
+
+<h3 id="s-19-5-2">19.5.2 Ứng dụng của bộ truyền tín hiệu chênh áp (DP transmitter applications)</h3>
+
+<p>Sự kết hợp của hai cổng đo chênh áp (differential pressure ports) làm cho bộ truyền tín hiệu chênh áp (DP transmitter) trở thành một thiết bị đo áp suất cực kỳ đa năng. Chỉ riêng một thiết bị này có thể được dùng để đo hiệu áp suất (pressure differences), áp suất dương (áp suất dư - gauge pressure), áp suất âm (chân không - vacuum pressure), và thậm chí cả áp suất tuyệt đối (absolute pressure), chỉ bằng cách kết nối hai cổng cảm biến “cao” (high) và “thấp” (low) theo các cách khác nhau.</p>
+
+<p>Trong mọi ứng dụng của bộ truyền tín hiệu chênh áp, phải có một phương tiện nào đó để kết nối các cổng cảm biến áp suất của bộ truyền với các điểm đo trong quy trình công nghệ. Các ống kim loại hoặc ống nhựa (hoặc đường ống) đáp ứng tốt mục đích này, và thường được gọi là đường ống xung (impulse lines), ống đo áp (gauge lines), hoặc đường ống cảm biến (sensing lines)<sup>16</sup>. Điều này tương đương với các dây đo (test wires) dùng để kết nối vôn kế (voltmeter) với các điểm trong mạch điện nhằm đo điện áp. Thông thường, các ống này được kết nối với bộ truyền và với quy trình công nghệ thông qua các đầu nối siết vòng (compression fittings) cho phép tháo rời và kết nối lại ống tương đối dễ dàng. Để biết thêm thông tin về đầu nối ống thiết bị đo lường (instrument tube fittings), hãy tham khảo mục 8.2.1 bắt đầu từ trang 580.</p>
+
+<aside class="footnote"><sup>16</sup> Cũng còn được gọi là ống xung (impulse tubes), ống đo áp (gauge tubes), hoặc ống cảm biến (sensing tubes).</aside>
+
+<a class="page-marker" id="p1354" href="../liii.pdf#page=1381" target="_blank" rel="noopener" title="Mở trang gốc PDF 1381 (Trang sách 1354) trong liii.pdf">Trang 1354 ↗ PDF</a>
+
+<h4>Đo mức độ tắc nghẽn bình công nghệ (Measuring process vessel clogging)</h4>
+
+<p>Chúng ta có thể sử dụng bộ truyền tín hiệu chênh áp để đo độ chênh lệch áp suất thực tế qua một thiết bị công nghệ (process vessel) chẳng hạn như bộ lọc (filter), bộ trao đổi nhiệt (heat exchanger), hoặc thiết bị phản ứng hóa học (chemical reactor). Hình minh họa dưới đây cho thấy cách một bộ truyền tín hiệu chênh áp có thể được sử dụng để đo mức độ tắc nghẽn của một bộ lọc nước:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1381_f01"><img src="../assets/images/ch19/p1381_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1354" /><figcaption>Hình minh họa — Trang sách 1354</figcaption></figure>
+
+<p>Lưu ý cách phía cao (high side) của bộ truyền tín hiệu chênh áp được nối với phía thượng nguồn (upstream side) của bộ lọc, và phía thấp (low side) của bộ truyền được nối với phía hạ nguồn (downstream side) của bộ lọc. Theo cách này, khi bộ lọc bị tắc nghẽn nhiều hơn, tín hiệu đầu ra của bộ truyền sẽ tăng lên. Do màng cảm biến áp suất (pressure-sensing diaphragm) bên trong bộ truyền chỉ đáp ứng với sự chênh lệch áp suất giữa hai cổng “cao” và “thấp”, nên áp suất trong bộ lọc và đường ống so với khí quyển hoàn toàn không ảnh hưởng đến tín hiệu đầu ra của bộ truyền. Bộ lọc có thể đang vận hành ở áp suất đường ống (line pressure) là 10 PSI hoặc 10000 PSI – biến số duy nhất mà bộ truyền tín hiệu chênh áp đo được là độ sụt áp (pressure drop) qua bộ lọc. Nếu phía thượng nguồn có áp suất 10 PSI và phía hạ nguồn là 9 PSI, áp suất chênh lệch sẽ là 1 PSI (đôi khi được ký hiệu là PSID, chữ “D” viết tắt của differential – chênh lệch). Nếu áp suất thượng nguồn là 10000 PSI và áp suất hạ nguồn là 9999 PSI, bộ truyền tín hiệu chênh áp vẫn chỉ ghi nhận một áp suất chênh lệch đúng bằng 1 PSID. Tương tự như vậy, kỹ thuật viên khi hiệu chuẩn (calibrating) bộ truyền tín hiệu chênh áp trên bàn thí nghiệm có thể chỉ cần dùng một áp suất không khí chính xác đúng bằng 1 PSI (cấp vào cổng “cao”, trong khi cổng “thấp” được thông ra khí quyển) để mô phỏng bất kỳ điều kiện thực tế nào trong các trường hợp trên. Bộ truyền tín hiệu chênh áp đơn giản là không thể phân biệt được sự khác nhau giữa ba kịch bản này, và nó cũng không cần phải phân biệt được nếu mục đích của nó là chuyên dùng để đo chênh áp.</p>
+
+<a class="page-marker" id="p1355" href="../liii.pdf#page=1382" target="_blank" rel="noopener" title="Mở trang gốc PDF 1382 (Trang sách 1355) trong liii.pdf">Trang 1355 ↗ PDF</a>
+
+<h4>Đo áp suất dư dương (Measuring positive gauge pressure)</h4>
+
+<p>Các thiết bị chênh áp (DP instruments) cũng có thể đóng vai trò như những thiết bị đo áp suất dư (gauge pressure instruments) đơn giản khi cần, phản ứng với các mức áp suất vượt quá áp suất khí quyển. Nếu chúng ta chỉ cần nối phía “cao” của thiết bị DP vào một bình công nghệ bằng một ống xung, đồng thời để hở phía “thấp” thông với khí quyển, thiết bị sẽ diễn giải bất kỳ áp suất dương nào trong bình như một độ chênh lệch dương giữa bình và khí quyển:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1382_f01"><img src="../assets/images/ch19/p1382_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1355" /><figcaption>Hình minh họa — Trang sách 1355</figcaption></figure>
+
+<p>Mặc dù điều này thoạt nhìn có vẻ lãng phí khả năng của bộ truyền (tại sao không dùng một bộ truyền áp suất dư đơn giản hơn chỉ với một cổng?), nhưng thực tế đây lại là một ứng dụng rất phổ biến của bộ truyền tín hiệu chênh áp. Việc sử dụng thiết bị chênh áp như vậy thực chất không phải là “lãng phí” nếu tại cùng nhà máy đó cũng tồn tại các ứng dụng đo chênh áp thực sự cho loại bộ truyền áp suất ấy, nghĩa là kho vật tư của nhà máy chỉ cần dự trữ một loại bộ truyền dự phòng duy nhất thay vì phải trữ hai loại bộ truyền dự phòng (mỗi loại một chiếc).</p>
+
+<a class="page-marker" id="p1356" href="../liii.pdf#page=1383" target="_blank" rel="noopener" title="Mở trang gốc PDF 1383 (Trang sách 1356) trong liii.pdf">Trang 1356 ↗ PDF</a>
+
+<p>Hầu hết các nhà sản xuất thiết bị DP đều cung cấp các phiên bản “áp suất dư” (gauge pressure) dựa trên thiết bị chênh áp của họ, với cổng phía “cao” được mở để kết nối với đường ống xung, còn phía “thấp” của phần tử cảm biến (sensing element) được bịt kín bằng một mặt bích có lỗ thông khí đặc biệt (vented flange), thực hiện một cách hiệu quả chức năng tương tự như ví dụ trên với chi phí thấp hơn một chút. Bức ảnh chụp cận cảnh bộ truyền áp suất dư Rosemount model 1151GP cho thấy phần mặt bích không có cổng nối ở phía “thấp” của mô-đun cảm biến áp suất (pressure-sensing module). Chỉ có phía “cao” của cảm biến mới có vị trí để kết nối đường ống xung:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1383_f01"><img src="../assets/images/ch19/p1383_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1356" /><figcaption>Hình minh họa — Trang sách 1356</figcaption></figure>
+
+<p>Quan sát kỹ hơn mặt bích này sẽ thấy một lỗ thông khí (vent) ở gần phía đáy, đảm bảo phía “thấp” của bầu cảm biến áp suất (pressure-sensing capsule) luôn cảm nhận được áp suất môi trường xung quanh (áp suất khí quyển):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1383_f02"><img src="../assets/images/ch19/p1383_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1356" /><figcaption>Hình minh họa — Trang sách 1356</figcaption></figure>
+
+<a class="page-marker" id="p1357" href="../liii.pdf#page=1384" target="_blank" rel="noopener" title="Mở trang gốc PDF 1384 (Trang sách 1357) trong liii.pdf">Trang 1357 ↗ PDF</a>
+
+<h4>Đo áp suất tuyệt đối (Measuring absolute pressure)</h4>
+
+<p>Áp suất tuyệt đối (absolute pressure) được định nghĩa là hiệu số giữa áp suất của một lưu chất cho trước và chân không hoàn hảo (perfect vacuum), trái ngược với áp suất dư (gauge pressure) vốn là hiệu số giữa áp suất lưu chất và áp suất không khí khí quyển. Chúng ta có thể chế tạo một thiết bị cảm biến áp suất tuyệt đối bằng cách lấy một thiết bị DP và bịt kín phía “thấp” của phần tử cảm biến áp suất để nối thông với một buồng chân không (vacuum chamber). Nhờ đó, bất kỳ áp suất nào lớn hơn chân không hoàn hảo đều sẽ được ghi nhận là một độ chênh lệch dương:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1384_f01"><img src="../assets/images/ch19/p1384_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1357" /><figcaption>Hình minh họa — Trang sách 1357</figcaption></figure>
+
+<p>Hầu hết các bộ truyền áp suất tuyệt đối (absolute pressure transmitters) có hình dáng giống các phiên bản cải biến thành “áp suất dư” của bộ truyền DP, với chỉ một cổng duy nhất để kết nối đường ống xung. Tuy nhiên, khác với bộ truyền áp suất dư, bộ truyền áp suất tuyệt đối không có lỗ thông khí ở phía “thấp” của chúng. Phía “thấp” của bộ truyền áp suất tuyệt đối bắt buộc phải là một khoang chân không được bịt kín để có thể đo chính xác áp suất lưu chất ở phía “cao” theo giá trị tuyệt đối.</p>
+
+<p>Phép đo áp suất tuyệt đối rất quan trọng đối với nhiều ứng dụng quy trình công nghệ, bao gồm điều khiển điểm sôi (boiling-point control) và đo lưu lượng khối lượng (mass flow measurement) của chất khí. Nhiệt độ sôi của bất kỳ chất lỏng nào cũng là một hàm của áp suất tuyệt đối mà nó chịu tác động, và trong các ứng dụng đòi hỏi phải điều khiển chính xác nhiệt độ sôi để đạt được một kết quả nhất định (ví dụ: chưng cất chân không dầu thô - vacuum distillation of crude oil), loại phép đo áp suất tốt nhất nên sử dụng là áp suất tuyệt đối. Khi tính toán lưu lượng khối lượng của chất khí trong đường ống, mối quan hệ giữa thể tích và số lượng phân tử là hàm của cả nhiệt độ và áp suất (cả hai đều phải là giá trị tuyệt đối), do đó phép đo áp suất tuyệt đối cũng không thể thiếu trong trường hợp này.</p>
+
+<a class="page-marker" id="p1358" href="../liii.pdf#page=1385" target="_blank" rel="noopener" title="Mở trang gốc PDF 1385 (Trang sách 1358) trong liii.pdf">Trang 1358 ↗ PDF</a>
+
+<h4>Đo chân không (Measuring vacuum)</h4>
+
+<p>Cùng một nguyên lý nối một cổng của thiết bị DP với quy trình và thông cổng còn lại ra khí quyển cũng hoạt động rất hiệu quả để đo chân không (vacuum – các mức áp suất thấp hơn áp suất khí quyển). Tất cả những gì chúng ta cần làm là nối phía “thấp” với quy trình chân không và thông phía “cao” ra khí quyển:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1385_f01"><img src="../assets/images/ch19/p1385_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1358" /><figcaption>Hình minh họa — Trang sách 1358</figcaption></figure>
+
+<p>Bất kỳ áp suất nào trong bình công nghệ nhỏ hơn áp suất khí quyển sẽ được bộ truyền DP ghi nhận là một độ chênh lệch dương (với \(P_{\text{high}}\) lớn hơn \(P_{\text{low}}\)). Do đó, độ chân không trong bình công nghệ càng mạnh thì tín hiệu đầu ra của bộ truyền càng lớn.</p>
+
+<p>Nhận định cuối cùng này cần được làm rõ thêm một chút. Trước đây, theo cách thiết kế của các bộ truyền khí nén (pneumatic) và điện tử tương tự (analog electronic) nhiều năm về trước, cách duy nhất để thu được tín hiệu tăng dần từ một thiết bị DP là đảm bảo áp suất cổng “cao” tăng lên tương đối so với áp suất cổng “thấp” (hoặc nói ngược lại, đảm bảo áp suất cổng “thấp” giảm xuống tương đối so với áp suất phía “cao”). Tuy nhiên, với sự ra đời của công nghệ điện tử số (digital electronic technology), việc lập trình một thiết bị DP với dải đo âm (negative range), chẳng hạn từ 0 đến −10 PSI, đã trở nên khá dễ dàng. Nhờ vậy, khi áp suất do bộ truyền cảm nhận giảm xuống, nó vẫn sẽ tạo ra tín hiệu đầu ra tăng lên.</p>
+
+<p>Hiếm khi bắt gặp một bộ truyền áp suất được hiệu chuẩn theo cách này, nhưng hãy lưu ý rằng điều đó là hoàn toàn khả thi. Điều này mở ra khả năng sử dụng một bộ truyền áp suất “dư” thông thường (trong đó
+<a class="page-marker" id="p1359" href="../liii.pdf#page=1386" target="_blank" rel="noopener" title="Mở trang gốc PDF 1386 (Trang sách 1359) trong liii.pdf">Trang 1359 ↗ PDF</a>
+cổng “cao” kết nối với bình công nghệ và cổng “thấp” luôn được thông với khí quyển nhờ một mặt bích đặc biệt trên thiết bị) như một thiết bị đo chân không. Nếu một bộ truyền áp suất dư được gán dải hiệu chuẩn âm (negative calibration span), thì bất kỳ sự sụt giảm áp suất nào xuất hiện tại cổng “cao” đều sẽ tạo ra một tín hiệu đầu ra tăng lên.</p>
+
+<h3 id="s-19-5-3">19.5.3 Ứng dụng đo lường suy diễn (Inferential measurement applications)</h3>
+
+<p>Một kỹ thuật rất phổ biến trong đo lường công nghiệp là tính toán giá trị của một biến quá trình (process variable) từ các giá trị của những biến liên quan dễ đo hơn<sup>17</sup>. Thực tế cho thấy có rất nhiều biến mà ta có thể suy diễn từ các giá trị đọc được của áp suất chênh lệch. Điều này khiến các bộ truyền tín hiệu chênh áp trở thành những thiết bị cực kỳ linh hoạt, không chỉ giới hạn ở việc đo các biến quá trình là áp suất và chân không. Phần này của cuốn sách sẽ khám phá một số phép đo suy diễn (inferred measurements) phổ biến nhất có thể thực hiện bằng các thiết bị DP.</p>
+
+<aside class="footnote"><sup>17</sup> Thực tế mà nói, hầu hết các biến quá trình đều được suy diễn thay vì đo trực tiếp. Ngay cả áp suất, vốn đang được dùng ở đây để suy diễn các đại lượng như mức chất lỏng và lưu lượng lưu chất, bản thân nó cũng được suy diễn từ một biến khác bên trong thiết bị DP (ví dụ: điện dung (capacitance), điện trở cảm biến biến dạng (strain gauge resistance), hoặc tần số cộng hưởng (resonant frequency))!</aside>
+
+<a class="page-marker" id="p1360" href="../liii.pdf#page=1387" target="_blank" rel="noopener" title="Mở trang gốc PDF 1387 (Trang sách 1360) trong liii.pdf">Trang 1360 ↗ PDF</a>
+
+<h4>Suy diễn mức chất lỏng (Inferring liquid level)</h4>
+
+<p>Chất lỏng tạo ra áp suất tỷ lệ thuận với chiều cao (độ sâu) do trọng lượng của chính nó. Áp suất do một cột chất lỏng thẳng đứng tạo ra tỷ lệ thuận với chiều cao cột chất lỏng (\(h\)), khối lượng riêng (mass density) của chất lỏng (\(\rho\)), và gia tốc trọng trường (\(g\)):</p>
+
+\[P = \rho g h\]
+
+<p>Biết được điều này, chúng ta có thể sử dụng một bộ truyền tín hiệu chênh áp như một thiết bị cảm biến mức chất lỏng (liquid level-sensing device) nếu biết khối lượng riêng của chất lỏng duy trì tương đối ổn định<sup>18</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1387_f01"><img src="../assets/images/ch19/p1387_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1360" /><figcaption>Hình minh họa — Trang sách 1360</figcaption></figure>
+
+<p>Khi mức chất lỏng trong bình tăng lên, lượng áp suất thủy tĩnh (hydrostatic pressure) tác dụng lên cổng “cao” của bộ truyền cũng tăng lên theo tỷ lệ thuận trực tiếp. Bề rộng của bình không liên quan đến lượng áp suất tạo ra – chỉ có chiều cao cột chất lỏng (\(h\)), khối lượng riêng (\(\rho\)), và trọng lực Trái Đất (\(g\)) là có ý nghĩa quyết định. Do đó, tín hiệu tăng dần của bộ truyền biểu thị trực tiếp chiều cao chất lỏng bên trong bình, bất kể kích thước hay hình dạng của bình chứa:</p>
+
+\[h = \frac{P}{\rho g}\]
+
+<aside class="footnote"><sup>18</sup> Chúng ta cũng đơn giản giả định gia tốc trọng trường của Trái Đất (\(g\)) là không đổi.</aside>
+
+<a class="page-marker" id="p1361" href="../liii.pdf#page=1388" target="_blank" rel="noopener" title="Mở trang gốc PDF 1388 (Trang sách 1361) trong liii.pdf">Trang 1361 ↗ PDF</a>
+
+<p>Kỹ thuật đơn giản này vẫn hoạt động tốt ngay cả khi bình chứa đang chịu áp suất từ một chất khí hoặc hơi (thay vì được thông khí ra ngoài như trong ví dụ trước). Tất cả những gì chúng ta cần làm để bù trừ cho áp suất phụ thêm này là nối cổng “thấp” của bộ truyền DP lên đỉnh bình để nó không cảm nhận gì khác ngoài áp suất chất khí đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1388_f01"><img src="../assets/images/ch19/p1388_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1361" /><figcaption>Hình minh họa — Trang sách 1361</figcaption></figure>
+
+<p>Vì bộ truyền chỉ đáp ứng với sự chênh lệch áp suất giữa hai cổng cảm biến của nó, và nguyên nhân duy nhất gây ra sự chênh lệch áp suất trong ứng dụng này sẽ là áp suất tạo bởi chiều cao của cột chất lỏng, nên tín hiệu của bộ truyền trở thành đại diện duy nhất cho mức chất lỏng trong bình, loại bỏ các sai số đo lường tiềm ẩn gây ra bởi sự thay đổi áp suất khí bên trong bình. Bất kỳ áp suất khí nào bên trong bình sẽ được cả hai cổng trên bộ truyền cảm nhận một cách bình đẳng như một áp suất “chế độ chung” (common-mode pressure), do đó tự triệt tiêu lẫn nhau và không gây ảnh hưởng nào lên phép đo chênh áp. Chỉ có sự thay đổi mức chất lỏng bên trong bình mới làm cho áp suất cổng “cao” thay đổi độc lập với áp suất cổng “thấp”, từ đó làm thay đổi tín hiệu đầu ra của bộ truyền.</p>
+
+<a class="page-marker" id="p1362" href="../liii.pdf#page=1389" target="_blank" rel="noopener" title="Mở trang gốc PDF 1389 (Trang sách 1362) trong liii.pdf">Trang 1362 ↗ PDF</a>
+
+<h4>Suy diễn lưu lượng khí và chất lỏng (Inferring gas and liquid flow)</h4>
+
+<p>Một phép đo suy diễn phổ biến khác sử dụng bộ truyền DP là đo lưu lượng lưu chất (fluid flow) chảy qua đường ống. Độ sụt áp qua một tiết diện thu hẹp (constriction) trong đường ống biến thiên theo lưu lượng (\(Q\)) và khối lượng riêng của lưu chất (\(\rho\)). Chừng nào khối lượng riêng của lưu chất còn giữ ở mức tương đối ổn định, chúng ta có thể đo độ sụt áp qua một đoạn thu hẹp trên đường ống và sử dụng phép đo đó để suy diễn lưu lượng.</p>
+
+<p>Dạng tiết diện thu hẹp phổ biến nhất được dùng cho mục đích này được gọi là tấm lỗ tiết lưu (orifice plate), bản chất không gì khác hơn là một tấm kim loại có một lỗ tròn được gia công chính xác ở chính giữa. Khi lưu chất đi qua lỗ này, vận tốc của nó thay đổi, gây ra một độ sụt áp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1389_f01"><img src="../assets/images/ch19/p1389_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1362" /><figcaption>Hình minh họa — Trang sách 1362</figcaption></figure>
+
+<p>Một lần nữa, chúng ta lại thấy khả năng loại bỏ tín hiệu chế độ chung (common-mode rejection) của bộ truyền áp suất được tận dụng để mang lại lợi ích thực tế. Vì cả hai cổng của bộ truyền đều kết nối với cùng một đường ống công nghệ, nên áp suất tĩnh (static fluid pressure) của lưu chất bên trong đường ống đó không có ảnh hưởng gì đến phép đo. Chỉ có sự chênh lệch áp suất giữa phía thượng nguồn và phía hạ nguồn của tiết diện thu hẹp (tấm lỗ tiết lưu) mới khiến bộ truyền ghi nhận lưu lượng.</p>
+
+<h2 id="s-19-6">19.6 Phụ kiện cảm biến áp suất (Pressure sensor accessories)</h2>
+<p>Có nhiều loại phụ kiện dành cho các thiết bị cảm biến áp suất (pressure-sensing devices) để chúng hoạt động tối ưu trong những môi trường công nghệ khắc nghiệt. Đôi khi, chúng ta phải sử dụng các phụ kiện chuyên dụng để bảo vệ thiết bị đo áp suất khỏi những mối nguy hại từ một số lưu chất công nghệ (process fluids) nhất định. Một trong những mối nguy hại đó là xung động áp suất (pressure pulsation), chẳng hạn như tại đầu đẩy của bơm cao áp kiểu pít-tông (bơm thể tích - positive-displacement pump). Áp suất xung động có thể nhanh chóng làm hỏng các cảm biến cơ khí như ống Bourdon (bourdon tubes), do sự mài mòn cơ cấu truyền chuyển động của phần tử áp suất tới kim chỉ thị, và/hoặc do hiện tượng mỏi kim loại (fatigue) của chính phần tử kim loại đó.</p>
+<a class="page-marker" id="p1363" href="../liii.pdf#page=1390" target="_blank" rel="noopener" title="Mở trang gốc PDF 1390 (Trang sách 1363) trong liii.pdf">Trang 1363 ↗ PDF</a>
+<h3 id="s-19-6-1">19.6.1 Cụm van đa cổng (Valve manifolds)</h3>
+<p>Một phụ kiện quan trọng đối với bộ truyền tín hiệu chênh áp (DP transmitter) là cụm van đa cổng (valve manifold). Thiết bị này tích hợp các van vận hành bằng tay nhằm cô lập (isolate) và cân bằng áp suất (equalize pressure) từ quy trình công nghệ vào bộ truyền tín hiệu, phục vụ cho mục đích bảo trì và hiệu chuẩn (calibration).</p>
+<p>Hình minh họa dưới đây cho thấy ba van cấu thành một cụm van ba ngã (three-valve manifold) (nằm trong khung nét đứt), cùng với một van thứ tư được gọi là van “xả” (bleed valve) dùng để xả áp suất lưu chất bị giữ bên trong ra khí quyển:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1390_f01"><img src="../assets/images/ch19/p1390_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1363" /><figcaption>Hình minh họa — Trang sách 1363</figcaption></figure>
+<p>Mặc dù hình minh họa này thể hiện ba van như các thiết bị rời rạc, nối với nhau và nối với bộ truyền tín hiệu bằng ống dẫn (tubing), nhưng các cụm van ba ngã trên thực tế thường được chế tạo dưới dạng khối liền (monolithic devices): ba van được đúc chung vào một khối kim loại duy nhất, gắn vào bộ truyền tín hiệu áp suất thông qua mặt bích (flanged face) có vòng làm kín chữ O (O-ring seals). Các van xả thường là những thiết bị riêng lẻ được vặn ren vào một hoặc nhiều cổng trên các buồng màng ngăn (diaphragm chambers) của bộ truyền tín hiệu.</p>
+<a class="page-marker" id="p1364" href="../liii.pdf#page=1391" target="_blank" rel="noopener" title="Mở trang gốc PDF 1391 (Trang sách 1364) trong liii.pdf">Trang 1364 ↗ PDF</a>
+<p>Bức ảnh dưới đây cho thấy một cụm van ba ngã được bắt bu-lông vào bộ truyền tín hiệu chênh áp (differential pressure transmitter) Honeywell model ST3000. Có thể thấy một đầu nối van xả (bleed valve fitting) được lắp vào cổng phía trên của mặt bích hộp màng ngăn gần nhất:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1391_f01"><img src="../assets/images/ch19/p1391_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1364" /><figcaption>Hình minh họa — Trang sách 1364</figcaption></figure>
+<p>Trong vận hành bình thường, hai van chặn (block valves) được mở để cho phép áp suất lưu chất công nghệ truyền tới bộ truyền tín hiệu. Van cân bằng (equalizing valve) được đóng chặt để không có lưu chất nào có thể đi qua giữa phía áp suất “cao” (high) và phía áp suất “thấp” (low). Để cô lập bộ truyền tín hiệu khỏi quy trình nhằm bảo trì, ta phải đóng các van chặn và mở van cân bằng. Trình tự tốt nhất cần tuân theo là trước tiên đóng van chặn phía áp suất cao, sau đó mở van cân bằng, rồi đóng van chặn phía áp suất thấp. Trình tự này đảm bảo bộ truyền tín hiệu không bị tác động bởi mức chênh áp cao trong suốt quá trình cô lập, đồng thời áp suất lưu chất bị giữ lại bên trong bộ truyền tín hiệu sẽ ở mức thấp nhất có thể trước khi “xả” (venting) ra khí quyển. Cuối cùng, van “xả” được mở ở bước sau chót để giải phóng áp suất lưu chất tích tụ bên trong cụm van và các buồng của bộ truyền tín hiệu<sup>19</sup>:</p>
+<aside class="footnote"><p><sup>19</sup> Để đưa bộ truyền tín hiệu trở lại vận hành thực tế, chỉ cần thực hiện ngược lại các bước này: đóng van xả, mở van chặn phía áp suất thấp, đóng van cân bằng, và cuối cùng mở van chặn phía áp suất cao.</p></aside>
+<a class="page-marker" id="p1365" href="../liii.pdf#page=1392" target="_blank" rel="noopener" title="Mở trang gốc PDF 1392 (Trang sách 1365) trong liii.pdf">Trang 1365 ↗ PDF</a>
+<p>Trạng thái vị trí cuối cùng của các van cho cả hai chế độ được thể hiện trong các hình minh họa dưới đây:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1392_f01"><img src="../assets/images/ch19/p1392_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1365" /><figcaption>Hình minh họa — Trang sách 1365</figcaption></figure>
+<p>Để tăng cường an toàn, các van chặn đang đóng cần được gắn thẻ cảnh báo (và có thể khóa lại) để không ai không có thẩm quyền mở chúng khi bộ truyền tín hiệu đang được xả áp hoặc đã tháo rời khỏi cụm van. Nói cách khác, quy trình an toàn khóa-treo thẻ (lock-out/tag-out - LOTO) vốn phổ biến trong công tác bảo trì điện cũng được áp dụng tương tự cho các van cô lập (isolation valves).</p>
+<a class="page-marker" id="p1366" href="../liii.pdf#page=1393" target="_blank" rel="noopener" title="Mở trang gốc PDF 1393 (Trang sách 1366) trong liii.pdf">Trang 1366 ↗ PDF</a>
+<p>Một biến thể khác của thiết kế này là cụm van năm ngã (five-valve manifold), được thể hiện trong hình minh họa sau:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1393_f01"><img src="../assets/images/ch19/p1393_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1366" /><figcaption>Hình minh họa — Trang sách 1366</figcaption></figure>
+<p>Sự hiện diện của van xả tích hợp sẵn trong cụm van năm ngã cho phép kỹ thuật viên xả áp suất bị giữ qua một đường ống dẫn tới một vị trí ở xa, thay vì xả trực tiếp ngay tại bộ truyền tín hiệu. Vị trí các van trong chế độ vận hành bình thường và chế độ bảo trì đối với cụm van này như sau:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1393_f02"><img src="../assets/images/ch19/p1393_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1366" /><figcaption>Hình minh họa — Trang sách 1366</figcaption></figure>
+<p>Điều cực kỳ quan trọng là không bao giờ được mở (các) van cân bằng trên bất kỳ cụm van nào của bộ truyền tín hiệu trong khi cả hai van chặn đều đang mở! Làm như vậy sẽ khiến lưu chất công nghệ chảy qua (các) van cân bằng từ phía áp suất cao sang phía áp suất thấp của quy trình. Nếu các ống xung áp (impulse tubes) nối cụm van với quy trình được chủ ý điền đầy một loại chất lỏng làm đầy (fill fluid) (chẳng hạn như glycerin, để ngăn nước công nghệ tràn vào các ống xung áp; hoặc nước trong hệ thống hơi nước), lượng chất lỏng làm đầy này sẽ bị thất thoát. Ngoài ra, nếu lưu chất công nghệ có nhiệt độ cao nguy hiểm hoặc có tính phóng xạ, việc mở đồng thời cả van cân bằng và hai van chặn sẽ làm cho lưu chất nguy hiểm đó chảy tới bộ truyền tín hiệu và cụm van, có khả năng gây hư hỏng thiết bị hoặc tạo ra mối nguy hiểm cho con người. Từ kinh nghiệm cá nhân, tôi đã từng</p>
+<a class="page-marker" id="p1367" href="../liii.pdf#page=1394" target="_blank" rel="noopener" title="Mở trang gốc PDF 1394 (Trang sách 1367) trong liii.pdf">Trang 1367 ↗ PDF</a>
+<p>mắc phải sai lầm này trên một bộ truyền tín hiệu chênh áp đấu nối với hệ thống hơi nước, khiến hơi nước nóng chảy xuyên qua cụm van và làm van cân bằng bị quá nhiệt đến mức kẹt cứng ở trạng thái mở và không thể đóng lại được nữa! Cách duy nhất để tôi có thể chặn dòng hơi nóng đi qua cụm van lúc đó là tìm và đóng một van cổng trượt vận hành bằng tay (sliding-gate hand valve) nằm giữa ống xung áp và đường ống công nghệ. May mắn thay, chiếc van thép đúc (cast steel valve) này không bị hư hỏng do nhiệt và vẫn có thể đóng ngắt được dòng chảy.</p>
+<p>Cụm van của bộ truyền tín hiệu áp suất cũng có cấu hình van chặn và xả đơn (single block-and-bleed) dành cho các ứng dụng đo áp suất tương đối (gauge pressure). Ở đây, cổng áp suất “thấp” của bộ truyền tín hiệu được thông ra khí quyển, chỉ có cổng áp suất “cao” được nối với đường ống xung áp (impulse line):</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1394_f01"><img src="../assets/images/ch19/p1394_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1367" /><figcaption>Hình minh họa — Trang sách 1367</figcaption></figure>
+<a class="page-marker" id="p1368" href="../liii.pdf#page=1395" target="_blank" rel="noopener" title="Mở trang gốc PDF 1395 (Trang sách 1368) trong liii.pdf">Trang 1368 ↗ PDF</a>
+<p>Bức ảnh dưới đây cho thấy một dãy gồm tám bộ truyền tín hiệu áp suất, trong đó bảy trên tám bộ được trang bị cụm van chặn và xả đơn. Bộ truyền tín hiệu thứ tám (hàng dưới, thứ hai từ trái sang) được lắp một cụm van 5 ngã:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1395_f01"><img src="../assets/images/ch19/p1395_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1368" /><figcaption>Hình minh họa — Trang sách 1368</figcaption></figure>
+<p>Nếu quan sát kỹ bức ảnh, bạn có thể thấy các đầu nối van xả được lắp đặt trên tất cả các cổng phía trên. Chỉ có bộ truyền tín hiệu dùng cụm van 5 ngã là có hai đầu nối van xả vì đây là bộ truyền tín hiệu chênh áp duy nhất trong nhóm. Bảy bộ truyền tín hiệu còn lại đều là loại đo áp suất tương đối (gauge pressure units), nên chỉ có một cổng để xả.</p>
+<p>Một thói quen tốt cần rèn luyện khi vận hành tay vặn van trên các cụm van của bộ truyền tín hiệu là “vặn lùi lại” (back off) khoảng một phần tư vòng sau khi đã mở hết các van mở. Việc này giúp hạn chế tình trạng van bị kẹt cứng ở vị trí mở hoàn toàn, đồng thời giúp người vận hành dễ dàng nhận biết trạng thái đóng/mở của van bằng cảm giác tay: một van đang đóng sẽ không dễ xoay (vì nó đã được siết chặt vào đế van - seat), trong khi một van đang mở có thể xoay nhẹ tự do theo cả hai chiều. Do vốn dĩ không có dòng chảy đi qua các van của cụm van bộ truyền tín hiệu, việc một van đang mở đạt độ mở 100%, 90% hay 80% là không quan trọng, nên việc “vặn lùi lại” một van đang mở khỏi vị trí mở hết hoàn toàn không gây hại gì. Tất nhiên, làm điều này với một van đang đóng sẽ rất tai hại, bởi vì bất kỳ nút van (valve plug) nào cũng phải được ép chặt vào đế van thì mới đạt được độ đóng kín tuyệt đối (positive shut-off).</p>
+<a class="page-marker" id="p1369" href="../liii.pdf#page=1396" target="_blank" rel="noopener" title="Mở trang gốc PDF 1396 (Trang sách 1369) trong liii.pdf">Trang 1369 ↗ PDF</a>
+<h3 id="s-19-6-2">19.6.2 Đầu nối xả áp / xả khí (Bleed / vent fittings)</h3>
+<p>Trước khi tháo một bộ truyền tín hiệu áp suất khỏi trạng thái vận hành thực tế, kỹ thuật viên phải “xả” (bleed hoặc vent) áp suất lưu chất tích tụ ra khí quyển để đạt được trạng thái không còn năng lượng dư (zero energy state) trước khi ngắt kết nối bộ truyền tín hiệu khỏi các đường ống xung áp. Một số cụm van có trang bị sẵn van xả cho mục đích này, nhưng nhiều loại lại không có<sup>20</sup>. Một phụ kiện phổ biến và chi phí thấp dành cho các thiết bị cảm biến áp suất (đặc biệt là bộ truyền tín hiệu) là đầu nối van xả áp hoặc đầu nối van xả khí (bleed valve fitting hoặc vent valve fitting), được lắp trên thiết bị đo như một bộ phận rời. Loại đầu nối xả thông dụng nhất được trang bị ren ống côn ngoài 1/4 inch chuẩn NPT (1/4 inch male NPT), để vặn vào một trong các cổng ren trong 1/4 inch chuẩn NPT thường được bố trí sẵn trên mặt bích của bộ truyền tín hiệu áp suất. Đầu nối xả được thao tác bằng một chiếc cờ-lê nhỏ, nới lỏng một nút van đầu bi (ball-tipped plug) ra khỏi đế van để cho phép lưu chất công nghệ thoát ra qua một lỗ xả nhỏ ở bên hông đầu nối. Các bức ảnh dưới đây chụp cận cảnh một đầu nối xả khi đã lắp hoàn chỉnh (bên trái) và khi nút van đã được tháo rời hoàn toàn khỏi đầu nối (bên phải). Lỗ xả có thể được nhìn thấy rõ ràng trong cả hai bức ảnh:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1396_f01"><img src="../assets/images/ch19/p1396_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1369" /><figcaption>Hình minh họa — Trang sách 1369</figcaption></figure>
+<p>Khi được lắp trực tiếp trên các mặt bích của thiết bị đo áp suất, các van xả này có thể được dùng để xả các lưu chất không mong muốn ra khỏi các buồng áp suất, ví dụ như xả bọt khí ra khỏi thiết bị dùng để đo áp suất nước, hoặc xả nước ngưng tụ ra khỏi thiết bị dùng để đo áp suất khí nén.</p>
+<p>Các bức ảnh dưới đây cho thấy các đầu nối xả được lắp đặt theo hai cách khác nhau ở cạnh bên của mặt bích bộ truyền tín hiệu áp suất: một cách để xả khí ra khỏi quy trình chất lỏng (đặt ở phía trên) và cách kia để xả chất lỏng ra khỏi quy trình chất khí (đặt ở phía dưới):</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1396_f02"><img src="../assets/images/ch19/p1396_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1369" /><figcaption>Hình minh họa — Trang sách 1369</figcaption></figure>
+<aside class="footnote"><p><sup>20</sup> Chẳng hạn, cụm van 3 ngã tiêu chuẩn không có sẵn van xả – chỉ có các van chặn và van cân bằng.</p></aside>
+<a class="page-marker" id="p1370" href="../liii.pdf#page=1397" target="_blank" rel="noopener" title="Mở trang gốc PDF 1397 (Trang sách 1370) trong liii.pdf">Trang 1370 ↗ PDF</a>
+<p>Khi tháo hoàn toàn nút xả ra, đầu nối xả đang mở sẽ cung cấp một cổng qua đó ta có thể cấp áp suất khí để kiểm tra đáp ứng của bộ truyền tín hiệu áp suất. Một đầu nối thử nghiệm chuyên dụng được gọi là đầu chuyển đổi cổng xả (bleed port adapter) hay đầu nối hiệu chuẩn bộ truyền tín hiệu chênh áp (DP transmitter calibration fitting) – thường gọi thông tục là “kim chích” (stinger) – được vặn ren vào đầu nối xả đang mở đó. Ảnh chụp một đầu chuyển đổi cổng xả được hiển thị dưới đây:</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1397_f01"><img src="../assets/images/ch19/p1397_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1370" /><figcaption>Hình minh họa — Trang sách 1370</figcaption></figure>
+<p>Đầu nối chuyên dụng này cho phép kết nối tạm thời một ống nối kiểu siết nén (compression-style tube) vào cổng xả đang mở, nhờ đó có thể kết nối một bơm khí và đồng hồ đo áp suất chuẩn (test pressure gauge) với bộ truyền tín hiệu. Nhờ vậy, đầu chuyển đổi cổng xả giúp kỹ thuật viên cấp các mức áp suất thử nghiệm tới bộ truyền tín hiệu chênh áp một cách thuận tiện mà không cần phải nới lỏng bất kỳ bu-lông cụm van, mối nối ren côn (tapered thread pipe connections), hay đầu nối siết nén của ống xung áp nào.</p>
+<a class="page-marker" id="p1371" href="../liii.pdf#page=1398" target="_blank" rel="noopener" title="Mở trang gốc PDF 1398 (Trang sách 1371) trong liii.pdf">Trang 1371 ↗ PDF</a>
+<p>Khi thực hiện kiểm tra bộ truyền tín hiệu áp suất tại hiện trường, các đầu chuyển đổi cổng xả giúp giảm đáng kể thời gian cần thiết để thử nghiệm tại chỗ các thiết bị đo áp suất. Chuỗi hình minh họa dưới đây cho thấy cách sử dụng đầu chuyển đổi cổng xả kết hợp với cụm van ba ngã của thiết bị để cô lập bộ truyền tín hiệu chênh áp khỏi quy trình công nghệ rồi cấp áp suất thử nghiệm từ một bơm tay (hand pump):</p>
+<figure class="ebook-figure" data-fig-id="ch19_p1398_f01"><img src="../assets/images/ch19/p1398_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1371" /><figcaption>Hình minh họa — Trang sách 1371</figcaption></figure>
+<p>Lưu ý rằng cả hai lỗ xả phải được mở và van cân bằng phải được đóng lại thì mới có thể cấp áp suất thử nghiệm cho bộ truyền tín hiệu chênh áp. Mặc dù có thể xả áp suất một cách an toàn từ cả hai phía của thiết bị chênh áp chỉ thông qua một đầu nối xả (nhờ van cân bằng đang mở), nhưng cả hai đường xả đều phải mở khi thực hiện thử nghiệm áp suất. Nếu đầu nối xả phía “L” (áp suất thấp) bị để ở trạng thái đóng, một lượng áp suất có thể bị kẹt lại ở đó khi áp suất được bơm tay cấp vào phía “H” (áp suất cao). Còn nếu van cân bằng bị để mở, sẽ không thể tạo ra bất kỳ độ chênh áp nào ngang qua thiết bị đo chênh áp.</p>
+<a class="page-marker" id="p1372" href="../liii.pdf#page=1399" target="_blank" rel="noopener" title="Mở trang gốc PDF 1399 (Trang sách 1372) trong liii.pdf">Trang 1372 ↗ PDF</a>
+
+<h3 id="s-19-6-3">19.6.3 Giảm chấn xung áp suất (Pressure pulsation damping)</h3>
+<p>Một cách đơn giản để giảm thiểu tác động của xung áp suất (pulsation) lên đồng hồ đo áp suất (pressure gauge) là điền đầy bên trong đồng hồ bằng một chất lỏng nhớt như glycerin hoặc dầu. Ma sát nội tại của chất lỏng điền đầy (fill liquid) này có đặc tính giống như một “bộ giảm xóc” (shock-absorber), giúp giảm chấn chuyển động dao động của cơ cấu đồng hồ và góp phần bảo vệ thiết bị khỏi hư hỏng do xung áp suất hoặc do rung động bên ngoài. Tuy nhiên, phương pháp này không hiệu quả đối với các xung áp suất có biên độ lớn.</p>
+<p>Có thể quan sát một đồng hồ đo áp suất điền đầy dầu trong bức ảnh dưới đây. Lưu ý bọt khí gần đỉnh mặt đồng hồ, đây là dấu hiệu trực quan duy nhất cho thấy đồng hồ được điền đầy dầu:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1399_f01"><img src="../assets/images/ch19/p1399_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1372" /><figcaption>Hình minh họa — Trang sách 1372</figcaption></figure>
+
+<p>Một phương pháp tinh vi hơn để giảm chấn các xung áp suất mà thiết bị đo áp suất phải chịu được gọi là bộ giảm xung (snubber), bao gồm một phần tử tiết lưu lưu chất đặt giữa cảm biến áp suất (pressure sensor) và quy trình (process). Ví dụ đơn giản nhất của bộ giảm xung là một van kim (needle valve – loại van có thể điều chỉnh được thiết kế cho lưu lượng thấp) đặt ở vị trí mở một nửa, nhằm hạn chế dòng lưu chất chảy vào và ra khỏi đồng hồ đo áp suất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1399_f02"><img src="../assets/images/ch19/p1399_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1372" /><figcaption>Hình minh họa — Trang sách 1372</figcaption></figure>
+
+<p>Ban đầu, việc đặt một van tiết lưu (throttling valve) giữa quy trình và thiết bị đo áp suất có vẻ khá kỳ lạ, bởi lẽ lẽ ra không có dòng chảy liên tục nào đi vào hoặc đi ra khỏi đồng hồ để một chiếc van như vậy tiết lưu cả! Tuy nhiên, áp suất dạng xung gây ra một lượng nhỏ dòng chảy luân phiên đi vào và đi ra khỏi thiết bị đo áp suất, do sự giãn nở và co lại của phần tử cảm nhận áp suất cơ học (ống xếp (bellows), màng ngăn (diaphragm), hoặc ống Bourdon (bourdon tube)). Van kim tạo ra sự cản trở đối với dòng chảy này; khi kết hợp với dung kháng lưu chất (fluid capacitance) của thiết bị đo áp suất,</p>
+
+<a class="page-marker" id="p1373" href="../liii.pdf#page=1400" target="_blank" rel="noopener" title="Mở trang gốc PDF 1400 (Trang sách 1373) trong liii.pdf">Trang 1373 ↗ PDF</a>
+
+<p>chúng phối hợp tạo thành một dạng bộ lọc thông thấp (low-pass filter). Bằng cách cản trở dòng lưu chất chảy vào và ra khỏi thiết bị đo áp suất, thiết bị sẽ không “nhìn thấy” các đỉnh cao và đáy thấp của áp suất xung. Thay vào đó, thiết bị ghi nhận một giá trị áp suất ổn định hơn nhiều theo thời gian. Một mô hình tương tự về mặt điện học cho bộ giảm xung áp suất là mạch lọc thông thấp RC giúp “làm dịu” các xung điện áp trước khi chúng truyền tới vôn kế một chiều (DC voltmeter):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1400_f01"><img src="../assets/images/ch19/p1400_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1373" /><figcaption>Hình minh họa — Trang sách 1373</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1400_f02"><img src="../assets/images/ch19/p1400_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1373" /><figcaption>Hình minh họa — Trang sách 1373</figcaption></figure>
+
+<p>Một vấn đề tiềm ẩn đối với giải pháp dùng van kim là lỗ tiết lưu (orifice) nhỏ bên trong van kim có thể bị tắc nghẽn theo thời gian bởi cặn bẩn từ lưu chất quy trình bị nhiễm bẩn. Tất nhiên, điều này sẽ rất tệ vì sự tắc nghẽn sẽ làm thiết bị đo áp suất phản ứng quá chậm, hoặc hoàn toàn không phản ứng nếu bị tắc hoàn toàn.</p>
+
+<a class="page-marker" id="p1374" href="../liii.pdf#page=1401" target="_blank" rel="noopener" title="Mở trang gốc PDF 1401 (Trang sách 1374) trong liii.pdf">Trang 1374 ↗ PDF</a>
+
+<p>Giải pháp cho vấn đề này là điền đầy cơ cấu cảm biến áp suất bằng một chất lỏng sạch (gọi là chất lỏng điền đầy – fill fluid) và sử dụng chất lỏng điền đầy đó để truyền áp suất từ lưu chất quy trình tới phần tử cảm nhận áp suất thông qua một màng ngăn chùng (slack diaphragm) hoặc một loại màng nào đó ngăn cách lưu chất quy trình với chất lỏng điền đầy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1401_f01"><img src="../assets/images/ch19/p1401_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1374" /><figcaption>Hình minh họa — Trang sách 1374</figcaption></figure>
+
+<p>Cần lưu ý rằng hầu hết các bộ giảm xung áp suất sử dụng lỗ tiết lưu có hình dạng cố định (fixed-geometry orifice) thay vì van kim điều chỉnh được để làm dịu các xung áp suất tại đồng hồ đo áp suất.</p>
+<p>Để chất lỏng điền đầy và màng ngăn cách ly (isolating diaphragm) hoạt động hiệu quả, không được có bất kỳ bọt khí nào bên trong chất lỏng điền đầy – nó phải là một hệ thống thủy lực “đặc” (solid hydraulic system) từ màng ngăn đến phần tử cảm biến. Các bọt khí tồn tại trong hệ thống điền đầy sẽ làm cho thể tích đó trở nên nén được (compressible), đồng nghĩa với việc màng ngăn cách ly sẽ phải dịch chuyển nhiều hơn mức cần thiết để truyền áp suất tới phần tử cảm biến của thiết bị. Điều này có nghĩa là chuyển động tại màng ngăn cách ly do sự thay đổi áp suất quy trình gây ra sẽ bị “mất mát” và không được truyền tải đầy đủ tới phần tử cảm biến của thiết bị, từ đó gây ra sai số đo áp suất<sup>21</sup>. Vì lý do này, các hệ thống màng ngăn cách ly cho thiết bị đo áp suất thường được “nạp kín” (packed) chất lỏng điền đầy ngay tại nơi sản xuất vào thời điểm chế tạo, sau đó được hàn kín theo cách không thể mở ra để thực hiện bất kỳ hình thức bảo trì nào. Do đó, bất kỳ sự rò rỉ chất lỏng điền đầy nào trong một hệ thống như vậy đều làm hỏng thiết bị ngay lập tức.</p>
+<aside class="footnote"><p><sup>21</sup>Khái niệm này sẽ rất quen thuộc ngay lập tức với bất kỳ ai từng phải “xả gió” (bleed) các bọt khí ra khỏi hệ thống phanh ô tô. Khi có bọt khí trong hệ thống, bàn đạp phanh có cảm giác “bị hẫng/xốp” (spongy) khi đạp xuống, và cần hành trình đạp rất lớn để đạt được lực phanh đủ mạnh. Sau khi xả hết toàn bộ không khí ra khỏi các ống dầu phanh, chuyển động bàn đạp có cảm giác “chắc/đặc” hơn nhiều so với trước, chỉ cần hành trình tối thiểu để đạt được lực phanh thích hợp. Hãy tưởng tượng bàn đạp phanh là màng ngăn cách ly, và má phanh là phần tử cảm nhận áp suất bên trong thiết bị đo. Nếu có đủ lượng bọt khí trong ống, bàn đạp phanh có thể chạm sàn khi đạp hết cỡ, ngăn không cho toàn bộ lực truyền tới má phanh. Tương tự, nếu màng ngăn cách ly chạm tới giới hạn dịch chuyển cứng do bọt khí trong chất lỏng điền đầy, phần tử cảm biến sẽ không nhận được toàn bộ áp suất quy trình.</p></aside>
+
+<a class="page-marker" id="p1375" href="../liii.pdf#page=1402" target="_blank" rel="noopener" title="Mở trang gốc PDF 1402 (Trang sách 1375) trong liii.pdf">Trang 1375 ↗ PDF</a>
+
+<h3 id="s-19-6-4">19.6.4 Màng ngăn từ xa và màng ngăn hóa chất (Remote and chemical seals)</h3>
+<p>Màng ngăn cách ly vẫn có giá trị ngay cả trong những trường hợp xung áp suất không phải là vấn đề. Hãy xem xét trường hợp một hệ thống chế biến thực phẩm trong đó chúng ta phải đo áp suất từ xa bên trong một bồn khuấy trộn (mixing vessel):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1402_f01"><img src="../assets/images/ch19/p1402_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1375" /><figcaption>Hình minh họa — Trang sách 1375</figcaption></figure>
+
+<p>Sự hiện diện của đoạn ống nối bồn chứa với đồng hồ đo áp suất đặt ra một vấn đề về vệ sinh. Lưu chất quy trình bị ứ đọng (trong trường hợp này là một sản phẩm thực phẩm dạng lỏng nào đó) bên trong ống sẽ thúc đẩy sự phát triển của vi sinh vật, điều này cuối cùng sẽ làm nhiễm bẩn bồn chứa bất kể bồn được vệ sinh kỹ lưỡng hay thường xuyên đến đâu. Ngay cả các quy trình Rửa tại chỗ và Tiệt trùng tại chỗ tự động (Clean-In-Place và Steam-In-Place – lần lượt là CIP và SIP) trong đó bồn được súc rửa hóa chất giữa các mẻ sản xuất cũng không thể ngăn chặn vấn đề này vì các hóa chất tẩy rửa không bao giờ súc rửa được toàn bộ chiều dài ống dẫn (cuối cùng là tới tận ống Bourdon hoặc phần tử cảm biến khác bên trong đồng hồ).</p>
+
+<a class="page-marker" id="p1376" href="../liii.pdf#page=1403" target="_blank" rel="noopener" title="Mở trang gốc PDF 1403 (Trang sách 1376) trong liii.pdf">Trang 1376 ↗ PDF</a>
+
+<p>Giải pháp cho vấn đề này là lắp đặt một màng ngăn cách ly ngay tại bồn chứa, và một ống mao dẫn điền đầy chất lỏng (liquid-filled capillary tube) để truyền áp suất cảm nhận được tới thiết bị đo. Áp suất quy trình ép lên màng ngăn này, và màng ngăn lần lượt truyền<sup>22</sup> áp suất tới “chất lỏng điền đầy” bên trong ống mao dẫn. Chất lỏng điền đầy được bịt kín này sau đó ép lên phần tử cảm biến của thiết bị (màng ngăn, ống Bourdon, ống xếp, v.v.). Chất lỏng quy trình (thực phẩm) không thể xâm nhập vào ống được bịt kín này, và màng ngăn cách ly sẽ được làm sạch trong mọi chu trình CIP. Nhờ vậy, chúng ta loại bỏ hoàn toàn vấn đề nhiễm khuẩn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1403_f01"><img src="../assets/images/ch19/p1403_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1376" /><figcaption>Hình minh họa — Trang sách 1376</figcaption></figure>
+
+<p>Những hệ thống như vậy thường được gọi là màng ngăn từ xa (remote seals), và chúng có sẵn trên nhiều loại thiết bị đo áp suất khác nhau bao gồm đồng hồ đo (gauges), bộ chuyển đổi tín hiệu (transmitters) và công tắc áp suất (switches). Nếu mục đích của màng ngăn cách ly và chất lỏng điền đầy là để bảo vệ thiết bị đo nhạy cảm khỏi các hóa chất ăn mòn hoặc khắc nghiệt, nó thường được gọi là màng ngăn hóa chất (chemical seal).</p>
+<aside class="footnote"><p><sup>22</sup>Miễn là màng ngăn cách ly ở trạng thái “chùng” (tức là không có độ căng hay lực cản đáng kể đối với chuyển động), áp suất của chất lỏng điền đầy bên trong ống mao dẫn sẽ bằng với áp suất của bất kỳ lưu chất nào ở bên trong bồn quy trình. Nếu bất kỳ sự mất cân bằng áp suất nào phát sinh giữa lưu chất quy trình và chất lỏng điền đầy, màng ngăn cách ly sẽ ngay lập tức dịch chuyển vị trí ra xa phía lưu chất có áp suất cao hơn và hướng về phía lưu chất có áp suất thấp hơn cho đến khi trạng thái cân bằng áp suất được thiết lập lại. Trong thực tế, các màng ngăn cách ly thực sự có một độ cứng nhất định chống lại chuyển động, và do đó không truyền hoàn hảo áp suất từ lưu chất quy trình sang chất lỏng điền đầy. Tuy nhiên, sự chênh lệch áp suất này thường không đáng kể.</p></aside>
+
+<a class="page-marker" id="p1377" href="../liii.pdf#page=1404" target="_blank" rel="noopener" title="Mở trang gốc PDF 1404 (Trang sách 1377) trong liii.pdf">Trang 1377 ↗ PDF</a>
+
+<p>Bức ảnh dưới đây cho thấy một đồng hồ đo áp suất được trang bị màng ngăn hóa chất. Lưu ý rằng màng ngăn hóa chất trên chiếc đồng hồ cụ thể này được gắn trực tiếp sát vào đồng hồ (close-coupled), vì mục tiêu duy nhất ở đây là bảo vệ đồng hồ khỏi các lưu chất quy trình khắc nghiệt, chứ không phải để có thể lắp đặt đồng hồ từ xa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1404_f01"><img src="../assets/images/ch19/p1404_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1377" /><figcaption>Hình minh họa — Trang sách 1377</figcaption></figure>
+
+<a class="page-marker" id="p1378" href="../liii.pdf#page=1405" target="_blank" rel="noopener" title="Mở trang gốc PDF 1405 (Trang sách 1378) trong liii.pdf">Trang 1378 ↗ PDF</a>
+
+<p>Góc nhìn hướng vào mặt dưới của mặt bích (flange) cho thấy màng ngăn cách ly kim loại mỏng giúp ngăn lưu chất quy trình xâm nhập vào cơ cấu đồng hồ. Chỉ có chất lỏng điền đầy trơ chiếm khoảng không gian giữa màng ngăn này và ống Bourdon của đồng hồ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1405_f01"><img src="../assets/images/ch19/p1405_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1378" /><figcaption>Hình minh họa — Trang sách 1378</figcaption></figure>
+
+<p>Hình minh họa dưới đây cho thấy cách chất lỏng điền đầy truyền áp suất lưu chất quy trình tới phần tử ống Bourdon của đồng hồ trong khi vẫn cách ly ống Bourdon đó khỏi lưu chất quy trình (hiển thị ở đây bên trong một đường ống):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1405_f02"><img src="../assets/images/ch19/p1405_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1378" /><figcaption>Hình minh họa — Trang sách 1378</figcaption></figure>
+
+<a class="page-marker" id="p1379" href="../liii.pdf#page=1406" target="_blank" rel="noopener" title="Mở trang gốc PDF 1406 (Trang sách 1379) trong liii.pdf">Trang 1379 ↗ PDF</a>
+
+<p>Điểm khác biệt duy nhất giữa đồng hồ màng ngăn hóa chất này và đồng hồ màng ngăn từ xa là đoạn ống mao dẫn đường kính nhỏ dùng để nối đồng hồ với một màng ngăn đặt từ xa. Hình minh họa cấu tạo bên trong của một hệ thống màng ngăn từ xa được thể hiện tại đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1406_f01"><img src="../assets/images/ch19/p1406_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1379" /><figcaption>Hình minh họa — Trang sách 1379</figcaption></figure>
+
+<a class="page-marker" id="p1380" href="../liii.pdf#page=1407" target="_blank" rel="noopener" title="Mở trang gốc PDF 1407 (Trang sách 1380) trong liii.pdf">Trang 1380 ↗ PDF</a>
+
+<p>Đồng hồ chỉ thị trực tiếp không phải là loại thiết bị đo áp suất duy nhất được hưởng lợi từ màng ngăn từ xa. Công tắc áp suất (pressure switches) và bộ chuyển đổi áp suất (pressure transmitters) cũng có thể sử dụng màng ngăn từ xa vì những lý do tương tự: bảo vệ cảm biến của bộ chuyển đổi khỏi lưu chất quy trình khắc nghiệt, loại bỏ vấn đề tắc nghẽn ống dẫn xung (impulse tube), và/hoặc ngăn ngừa các đoạn ống “đầu cụt” (dead-end) nơi lưu chất quy trình hữu cơ sẽ bị ứ đọng và làm nơi trú ngụ cho sự phát triển của vi sinh vật. Trong bức ảnh này, bạn thấy ba thiết bị cảm nhận áp suất (đồng hồ đo, bộ chuyển đổi và công tắc, theo thứ tự từ trên xuống dưới), mỗi thiết bị đều có màng ngăn từ xa riêng để cảm nhận áp suất lưu chất trong một đường ống lớn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1407_f01"><img src="../assets/images/ch19/p1407_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1380" /><figcaption>Hình minh họa — Trang sách 1380</figcaption></figure>
+
+<p>Bộ chuyển đổi áp suất (một thiết bị của hãng Yokogawa) là thiết bị duy nhất ở đây sử dụng ống mao dẫn. Hai thiết bị còn lại sử dụng các đoạn ống cứng ngắn. Ống mao dẫn có thể nhìn thấy trong bức ảnh này dưới dạng một ống cuộn bọc nhựa đen. Thực chất đó là một ống kim loại có đường kính rất nhỏ được bao bọc trong một lớp vỏ bảo vệ bằng kim loại xoắn ốc, và đến lượt lớp này được bọc bên ngoài bằng nhựa đen.</p>
+<p>Ứng dụng cụ thể này nằm trong ngành xử lý nước thải, nơi bùn thải có xu hướng làm tắc nghẽn các đường ống dẫn xung của thiết bị nối với đường ống chính. Khi lắp đặt các màng ngăn từ xa, vấn đề đó được loại bỏ hoàn toàn.</p>
+
+<a class="page-marker" id="p1381" href="../liii.pdf#page=1408" target="_blank" rel="noopener" title="Mở trang gốc PDF 1408 (Trang sách 1381) trong liii.pdf">Trang 1381 ↗ PDF</a>
+
+<p>Bức ảnh dưới đây cho thấy một bộ chuyển đổi áp suất điện tử Rosemount model 1151 được trang bị màng ngăn làm kín từ xa. Tại đây chúng ta có thể thấy lớp vỏ bọc kim loại dạng cuộn (“vỏ giáp” – armor) bảo vệ ống mao dẫn khỏi hư hỏng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1408_f01"><img src="../assets/images/ch19/p1408_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1381" /><figcaption>Hình minh họa — Trang sách 1381</figcaption></figure>
+
+<p>Hình ảnh cận cảnh màng ngăn làm kín cho thấy thiết kế dạng gợn sóng (corrugated) của nó, cho phép kim loại dễ dàng uốn cong và truyền áp suất tới chất lỏng điền đầy bên trong ống mao dẫn<sup>23</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1408_f02"><img src="../assets/images/ch19/p1408_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1381" /><figcaption>Hình minh họa — Trang sách 1381</figcaption></figure>
+
+<p>Giống như các màng ngăn cách ly của hộp cảm nhận áp suất (pressure-sensing capsule), các màng ngăn từ xa này chỉ cần truyền áp suất lưu chất quy trình tới chất lỏng điền đầy và (cuối cùng là) tới phần tử cảm biến căng (taut sensing element) bên trong thiết bị đo. Do đó, các màng ngăn này thực hiện chức năng tốt nhất nếu chúng được thiết kế để dễ dàng uốn cong. Điều này cho phép màng ngăn cảm biến tạo ra phần lớn lực đối kháng lại áp suất lưu chất, như thể nó là phần tử lò xo duy nhất trong hệ thống lưu chất.</p>
+<aside class="footnote"><p><sup>23</sup>Giống như tất cả các màng ngăn thiết bị đo, màng ngăn này rất nhạy cảm với hư hỏng khi tiếp xúc với vật sắc nhọn. Nếu màng ngăn bị sứt mẻ, móp méo hoặc gãy nếp, nó sẽ có xu hướng biểu hiện hiện tượng trễ (hysteresis) trong chuyển động, gây ra sai số hiệu chuẩn cho thiết bị đo. Vì lý do này, các màng ngăn cách ly thường được bảo vệ khỏi va chạm bằng một nút nhựa (plastic plug) khi thiết bị được xuất xưởng từ nhà sản xuất. Nút này phải được tháo ra khỏi thiết bị trước khi đưa vào vận hành.</p></aside>
+
+<a class="page-marker" id="p1382" href="../liii.pdf#page=1409" target="_blank" rel="noopener" title="Mở trang gốc PDF 1409 (Trang sách 1382) trong liii.pdf">Trang 1382 ↗ PDF</a>
+
+<p>Điểm kết nối giữa ống mao dẫn và hộp cảm biến (sensor capsule) của bộ chuyển đổi được dán nhãn cảnh báo không bao giờ được tháo rời, vì làm như vậy sẽ khiến không khí lọt vào hệ thống điền đầy (hoặc chất lỏng điền đầy thoát ra khỏi hệ thống) và qua đó làm hỏng độ chính xác của thiết bị:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1409_f01"><img src="../assets/images/ch19/p1409_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1382" /><figcaption>Hình minh họa — Trang sách 1382</figcaption></figure>
+
+<p>Để một hệ thống màng ngăn từ xa hoạt động được, “kết nối” thủy lực giữa màng ngăn làm kín và phần tử cảm nhận áp suất phải hoàn toàn không có khí sao cho có sự truyền chuyển động “đặc” (solid) từ đầu này sang đầu kia<sup>24</sup>. Sự hiện diện của các bọt khí trong hệ thống điền đầy sẽ làm một phần chuyển động của màng ngăn cách ly bị “mất mát” thay vì truyền tải toàn bộ tới phần tử cảm nhận áp suất của thiết bị đo. Vì lý do này, hệ thống mao dẫn phải luôn được làm kín hoàn toàn mọi lúc! Việc làm hở lớp làm kín này, dù chỉ trong một khoảnh khắc ngắn ngủi, cũng sẽ làm hỏng hệ thống.</p>
+<p>Một biện pháp bảo vệ có thể nhìn thấy trong bức ảnh này là hợp chất màu cam được sơn lên đầu vít và đầu nối ống mao dẫn. Đây đơn giản là một dấu hiệu trực quan cho thấy niêm phong của nhà máy vẫn còn nguyên vẹn, vì bất kỳ sự dịch chuyển nào của vít hoặc của đầu nối ống đều sẽ làm nứt lớp hợp chất màu cam giòn này và để lộ sự xâm phạm.</p>
+<aside class="footnote"><p><sup>24</sup>Bất kỳ ai quen thuộc với việc “xả gió” (bleeding) các bọt khí ra khỏi hệ thống phanh thủy lực trên ô tô đều sẽ hiểu khái niệm này. Để hệ thống phanh thủy lực vận hành bằng bàn đạp trên ô tô hoạt động đúng theo thiết kế, hệ thống thủy lực phải không có khí. Chất lỏng không nén được truyền áp suất mà không làm mất chuyển động, trong khi các bọt khí nén được sẽ “nhún/lún” dưới áp suất và dẫn đến mất chuyển động của má phanh ứng với bất kỳ chuyển động nào của bàn đạp phanh. Do đó, một hệ thống phanh thủy lực có bọt khí bên trong sẽ có cảm giác “bị hẫng/xốp” (spongy) tại bàn đạp phanh, và có thể không tạo ra đủ lực phanh khi cần thiết.</p></aside>
+
+<a class="page-marker" id="p1383" href="../liii.pdf#page=1410" target="_blank" rel="noopener" title="Mở trang gốc PDF 1410 (Trang sách 1383) trong liii.pdf">Trang 1383 ↗ PDF</a>
+
+<p>Một vấn đề tiềm ẩn khi sử dụng màng ngăn từ xa là áp suất thủy tĩnh (hydrostatic pressure) sinh ra bởi chất lỏng điền đầy nếu thiết bị đo áp suất được đặt ở vị trí cách xa (theo phương thẳng đứng) so với điểm kết nối quy trình. Ví dụ, một đồng hồ đo áp suất đặt thấp hơn nhiều so với bồn chứa mà nó kết nối tới sẽ ghi nhận một áp suất lớn hơn áp suất thực tế bên trong bồn, bởi vì áp suất của bồn cộng thêm áp suất thủy tĩnh gây ra bởi cột chất lỏng trong ống:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1410_f01"><img src="../assets/images/ch19/p1410_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1383" /><figcaption>Hình minh họa — Trang sách 1383</figcaption></figure>
+
+<p>Áp suất này có thể được tính bằng công thức \(P = \rho g h\) hoặc \(P = \gamma h\), trong đó \(\rho\) là khối lượng riêng (mass density) của chất lỏng điền đầy hoặc \(\gamma\) là trọng lượng riêng (weight density) của chất lỏng điền đầy. Ví dụ, một ống mao dẫn có chiều cao 12 foot chứa đầy chất lỏng điền đầy có trọng lượng riêng \(58.3\text{ lb/ft}^3\) sẽ tạo ra áp suất chênh lệch độ cao (elevation pressure) gần \(700\text{ lb/ft}^2\), hay 4.86 PSI. Nếu thiết bị đo áp suất được đặt thấp hơn điểm kết nối quy trình, độ lệch 4.86 PSI này phải được đưa vào dải hiệu chuẩn (calibration range) của thiết bị. Nếu chúng ta muốn thiết bị đo áp suất này đo chính xác dải áp suất quy trình từ 0 đến 50 PSI, chúng ta sẽ phải hiệu chuẩn nó theo dải thực tế là từ 4.86 đến 54.86 PSI.</p>
+<p>Vấn đề ngược lại xảy ra khi thiết bị đo áp suất được đặt cao hơn điểm kết nối quy trình: ở đây thiết bị sẽ ghi nhận áp suất thấp hơn áp suất thực tế bên trong bồn, bị lệch đi một lượng tính theo các công thức áp suất thủy tĩnh \(\rho g h\) hoặc \(\gamma h\).</p>
+<p>Công bằng mà nói, vấn đề này không chỉ giới hạn ở các hệ thống màng ngăn từ xa – ngay cả các hệ thống không cách ly</p>
+
+<a class="page-marker" id="p1384" href="../liii.pdf#page=1411" target="_blank" rel="noopener" title="Mở trang gốc PDF 1411 (Trang sách 1384) trong liii.pdf">Trang 1384 ↗ PDF</a>
+
+<p>nơi ống dẫn được điền đầy bằng chất lỏng công nghệ (process liquid) cũng sẽ gặp phải sai số dịch chuyển (offset error) này. Tuy nhiên, trong các hệ thống mao dẫn điền đầy (filled-capillary systems), độ lệch cao độ theo phương thẳng đứng chắc chắn sẽ tạo ra độ lệch áp suất (pressure offset) vì môi chất điền đầy (fill fluid) luôn ở thể lỏng, và chất lỏng tạo ra áp suất tỷ lệ thuận với chiều cao thẳng đứng của cột chất lỏng và khối lượng riêng (density) của nó. Nhiều loại môi chất điền đầy phổ biến dùng cho màng ngăn truyền áp từ xa (remote seal) có tỷ trọng (specific gravity) lớn hơn 1 (tức là đặc hơn nước), điều đó có nghĩa là sai số dịch chuyển do áp suất thủy tĩnh (hydrostatic pressure) gây ra sẽ còn lớn hơn cả ống điền đầy nước.</p>
+
+<p>Một vấn đề tương tự chỉ gặp ở các thiết bị đo áp suất điền đầy cách ly (isolated-fill pressure instruments) là sai số đo lường gây ra bởi nhiệt độ khắc nghiệt. Giả sử ống mao dẫn (capillary tube) điền đầy chất lỏng của một thiết bị đo áp suất có màng ngăn từ xa được đặt quá gần đường ống hơi nóng, lò nung, hoặc một nguồn nhiệt độ cao nào đó. Sự giãn nở nhiệt của môi chất điền đầy có thể làm cho màng cách ly (isolation diaphragm) giãn ra tới mức bắt đầu căng cứng và tạo thêm áp suất lên môi chất điền đầy vượt quá áp suất thực của lưu chất công nghệ (process fluid). Nhiệt độ thấp cũng có thể gây ra sự cố nghiêm trọng cho các ống mao dẫn điền đầy nếu môi chất điền đầy bị đông đặc hoặc thậm chí đóng băng khiến nó không còn chảy được như bình thường. Hiệu ứng giãn nở/co ngót của môi chất điền đầy có thể được giảm thiểu bằng cách giữ thể tích môi chất điền đầy ở mức tối thiểu, đó là lý do tại sao người ta sử dụng các ống mao dẫn (đường kính nhỏ) để nối màng ngăn từ xa với thiết bị đo.</p>
+
+<p>Một vấn đề khác của thiết bị đo áp suất có màng ngăn từ xa là độ trễ thời gian (time delay) gây ra bởi độ nhớt (viscosity) của môi chất điền đầy khi di chuyển qua các ống mao dẫn đường kính nhỏ. Điều này khiến thiết bị đo áp suất phản ứng chậm với các thay đổi áp suất của lưu chất công nghệ, giống như thể thiết bị được lắp thêm một bộ giảm chấn áp suất (pressure snubber) ngoài ý muốn. Mặc dù đường kính ống mao dẫn tối thiểu giúp giảm ảnh hưởng của biến thiên nhiệt độ, nó lại làm tăng hiệu ứng trễ thời gian.</p>
+
+<p>Việc lắp đặt thiết bị đúng cách và lựa chọn môi chất điền đầy phù hợp<sup>25</sup> sẽ giúp tránh được những vấn đề này. Nhìn chung, những rủi ro tiềm ẩn của thiết bị đo áp suất có màng ngăn từ xa và màng ngăn cách ly hóa chất (chemical-seal) được bù đắp xứng đáng bởi các lợi ích mà chúng mang lại trong những ứng dụng phù hợp.</p>
+
+<p>Một số bộ truyền tín hiệu áp suất có màng chắn (diaphragm-sealed pressure transmitters) được trang bị màng ngăn gắn liền (close-coupled seals) thay vì màng ngăn từ xa nhằm giảm thiểu các hiệu ứng thủy tĩnh, nhiệt độ và độ trễ thời gian do môi chất điền đầy bên trong ống mao dẫn gây ra. Ảnh bên trái cho thấy một bộ truyền tín hiệu áp suất màng mở rộng (extended-diaphragm pressure transmitter) của hãng Rosemount, trong khi ảnh bên phải cho thấy một bộ truyền tín hiệu của hãng Yokogawa có thiết kế cơ bản tương tự đang được lắp đặt trên một quy trình vận hành thực tế:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1411_f01"><img src="../assets/images/ch19/p1411_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1384" /><figcaption>Hình minh họa — Trang sách 1384</figcaption></figure>
+
+<aside class="footnote"><sup>25</sup> Hầu hết các nhà sản xuất thiết bị đo áp suất đều cung cấp nhiều loại môi chất điền đầy cho các ứng dụng khác nhau. Không chỉ nhiệt độ là yếu tố cần cân nhắc khi chọn đúng môi chất điền đầy, mà còn phải xét đến nguy cơ nhiễm bẩn hoặc phản ứng hóa học với lưu chất công nghệ nếu màng cách ly bị rò rỉ!</aside>
+
+<a class="page-marker" id="p1385" href="../liii.pdf#page=1412" target="_blank" rel="noopener" title="Mở trang gốc PDF 1412 (Trang sách 1385) trong liii.pdf">Trang 1385 ↗ PDF</a>
+
+<h3 id="s-19-6-5">19.6.5 Đường ống xung điền đầy chất lỏng (Filled impulse lines)</h3>
+
+<p>Một phương pháp thay thế để cách ly thiết bị cảm biến áp suất khỏi tiếp xúc trực tiếp với lưu chất công nghệ là điền đầy các đường ống xung (impulse lines) bằng một chất lỏng vô hại, và chất lỏng này sẽ tiếp xúc trực tiếp với lưu chất công nghệ. Việc điền đầy ống xung bằng một chất lỏng tĩnh hoạt động hiệu quả khi trọng lực có thể giữ môi chất điền đầy đúng vị trí, chẳng hạn như trong ví dụ dưới đây về một bộ truyền tín hiệu áp suất (pressure transmitter) được kết nối với đường ống nước thông qua đường ống xung điền đầy glycerin:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1412_f01"><img src="../assets/images/ch19/p1412_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1385" /><figcaption>Hình minh họa — Trang sách 1385</figcaption></figure>
+
+<p>Một lý do khiến người ta thực hiện phương pháp này là để chống đóng băng (freeze protection), vì glycerin đóng băng ở nhiệt độ thấp hơn nước. Nếu đường ống xung chứa đầy nước công nghệ, nó có thể bị đóng băng thành khối rắn trong điều kiện thời tiết lạnh giá (trong khi nước trong đường ống chính không thể đóng băng miễn là nó được bơm chảy liên tục). Khối lượng riêng lớn hơn của glycerin giúp giữ nó nằm yên trong đường ống xung, phía dưới đường ống nước công nghệ. Một van châm/điền (fill valve) được bố trí gần bộ truyền tín hiệu để kỹ thuật viên có thể bơm bổ sung glycerin vào đường ống xung (bằng bơm tay) khi cần thiết.</p>
+
+<p>Giống như màng ngăn từ xa (remote diaphragm), một đường ống xung điền đầy sẽ tự tạo ra áp suất tỷ lệ với độ chênh lệch chiều cao giữa điểm kết nối vào quy trình và phần tử cảm biến áp suất (pressure-sensing element). Nếu độ chênh lệch chiều cao này đáng kể, sai số dịch chuyển áp suất do chênh lệch cao độ này gây ra sẽ cần được bù bằng cách thực hiện chủ đích một thao tác “dịch điểm không” (zero shift) cho thiết bị đo áp suất khi hiệu chuẩn (calibration).</p>
+
+<p>Do không có màng cách ly để ngăn cách lưu chất công nghệ với môi chất điền đầy, điều tối quan trọng là môi chất điền đầy phải tương thích<sup>26</sup> (compatible) với lưu chất công nghệ. Điều này không chỉ đòi hỏi hai chất lỏng hoàn toàn không phản ứng hóa học với nhau, mà còn có nghĩa là hai chất lỏng này không được dễ hòa trộn vào nhau (miscible — tức là có khả năng trộn lẫn với nhau theo bất kỳ tỷ lệ nào).</p>
+
+<aside class="footnote"><sup>26</sup> Thực tế mà nói, đây là yêu cầu bắt buộc đối với mọi môi chất điền đầy của bộ truyền tín hiệu áp suất ngay cả khi đã có màng cách ly để ngăn trộn lẫn lưu chất công nghệ và môi chất điền đầy, bởi không có màng ngăn nào đảm bảo kín tuyệt đối 100% mãi mãi. Điều này có nghĩa là mọi bộ truyền tín hiệu áp suất đều phải được lựa chọn phù hợp với ứng dụng cụ thể, vì tất cả các bộ truyền tín hiệu chênh áp (DP transmitters) hiện đại đều sử dụng môi chất điền đầy trong các cảm biến bên trong của chúng, bất kể đường ống xung có được điền đầy bằng chất lỏng không phản ứng hay không.</aside>
+
+<a class="page-marker" id="p1386" href="../liii.pdf#page=1413" target="_blank" rel="noopener" title="Mở trang gốc PDF 1413 (Trang sách 1386) trong liii.pdf">Trang 1386 ↗ PDF</a>
+
+<p>Một lưu ý quan trọng trong các hệ thống đường ống điền đầy là cách bơm nạp lại (refill) đường ống xung mà không làm hỏng thiết bị đo áp suất. Bơm tay (hand-operated pumps) thường được dùng để nạp lại đường ống xung, nhưng các loại bơm này thường có khả năng tạo ra áp suất chất lỏng lớn hơn mức mà thiết bị có thể chịu đựng an toàn. Nếu chúng ta nối một bơm glycerin vào hệ thống điền đầy như minh họa trước đó, cần phải đóng van chặn (block valve) của bộ truyền tín hiệu để đảm bảo không vô tình gây quá áp (over-pressure) cho bộ truyền tín hiệu. Điều này đặc biệt quan trọng nếu đường ống xung bị tắc nghẽn bởi cặn bẩn và cần áp suất glycerin rất lớn từ bơm tay để đẩy thông chỗ tắc:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1413_f01"><img src="../assets/images/ch19/p1413_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1386" /><figcaption>Hình minh họa — Trang sách 1386</figcaption></figure>
+
+<p>Trên thực tế, vấn đề tắc nghẽn ống xung cũng là một lý do khác để cân nhắc sử dụng kết nối đường ống điền đầy giữa thiết bị đo áp suất và đường ống hoặc bình chứa công nghệ. Bất cứ khi nào xuất hiện điểm tắc trong đường ống, việc bơm lại đường ống bằng môi chất điền đầy mới là một cách thiết thực để thông tắc mà không cần tháo rời bất kỳ bộ phận nào của hệ thống.</p>
+
+<p>Đối với các quy trình mà tình trạng tắc nghẽn đường ống xung là vấn đề kinh niên, có một giải pháp khác gọi là thổi rửa đường ống xung (purging impulse lines), sẽ được trình bày trong mục tiếp theo.</p>
+
+<a class="page-marker" id="p1387" href="../liii.pdf#page=1414" target="_blank" rel="noopener" title="Mở trang gốc PDF 1414 (Trang sách 1387) trong liii.pdf">Trang 1387 ↗ PDF</a>
+
+<h3 id="s-19-6-6">19.6.6 Đường ống xung thổi rửa (Purged impulse lines)</h3>
+
+<p>Một phương pháp khác để cách ly thiết bị đo áp suất khỏi tiếp xúc trực tiếp với lưu chất công nghệ, đặc biệt khi đường ống xung dễ bị tắc nghẽn, là thổi rửa (purging) đường ống bằng một dòng lưu chất sạch liên tục. Hãy xem xét ví dụ sau, trong đó áp suất được đo tại đáy của một bình lắng (sedimentation vessel):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1414_f01"><img src="../assets/images/ch19/p1414_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1387" /><figcaption>Hình minh họa — Trang sách 1387</figcaption></figure>
+
+<a class="page-marker" id="p1388" href="../liii.pdf#page=1415" target="_blank" rel="noopener" title="Mở trang gốc PDF 1415 (Trang sách 1388) trong liii.pdf">Trang 1388 ↗ PDF</a>
+
+<p>Trong hệ thống này, một dòng nước sạch liên tục đi qua một “van thổi rửa” (purge valve) hạ áp và chảy qua đường ống xung, giữ cho đường ống sạch cặn lắng trong khi vẫn cho phép thiết bị đo cảm nhận được áp suất tại đáy bình. Một van một chiều (check valve) giúp ngăn dòng chảy ngược (reverse flow) qua đường ống thổi rửa trong trường hợp áp suất lưu chất công nghệ vượt quá áp suất nguồn cấp thổi rửa. Dòng nước thổi rửa liên tục giữ cho ống xung luôn sạch và đảm bảo bộ truyền tín hiệu áp suất không bao giờ tiếp xúc trực tiếp với lưu chất công nghệ.</p>
+
+<p>Một thành phần rất quan trọng trong bất kỳ hệ thống thổi rửa nào là phần tử tiết lưu (restriction) đặt giữa nguồn cấp thổi rửa và điểm nối giữa quy trình với thiết bị cảm biến áp suất. Điều quan trọng là thiết bị cảm biến áp suất phải đo được áp suất của lưu chất công nghệ chứ không phải áp suất (cao hơn) của nguồn cấp lưu chất thổi rửa. Trong ví dụ minh họa, van thổi rửa đóng vai trò là phần tử tiết lưu này, đó là lý do tại sao nó phải được giữ ở trạng thái mở hé (partially-open) thay vì mở hoàn toàn (fully-open).</p>
+
+<p>Nếu độ tiết lưu thổi rửa này không đủ lớn, lưu lượng lưu chất thổi rửa sẽ quá cao, dẫn đến sụt áp động (dynamic pressure drop) xuất hiện dọc theo chiều dài đường ống xung. Độ sụt áp này sẽ cộng thêm vào áp suất của lưu chất công nghệ bên trong bình, gây ra sai số đo áp suất dương (positive pressure measurement error) tại thiết bị (tức là thiết bị sẽ chỉ thị giá trị áp suất cao hơn áp suất thực tế trong bình). Phần tử tiết lưu thổi rửa cần được điều chỉnh sao cho lưu lượng lưu chất thổi rửa chỉ vừa đủ để chống tắc nghẽn, không nhiều hơn.</p>
+
+<p>Các hệ thống thổi rửa rất hữu ích, nhưng cần đáp ứng một số yêu cầu để đảm bảo vận hành chính xác và tin cậy:</p>
+
+<ul>
+<li>Nguồn cấp lưu chất thổi rửa phải đáng tin cậy: nếu dòng chảy ngừng lại vì bất kỳ lý do gì, đường ống xung có thể bị tắc!</li>
+<li>Áp suất nguồn cấp lưu chất thổi rửa phải luôn lớn hơn áp suất công nghệ mọi lúc, nếu không lưu chất công nghệ sẽ chảy ngược vào đường ống xung!</li>
+<li>Lưu lượng lưu chất thổi rửa phải được duy trì ở mức thấp để tránh sai số đo áp suất.</li>
+<li>Lưu chất thổi rửa nên được đưa vào đường ống xung tại vị trí càng gần điểm kết nối công nghệ càng tốt, nhằm giảm thiểu sai số do dòng thổi rửa chảy qua các đoạn ống dài.</li>
+<li>Lưu chất thổi rửa không được gây phản ứng bất lợi với quy trình công nghệ.</li>
+<li>Lưu chất thổi rửa không được làm nhiễm bẩn quy trình công nghệ.</li>
+<li>Lưu chất thổi rửa phải có chi phí hợp lý vì nó bị tiêu hao liên tục theo thời gian.</li>
+</ul>
+
+<p>Một phụ kiện hữu ích nên lắp đặt trong bất kỳ hệ thống thổi rửa nào là thiết bị chỉ thị lưu lượng trực quan (visual flow indicator) như lưu lượng kế ống côn (rotameter). Thiết bị chỉ thị này rất hữu ích cho việc điều chỉnh thủ công lưu lượng thổi rửa, đồng thời đóng vai trò công cụ chẩn đoán sự cố để báo hiệu nếu có bất kỳ nguyên nhân nào làm ngưng dòng thổi rửa.</p>
+
+<p>Trong ví dụ trước, lưu chất thổi rửa là nước sạch. Tuy nhiên, có rất nhiều lựa chọn lưu chất thổi rửa khác ngoài nước. Các chất khí như không khí, nitơ (nitrogen), hoặc carbon dioxide thường được sử dụng trong các hệ thống thổi rửa, cho cả ứng dụng công nghệ chất khí lẫn chất lỏng.</p>
+
+<a class="page-marker" id="p1389" href="../liii.pdf#page=1416" target="_blank" rel="noopener" title="Mở trang gốc PDF 1416 (Trang sách 1389) trong liii.pdf">Trang 1389 ↗ PDF</a>
+
+<p>Hình minh họa một hệ thống đo áp suất thổi rửa bằng khí (gas-purged pressure measurement system) được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1416_f01"><img src="../assets/images/ch19/p1416_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1389" /><figcaption>Hình minh họa — Trang sách 1389</figcaption></figure>
+
+<a class="page-marker" id="p1390" href="../liii.pdf#page=1417" target="_blank" rel="noopener" title="Mở trang gốc PDF 1417 (Trang sách 1390) trong liii.pdf">Trang 1390 ↗ PDF</a>
+
+<p>Một giải pháp thay thế cho cụm van điều áp (pressure regulator), lưu lượng kế ống côn (rotameter) và van thổi rửa là một thiết bị tích hợp gọi là bộ điều chỉnh lưu lượng thổi rửa (purge flow regulator), thiết bị này tự động điều chỉnh để duy trì lưu lượng khí thổi rửa không đổi đi vào đường ống xung được thổi rửa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1417_f01"><img src="../assets/images/ch19/p1417_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1390" /><figcaption>Hình minh họa — Trang sách 1390</figcaption></figure>
+
+<p>Cần lưu ý rằng các đường ống xung thổi rửa bằng chất lỏng (liquid-purged impulse lines) – giống hệt như đường ống điền đầy và đường ống cách ly bằng màng ngăn – sẽ tạo ra áp suất thủy tĩnh theo chiều cao thẳng đứng. Đây không phải là vấn đề đối với các đường ống thổi rửa bằng khí (gas-purged lines).</p>
+
+<a class="page-marker" id="p1391" href="../liii.pdf#page=1418" target="_blank" rel="noopener" title="Mở trang gốc PDF 1418 (Trang sách 1391) trong liii.pdf">Trang 1391 ↗ PDF</a>
+
+<h3 id="s-19-6-7">19.6.7 Đường ống xung gia nhiệt (Heat-traced impulse lines)</h3>
+
+<p>Nếu đường ống xung (impulse lines) chứa đầy chất lỏng, có thể tồn tại khả năng chất lỏng đó bị đóng băng trong điều kiện thời tiết lạnh. Tất nhiên, khả năng này phụ thuộc vào loại chất lỏng điền đầy trong đường ống xung và mức độ lạnh của thời tiết tại khu vực địa lý đó.</p>
+
+<p>Một biện pháp bảo vệ chống đóng băng cho đường ống xung là gia nhiệt kèm (trace) cho đường ống xung bằng một dạng môi chất gia nhiệt chủ động (active heating medium) nào đó, trong đó gia nhiệt bằng hơi nước (steam tracing) và gia nhiệt bằng điện (electrical tracing) là phổ biến nhất. “Gia nhiệt kèm bằng hơi nước” (“Steam tracing”) bao gồm một ống đồng dẫn hơi nước áp suất thấp, được bó dọc theo một hoặc nhiều ống xung và bọc trong một lớp vỏ cách nhiệt (thermally insulating jacket).</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1418_f01"><img src="../assets/images/ch19/p1418_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1391" /><figcaption>Hình minh họa — Trang sách 1391</figcaption></figure>
+
+<p>Hơi nước chảy qua van đóng/mở (shut-off valve), đi qua ống dẫn trong bó ống cách nhiệt, truyền nhiệt sang ống xung khi chảy ngang qua. Hơi nước bị làm nguội sẽ ngưng tụ thành nước và tập trung tại thiết bị bẫy hơi (steam trap) được lắp ở cao độ thấp nhất trên tuyến gia nhiệt bằng hơi nước. Khi mực nước dâng lên đến một mức nhất định bên trong bẫy hơi, một van vận hành bằng phao (float-operated valve) sẽ mở ra để xả nước ra ngoài. Điều này cho phép nhiều hơi nước hơn chảy vào ống gia nhiệt kèm, giữ cho đường ống xung luôn được gia nhiệt liên tục.</p>
+
+<p>Bẫy hơi tự nó cũng đóng vai trò như một dạng bộ điều nhiệt (thermostat), mặc dù nó chỉ cảm nhận mực nước ngưng tụ chứ không cảm nhận nhiệt độ. Tốc độ hơi nước ngưng tụ thành nước phụ thuộc vào mức độ lạnh của ống xung. Ống xung càng lạnh (do điều kiện môi trường xung quanh lạnh hơn), càng có nhiều nhiệt năng bị rút ra từ hơi nước, và hệ quả là tốc độ ngưng tụ hơi nước thành nước càng nhanh. Điều này đồng nghĩa với việc nước sẽ tích tụ nhanh hơn trong bẫy hơi, khiến bẫy hơi thực hiện chu kỳ “xả” (“blow down”) thường xuyên hơn. Tần suất xả dày đặc hơn đồng nghĩa với lưu lượng hơi nước đi vào ống gia nhiệt kèm lớn hơn, bổ sung nhiều nhiệt hơn cho bó ống và làm tăng nhiệt độ của nó. Do đó, hệ thống có khả năng tự điều chỉnh một cách tự nhiên, với vòng hồi tiếp âm (negative feedback loop) của riêng nó để duy trì nhiệt độ bó ống ở một điểm tương đối ổn định<sup>27</sup>.</p>
+
+<aside class="footnote" id="fn-27">
+<p><sup>27</sup>Thực tế, sau khi đã quen với những âm thanh “bụp” (“popping”) và “xì” (“hissing”) đều đặn khi bẫy hơi xả nước ngưng, bạn có thể diễn giải tần suất xả như một nhiệt kế đo nhiệt độ môi trường thô sơ! Bẫy hơi hiếm khi xả trong thời tiết ấm áp, nhưng tiếng “bụp” của chúng đều đặn hơn nhiều (mỗi phút một lần hoặc nhanh hơn) khi nhiệt độ môi trường giảm xuống dưới điểm đóng băng của nước khá nhiều.</p>
+</aside>
+
+<a class="page-marker" id="p1392" href="../liii.pdf#page=1419" target="_blank" rel="noopener" title="Mở trang gốc PDF 1419 (Trang sách 1392) trong liii.pdf">Trang 1392 ↗ PDF</a>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1419_f01"><img src="../assets/images/ch19/p1419_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1392" /><figcaption>Hình minh họa — Trang sách 1392</figcaption></figure>
+
+<p>Bẫy hơi không phải là thiết bị hoàn hảo tuyệt đối, vì chúng dễ bị đóng băng (trong thời tiết rất lạnh) và bị kẹt ở trạng thái mở (gây lãng phí hơi nước do xả thẳng ra khí quyển). Tuy nhiên, nhìn chung chúng là những thiết bị đáng tin cậy, có khả năng cung cấp lượng nhiệt rất lớn cho ống xung để bảo vệ chống đóng băng.</p>
+
+<a class="page-marker" id="p1393" href="../liii.pdf#page=1420" target="_blank" rel="noopener" title="Mở trang gốc PDF 1420 (Trang sách 1393) trong liii.pdf">Trang 1393 ↗ PDF</a>
+
+<p>Đường ống xung gia nhiệt bằng điện (electrically traced impulse lines) là một giải pháp thay thế cho các vấn đề trong thời tiết lạnh. Bộ phận “gia nhiệt kèm” được sử dụng là một cáp hai dây (đôi khi gọi là băng gia nhiệt — heat tape) đóng vai trò như một phần tử gia nhiệt điện trở (resistive heater). Khi cấp nguồn điện, cáp sẽ nóng lên, từ đó truyền nhiệt năng cho đường ống xung được bó cùng với nó. Bức ảnh tiếp theo cho thấy đầu mút của một đoạn băng gia nhiệt bằng điện, có công suất định mức 33 W/m (10 W/ft) ở \(10\ ^\circ\text{C}\) (\(50\ ^\circ\text{F}\)):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1420_f01"><img src="../assets/images/ch19/p1420_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1393" /><figcaption>Hình minh họa — Trang sách 1393</figcaption></figure>
+
+<p>Loại băng gia nhiệt cụ thể này cũng có dòng điện định mức tối đa là 20 ampe (ở 120 vôn). Vì băng gia nhiệt thực chất chỉ là một mạch song song liên tục (continuous parallel circuit), nên chiều dài càng lớn thì dòng điện tiêu thụ càng lớn. Do đó, giá trị dòng điện tổng tối đa cho phép này đặt ra giới hạn đối với chiều dài sử dụng khả dụng của băng gia nhiệt.</p>
+
+<p>Băng gia nhiệt có thể là loại tự điều chỉnh (self-regulating), hoặc được điều khiển bằng một bộ điều nhiệt (thermostat) bên ngoài. Băng gia nhiệt tự điều chỉnh thể hiện một giá trị điện trở thay đổi theo nhiệt độ, tự động điều chỉnh nhiệt độ của chính nó mà không cần đến các bộ điều khiển bên ngoài.</p>
+
+<p>Cả phương pháp gia nhiệt kèm bằng hơi nước và bằng điện đều được dùng để bảo vệ chính các thiết bị đo khỏi bị đóng băng trong thời tiết lạnh, chứ không chỉ riêng cho đường ống xung. Trong các ứng dụng này, điều quan trọng cần nhớ là chỉ những phần chứa chất lỏng của thiết bị mới cần được bảo vệ chống đóng băng, chứ không phải các phần điện tử!</p>
+
+<a class="page-marker" id="p1394" href="../liii.pdf#page=1421" target="_blank" rel="noopener" title="Mở trang gốc PDF 1421 (Trang sách 1394) trong liii.pdf">Trang 1394 ↗ PDF</a>
+
+<h3 id="s-19-6-8">19.6.8 Đường ống xung tự xả khí (Self-purged impulse lines)</h3>
+
+<p>Một trong những ưu điểm của việc sục rửa (purging) đường ống xung của thiết bị đo áp suất bằng chất khí thay vì chất lỏng là loại bỏ được sai số đo lường do áp suất tạo ra bởi một cột chất lỏng thẳng đứng. Chúng ta đã khảo sát một ví dụ về hiện tượng này trong mục con “Màng ngăn cách ly và màng ngăn hóa chất” (“Remote and Chemical Seals”), nơi một đoạn ống mao dẫn (capillary tube) chạy thẳng đứng chứa đầy chất lỏng cao 12 ft đã tạo ra thêm một áp suất thủy tĩnh (hydrostatic pressure) là 4.86 PSI tác động lên đồng hồ đo áp suất (pressure gauge). Áp suất thủy tĩnh này làm cho đồng hồ đọc cao hơn thực tế một cách sai lệch, khiến cho thay vì hiển thị 0 đến 50 PSI khi áp suất bình công nghệ (process vessel) biến thiên từ 0 đến 50 PSI, đồng hồ lại đọc dư thêm 4.86 PSI ở mọi điểm: hiển thị 4.86 đến 54.86 PSI khi áp suất bình công nghệ đi từ 0 đến 50 PSI:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1421_f01"><img src="../assets/images/ch19/p1421_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1394" /><figcaption>Hình minh họa — Trang sách 1394</figcaption></figure>
+
+<p>Sai số đo lường này có thể được bù trừ bằng cách dịch chuyển hiệu chuẩn điểm “không” (“zero” calibration) của đồng hồ đo áp suất đi 4.86 PSI, buộc nó hiển thị thấp hơn 4.86 PSI so với áp suất mà nó cảm nhận được tại cổng đầu vào. Chỉ bằng cách hiệu chuẩn riêng (custom-calibrating) đồng hồ đo áp suất theo cách này, chúng ta mới có thể giải quyết vấn đề do áp suất thủy tĩnh 4.86 PSI (\(P_{\text{elevation}}\)) đó gây ra.</p>
+
+<p>Chúng ta cũng đã học trong mục con “Đường ống xung điền đầy chất lỏng” (“Filled Impulse Lines”) rằng hiệu ứng thủy tĩnh này không chỉ giới hạn ở các hệ thống ống mao dẫn màng ngăn cách ly, mà là đặc hữu đối với bất kỳ đoạn ống thẳng đứng có chiều dài đáng kể nào chứa đầy
+<a class="page-marker" id="p1395" href="../liii.pdf#page=1422" target="_blank" rel="noopener" title="Mở trang gốc PDF 1422 (Trang sách 1395) trong liii.pdf">Trang 1395 ↗ PDF</a>
+bất kỳ chất lỏng nào. Ngược lại, một đường ống xung sục khí (gas-purged impulse line) tạo ra áp suất do chênh lệch cao độ không đáng kể đơn giản vì khối lượng riêng (density) của hầu hết các chất khí là nhỏ không đáng kể.</p>
+
+<p>Một biến thể thú vị dựa trên nguyên lý sục khí cho đường ống xung thiết bị đo là sử dụng nguồn nhiệt bên ngoài tác động lên các đường ống xung đó để làm cho chất lỏng công nghệ (process liquid) sôi và hóa hơi ngay bên trong đường ống. Tất nhiên, kỹ thuật này chỉ hiệu quả đối với các chất lỏng công nghệ dễ hóa hơi khi gia nhiệt ở mức vừa phải, nhưng trong nhiều quy trình công nghệ điều này hoàn toàn khả thi. Ví dụ về các chất lỏng công nghệ phù hợp với phương pháp xử lý này là propan (propane), butan (butane), và bất kỳ chất lỏng đông lạnh (cryogenic liquid)<sup>28</sup> nào. Nếu chúng ta sử dụng các đường ống xung gia nhiệt, nhiệt năng cung cấp vào đường ống sẽ duy trì phần bên trong của chúng ở trạng thái khí thay vì trạng thái lỏng, loại bỏ mọi cột chất lỏng thẳng đứng bên trong đường ống và do đó loại bỏ mọi sai số đo áp suất phát sinh từ chênh lệch cao độ giữa thiết bị đo áp suất và điểm kết nối công nghệ.</p>
+
+<p>Phương pháp tự xả khí (self-purging) hoạt động hiệu quả nhất trong các lắp đặt mà thiết bị cảm biến áp suất được gắn phía trên mức chất lỏng công nghệ, và nơi sự hiện diện của chất lỏng bên trong đoạn ống xung thẳng đứng chạy xuống từ thiết bị đo áp suất đến bình chứa nếu không được xử lý sẽ tạo ra một độ lệch áp suất âm (negative pressure offset). Minh họa dưới đây là một ví dụ về lắp đặt nơi đường ống xung thẳng đứng tạo ra sai số đo áp suất âm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1422_f01"><img src="../assets/images/ch19/p1422_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1395" /><figcaption>Hình minh họa — Trang sách 1395</figcaption></figure>
+
+<aside class="footnote" id="fn-28">
+<p><sup>28</sup>“Đông lạnh” (“Cryogenic”) đơn giản chỉ trạng thái nhiệt độ cực thấp cần thiết để ngưng tụ một chất khí thành chất lỏng. Những chất lỏng như vậy sẽ hóa hơi tức thì (flash into vapor) nếu được nâng lên nhiệt độ phòng, và vì thế rất dễ làm cho các đường ống xung tự xả khí trong những trường hợp như vậy.</p>
+</aside>
+
+<a class="page-marker" id="p1396" href="../liii.pdf#page=1423" target="_blank" rel="noopener" title="Mở trang gốc PDF 1423 (Trang sách 1396) trong liii.pdf">Trang 1396 ↗ PDF</a>
+
+<p>Việc gia nhiệt đường ống xung này làm cho bất kỳ chất lỏng nào bên trong nó hóa hơi, đẩy phần chất lỏng còn lại chảy ra khỏi đáy ống và quay trở lại bình công nghệ, “tự xả khí” cho đường ống bằng hơi và qua đó bảo đảm thiết bị đo áp suất cảm nhận đúng áp suất thực tế của bình công nghệ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1423_f01"><img src="../assets/images/ch19/p1423_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1396" /><figcaption>Hình minh họa — Trang sách 1396</figcaption></figure>
+
+<p>Nhiệt độ gia nhiệt lý tưởng cho đường ống xung là cao hơn nhiệt độ tới hạn (critical temperature) của lưu chất công nghệ, sao cho dù áp suất công nghệ có cao đến mức nào cũng không thể làm nó hóa lỏng trở lại. Điều này sẽ bảo đảm trạng thái không có chất lỏng bên trong các đường ống xung được gia nhiệt ngay cả khi áp suất công nghệ tăng lên.</p>
+
+<p>Nếu có bất kỳ chất lỏng nào khác tồn tại bên trong bình chứa mà không hóa hơi ở cùng nhiệt độ đó, việc lắp đặt một bẫy lỏng (liquid trap) ở đáy đường ống xung là cần thiết để loại chất lỏng khác này có thể tích tụ tại đó mà không làm đầy đường ống xung. Việc xả định kỳ bẫy này để loại bỏ chất lỏng tích tụ khi đó trở thành một công việc bảo trì thường xuyên.</p>
+
+<p>Phương pháp tự xả khí không hoạt động tốt trong các lắp đặt mà bình công nghệ nằm phía trên thiết bị cảm biến áp suất, bởi vì chất lỏng sẽ liên tục chảy vào đường ống xung do trọng lực, nơi sự giãn nở đột ngột từ chất lỏng sang hơi sẽ tạo ra các xung tăng áp đột ngột (pressure surges) bên trong đường ống. Điều này sẽ khiến thiết bị đo áp suất ghi nhận các “đợt tăng vọt” (“surges”) áp suất gián đoạn, đây là một vấn đề tồi tệ hơn<sup>29</sup> so với việc có một độ lệch thủy tĩnh (hydrostatic offset).</p>
+
+<aside class="footnote" id="fn-29">
+<p><sup>29</sup>Ít nhất trong trường hợp đường ống xung chứa đầy chất lỏng tự tạo ra áp suất thủy tĩnh của riêng nó, áp suất đó là hằng định</p>
+</aside>
+
+<a class="page-marker" id="p1397" href="../liii.pdf#page=1424" target="_blank" rel="noopener" title="Mở trang gốc PDF 1424 (Trang sách 1397) trong liii.pdf">Trang 1397 ↗ PDF</a>
+
+<h3 id="s-19-6-9">19.6.9 Bẫy nước và ống xi-phông đuôi lợn (Water traps and pigtail siphons)</h3>
+
+<p>Nhiều quy trình công nghiệp sử dụng hơi nước áp suất cao (high-pressure steam) để gia nhiệt trực tiếp, thực hiện công cơ học (mechanical work), điều khiển đốt cháy (combustion control) và làm chất phản ứng hóa học (chemical reactant). Việc đo áp suất của hơi nước rất quan trọng cả ở điểm sử dụng đầu cuối lẫn quá trình sinh hơi (trong lò hơi (boiler)). Một vấn đề khi thực hiện việc này là nhiệt độ tương đối cao của hơi nước ở các mức áp suất phổ biến trong công nghiệp, điều này có thể gây hư hỏng cho phần tử cảm biến (sensing element) của thiết bị đo áp suất (pressure instrument) nếu được kết nối trực tiếp.</p>
+
+<p>Một giải pháp đơn giản nhưng hiệu quả cho vấn đề này là chủ động tạo ra một điểm “thấp” trên đường ống dẫn áp (impulse line), nơi hơi nước ngưng tụ (nước) sẽ tích tụ lại và đóng vai trò như một lớp ngăn cách chất lỏng nhằm ngăn hơi nóng tiếp xúc với thiết bị đo áp suất. Nguyên lý này gần giống với ống bẫy nước (plumber’s trap) mà thợ sửa ống nước lắp bên dưới bồn rửa, tạo ra một lớp đệm chất lỏng (liquid seal) để ngăn khí độc từ hệ thống cống rãnh tràn vào nhà. Một vòng ống uốn được gọi là ống xi-phông đuôi lợn (pigtail siphon) cũng đạt được mục đích tương tự:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1424_f01"><img src="../assets/images/ch19/p1424_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1397" /><figcaption>Hình minh họa — Trang sách 1397</figcaption></figure>
+
+<p>và có thể được bù bằng cách “dịch điểm không” (zero-shifting) dải đo (range) của thiết bị đo áp suất. Một đường ống dẫn áp tạo ra các đợt tăng vọt áp suất ngẫu nhiên thì hoàn toàn không thể bù được!</p>
+
+<a class="page-marker" id="p1398" href="../liii.pdf#page=1425" target="_blank" rel="noopener" title="Mở trang gốc PDF 1425 (Trang sách 1398) trong liii.pdf">Trang 1398 ↗ PDF</a>
+
+<p>Bức ảnh sau đây cho thấy một ống xi-phông đuôi lợn được kết nối với một đồng hồ đo áp suất (pressure gauge) đang đo áp suất trên một đường ống dẫn hơi nước (steam line):</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1425_f01"><img src="../assets/images/ch19/p1425_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1398" /><figcaption>Hình minh họa — Trang sách 1398</figcaption></figure>
+
+<a class="page-marker" id="p1399" href="../liii.pdf#page=1426" target="_blank" rel="noopener" title="Mở trang gốc PDF 1426 (Trang sách 1399) trong liii.pdf">Trang 1399 ↗ PDF</a>
+
+<h3 id="s-19-6-10">19.6.10 Giá đỡ lắp đặt (Mounting brackets)</h3>
+
+<p>Một phụ kiện được thiết kế chuyên biệt cho nhiều loại thiết bị lắp đặt ngoài hiện trường (field-mounted instruments), bao gồm cả bộ truyền tín hiệu chênh áp (DP transmitter), là giá đỡ gắn ống 2 inch (2 inch pipe mounting bracket). Giá đỡ như vậy được chế tạo từ thép tấm dày (heavy-gauge sheet metal) và trang bị một bu-lông chữ U (U-bolt) được thiết kế để kẹp quanh bất kỳ ống sắt đen (black iron pipe) đường kính 2 inch nào. Các lỗ dập sẵn trên giá đỡ khớp với các bu-lông lắp đặt trên mặt bích hộp màng (capsule flanges) của hầu hết các bộ truyền tín hiệu chênh áp phổ biến, mang lại phương thức gắn kết ổn định về mặt cơ học cho bộ truyền tín hiệu chênh áp vào khung kết cấu trong khu vực quy trình.</p>
+
+<p>Các bức ảnh sau đây cho thấy một số thiết bị khác nhau được gắn lên các đoạn ống bằng những giá đỡ này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1426_f01"><img src="../assets/images/ch19/p1426_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1399" /><figcaption>Hình minh họa — Trang sách 1399</figcaption></figure>
+
+<a class="page-marker" id="p1400" href="../liii.pdf#page=1427" target="_blank" rel="noopener" title="Mở trang gốc PDF 1427 (Trang sách 1400) trong liii.pdf">Trang 1400 ↗ PDF</a>
+
+<h3 id="s-19-6-11">19.6.11 Tủ vỏ gia nhiệt (Heated enclosures)</h3>
+
+<p>Tại những công trình lắp đặt nơi nhiệt độ môi trường xung quanh có thể xuống rất thấp, một biện pháp bảo vệ chống đóng băng lưu chất bên trong bộ truyền tín hiệu áp suất (pressure transmitter) là đặt bộ truyền tín hiệu vào bên trong một tủ vỏ cách nhiệt có gia nhiệt (insulated, heated enclosure). Bức ảnh tiếp theo cho thấy một tủ vỏ như vậy khi đã tháo nắp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1427_f01"><img src="../assets/images/ch19/p1427_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1400" /><figcaption>Hình minh họa — Trang sách 1400</figcaption></figure>
+
+<a class="page-marker" id="p1401" href="../liii.pdf#page=1428" target="_blank" rel="noopener" title="Mở trang gốc PDF 1428 (Trang sách 1401) trong liii.pdf">Trang 1401 ↗ PDF</a>
+
+<p>Không có gì ngạc nhiên khi kiểu lắp đặt này phát huy hiệu quả tốt trong việc bảo vệ mọi loại thiết bị nhạy cảm với nhiệt độ khỏi giá lạnh khắc nghiệt. Ở đây, chúng ta thấy một cảm biến khí dễ nổ (explosive gas sensor) được lắp bên trong một kiểu tủ vỏ cách nhiệt hơi khác một chút, với nắp được mở ra để kiểm tra:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1428_f01"><img src="../assets/images/ch19/p1428_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1401" /><figcaption>Hình minh họa — Trang sách 1401</figcaption></figure>
+
+<a class="page-marker" id="p1402" href="../liii.pdf#page=1429" target="_blank" rel="noopener" title="Mở trang gốc PDF 1429 (Trang sách 1402) trong liii.pdf">Trang 1402 ↗ PDF</a>
+
+<h2 id="s-19-7">19.7 Sự phù hợp giữa quy trình và thiết bị (Process/instrument suitability)</h2>
+
+<p>Ở cấp độ cơ bản, áp suất (pressure) mang tính phổ quát. Bất kể lưu chất đang xét là gì: chất lỏng hay chất khí, nóng hay lạnh, ăn mòn hay trơ, áp suất chẳng qua là lượng lực (force) do lưu chất đó tác dụng lên một đơn vị diện tích (unit area):</p>
+
+\[P = \frac{F}{A}\]
+
+<p>Do đó, không có gì đáng ngạc nhiên khi các phần tử cảm biến cơ học (mechanical sensing elements) phổ biến dùng để đo áp suất (ống xếp (bellows), màng ngăn (diaphragm), ống Bourdon (bourdon tube), v.v.) về mặt nguyên lý đều có thể áp dụng bình đẳng cho mọi ứng dụng đo áp suất lưu chất. Thông thường, việc làm cho một thiết bị đo áp suất phù hợp với bất kỳ loại lưu chất quy trình nào chỉ là vấn đề lựa chọn vật liệu đúng cách và độ bền phần tử (độ dày vật liệu).</p>
+
+<p>Các chất lỏng điền đầy (fill fluids) được sử dụng trong thiết bị đo áp suất – cho dù đó là chất lỏng điện môi (dielectric liquid) bên trong cảm biến điện dung vi sai (differential capacitance sensor), chất lỏng điền đầy của hệ thống màng ngăn từ xa hoặc màng ngăn hóa chất (remote or chemical seal system), hay chất lỏng dùng để điền đầy một đoạn ống dẫn áp thẳng đứng – phải được lựa chọn sao cho không phản ứng bất lợi hoặc gây nhiễm bẩn cho quy trình.</p>
+
+<p>Các quy trình sử dụng oxy tinh khiết (pure oxygen processes) đòi hỏi không một bộ phận nào của hệ thống được phép có dấu vết của các lưu chất hydrocarbon. Mặc dù bản thân oxy không tự phát nổ, nhưng nó thúc đẩy mạnh mẽ quá trình cháy và làm tăng khả năng nổ của bất kỳ chất dễ cháy nào. Do đó, một đồng hồ đo áp suất được hiệu chuẩn (calibrated) bằng dầu làm chất lỏng công tác trong máy tạo áp suất chuẩn kiểu quả cân (deadweight tester) chắc chắn sẽ không phù hợp cho môi trường làm việc với oxy tinh khiết! Điều tương tự cũng đúng đối với một bộ truyền tín hiệu chênh áp có chất lỏng điền đầy gốc hydrocarbon bên trong hộp màng cảm biến áp suất (pressure-sensing capsule) của nó<sup>30</sup>.</p>
+
+<p>Các quy trình sản xuất dược phẩm, y tế và thực phẩm đòi hỏi độ tinh khiết nghiêm ngặt cũng như khả năng khử trùng toàn bộ các phần tử trong hệ thống quy trình bất cứ lúc nào. Các đường ống tù đọng (stagnant lines) không được phép tồn tại trong những quy trình như vậy, vì các chủng vi sinh vật có thể phát triển mạnh trong những đoạn ống “cụt” (dead end) đó. Hệ thống màng ngăn từ xa (remote seals) rất hữu ích trong việc khắc phục vấn đề này, nhưng các chất lỏng điền đầy được dùng trong hệ thống từ xa phải được chọn lựa sao cho nếu xảy ra rò rỉ ở màng ngăn cách ly (isolating diaphragm) thì cũng sẽ không gây nhiễm bẩn cho quy trình.</p>
+
+<aside class="footnote"><sup>30</sup>Mặc dù trong điều kiện bình thường chất lỏng này sẽ không tiếp xúc với oxy tinh khiết trong quy trình, nhưng điều đó có thể xảy ra nếu màng ngăn cách ly bên trong bộ truyền tín hiệu bị rò rỉ.</aside>
+
+<a class="page-marker" id="p1403" href="../liii.pdf#page=1430" target="_blank" rel="noopener" title="Mở trang gốc PDF 1430 (Trang sách 1403) trong liii.pdf">Trang 1403 ↗ PDF</a>
+
+<p>Tất nhiên, áp kế chất lỏng (manometer) bị hạn chế khá nhiều về mặt ứng dụng, vì nguyên lý hoạt động của chúng phụ thuộc vào sự tiếp xúc trực tiếp giữa lưu chất quy trình và chất lỏng trong áp kế. Trong những ngày đầu của ngành đo lường công nghiệp (industrial instrumentation), thủy ngân lỏng (liquid mercury) là môi chất rất phổ biến cho các áp kế quy trình, và không hiếm khi thấy một áp kế thủy ngân (mercury manometer) được sử dụng tiếp xúc trực tiếp với lưu chất quy trình như dầu hoặc nước để cung cấp chỉ thị áp suất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch19_p1430_f01"><img src="../assets/images/ch19/p1430_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1403" /><figcaption>Hình minh họa — Trang sách 1403</figcaption></figure>
+
+<p>Thật may mắn là những ngày tháng đó đã qua. Thủy ngân (ký hiệu hóa học “Hg”) là một kim loại độc hại và do đó rất nguy hiểm khi làm việc cùng. Việc hiệu chuẩn những áp kế này cũng đầy thách thức do chiều cao cột chất lỏng quy trình nằm trong đường ống dẫn áp và ống đo dải (range tube). Khi lưu chất quy trình là chất khí, độ chênh lệch chiều cao cột thủy ngân quy đổi trực tiếp sang áp suất đo được theo công thức áp suất thủy tĩnh (hydrostatic pressure formula) \(P = \rho g h\) hoặc \(P = \gamma h\). Tuy nhiên, khi lưu chất quy trình là chất lỏng, sự dịch chuyển của các cột thủy ngân cũng đồng thời tạo ra sự thay đổi chiều cao của cột chất lỏng quy trình, nghĩa là áp suất chỉ thị là một hàm của độ chênh lệch chiều cao (\(h\)) và hiệu khối lượng riêng (density) giữa chất lỏng quy trình và thủy ngân. Hệ quả là giá trị chỉ thị do áp kế thủy ngân cung cấp trong các ứng dụng đo áp suất chất lỏng phải được hiệu chỉnh theo khối lượng riêng của chất lỏng quy trình.</p>
+
+<a class="page-marker" id="p1404" href="../liii.pdf#page=1431" target="_blank" rel="noopener" title="Mở trang gốc PDF 1431 (Trang sách 1404) trong liii.pdf">Trang 1404 ↗ PDF</a>
+
+<h2 id="s-19-8">19.8 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách không đầy đủ các nguyên lý được áp dụng trong nội dung của chương này, được đưa ra nhằm mục đích mở rộng góc nhìn của người đọc về các khái niệm của chương này cũng như mối liên hệ tổng quát giữa chúng với các khái niệm ở những phần khác trong sách. Năng lực giải quyết vấn đề và khả năng học tập suốt đời của bạn sẽ được nâng cao đáng kể nhờ làm chủ việc vận dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng đa dạng càng tốt.</p>
+
+<ul>
+  <li><strong>Định nghĩa áp suất (Definition of pressure):</strong> \(P = \frac{F}{A}\) (áp suất là lượng lực tác dụng trên một diện tích xác định bởi một lưu chất).</li>
+  <li><strong>Nguyên lý Pascal (Pascal’s principle):</strong> các biến thiên áp suất chất lỏng được truyền đi đồng đều khắp một thể tích lưu chất kín. Nguyên lý này liên quan đến phép đo áp suất, vì áp suất lưu chất tại mọi phần của một hệ thống kín sẽ chịu cùng một sự thay đổi áp suất.</li>
+  <li><strong>Áp suất thủy tĩnh (Hydrostatic pressure):</strong> các lưu chất có trọng lượng đáng kể tạo ra áp suất tỷ lệ thuận với khối lượng riêng (density) và chiều cao thẳng đứng của chúng (\(P = \gamma h\) và \(P = \rho g h\)). Nguyên lý này liên quan đến các độ lệch áp suất (pressure offsets) sinh ra trong các đoạn thẳng đứng của ống dẫn áp hoặc ống mao dẫn (capillary tubing), khiến thiết bị đo áp suất ghi nhận áp suất cao hơn hoặc thấp hơn so với áp suất tại đầu nối trên bình chứa quy trình (process vessel connection).</li>
+  <li><strong>Các cơ cấu khí nén tự cân bằng (Self-balancing pneumatic mechanisms):</strong> mọi thiết bị khí nén tự cân bằng đều hoạt động theo nguyên lý hồi tiếp âm (negative feedback) nhằm duy trì khe hở giữa tấm chắn và vòi phun (baffle-nozzle gap) gần như không đổi. Cơ cấu cân bằng lực (force-balance mechanisms) duy trì khe hở không đổi này bằng cách cân bằng lực đối kháng với lực với độ dịch chuyển không đáng kể, giống như trò kéo co. Cơ cấu cân bằng dịch chuyển (motion-balance mechanisms) duy trì khe hở không đổi này bằng cách cân bằng một chuyển động này với một chuyển động khác, giống như hai vũ công di chuyển đồng bộ với nhau.</li>
+</ul>
+
+<a class="page-marker" id="p1405" href="../liii.pdf#page=1432" target="_blank" rel="noopener" title="Mở trang gốc PDF 1432 (Trang sách 1405) trong liii.pdf">Trang 1405 ↗ PDF</a>
+
+<h2 id="s-references">Tài liệu tham khảo (References)</h2>
+
+<p>Beckerath, Alexander von; Eberlein, Anselm; Julien, Hermann; Kersten, Peter; và Kreutzer, Jochem, <em>WIKA-Handbook, Pressure and Temperature Measurement</em>, WIKA Alexander Wiegand GmbH &amp; Co., Klingenberg, Đức, 1995.</p>
+
+<p>Calkins, A.B., “Steam and Pressure Gauges”, <em>Cassier’s Magazine</em>, Tập 1, London, Anh, 1891.</p>
+
+<p>“Digital Sensor Technology” (Bài thuyết trình PowerPoint), Yokogawa Corporation of America.</p>
+
+<p>Fribance, Austin E., <em>Industrial Instrumentation Fundamentals</em>, McGraw-Hill Book Company, New York, NY, 1962.</p>
+
+<p>Kallen, Howard P., <em>Handbook of Instrumentation and Controls</em>, McGraw-Hill Book Company, Inc., New York, NY, 1961.</p>
+
+<p>Lipták, Béla G. và cộng sự, <em>Instrument Engineers’ Handbook – Process Measurement and Analysis Volume I</em>, Ấn bản lần thứ 4, CRC Press, New York, NY, 2003.</p>
+
+<p>Patrick, Dale R. và Patrick, Steven R., <em>Pneumatic Instrumentation</em>, Delmar Publishers, Inc., Albany, NY, 1993.</p>
+
+<p>“Rosemount 1199 Diaphragm Seal Systems”, tài liệu thông số kỹ thuật sản phẩm 00813-0100-4016 bản sửa đổi HA, Rosemount, Emerson Process Management, tháng 1 năm 2008.</p>
+
+<p>Ghi chú kỹ thuật (Technical Note): “Rosemount 1199 Fill Fluid Specifications”, Rosemount, Emerson Process Management, 2005.</p>
+
+<a class="page-marker" id="p1406" href="../liii.pdf#page=1433" target="_blank" rel="noopener" title="Mở trang gốc PDF 1433 (Trang sách 1406) trong liii.pdf">Trang 1406 ↗ PDF</a></div><div class="chapter-nav"><a class="btn" href="ch18.html">← Chương 18: Hiệu chuẩn Thiết bị Đo lường</a><a class="btn" href="ch20.html">Chương 20: Đo Mức Liên tục →</a></div></article>
+  </main>
+</body>
+</html>

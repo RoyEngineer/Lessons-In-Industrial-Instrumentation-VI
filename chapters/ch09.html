@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 9: Đo lường Quá trình Rời rạc — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch09" data-unit-file="ch09.html" data-unit-title="Chương 9: Đo lường Quá trình Rời rạc">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-9">Chương 9: Đo lường quá trình rời rạc (Discrete process measurement)</a></li>
+<li class="lvl-3"><a href="#s-9-1">9.1 Trạng thái “bình thường” của công tắc (“Normal” status of a switch)</a></li>
+<li class="lvl-2"><a href="#s-9-2">9.2 Công tắc thao tác bằng tay (Hand switches)</a></li>
+<li class="lvl-2"><a href="#s-9-3">9.3 Công tắc hành trình (Limit switches)</a></li>
+<li class="lvl-2"><a href="#s-9-4">9.4 Công tắc tiệm cận (Proximity switches)</a></li>
+<li class="lvl-2"><a href="#s-9-5">9.5 Công tắc áp suất (Pressure switches)</a></li>
+<li class="lvl-2"><a href="#s-9-6">9.6 Công tắc báo mức (Level switches)</a></li>
+<li class="lvl-3"><a href="#s-9-6-1">9.6.1 Công tắc báo mức kiểu phao (Float-type level switches)</a></li>
+<li class="lvl-3"><a href="#s-9-6-2">9.6.2 Công tắc báo mức kiểu âm thoa (Tuning fork level switches)</a></li>
+<li class="lvl-3"><a href="#s-9-6-3">9.6.3 Công tắc báo mức kiểu cánh xoay (Paddle-wheel level switches)</a></li>
+<li class="lvl-3"><a href="#s-9-6-4">9.6.4 Công tắc mức siêu âm (Ultrasonic level switches)</a></li>
+<li class="lvl-3"><a href="#s-9-6-5">9.6.5 Công tắc mức điện dung (Capacitive level switches)</a></li>
+<li class="lvl-3"><a href="#s-9-6-6">9.6.6 Công tắc mức dẫn điện (Conductive level switches)</a></li>
+<li class="lvl-2"><a href="#s-9-7">9.7 Công tắc nhiệt độ (Temperature switches)</a></li>
+<li class="lvl-2"><a href="#s-9-8">9.8 Công tắc dòng chảy (Flow switches)</a></li>
+<li class="lvl-2"><a href="#s-9-9">9.9 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 655–690 (PDF 682–717)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=682" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.682)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 9: Đo lường Quá trình Rời rạc</h1>  <p class="chapter-subtitle">Discrete process measurement</p></div><div class="reader-content"><a class="page-marker" id="p655" href="../liii.pdf#page=682" target="_blank" rel="noopener" title="Mở trang gốc PDF 682 (Trang sách 655) trong liii.pdf">Trang 655 ↗ PDF</a>
+
+<h2 id="ch-9">Chương 9: Đo lường quá trình rời rạc (Discrete process measurement)</h2>
+
+<p>Từ “rời rạc” (discrete) có nghĩa là riêng lẻ hoặc tách biệt. Trong kỹ thuật, một biến hay phép đo “rời rạc” (discrete variable or measurement) đề cập đến một điều kiện đúng-hoặc-sai (true-or-false). Do đó, cảm biến rời rạc (discrete sensor) là thiết bị chỉ có khả năng chỉ báo xem biến đo được (measured variable) đang ở trên hay dưới một giá trị đặt (setpoint) xác định.</p>
+
+<p>Các cảm biến rời rạc thường có dạng công tắc (switch), được chế tạo để “tác động/nhảy” (trip) khi đại lượng đo được vượt quá hoặc giảm xuống dưới một giá trị xác định. Các thiết bị này kém tinh vi hơn so với các cảm biến liên tục (continuous sensor) vốn có khả năng báo cáo một giá trị tương tự (analog value), nhưng chúng rất hữu ích trong công nghiệp.</p>
+
+<p>Có nhiều loại cảm biến rời rạc khác nhau, dùng để phát hiện các biến như vị trí (position), áp suất chất lưu (fluid pressure), mức vật liệu (material level), nhiệt độ (temperature) và lưu lượng chất lưu (fluid flow rate). Tín hiệu đầu ra của cảm biến rời rạc thường có bản chất điện, có thể là một tín hiệu điện áp chủ động (active voltage signal) hoặc chỉ đơn giản là sự thông mạch điện trở (resistive continuity) giữa hai đầu nối (terminal) trên thiết bị.</p>
+
+<a class="page-marker" id="p656" href="../liii.pdf#page=683" target="_blank" rel="noopener" title="Mở trang gốc PDF 683 (Trang sách 656) trong liii.pdf">Trang 656 ↗ PDF</a>
+
+<h3 id="s-9-1">9.1 Trạng thái “bình thường” của công tắc (“Normal” status of a switch)</h3>
+
+<p>Có lẽ khía cạnh gây nhầm lẫn nhất của cảm biến rời rạc là định nghĩa về trạng thái bình thường (normal status) của cảm biến. Các tiếp điểm công tắc điện (electrical switch contact) thường được phân loại là thường mở (normally-open) hoặc thường đóng (normally-closed), ám chỉ trạng thái mở hoặc đóng của các tiếp điểm trong các điều kiện “bình thường”. Nhưng chính xác thì điều gì định nghĩa “bình thường” đối với một công tắc? Câu trả lời không phức tạp, nhưng thường bị hiểu nhầm do bản chất đa nghĩa của từ bình thường (normal).</p>
+
+<p>Trạng thái “bình thường” của một công tắc là trạng thái mà các tiếp điểm điện của nó duy trì trong điều kiện không có kích thích vật lý (no physical stimulation). Một cách khác để hình dung trạng thái “bình thường” là nghĩ rằng công tắc đang ở trạng thái nghỉ (at rest). Đối với công tắc nút nhấn tiếp điểm nhất thời (momentary-contact pushbutton switch), đây sẽ là trạng thái của tiếp điểm công tắc khi nó không bị nhấn. Các công tắc điện luôn được vẽ trong sơ đồ nguyên lý (schematic diagram) ở trạng thái “bình thường” của chúng, bất kể ứng dụng của chúng là gì. Ví dụ, sơ đồ sau đây cho thấy một công tắc nút nhấn thường mở điều khiển một bóng đèn trên mạch điện xoay chiều 120 volt AC (hai cực “nóng” (hot) và “trung tính” (neutral) của nguồn điện AC được ký hiệu lần lượt là L1 và L2):</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0683_f01"><img src="../assets/images/ch09/p0683_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 656" /><figcaption>Hình minh họa — Trang sách 656</figcaption></figure>
+
+<p>Chúng ta có thể biết đây là công tắc thường mở (normally-open - NO) vì nó được vẽ ở vị trí mở. Đèn sẽ chỉ được cấp điện (energize) nếu có người nhấn công tắc, giữ các tiếp điểm thường mở của nó ở vị trí “đóng”. Trong ngành điện, các tiếp điểm công tắc thường mở đôi khi được gọi là tiếp điểm dạng A (form-A contact).</p>
+
+<p>Nếu thay vào đó chúng ta sử dụng một công tắc nút nhấn thường đóng (normally-closed pushbutton switch), hoạt động sẽ hoàn toàn ngược lại. Đèn sẽ được cấp điện nếu công tắc được để yên, nhưng sẽ tắt nếu có ai đó nhấn công tắc. Trong ngành điện, các tiếp điểm công tắc thường đóng đôi khi được gọi là tiếp điểm dạng B (form-B contact):</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0683_f02"><img src="../assets/images/ch09/p0683_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 656" /><figcaption>Hình minh họa — Trang sách 656</figcaption></figure>
+
+<p>Điều này có vẻ khá đơn giản, phải không nào? Có gì có thể gây nhầm lẫn về trạng thái “bình thường” của một công tắc chứ? Tuy nhiên, sự nhầm lẫn trở nên rõ ràng khi bạn bắt đầu xem xét các công tắc quá trình (process switch) (tức là các công tắc được tác động bởi các phép đo quá trình như áp suất, lưu lượng, mức, v.v.). Để hiểu rõ hơn khái niệm này, chúng ta sẽ xem xét một ứng dụng đơn giản của công tắc lưu lượng (flow switch): một công tắc được chế tạo để tác động (actuate) khi một tốc độ dòng chất lưu đủ lớn chảy qua đường ống.</p>
+
+<a class="page-marker" id="p657" href="../liii.pdf#page=684" target="_blank" rel="noopener" title="Mở trang gốc PDF 684 (Trang sách 657) trong liii.pdf">Trang 657 ↗ PDF</a>
+
+<p>Công tắc lưu lượng được chế tạo để phát hiện dòng chảy chất lưu qua đường ống. Trong sơ đồ nguyên lý, ký hiệu công tắc trông giống như một công tắc bật tắt (toggle switch) có một “lá cờ” (flag) treo bên dưới. Tất nhiên, sơ đồ nguyên lý chỉ thể hiện phần mạch điện chứ không thể hiện đường ống nơi công tắc được lắp đặt thực tế:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0684_f01"><img src="../assets/images/ch09/p0684_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 657" /><figcaption>Hình minh họa — Trang sách 657</figcaption></figure>
+
+<p>Công tắc lưu lượng cụ thể này được dùng để kích hoạt đèn báo động nếu lưu lượng chất làm mát (coolant flow) qua đường ống giảm xuống mức thấp nguy hiểm, và các tiếp điểm là thường đóng như được thể hiện qua trạng thái đóng trong sơ đồ. Đây chính là chỗ mọi thứ trở nên dễ gây nhầm lẫn: mặc dù công tắc này được chỉ định là “thường đóng” (normally-closed), nhưng trong phần lớn vòng đời hoạt động, nó sẽ bị giữ ở trạng thái mở do sự hiện diện của lưu lượng chất làm mát đầy đủ chảy qua đường ống. Chỉ khi dòng chảy qua đường ống chậm lại đủ mức thì công tắc này mới trở về trạng thái “bình thường” của nó và dẫn điện tới bóng đèn. Nói cách khác, trạng thái “bình thường” đối với công tắc này (đóng) thực chất lại là một trạng thái bất thường (abnormal status) đối với quá trình mà nó vận hành bên trong (lưu lượng thấp), vì một lý do đơn giản là công tắc phải bị kích thích chứ không phải ở trạng thái nghỉ trong khi quá trình đang vận hành đúng như mong đợi.</p>
+
+<p>Sinh viên thường thắc mắc tại sao các tiếp điểm công tắc quá trình lại được ghi nhãn theo quy ước “không có kích thích” (no stimulation) này thay vì theo trạng thái điển hình của quá trình nơi công tắc được sử dụng. Câu trả lời cho câu hỏi này là nhà sản xuất công tắc hoàn toàn không thể biết được mục đích sử dụng dự kiến của bạn là gì. Nhà sản xuất công tắc lưu lượng không biết và không quan tâm liệu sản phẩm của họ được dùng làm bộ phát hiện lưu lượng thấp (low-flow detector) hay bộ phát hiện lưu lượng cao (high-flow detector). Nói cách khác, nhà sản xuất không thể dự đoán trạng thái điển hình của quá trình của bạn sẽ là gì, và vì vậy định nghĩa về trạng thái “bình thường” của công tắc phải được xây dựng dựa trên một tiêu chí chung không liên quan đến ứng dụng cụ thể của bạn. Tiêu chí chung đó là trạng thái nghỉ (resting status): khi cảm biến tiếp xúc với mức kích thích ít nhất (hoặc không có kích thích) từ quá trình mà nó đo lường.</p>
+
+<p>Dưới đây là danh sách các định nghĩa “bình thường” cho nhiều loại công tắc quá trình khác nhau:</p>
+
+<ul>
+  <li>Công tắc hành trình (Limit switch): mục tiêu không tiếp xúc với công tắc</li>
+  <li>Công tắc tiệm cận (Proximity switch): mục tiêu ở rất xa</li>
+  <li>Công tắc áp suất (Pressure switch): áp suất thấp (hoặc thậm chí là chân không)</li>
+  <li>Công tắc mức (Level switch): mức thấp (rỗng)</li>
+  <li>Công tắc nhiệt độ (Temperature switch): nhiệt độ thấp (lạnh)</li>
+  <li>Công tắc lưu lượng (Flow switch): lưu lượng thấp (chất lưu ngừng chảy)</li>
+</ul>
+
+<p>Đây là những điều kiện được biểu diễn bởi các trạng thái công tắc thể hiện trong sơ đồ nguyên lý. Những trạng thái này rất có thể không phải là trạng thái của các công tắc khi chúng tiếp xúc với các điều kiện vận hành điển hình trong quá trình.</p>
+
+<a class="page-marker" id="p658" href="../liii.pdf#page=685" target="_blank" rel="noopener" title="Mở trang gốc PDF 685 (Trang sách 658) trong liii.pdf">Trang 658 ↗ PDF</a>
+
+<p>Một mẹo hữu ích cần nhớ về các công tắc quá trình và các ký hiệu sơ đồ nguyên lý tương ứng của chúng là các ký hiệu theo quy ước được vẽ sao cho chuyển động hướng lên của phần tử công tắc di động biểu thị mức kích thích tăng lên (increasing stimulus). Dưới đây là một số ví dụ minh họa điều này, thể hiện nhiều loại công tắc quá trình và các cấu hình tiếp điểm NO/NC, so sánh trạng thái của chúng khi không có kích thích với khi kích thích vượt quá ngưỡng (threshold) hoặc giá trị đặt “tác động” (“trip” setting) của từng công tắc. Trạng thái bình thường của mỗi công tắc theo định nghĩa của nhà sản xuất được ghi nhãn bằng chữ màu xanh lục:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0685_f01"><img src="../assets/images/ch09/p0685_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 658" /><figcaption>Hình minh họa — Trang sách 658</figcaption></figure>
+
+<p>Điều tối quan trọng<sup>1</sup> cần nhớ là cách một công tắc được vẽ trong sơ đồ nguyên lý chỉ đơn thuần biểu diễn trạng thái “bình thường” của nó theo định nghĩa của nhà sản xuất. Đây có thể là hoặc không phải là trạng thái của công tắc trong quá trình vận hành “điển hình” của hệ thống, và cũng có thể là hoặc không phải là trạng thái của công tắc đó tại thời điểm bạn đang quan tâm khi xem xét sơ đồ! Trạng thái “bình thường” của một công tắc chỉ có một ý nghĩa duy nhất: công tắc đó sẽ làm gì khi chịu kích thích tối thiểu – tức là nó sẽ làm gì khi kích thích của nó nhỏ hơn ngưỡng tác động (actuation threshold) của công tắc.</p>
+
+<aside class="footnote">
+<p><sup>1</sup> Việc hiểu sai trạng thái công tắc vẫn là một trong những ngộ nhận dai dẳng nhất đối với sinh viên lần đầu học chủ đề này. Có vẻ như rất nhiều sinh viên thích coi trạng thái được vẽ của một công tắc là trạng thái của nó tại thời điểm hiện tại (ví dụ: khi quá trình đang chạy như mong đợi). Tôi tin rằng gốc rễ của sự hiểu nhầm này nằm ở ý nghĩa của từ “normal” (bình thường), vốn trong suy nghĩ của hầu hết mọi người lại ám chỉ “trạng thái mọi thứ thường diễn ra”.</p>
+</aside>
+
+<a class="page-marker" id="p659" href="../liii.pdf#page=686" target="_blank" rel="noopener" title="Mở trang gốc PDF 686 (Trang sách 659) trong liii.pdf">Trang 659 ↗ PDF</a>
+
+<p>Ví dụ, đèn LED trong mạch này sẽ sáng nếu mức chất lỏng dâng lên trên 14 inches và áp suất giảm xuống dưới 22 PSI và hoặc lưu lượng nhỏ hơn 3 gallons/phút (gallons per minute) hoặc nhiệt độ lớn hơn 125 độ Fahrenheit:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0686_f01"><img src="../assets/images/ch09/p0686_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 659" /><figcaption>Hình minh họa — Trang sách 659</figcaption></figure>
+
+<p>Vì chúng ta biết mình cần một công tắc đóng để dẫn điện và tạo ra đường dẫn cho dòng điện trong mạch này, nên chúng ta đang tìm kiếm các điều kiện cần thiết để đóng từng công tắc. Đối với bất kỳ công tắc thường đóng (NC) nào, điều này có nghĩa là giá trị kích thích nhỏ hơn ngưỡng tác động. Đối với bất kỳ công tắc thường mở (NO) nào, điều này có nghĩa là giá trị kích thích đủ lớn để vượt quá ngưỡng và “giữ” công tắc ở trạng thái tác động (actuated state). Vì cả công tắc lưu lượng và công tắc áp suất trong mạch này đều là NC, chúng ta cần tìm các giá trị lưu lượng và áp suất nhỏ hơn các giá trị đặt tương ứng. Vì cả công tắc mức và công tắc nhiệt độ đều là NO, chúng ta cần tìm các giá trị mức và nhiệt độ vượt quá các giá trị đặt tương ứng của chúng.</p>
+
+<p>Trạng thái hiện tại của một công tắc có thể được xác định bằng cách so sánh đại lượng kích thích của nó với giá trị đặt tác động/ngưỡng (trip/threshold setting). Một công tắc sẽ ở trạng thái “bình thường” (nghỉ) khi giá trị kích thích nhỏ hơn giá trị ngưỡng. Ngược lại, một công tắc sẽ ở trạng thái “tác động” (actuated state) khi giá trị kích thích vượt quá giá trị ngưỡng. Do đó, việc xác định trạng thái của một công tắc là vấn đề so sánh đại lượng kích thích với giá trị đặt “tác động” ngưỡng. Người ta không thể chỉ nhìn vào sơ đồ nguyên lý để biết công tắc đang làm gì – mà phải so sánh giá trị đặt của công tắc với một giá trị kích thích đã biết để biết liệu nó có đang ở trạng thái nghỉ hay không.</p>
+
+<p>Tương tự, nếu chúng ta tình cờ biết được trạng thái hiện tại của công tắc trong một hệ thống, chúng ta có thể xác định định tính đại lượng kích thích bằng cách so sánh trạng thái hiện tại với trạng thái “bình thường” (nghỉ). Nếu một công tắc đang ở trạng thái nghỉ, thì đại lượng kích thích phải nhỏ hơn ngưỡng tác động. Nếu một công tắc đang ở trạng thái tác động (không bình thường), thì đại lượng kích thích phải lớn hơn ngưỡng tác động<sup>2</sup>. Ví dụ tiếp theo minh họa các phép xác định này.</p>
+
+<aside class="footnote">
+<p><sup>2</sup> Trong phần thảo luận này, tôi cố ý lược bỏ chi tiết về vùng chết (deadband) đối với các công tắc quá trình để giữ cho nội dung đơn giản.</p>
+</aside>
+
+<a class="page-marker" id="p660" href="../liii.pdf#page=687" target="_blank" rel="noopener" title="Mở trang gốc PDF 687 (Trang sách 660) trong liii.pdf">Trang 660 ↗ PDF</a>
+
+<p>Trong ví dụ tiếp theo này, chúng ta thấy một hình minh họa các công tắc được đấu dây vào các kênh ngõ vào rời rạc (discrete input channel) của một Bộ điều khiển logic khả trình (Programmable Logic Controller - PLC), với các đèn báo LED màu đỏ biểu thị trạng thái thời gian thực (real-time status) của từng ngõ vào trên PLC:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0687_f01"><img src="../assets/images/ch09/p0687_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 660" /><figcaption>Hình minh họa — Trang sách 660</figcaption></figure>
+
+<p>Chúng ta có thể xác định mức độ kích thích của một công tắc bằng cách so sánh trạng thái hiện tại của nó với trạng thái “bình thường”. Nếu một công tắc tình cờ đang ở cùng trạng thái với trạng thái bình thường của nó (tức là trạng thái nghỉ), chúng ta biết kích thích của nó phải nhỏ hơn giá trị ngưỡng (tác động). Nếu một công tắc tình cờ đang ở trạng thái ngược lại với trạng thái bình thường của nó (tức là trạng thái tác động), chúng ta biết kích thích của nó đã vượt quá giá trị ngưỡng (tác động). Trạng thái của bốn công tắc này có thể được trình bày trong một bảng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0687_f02"><img src="../assets/images/ch09/p0687_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 660" /><figcaption>Hình minh họa — Trang sách 660</figcaption></figure>
+
+<a class="page-marker" id="p661" href="../liii.pdf#page=688" target="_blank" rel="noopener" title="Mở trang gốc PDF 688 (Trang sách 661) trong liii.pdf">Trang 661 ↗ PDF</a>
+
+<h2 id="s-9-2">9.2 Công tắc thao tác bằng tay (Hand switches)</h2>
+
+<p>Công tắc thao tác bằng tay (hand switch) đúng như tên gọi của nó: là một công tắc điện được tác động bởi chuyển động bàn tay của con người. Chúng có thể ở dạng công tắc gạt (toggle), nút nhấn (pushbutton), công tắc xoay (rotary), công tắc dây giật (pull-chain), v.v. Một dạng phổ biến của công tắc nút nhấn công nghiệp (industrial pushbutton switch) trông tương tự như hình sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0688_f01"><img src="../assets/images/ch09/p0688_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 661" /><figcaption>Hình minh họa — Trang sách 661</figcaption></figure>
+
+<p>Phần cổ có ren được luồn qua một lỗ khoét trên bảng điều khiển (panel) bằng kim loại hoặc nhựa, cùng với một đai ốc tương ứng để giữ cố định. Nhờ đó, nút nhấn hướng ra phía người vận hành (human operator) trong khi các tiếp điểm công tắc (switch contacts) nằm ở mặt bên kia của bảng điều khiển.</p>
+
+<p>Khi được nhấn, chuyển động đi xuống của cơ cấu tác động (actuator) làm ngắt cầu nối điện giữa hai tiếp điểm thường đóng NC (normally-closed), đồng thời tạo thành một cầu nối mới giữa các tiếp điểm thường mở NO (normally-open):</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0688_f02"><img src="../assets/images/ch09/p0688_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 661" /><figcaption>Hình minh họa — Trang sách 661</figcaption></figure>
+
+<p>Ký hiệu sơ đồ nguyên lý (schematic diagram symbol) cho loại công tắc này trông rất giống với cấu tạo thực tế, với bộ tiếp điểm thường đóng ở phía trên và bộ tiếp điểm thường mở ở phía dưới:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0688_f03"><img src="../assets/images/ch09/p0688_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 661" /><figcaption>Hình minh họa — Trang sách 661</figcaption></figure>
+
+<a class="page-marker" id="p662" href="../liii.pdf#page=689" target="_blank" rel="noopener" title="Mở trang gốc PDF 689 (Trang sách 662) trong liii.pdf">Trang 662 ↗ PDF</a>
+
+<p>Việc nối hai đầu cực lại với nhau làm cho dạng công tắc này tương đương về mặt điện với một bộ tiếp điểm dạng C (Form C):</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0689_f01"><img src="../assets/images/ch09/p0689_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 662" /><figcaption>Hình minh họa — Trang sách 662</figcaption></figure>
+
+<p>Cách bố trí tiếp điểm công tắc này đôi khi được gọi là bộ tiếp điểm dạng C (form-C contact set), vì nó kết hợp cả một tiếp điểm dạng A (form-A contact - thường mở) và một tiếp điểm dạng B (form-B contact - thường đóng).</p>
+
+<p>Hầu hết các công tắc thao tác bằng tay trong công nghiệp đều có sẵn ở dạng mô-đun (modular form), trong đó các bộ khối tiếp điểm công tắc (switch contact blocks) có thể được “xếp chồng” lên nhau để cùng được tác động bởi một nút nhấn hoặc núm xoay duy nhất. Điều này cho phép một số lượng tiếp điểm công tắc gần như không giới hạn được tác động đồng thời chỉ bằng một cơ cấu tác động duy nhất. Các loại cơ cấu tác động khác nhau như nút nhấn (pushbuttons), bộ chọn xoay (rotary selectors), núm vặn (knobs) và công tắc chìa khóa (keyswitches) cũng có thể được hoán đổi với các mô-đun tiếp điểm để đạt được tính linh hoạt tối đa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0689_f02"><img src="../assets/images/ch09/p0689_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 662" /><figcaption>Hình minh họa — Trang sách 662</figcaption></figure>
+
+<a class="page-marker" id="p663" href="../liii.pdf#page=690" target="_blank" rel="noopener" title="Mở trang gốc PDF 690 (Trang sách 663) trong liii.pdf">Trang 663 ↗ PDF</a>
+
+<h2 id="s-9-3">9.3 Công tắc hành trình (Limit switches)</h2>
+
+<p><strong>Ký hiệu công tắc hành trình (Limit switch symbols)</strong></p>
+<ul>
+  <li>Thường mở (Normally-open - NO)</li>
+  <li>Thường đóng (Normally-closed - NC)</li>
+</ul>
+
+<p>Công tắc hành trình (limit switch) phát hiện chuyển động vật lý của một vật thể bằng cách tiếp xúc trực tiếp với vật thể đó. Một ví dụ về công tắc hành trình là công tắc phát hiện vị trí mở của cửa ô tô, tự động cấp điện cho đèn khoang xe khi cửa mở.</p>
+
+<p>Hãy nhớ lại từ mục 9.1 rằng trạng thái “bình thường” (“normal” status) của một công tắc là trạng thái nghỉ khi không có kích thích. Một công tắc hành trình sẽ ở trạng thái “bình thường” khi nó không tiếp xúc với bất kỳ vật gì (tức là không có gì chạm vào cơ cấu tác động của công tắc).</p>
+
+<p>Công tắc hành trình được ứng dụng rất nhiều trong công nghiệp, đặc biệt là trong điều khiển robot (robotic control) và các hệ thống máy công cụ CNC (Điều khiển số bằng máy tính - Computer Numerical Control). Trong nhiều hệ thống điều khiển chuyển động (motion-control systems), các bộ phận chuyển động có các vị trí “gốc” (“home” positions) nơi máy tính gán giá trị vị trí bằng không. Ví dụ, các trục điều khiển trên một máy công cụ CNC như máy tiện (lathe) hoặc máy phay (mill) đều quay về vị trí “gốc” của chúng khi khởi động, để máy tính có thể biết chắc chắn vị trí xuất phát của từng bộ phận. Những vị trí gốc này được phát hiện nhờ các công tắc hành trình. Máy tính ra lệnh cho từng động cơ servo (servo motor) chạy hết hành trình theo một hướng cho đến khi công tắc hành trình trên mỗi trục bị tác động. Bộ đếm vị trí (position counter) cho mỗi trục sẽ đặt lại về không ngay khi công tắc hành trình tương ứng phát hiện đã đạt đến vị trí gốc.</p>
+
+<p>Một thiết kế công tắc hành trình điển hình sử dụng cần gạt gắn con lăn (roller-tipped lever) để tiếp xúc với bộ phận chuyển động. Các đầu nối vít (screw terminals) trên thân công tắc cung cấp các điểm đấu nối với tiếp điểm NC và NO bên trong công tắc. Hầu hết các công tắc hành trình theo thiết kế này dùng chung một đầu nối “chung” (“common” terminal) giữa tiếp điểm NC và NO như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0690_f01"><img src="../assets/images/ch09/p0690_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 663" /><figcaption>Hình minh họa — Trang sách 663</figcaption></figure>
+
+<p>Cách bố trí tiếp điểm công tắc này đôi khi được gọi là bộ tiếp điểm dạng C (form-C contact set), vì nó kết hợp cả một tiếp điểm dạng A (form-A contact - thường mở) và một tiếp điểm dạng B (form-B contact - thường đóng).</p>
+
+<a class="page-marker" id="p664" href="../liii.pdf#page=691" target="_blank" rel="noopener" title="Mở trang gốc PDF 691 (Trang sách 664) trong liii.pdf">Trang 664 ↗ PDF</a>
+
+<p>Ảnh chụp cận cảnh nhiều công tắc hành trình (được sử dụng trên bộ điều khiển tuần tự dạng trống - drum sequencer) cho thấy cách bố trí các đầu đấu nối cho tiếp điểm dạng C. Mỗi công tắc hành trình có riêng các đầu nối vít “NO” (thường mở), “NC” (thường đóng) và “C” (chung) để gắn dây dẫn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0691_f01"><img src="../assets/images/ch09/p0691_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 664" /><figcaption>Hình minh họa — Trang sách 664</figcaption></figure>
+
+<p>Một cụm công tắc hành trình gắn vào trục của van xoay (rotary valve) – dùng để phát hiện các vị trí đóng hoàn toàn và mở hoàn toàn của van – được thể hiện trong bức ảnh sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0691_f02"><img src="../assets/images/ch09/p0691_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 664" /><figcaption>Hình minh họa — Trang sách 664</figcaption></figure>
+
+<a class="page-marker" id="p665" href="../liii.pdf#page=692" target="_blank" rel="noopener" title="Mở trang gốc PDF 692 (Trang sách 665) trong liii.pdf">Trang 665 ↗ PDF</a>
+
+<h2 id="s-9-4">9.4 Công tắc tiệm cận (Proximity switches)</h2>
+
+<p>Công tắc tiệm cận (proximity switch) là loại công tắc phát hiện sự tiệm cận (ở gần) của một vật thể nào đó. Theo định nghĩa, các công tắc này là cảm biến không tiếp xúc (non-contact sensors), sử dụng các phương thức từ tính, điện hoặc quang học để cảm nhận sự đến gần của vật thể.</p>
+
+<p>Hãy nhớ lại từ mục 9.1 rằng trạng thái “bình thường” (“normal” status) của một công tắc là trạng thái nghỉ khi không có kích thích. Một công tắc tiệm cận sẽ ở trạng thái “bình thường” khi nó ở xa bất kỳ vật thể nào có thể phát hiện được.</p>
+
+<p>Vì có bản chất không tiếp xúc, công tắc tiệm cận thường được sử dụng thay cho công tắc hành trình tiếp xúc trực tiếp cho cùng mục đích phát hiện vị trí của một chi tiết máy, với ưu điểm là không bao giờ bị mài mòn theo thời gian do va chạm vật lý lặp đi lặp lại.</p>
+
+<p>Hầu hết các công tắc tiệm cận đều có thiết kế chủ động (active). Nghĩa là chúng tích hợp một mạch điện tử có cấp nguồn để cảm nhận sự tiệm cận của vật thể. Công tắc tiệm cận cảm ứng từ (inductive proximity switches) cảm nhận sự hiện diện của các vật thể kim loại thông qua việc sử dụng từ trường tần số cao. Công tắc tiệm cận điện dung (capacitive proximity switches) cảm nhận sự hiện diện của các vật thể phi kim loại thông qua việc sử dụng điện trường tần số cao. Công tắc tiệm cận quang học (optical proximity switches) phát hiện sự gián đoạn của một chùm tia sáng bởi một vật thể. Công tắc tiệm cận siêu âm (ultrasonic proximity switches) cảm nhận sự hiện diện của vật chất đặc thông qua sự phản xạ của sóng âm.</p>
+
+<p>Ký hiệu sơ đồ nguyên lý cho một công tắc tiệm cận có tiếp điểm cơ khí giống với ký hiệu của công tắc hành trình cơ khí, ngoại trừ việc ký hiệu công tắc được bao quanh bởi một hình thoi, biểu thị một thiết bị chủ động (được cấp nguồn):</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0692_f01"><img src="../assets/images/ch09/p0692_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 665" /><figcaption>Hình minh họa — Trang sách 665</figcaption></figure>
+
+<p>Tuy nhiên, nhiều công tắc tiệm cận không cung cấp đầu ra dạng “tiếp điểm khô” (“dry contact”<sup>3</sup>). Thay vào đó, phần tử đầu ra của chúng là các bóng bán dẫn (transistor) được cấu hình để cấp dòng (source current) hoặc hút dòng (sink current). Các thuật ngữ “cấp dòng” (“sourcing”) và “hút dòng” (“sinking”) được hiểu rõ nhất bằng cách hình dung dòng điện theo chiều dòng điện quy ước (conventional flow) thay vì chiều dòng electron (electron flow).</p>
+
+<aside class="footnote">
+  <p><sup>3</sup> Tên gọi khá lạ này được dùng để mô tả các tiếp điểm công tắc không có nguồn điện tích hợp riêng, trái ngược với công tắc nằm trong một thiết bị đồng thời cung cấp nguồn để kích hoạt mạch công tắc. Tiếp điểm khô (dry contacts) có thể có bản chất cơ khí, hoặc có thể là điện tử (ví dụ: transistor). Ngược lại, tiếp điểm “ướt” (“wet” contact) là tiếp điểm đã được nối sẵn với một nguồn điện bên trong, sẵn sàng điều khiển tải mà không cần thêm linh kiện bên ngoài nào khác.</p>
+</aside>
+
+<a class="page-marker" id="p666" href="../liii.pdf#page=693" target="_blank" rel="noopener" title="Mở trang gốc PDF 693 (Trang sách 666) trong liii.pdf">Trang 666 ↗ PDF</a>
+
+<p>Các sơ đồ nguyên lý sau đây đối chiếu hai chế độ hoạt động của công tắc, sử dụng các mũi tên màu đỏ để chỉ chiều dòng điện (theo quy ước chiều dòng điện - conventional flow notation). Trong cả hai ví dụ, tải được điều khiển bởi mỗi công tắc tiệm cận là một điốt phát quang (light-emitting diode - LED):</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0693_f01"><img src="../assets/images/ch09/p0693_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 666" /><figcaption>Hình minh họa — Trang sách 666</figcaption></figure>
+
+<p>Một quy ước màu dây phổ biến cho các công tắc tiệm cận điện tử là màu nâu cho nguồn cấp \(+V\), màu xanh dương cho mass (cực \(-\) của nguồn điện) và màu đen cho tín hiệu đầu ra đã đóng cắt. Quy ước này giống nhau cho cả công tắc tiệm cận hút dòng và cấp dòng.</p>
+
+<p>Một công tắc điện tử được thiết kế để hút dòng qua dây tín hiệu của nó còn được gọi là công tắc NPN (NPN switch) do loại transistor được sử dụng ở đầu ra của nó. Ngược lại, một công tắc điện tử được thiết kế để cấp dòng qua dây tín hiệu của nó có thể được gọi là công tắc PNP (PNP switch). Chìa khóa để hiểu các tên gọi này là nhận ra cực phát (emitter terminal) của transistor đầu ra luôn là cực được nối với thanh nguồn (power supply rail). Đối với công tắc hút dòng, điều này có nghĩa là cực phát phải nối với thanh nguồn âm, do đó bắt buộc<sup>4</sup> phải dùng transistor NPN để thực hiện việc đóng cắt. Đối với công tắc cấp dòng,</p>
+
+<a class="page-marker" id="p667" href="../liii.pdf#page=694" target="_blank" rel="noopener" title="Mở trang gốc PDF 694 (Trang sách 667) trong liii.pdf">Trang 667 ↗ PDF</a>
+
+<p>điều này có nghĩa là cực phát phải nối với thanh nguồn dương, và trong trường hợp này chỉ có transistor PNP mới đáp ứng được.</p>
+
+<p>Một quy ước khác để mô tả các công tắc transistor cấp dòng và hút dòng là gọi chúng lần lượt là công tắc phía cao (high-side switches) và công tắc phía thấp (low-side switches). Một transistor cấp dòng (PNP) có cực phát gắn trực tiếp vào thanh nguồn “cao” (\(+\)) của nguồn điện một chiều (DC). Ngược lại, một transistor hút dòng (NPN) có cực phát gắn trực tiếp vào thanh nguồn “thấp” (\(-\)) của nguồn điện một chiều (DC).</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0694_f01"><img src="../assets/images/ch09/p0694_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 667" /><figcaption>Hình minh họa — Trang sách 667</figcaption></figure>
+
+<aside class="footnote">
+  <p><sup>4</sup> Thành thật mà nói, người ta vẫn có thể dùng transistor NPN để cấp dòng hoặc dùng PNP để hút dòng, nhưng điều đó đòi hỏi transistor phải được sử dụng trong cấu hình cực thu chung (common-collector configuration), vốn không cho phép đạt trạng thái bão hòa (saturation). Các kỹ sư thiết kế những công tắc tiệm cận này luôn hướng tới trạng thái bão hòa hoàn toàn của transistor nhằm đạt được điện trở khi “bật” (“on” resistance) nhỏ nhất, và điều đó đòi hỏi cấu hình cực phát chung (common-emitter configuration).</p>
+</aside>
+
+<a class="page-marker" id="p668" href="../liii.pdf#page=695" target="_blank" rel="noopener" title="Mở trang gốc PDF 695 (Trang sách 668) trong liii.pdf">Trang 668 ↗ PDF</a>
+
+<p>Những bức ảnh này cho thấy hai kiểu dáng khác nhau của công tắc tiệm cận điện tử:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0695_f01"><img src="../assets/images/ch09/p0695_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 668" /><figcaption>Hình minh họa — Trang sách 668</figcaption></figure>
+
+<p>Nhiều công tắc tiệm cận công nghiệp được tích hợp sẵn đèn báo LED để giúp kỹ thuật viên chẩn đoán sự cố mạch điện bằng cách hiển thị trực tiếp trạng thái công tắc. Chỉ cần nhìn thoáng qua, người ta có thể biết công tắc tiệm cận có đang phát hiện sự hiện diện của vật thể hay không.</p>
+
+<a class="page-marker" id="p669" href="../liii.pdf#page=696" target="_blank" rel="noopener" title="Mở trang gốc PDF 696 (Trang sách 669) trong liii.pdf">Trang 669 ↗ PDF</a>
+
+<p>Bức ảnh tiếp theo cho thấy một công tắc tiệm cận đang phát hiện các răng đi qua trên một đĩa xích (chain sprocket), tạo ra tín hiệu điện dạng sóng vuông (square-wave) chậm khi đĩa xích quay. Một công tắc như vậy có thể được dùng làm cảm biến tốc độ quay (rotational speed sensor - tốc độ đĩa xích tỷ lệ thuận với tần số tín hiệu) hoặc làm cảm biến đứt xích (broken chain sensor - khi cảm nhận chuyển động quay của đĩa xích bị dẫn thay vì đĩa xích dẫn động):</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0696_f01"><img src="../assets/images/ch09/p0696_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 669" /><figcaption>Hình minh họa — Trang sách 669</figcaption></figure>
+
+<p>Giống như các loại công tắc quá trình (process switches) khác, công tắc tiệm cận cũng có cả hai loại “thường mở” (NO - normally open) và “thường đóng” (NC - normally closed). Sự phân biệt này hoàn toàn không liên quan gì đến việc cấp dòng hay hút dòng (PNP so với NPN), mà liên quan đến trạng thái của công tắc tiệm cận khi không có vật thể nào ở gần. Do đó, có thể tìm thấy các công tắc tiệm cận thường mở loại hút dòng (NPN) cũng như công tắc tiệm cận thường mở loại cấp dòng (PNP), và tương tự với các công tắc tiệm cận thường đóng ở cả thiết kế hút dòng lẫn cấp dòng.</p>
+
+<p>Các đặc tính này của công tắc thường được cố định và phải được chỉ rõ khi đặt hàng thiết bị. Tương tự như vậy, phạm vi phát hiện (detection range) của một công tắc tiệm cận thường là một thông số cố định thay vì có thể điều chỉnh được.</p>
+
+<a class="page-marker" id="p670" href="../liii.pdf#page=697" target="_blank" rel="noopener" title="Mở trang gốc PDF 697 (Trang sách 670) trong liii.pdf">Trang 670 ↗ PDF</a>
+
+<h2 id="s-9-5">9.5 Công tắc áp suất (Pressure switches)</h2>
+<p>Công tắc áp suất (pressure switch) là thiết bị phát hiện sự hiện diện của áp suất lưu chất (fluid pressure). Các công tắc áp suất thường sử dụng màng ngăn (diaphragm) hoặc ống xếp (bellows) làm phần tử cảm biến áp suất (pressure-sensing element), chuyển động của phần tử này sẽ tác động đóng mở một hoặc nhiều tiếp điểm công tắc (switch contacts).</p>
+<p>Nhắc lại từ mục 9.1 rằng trạng thái “bình thường” (normal status) của một công tắc là trạng thái nghỉ khi không có kích thích tác động. Một công tắc áp suất sẽ ở trạng thái “bình thường” khi nó cảm nhận áp suất cực tiểu (ví dụ: áp suất tác dụng thấp, hoặc trong một số trường hợp là điều kiện chân không (vacuum condition))<sup>5</sup>. Đối với công tắc áp suất, trạng thái “bình thường” tương ứng với bất kỳ giá trị áp suất lưu chất nào nằm dưới ngưỡng tác động (trip threshold) của công tắc.</p>
+<p><strong>Ký hiệu công tắc áp suất (Pressure switch symbols)</strong></p>
+<ul>
+<li>Thường mở (Normally-open - NO)</li>
+<li>Thường đóng (Normally-closed - NC)</li>
+</ul>
+<p>Bức ảnh dưới đây cho thấy hai công tắc áp suất đang cảm nhận cùng một áp suất lưu chất với một bộ truyền tín hiệu áp suất điện tử (electronic pressure transmitter) (thiết bị nằm ở ngoài cùng bên trái) vì tất cả chúng đều được nối ống vào cùng một đường ống chung:</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0697_f01"><img src="../assets/images/ch09/p0697_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 670" /><figcaption>Hình minh họa — Trang sách 670</figcaption></figure>
+<aside class="footnote">
+<p><sup>5</sup> Nếu giá trị cài đặt tác động (trip setting) của công tắc áp suất thấp hơn áp suất khí quyển (atmospheric pressure), thì công tắc sẽ ở trạng thái “được tác động” (actuated) tại áp suất khí quyển và chỉ ở trạng thái “bình thường” khi áp suất giảm xuống dưới điểm tác động đó (tức là trạng thái chân không).</p>
+</aside>
+<a class="page-marker" id="p671" href="../liii.pdf#page=698" target="_blank" rel="noopener" title="Mở trang gốc PDF 698 (Trang sách 671) trong liii.pdf">Trang 671 ↗ PDF</a>
+<p>Một thiết kế công tắc áp suất kiểu cũ sử dụng ống Bourdon (bourdon tube) làm phần tử cảm biến áp suất, và một bầu thủy tinh (glass bulb) chứa một phần thủy ngân làm phần tử đóng cắt điện. Khi áp suất tác dụng làm ống Bourdon uốn cong đủ mức, bầu thủy tinh nghiêng đủ xa khiến thủy ngân chảy xuống chạm vào một cặp điện cực (electrodes), từ đó khép kín mạch điện. Rất nhiều công tắc áp suất theo thiết kế này đã được bán dưới thương hiệu “Mercoid”, với một vài chiếc xuất hiện trong bức ảnh chụp một lò hơi (steam boiler) dưới đây (các cụm thiết bị hình tròn có nắp kính cho phép quan sát ống Bourdon và công tắc nghiêng thủy ngân (mercury tilt switch) bên trong):</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0698_f01"><img src="../assets/images/ch09/p0698_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 671" /><figcaption>Hình minh họa — Trang sách 671</figcaption></figure>
+<a class="page-marker" id="p672" href="../liii.pdf#page=699" target="_blank" rel="noopener" title="Mở trang gốc PDF 699 (Trang sách 672) trong liii.pdf">Trang 672 ↗ PDF</a>
+<p>Dưới đây là ảnh chụp cận cảnh một trong những công tắc áp suất loại này. Ống Bourdon có màu xám, với đường kính gần bằng vỏ công tắc hình tròn. Các bình thủy tinh của công tắc nghiêng thủy ngân có nắp nhựa màu vàng che kín các tiếp điểm điện bên ngoài:</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0699_f01"><img src="../assets/images/ch09/p0699_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 672" /><figcaption>Hình minh họa — Trang sách 672</figcaption></figure>
+<p>Loạt ảnh tiếp theo cho thấy một công tắc nghiêng thủy ngân đã được tháo rời khỏi cơ cấu công tắc áp suất, giúp bạn quan sát công tắc ở hai trạng thái khác nhau (tiếp điểm mở ở bên trái và đóng ở bên phải):</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0699_f02"><img src="../assets/images/ch09/p0699_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 672" /><figcaption>Hình minh họa — Trang sách 672</figcaption></figure>
+<p>Ưu điểm của công tắc nghiêng thủy ngân bao gồm khả năng miễn nhiễm với sự xuống cấp tiếp điểm do môi trường độc hại (sương dầu, bụi bẩn, ăn mòn) cũng như độ an toàn trong môi trường dễ cháy nổ (explosive atmospheres) (vì tia lửa điện nằm gọn bên trong bầu thủy tinh hàn kín (hermetically sealed glass bulb) không thể gây kích nổ bầu khí quyển xung quanh). Nhược điểm bao gồm khả năng tiếp xúc điện bị chập chờn do rung động cơ học (mechanical vibration), cũng như độ nhạy đối với góc lắp đặt (tức là bạn sẽ không muốn sử dụng loại công tắc này trên một phương tiện đang di chuyển!).</p>
+<a class="page-marker" id="p673" href="../liii.pdf#page=700" target="_blank" rel="noopener" title="Mở trang gốc PDF 700 (Trang sách 673) trong liii.pdf">Trang 673 ↗ PDF</a>
+<p>Một công tắc áp suất do hãng Danfoss sản xuất xuất hiện trong bức ảnh kế tiếp. Kiểu công tắc áp suất cụ thể này có các cửa sổ trên nắp trước cho phép kỹ thuật viên quan sát giá trị cài đặt giới hạn áp suất (pressure limit setting) bên trong:</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0700_f01"><img src="../assets/images/ch09/p0700_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 673" /><figcaption>Hình minh họa — Trang sách 673</figcaption></figure>
+<p>Công tắc này cân bằng lực tạo ra bởi phần tử cảm biến áp suất với lực của một lò xo cơ học (mechanical spring). Độ căng của lò xo có thể được kỹ thuật viên điều chỉnh, đồng nghĩa với việc điểm tác động (trip point) của công tắc này có thể điều chỉnh được.</p>
+<p>Một trong các thông số cài đặt trên công tắc này là dải chết (deadband) hay độ cài đặt áp suất chênh lệch (differential pressure setting), được nhìn thấy ở cửa sổ phía dưới. Thông số cài đặt này xác định lượng thay đổi áp suất cần thiết để đặt lại (reset) công tắc về trạng thái bình thường sau khi nó đã tác động. Ví dụ, một công tắc áp suất cao (high-pressure switch) có điểm tác động là 67 PSI (chuyển trạng thái tại 67 PSI khi áp suất tăng) và đặt lại về trạng thái bình thường ở áp suất 63 PSI khi giảm thì có giá trị cài đặt “dải chết” hay “chênh lệch” là 4 PSI (\(67\text{ PSI} - 63\text{ PSI} = 4\text{ PSI}\)).</p>
+<a class="page-marker" id="p674" href="../liii.pdf#page=701" target="_blank" rel="noopener" title="Mở trang gốc PDF 701 (Trang sách 674) trong liii.pdf">Trang 674 ↗ PDF</a>
+<p>Không nên nhầm lẫn giá trị cài đặt áp suất “chênh lệch” (differential pressure setting) của một công tắc áp suất dư (gauge pressure switch) với một công tắc chênh áp (differential pressure switch) thực thụ. Trong bức ảnh tiếp theo, chúng ta thấy một công tắc áp suất thực sự được tác động bởi áp suất chênh lệch (hiệu áp suất lưu chất đo được giữa hai cổng):</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0701_f01"><img src="../assets/images/ch09/p0701_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 674" /><figcaption>Hình minh họa — Trang sách 674</figcaption></figure>
+<p>Phần tử đóng cắt điện nằm bên dưới nắp màu xanh dương, trong khi phần tử áp suất dạng màng ngăn nằm bên trong vỏ kim loại màu xám. Hợp lực (net force) tác dụng lên màng ngăn bởi hai áp suất lưu chất thay đổi cả về độ lớn lẫn hướng theo độ lớn của các áp suất đó. Nếu hai áp suất lưu chất bằng nhau chính xác, màng ngăn sẽ không chịu hợp lực nào (áp suất chênh lệch bằng không).</p>
+<p>Giống như công tắc áp suất dư của Danfoss đã thấy trước đó, công tắc chênh áp này có cả giá trị cài đặt “tác động” (trip) hay “giới hạn” (limit) cũng như giá trị cài đặt “dải chết” (dead-band) hay “chênh lệch” (differential). Điều quan trọng là phải nhận biết và phân biệt rõ ràng hai ý nghĩa của cụm từ áp suất chênh lệch (differential pressure) trong ngữ cảnh của thiết bị này. Nó cảm nhận sự chênh lệch áp suất giữa hai cổng đầu vào (“áp suất chênh lệch” – hiệu giữa hai kết nối áp suất lưu chất khác nhau), nhưng vì là một công tắc, nó cũng có một khoảng dải chết nhất định trong hoạt động của mình (“áp suất chênh lệch” – độ biến thiên áp suất cần thiết để đặt lại trạng thái của công tắc).</p>
+<a class="page-marker" id="p675" href="../liii.pdf#page=702" target="_blank" rel="noopener" title="Mở trang gốc PDF 702 (Trang sách 675) trong liii.pdf">Trang 675 ↗ PDF</a>
+<h2 id="s-9-6">9.6 Công tắc báo mức (Level switches)</h2>
+<p>Công tắc báo mức (level switch) là thiết bị phát hiện mức chất lỏng hoặc chất rắn (dạng hạt hoặc bột) bên trong một bồn chứa (vessel). Các công tắc báo mức thường sử dụng phao (float) làm phần tử cảm biến mức (level-sensing element), chuyển động của phao sẽ tác động lên một hoặc nhiều tiếp điểm công tắc.</p>
+<p>Nhắc lại từ mục 9.1 rằng trạng thái “bình thường” (normal status) của một công tắc là trạng thái nghỉ khi không có kích thích tác động. Một công tắc báo mức sẽ ở trạng thái “bình thường” khi nó cảm nhận mức cực tiểu (ví dụ: bồn rỗng). Đối với công tắc báo mức, trạng thái “bình thường” tương ứng với bất kỳ mức lưu chất nào nằm dưới ngưỡng tác động của công tắc.</p>
+<p><strong>Ký hiệu công tắc báo mức (Level switch symbols)</strong></p>
+<ul>
+<li>Thường mở (Normally-open - NO)</li>
+<li>Thường đóng (Normally-closed - NC)</li>
+</ul>
+<a class="page-marker" id="p676" href="../liii.pdf#page=703" target="_blank" rel="noopener" title="Mở trang gốc PDF 703 (Trang sách 676) trong liii.pdf">Trang 676 ↗ PDF</a>
+<h3 id="s-9-6-1">9.6.1 Công tắc báo mức kiểu phao (Float-type level switches)</h3>
+<p>Một số công tắc báo mức sử dụng phao để cảm nhận mức bề mặt chất lỏng, tác động đóng cắt một công tắc điện thông qua chuyển động của phao. Ký hiệu sơ đồ điện (electrical schematic symbol) của công tắc báo mức thực chất được xây dựng dựa trên loại cơ cấu này, với một phao tròn dạng “quả bóng” được vẽ làm phần tử tác động:</p>
+<p><strong>Ký hiệu công tắc báo mức (Level switch symbols)</strong></p>
+<ul>
+<li>Thường mở (Normally-open - NO)</li>
+<li>Thường đóng (Normally-closed - NC)</li>
+</ul>
+<p>Một ví dụ về công nghệ này là công tắc báo mức do hãng Magnetrol sản xuất, với hai công tắc loại này được thể hiện trong bức ảnh chụp một lò hơi dưới đây. Các công tắc này cảm nhận mực nước trong bao hơi (steam drum) của lò hơi:</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0703_f01"><img src="../assets/images/ch09/p0703_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 676" /><figcaption>Hình minh họa — Trang sách 676</figcaption></figure>
+<a class="page-marker" id="p677" href="../liii.pdf#page=704" target="_blank" rel="noopener" title="Mở trang gốc PDF 704 (Trang sách 677) trong liii.pdf">Trang 677 ↗ PDF</a>
+<p>Cơ cấu công tắc phao Magnetrol sử dụng một bầu nghiêng thủy ngân (mercury tilt bulb), được làm nghiêng nhờ lực hút của nam châm (magnet) tác động lên một thanh thép được nâng lên đúng vị trí bởi một phao. Phao trực tiếp cảm nhận mức chất lỏng, đưa thanh thép lại gần hơn hoặc ra xa hơn khỏi nam châm. Nếu thanh thép tiến đủ gần nam châm, bầu thủy ngân sẽ nghiêng đi để thay đổi trạng thái điện của công tắc:</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0704_f01"><img src="../assets/images/ch09/p0704_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 677" /><figcaption>Hình minh họa — Trang sách 677</figcaption></figure>
+<p>Một đặc điểm của thiết kế này là sự cách ly hoàn toàn giữa các bộ phận điện và các bộ phận “ướt” (wet components) tiếp xúc để cảm nhận mức chất lỏng. Thanh thép chuyển động bên trong một ống kim loại không từ tính (non-magnetic metal tube), ống này làm kín không cho áp suất lưu chất quy trình thoát ra ngoài nhưng vẫn cho phép công tắc nghiêng từ tính cảm nhận được vị trí của phao.</p>
+<p>Những thiết kế công tắc phao đơn giản hơn cũng tồn tại để lắp đặt trực tiếp trong các bồn quy trình hở (có thông hơi), tương tự như cụm van phao (float valve assembly) trong bồn cầu xả nước. Bất kỳ phần tử đóng cắt kiểu “giới hạn” (limit-style switching element) nào cũng có thể hoạt động ở đây, bao gồm cả công tắc tiệm cận cảm ứng (inductive proximity switches), để cảm nhận vị trí của phao trong môi trường không đòi hỏi sự cách ly giữa công tắc và (các) lưu chất quy trình:</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0704_f02"><img src="../assets/images/ch09/p0704_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 677" /><figcaption>Hình minh họa — Trang sách 677</figcaption></figure>
+<a class="page-marker" id="p678" href="../liii.pdf#page=705" target="_blank" rel="noopener" title="Mở trang gốc PDF 705 (Trang sách 678) trong liii.pdf">Trang 678 ↗ PDF</a>
+<h3 id="s-9-6-2">9.6.2 Công tắc báo mức kiểu âm thoa (Tuning fork level switches)</h3>
+<p>Loại công tắc báo mức này sử dụng cấu trúc âm thoa (tuning fork) bằng kim loại để phát hiện sự hiện diện của chất lỏng hoặc chất rắn (dạng bột hoặc hạt) trong bồn chứa:</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0705_f01"><img src="../assets/images/ch09/p0705_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 678" /><figcaption>Hình minh họa — Trang sách 678</figcaption></figure>
+<p>Một mạch điện tử liên tục kích thích âm thoa, khiến nó rung động cơ học. Khi các nhánh của âm thoa tiếp xúc với bất kỳ vật chất nào có khối lượng đáng kể, tần số cộng hưởng (resonant frequency) của âm thoa sẽ giảm xuống. Mạch điện phát hiện sự thay đổi tần số này và báo hiệu sự hiện diện của vật chất tiếp xúc với âm thoa. Chuyển động rung của các nhánh âm thoa có xu hướng rũ bỏ mọi vật liệu bám tụ, nhờ đó kiểu công tắc báo mức này có khả năng chống bám bẩn (fouling) rất tốt.</p>
+<p>Cần lưu ý rằng bức ảnh phía trên đã thể hiện toàn bộ công tắc báo mức kiểu âm thoa: các “cánh” âm thoa chỉ dài vài inch và không cần bất kỳ phần nối dài vật lý nào để phát hiện chính xác vật liệu lỏng hoặc rắn tại điểm lắp đặt đó.</p>
+<a class="page-marker" id="p679" href="../liii.pdf#page=706" target="_blank" rel="noopener" title="Mở trang gốc PDF 706 (Trang sách 679) trong liii.pdf">Trang 679 ↗ PDF</a>
+<h3 id="s-9-6-3">9.6.3 Công tắc báo mức kiểu cánh xoay (Paddle-wheel level switches)</h3>
+<p>Một biến thể sơ khai hơn dựa trên nguyên lý tương tự công tắc báo mức “âm thoa” là công tắc cánh xoay (rotating paddle switch), được sử dụng để phát hiện mức vật liệu rắn dạng bột hoặc dạng hạt. Công tắc báo mức này sử dụng một động cơ điện (electric motor) để quay chậm một cánh khuấy kim loại bên trong bồn quy trình. Nếu vật liệu rắn dâng lên đến độ cao của cánh xoay, khối lượng của vật liệu sẽ tạo ra một tải trọng cơ học (mechanical load) lên cánh xoay. Một công tắc nhạy mô-men xoắn (torque-sensitive switch) liên kết cơ học với động cơ sẽ tác động khi phát hiện lực xoắn (torsional effort) đủ lớn tác dụng lên động cơ. Rất nhiều công tắc báo mức theo thiết kế này được bán tại Hoa Kỳ dưới tên thương mại là Bindicator (được đặt tên như vậy vì chúng phát hiện mức vật liệu rắn trong các phễu chứa - storage bins).</p>
+<p>Một công tắc báo mức kiểu “Bindicator” xuất hiện trong bức ảnh này (được sơn màu đen, gắn trên nền phễu sơn màu trắng), được sử dụng để phát hiện sự hiện diện của bột soda ash (natri cacbonat) trong một phễu chứa (hopper) tại nhà máy xử lý nước:</p>
+<figure class="ebook-figure" data-fig-id="ch09_p0706_f01"><img src="../assets/images/ch09/p0706_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 679" /><figcaption>Hình minh họa — Trang sách 679</figcaption></figure>
+<a class="page-marker" id="p680" href="../liii.pdf#page=707" target="_blank" rel="noopener" title="Mở trang gốc PDF 707 (Trang sách 680) trong liii.pdf">Trang 680 ↗ PDF</a>
+
+<h3 id="s-9-6-4">9.6.4 Công tắc mức siêu âm (Ultrasonic level switches)</h3>
+<p>Một kiểu công tắc mức điện tử (electronic level switch) khác sử dụng sóng âm siêu âm (ultrasonic sound waves) để phát hiện sự có mặt của vật liệu quy trình (dù là chất rắn hay chất lỏng) tại một điểm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0707_f01"><img src="../assets/images/ch09/p0707_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 680" /><figcaption>Hình minh họa — Trang sách 680</figcaption></figure>
+
+<p>Sóng âm truyền qua lại trong khe hở của đầu dò (probe), được phát và thu bởi các bộ biến đổi áp điện (piezoelectric transducers). Sự hiện diện của bất kỳ chất nào khác ngoài chất khí bên trong khe hở đó sẽ làm thay đổi công suất âm thanh thu được, qua đó báo hiệu cho mạch điện tử bên trong phần thân lớn hơn của thiết bị biết rằng mức quy trình (process level) đã đạt đến điểm phát hiện. Việc không có các bộ phận chuyển động giúp loại đầu dò này khá đáng tin cậy, mặc dù nó có thể bị “đánh lừa” bởi tình trạng bám bẩn nặng (heavy fouling).</p>
+
+<a class="page-marker" id="p681" href="../liii.pdf#page=708" target="_blank" rel="noopener" title="Mở trang gốc PDF 708 (Trang sách 681) trong liii.pdf">Trang 681 ↗ PDF</a>
+
+<h3 id="s-9-6-5">9.6.5 Công tắc mức điện dung (Capacitive level switches)</h3>
+<p>Một công nghệ công tắc mức chất lỏng điện tử khác là loại điện dung (capacitive): cảm nhận mức thông qua sự thay đổi điện dung (electrical capacitance) giữa công tắc và chất lỏng. Bức ảnh sau đây cho thấy một cặp công tắc điện dung đang phát hiện sự hiện diện của nước trong một bồn chứa bằng nhựa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0708_f01"><img src="../assets/images/ch09/p0708_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 681" /><figcaption>Hình minh họa — Trang sách 681</figcaption></figure>
+
+<a class="page-marker" id="p682" href="../liii.pdf#page=709" target="_blank" rel="noopener" title="Mở trang gốc PDF 709 (Trang sách 682) trong liii.pdf">Trang 682 ↗ PDF</a>
+
+<h3 id="s-9-6-6">9.6.6 Công tắc mức dẫn điện (Conductive level switches)</h3>
+<p>Có lẽ dạng phát hiện mức bằng điện đơn giản nhất (và lâu đời nhất) là khi một cặp điện cực kim loại (metal electrodes) tiếp xúc với vật liệu quy trình để tạo thành một mạch điện kín, tác động lên một rơ-le (relay). Tất nhiên, loại công tắc này chỉ hoạt động với các chất rắn dạng hạt và chất lỏng có tính dẫn điện (ví dụ: nước uống hoặc nước bẩn, axit, kiềm, chất lỏng thực phẩm, than đá, bột kim loại) chứ không hoạt động với các vật liệu không dẫn điện (ví dụ: nước siêu tinh khiết, dầu, bột gốm).</p>
+<p>Một thiết kế truyền thống cho công tắc mức dẫn điện là “rơ-le cảm ứng” (induction relay) model 1500 do hãng B/W Controls chế tạo ban đầu, sử dụng một máy biến áp/rơ-le đặc biệt để tạo ra điện áp đầu dò xoay chiều (AC) cách ly và cảm nhận sự hiện diện của chất lỏng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0709_f01"><img src="../assets/images/ch09/p0709_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 682" /><figcaption>Hình minh họa — Trang sách 682</figcaption></figure>
+
+<p>Điện áp nguồn (120 VAC) cấp năng lượng cho cuộn sơ cấp (primary coil), tạo ra một từ trường (magnetic field) đi qua lõi sắt từ (ferrous)<sup>6</sup> ghép lá của rơ-le. Từ trường này dễ dàng đi qua tâm của cuộn thứ cấp (secondary coil) khi mạch thứ cấp đang hở (không có chất lỏng nối kín mạch đầu dò), qua đó khép kín “mạch” từ trong lõi. Khi mạch từ được khép kín như vậy, phần ứng (armature) sẽ không bị hút về phía lõi. Tuy nhiên, khi một mạch điện được khép kín do mức chất lỏng dâng lên tiếp xúc với cả hai đầu dò, dòng điện sinh ra trong cuộn thứ cấp sẽ “chống lại” từ thông (magnetic flux)<sup>7</sup> đi qua tâm của nó, làm cho nhiều</p>
+<aside class="footnote">
+<p><sup>6</sup> “Ferrous” (sắt từ/chứa sắt) đơn giản có nghĩa là bất kỳ chất nào có chứa sắt.</p>
+</aside>
+
+<a class="page-marker" id="p683" href="../liii.pdf#page=710" target="_blank" rel="noopener" title="Mở trang gốc PDF 710 (Trang sách 683) trong liii.pdf">Trang 683 ↗ PDF</a>
+
+<p>từ thông đi vòng ra các cực đầu, nơi nó hút phần ứng bằng sắt từ về phía khung lõi. Lực hút vật lý này tác động làm đóng/ngắt các tiếp điểm công tắc (switch contacts), từ đó báo hiệu sự hiện diện của mức chất lỏng tại các đầu dò.</p>
+<p>Cặp hình minh họa sau đây cho thấy hai trạng thái của công tắc mức này, với các đường sức từ thông (magnetic lines of flux) được làm nổi bật bằng các đường nét đứt đi qua lõi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0710_f01"><img src="../assets/images/ch09/p0710_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 683" /><figcaption>Hình minh họa — Trang sách 683</figcaption></figure>
+
+<p>Thiết kế dạng “máy biến áp” (transformer) của loại công tắc mức dẫn điện đặc biệt này không chỉ cung cấp sự cách ly điện (electrical isolation) giữa các đầu dò và mạch cấp nguồn (120 VAC), mà còn cho phép tạo ra một dải rộng các điện áp phát hiện cho các đầu dò chỉ bằng cách thay đổi số “vòng” dây ở cuộn thứ cấp. Rơ-le cảm ứng B/W Controls model 1500 có sẵn với nhiều mức điện áp đầu ra xoay chiều (AC) khác nhau, từ 12 VAC (để phát hiện các chất kim loại) cho đến 800 VAC để sử dụng với nước khử khoáng (demineralized water) chẳng hạn như loại nước trong các hệ thống lò hơi (steam boiler systems).</p>
+<p>Các biến thể hiện đại hơn dựa trên cùng nguyên lý thiết kế đó sử dụng điện áp xoay chiều (AC) thấp hơn nhiều<sup>8</sup> để cấp cho các đầu dò, kết hợp các mạch khuếch đại bán dẫn (semiconductor amplifier circuits) nhạy để phát hiện dòng điện đầu dò và báo hiệu mức chất lỏng.</p>
+<aside class="footnote">
+<p><sup>7</sup> Nguyên nhân của sự đối kháng này bắt nguồn từ vai trò của cuộn sơ cấp và cuộn thứ cấp lần lượt là tải tiêu thụ công suất (power load) và nguồn cấp công suất (power source). Điện áp trên mỗi cuộn dây là một hàm theo Định luật Cảm ứng Điện từ Faraday (Faraday’s Law of Electromagnetic Induction): \(V = N \frac{d\phi}{dt}\). Tuy nhiên, vì cuộn sơ cấp đóng vai trò là tải (hút công suất từ nguồn 120 VAC) còn cuộn thứ cấp đóng vai trò là nguồn (truyền công suất đến các đầu dò), nên chiều dòng điện chạy qua hai cuộn dây sẽ ngược nhau mặc dù cực tính điện áp của chúng giống nhau. Chiều dòng điện ngược lại của cuộn thứ cấp gây ra một lực từ đối kháng trong phần lõi đó, làm giảm từ thông tại đây. Trong một máy biến áp công suất thông thường, sự suy giảm từ thông do dòng điện thứ cấp gây ra cũng được cuộn sơ cấp cảm nhận thấy (vì chỉ có một “đường dẫn” từ duy nhất trong lõi của máy biến áp công suất), điều này khiến cuộn sơ cấp hút thêm dòng điện và tái thiết lập lại từ thông trong lõi về độ lớn ban đầu. Tuy nhiên, với rơ-le cảm ứng, lực từ đối kháng do cuộn thứ cấp tạo ra đơn giản là buộc phần lớn từ thông của cuộn sơ cấp đi vòng sang đường dẫn thay thế: đi qua phần ứng.</p>
+<p><sup>8</sup> Ví dụ, rơ-le bán dẫn (solid-state relay) B/W Controls model 5200 chỉ sử dụng 8 V AC tại các đầu dò.</p>
+</aside>
+
+<a class="page-marker" id="p684" href="../liii.pdf#page=711" target="_blank" rel="noopener" title="Mở trang gốc PDF 711 (Trang sách 684) trong liii.pdf">Trang 684 ↗ PDF</a>
+
+<h2 id="s-9-7">9.7 Công tắc nhiệt độ (Temperature switches)</h2>
+<p>Công tắc nhiệt độ (temperature switch) là thiết bị phát hiện nhiệt độ của một chất nào đó. Các công tắc nhiệt độ thường sử dụng thanh lưỡng kim (bimetallic strips) làm phần tử cảm biến nhiệt độ, chuyển động của thanh này sẽ tác động lên một hoặc nhiều tiếp điểm công tắc. Một thiết kế thay thế khác sử dụng một bầu kim loại (metal bulb) chứa đầy chất lỏng giãn nở theo nhiệt độ, làm cho cơ cấu công tắc tác động dựa trên áp suất mà chất lỏng này tạo ra lên một màng ngăn (diaphragm) hoặc ống xếp (bellows). Thiết kế công tắc nhiệt độ kiểu thứ hai này thực chất là một công tắc áp suất (pressure switch), trong đó áp suất là hàm trực tiếp của nhiệt độ quy trình nhờ vào tính chất vật lý của chất lỏng bị giam giữ bên trong bầu cảm biến.</p>
+<p>Hãy nhớ lại từ mục 9.1 rằng trạng thái “bình thường” (normal status) của một công tắc là điều kiện nghỉ khi không có kích thích. Một công tắc nhiệt độ sẽ ở trạng thái “bình thường” khi nó cảm nhận nhiệt độ tối thiểu (tức là lạnh, trong một số trường hợp là điều kiện lạnh hơn nhiệt độ môi trường)<sup>9</sup>. Đối với công tắc nhiệt độ, trạng thái “bình thường” là bất kỳ nhiệt độ cảm nhận nào nằm dưới ngưỡng tác động (trip threshold) của công tắc.</p>
+<table>
+  <thead>
+    <tr>
+      <th colspan="2">Ký hiệu công tắc nhiệt độ (Temperature switch symbols)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Thường mở (Normally-open - NO)</td>
+      <td>Thường đóng (Normally-closed - NC)</td>
+    </tr>
+  </tbody>
+</table>
+<aside class="footnote">
+<p><sup>9</sup> Nếu giá trị cài đặt tác động (trip setting) của công tắc nhiệt độ thấp hơn nhiệt độ môi trường, thì nó sẽ ở trạng thái “bị tác động” (actuated) tại nhiệt độ môi trường và chỉ trở về trạng thái “bình thường” khi nhiệt độ giảm xuống dưới điểm tác động đó (tức là lạnh hơn nhiệt độ môi trường).</p>
+</aside>
+
+<a class="page-marker" id="p685" href="../liii.pdf#page=712" target="_blank" rel="noopener" title="Mở trang gốc PDF 712 (Trang sách 685) trong liii.pdf">Trang 685 ↗ PDF</a>
+
+<p>Bức ảnh sau đây cho thấy một công tắc tác động theo nhiệt độ (temperature-actuated switch) do tập đoàn Ashcroft sản xuất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0712_f01"><img src="../assets/images/ch09/p0712_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 685" /><figcaption>Hình minh họa — Trang sách 685</figcaption></figure>
+
+<p>Giống như tất cả các công tắc quy trình khác, công tắc nhiệt độ có một mức dải chết (deadband) nhất định trong hoạt động đóng/ngắt của chúng. Ví dụ, một công tắc nhiệt độ tác động (trip) ở 300 °F khi nhiệt độ tăng lên sẽ không tự đặt lại (re-set) ở 300 °F khi nhiệt độ giảm xuống. Công tắc đó nhiều khả năng sẽ đặt lại ở một nhiệt độ thấp hơn, chẳng hạn như 295 °F. Với các thiết kế công tắc cơ khí, một lượng dải chết nào đó là không thể tránh khỏi do ma sát bên trong cơ cấu. Tuy nhiên, dải chết của công tắc quy trình thực ra là một đặc tính hữu ích vì nó giúp tránh xảy ra các cảnh báo “gây phiền nhiễu” (nuisance alarms) lặp đi lặp lại.</p>
+<p>Để hiểu khái niệm này, sẽ rất hữu ích nếu hình dung một tình huống trong đó biến quy trình (process variable) đang ở ngay tại hoặc rất gần điểm tác động (trip point). Đối với công tắc nhiệt độ giả định của chúng ta có điểm tác động là 300 °F (khi tăng), hãy tưởng tượng một tình huống mà nhiệt độ quy trình đang chính xác là 300,0 °F. Bất kỳ sự tăng nhiệt độ nào thêm nữa tất nhiên sẽ làm công tắc tác động (phát ra cảnh báo). Tuy nhiên, nếu không có dải chết, công tắc sẽ lập tức đặt lại ngay khi nhiệt độ giảm xuống lại mức 300,0 °F. Điều này có nghĩa là công tắc có thể “đóng ngắt luân phiên” (cycle) qua lại giữa trạng thái tác động và trạng thái đặt lại chỉ với một sự thay đổi cực nhỏ về nhiệt độ quy trình (từ 300,0 °F lên 300,1 °F rồi quay trở lại). Nếu công tắc nhiệt độ kích hoạt một cảnh báo mỗi lần nó tác động, nó sẽ tạo ra một chuỗi các sự kiện cảnh báo buộc người vận hành phải liên tục xác nhận cảnh báo (acknowledge the alarm). Đây là một sự phiền nhiễu đối với nhân viên vận hành, vì nó làm họ phân tâm</p>
+
+<a class="page-marker" id="p686" href="../liii.pdf#page=713" target="_blank" rel="noopener" title="Mở trang gốc PDF 713 (Trang sách 686) trong liii.pdf">Trang 686 ↗ PDF</a>
+
+<p>khỏi việc xử lý những gì họ đã nhận thức rõ là một sự cố của quy trình. Sẽ tốt hơn nếu công tắc tác động ở 300,0 °F khi tăng và duy trì trạng thái đã tác động đó cho đến khi nhiệt độ giảm xuống một mức thấp hơn đáng kể so với điểm tác động. Bằng cách này, người vận hành chỉ nhận được một sự kiện cảnh báo thay vì nhiều sự kiện cảnh báo cho mỗi lần nhiệt độ quy trình vượt ngưỡng.</p>
+<p>Một số công tắc nhiệt độ cơ khí được trang bị một cơ cấu hiệu chỉnh riêng cho dải chết (deadband - còn gọi là độ chênh lệch, differential). Việc cài đặt hiệu chỉnh dải chết này ở một công tắc nhiệt độ cơ khí đòi hỏi kỹ thuật viên phải liên tục cho phần tử cảm biến tiếp xúc với nhiệt độ tăng và giảm để kiểm tra xem công tắc có tác động ở đúng điểm cài đặt và đặt lại ở đúng điểm cài đặt hay không. Điều này tương tự như việc thay đổi biến quy trình qua lại khi hiệu chỉnh các thông số “điểm không” (zero) và “dải đo” (span) của một bộ truyền tín hiệu tương tự (analog transmitter): kiểm tra để thấy rằng bộ truyền tín hiệu luôn xuất ra tín hiệu 0% tại giá trị giới hạn dưới của dải đo (lower range value - LRV) và tín hiệu 100% tại giá trị giới hạn trên của dải đo (upper range value - URV).</p>
+
+<a class="page-marker" id="p687" href="../liii.pdf#page=714" target="_blank" rel="noopener" title="Mở trang gốc PDF 714 (Trang sách 687) trong liii.pdf">Trang 687 ↗ PDF</a>
+
+<p>Đối với các ứng dụng cảm biến nhiệt độ rời rạc (discrete temperature-sensing) đòi hỏi độ chính xác và độ lặp lại (repeatability) cao, các mạch công tắc nhiệt độ điện tử sử dụng cặp nhiệt điện (thermocouples), nhiệt điện trở (RTDs), hoặc điện trở nhiệt (thermistors) có thể được sử dụng thay cho phần tử cảm biến cơ khí (lưỡng kim hoặc bầu chứa chất lỏng). Nguyên lý hoạt động và cấu hình của các công tắc nhiệt độ điện tử rời rạc rất giống với các bộ truyền nhiệt độ điện tử liên tục (continuous electronic temperature transmitters).</p>
+<p>Một ví dụ về mô-đun công tắc nhiệt độ điện tử là model SPA (“Site Programmable Alarm” – Cảnh báo khả trình tại hiện trường) của hãng Moore Industries, được minh họa ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0714_f01"><img src="../assets/images/ch09/p0714_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 687" /><figcaption>Hình minh họa — Trang sách 687</figcaption></figure>
+
+<p>Model cụ thể này không chỉ có khả năng đọc trực tiếp cả tín hiệu RTD và cặp nhiệt điện, mà còn có thể nhận đầu vào là các tín hiệu dòng điện vòng lặp 4-20 mA (4-20 mA loop current signals). Điều này có nghĩa là bạn có thể xây dựng một hệ thống công tắc nhiệt độ từ một bộ truyền nhiệt độ cấp nguồn qua vòng lặp 4-20 mA (đặt ngoài hiện trường) và một mô-đun công tắc SPA (đặt trong môi trường được bảo vệ như phòng điều khiển hoặc tủ điện). Rất nhiều nhà sản xuất và model thiết bị đóng cắt điện tử khác cũng tồn tại, trong đó SPA của Moore Industries chỉ là một ví dụ.</p>
+<p>Với các công tắc nhiệt độ điện tử, việc hiệu chỉnh dải chết (differential) vừa chính xác vừa linh hoạt. Không giống như công tắc cơ khí nơi dải chết chủ yếu là một hàm của ma sát và do đó có thể thay đổi theo thời gian khi thiết bị bị mài mòn, các mạch đóng cắt điện tử có thể được cài đặt chính xác cho bất kỳ điểm tác động và điểm đặt lại nào dọc theo dải đo của nó, và duy trì sự ổn định rất cao theo thời gian.</p>
+
+<a class="page-marker" id="p688" href="../liii.pdf#page=715" target="_blank" rel="noopener" title="Mở trang gốc PDF 715 (Trang sách 688) trong liii.pdf">Trang 688 ↗ PDF</a>
+
+<h2 id="s-9-8">9.8 Công tắc dòng chảy (Flow switches)</h2>
+
+<p>Công tắc dòng chảy (flow switch) là thiết bị dùng để phát hiện dòng chảy của một loại lưu chất (fluid) nào đó đi qua đường ống. Các công tắc dòng chảy thường sử dụng “cánh gạt” (paddles) làm phần tử cảm biến dòng chảy (flow-sensing element), chuyển động của bộ phận này sẽ tác động lên một hoặc nhiều tiếp điểm công tắc (switch contacts).</p>
+
+<p>Hãy nhớ lại từ mục 9.1 rằng trạng thái “bình thường” (“normal” status) của một công tắc là trạng thái nghỉ (resting condition) khi không có kích thích (no stimulation). Một công tắc dòng chảy sẽ ở trạng thái “bình thường” khi nó cảm nhận lưu lượng tối thiểu (minimum flow) (tức là không có lưu chất chuyển động qua đường ống). Đối với công tắc dòng chảy, trạng thái “bình thường” là bất kỳ giá trị lưu lượng lưu chất (fluid flow rate) nào nằm dưới ngưỡng tác động (trip threshold) của công tắc.</p>
+
+<p><strong>Ký hiệu công tắc dòng chảy (Flow switch symbols)</strong></p>
+<ul>
+  <li>Thường mở (Normally-open - NO)</li>
+  <li>Thường đóng (Normally-closed - NC)</li>
+</ul>
+
+<a class="page-marker" id="p689" href="../liii.pdf#page=716" target="_blank" rel="noopener" title="Mở trang gốc PDF 716 (Trang sách 689) trong liii.pdf">Trang 689 ↗ PDF</a>
+
+<p>Một cánh gạt đơn giản đặt giữa dòng chảy của lưu chất sẽ tạo ra một lực cơ học có thể dùng để tác động vào cơ cấu công tắc (switch mechanism), như minh họa trong ảnh chụp sau đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch09_p0716_f01"><img src="../assets/images/ch09/p0716_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 689" /><figcaption>Hình minh họa — Trang sách 689</figcaption></figure>
+
+<p>Giống như tất cả các công tắc quá trình (process switches) khác, công tắc dòng chảy thể hiện đặc tính vùng chết (deadband, còn gọi là khoảng vi sai – differential) trong hoạt động đóng cắt của chúng. Chẳng hạn, một công tắc dòng chảy tác động (trip) tại mức 15 GPM khi lưu lượng tăng sẽ không đặt lại (re-set) tại mức 15 GPM khi lưu lượng giảm. Thay vào đó, công tắc này nhiều khả năng sẽ đặt lại tại một mức lưu lượng thấp hơn chẳng hạn như 14 GPM. Nhờ điểm “tác động” (trip) và điểm “đặt lại” (reset) khác nhau, công tắc tránh được hiện tượng đóng cắt lặp lại không cần thiết (unnecessary cycling) nếu lưu lượng quá trình dao động quanh một giá trị tới hạn.</p>
+
+<a class="page-marker" id="p690" href="../liii.pdf#page=717" target="_blank" rel="noopener" title="Mở trang gốc PDF 717 (Trang sách 690) trong liii.pdf">Trang 690 ↗ PDF</a>
+
+<h2 id="s-9-9">9.9 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách tóm lược một phần các nguyên lý được áp dụng trong nội dung của chương này, nhằm mục đích mở rộng góc nhìn của người đọc về các khái niệm trong chương cũng như mối liên hệ tổng quát giữa chúng với các khái niệm ở những phần khác trong sách. Năng lực giải quyết vấn đề và khả năng học tập suốt đời của bạn sẽ được nâng cao đáng kể khi làm chủ được việc vận dụng các nguyên lý này vào nhiều chủ đề đa dạng — càng đa dạng càng tốt.</p>
+
+<ul>
+  <li><strong>Trạng thái công tắc “bình thường” (“Normal” switch status):</strong> trạng thái “bình thường” của một tiếp điểm công tắc theo định nghĩa của nhà sản xuất là trạng thái nghỉ của nó (kích thích tối thiểu – minimum stimulus).</li>
+  <li><strong>Xuất dòng so với nhận dòng (Sourcing versus sinking):</strong> việc thiết bị điện tử đang xét đang xuất dòng điện (theo chiều dòng điện quy ước – conventional flow) hay đang nhận dòng điện. Nguyên lý này liên quan đến việc đấu nối đúng cách các công tắc điện tử (electronic switches), đặc biệt là công tắc tiệm cận (proximity switches).</li>
+  <li><strong>Vùng chết và độ trễ (Deadband and hysteresis):</strong> sự khác biệt trong đáp ứng khi biến độc lập (independent variable) tăng so với khi giảm. Thường gây ra bởi ma sát trong một cơ cấu cơ khí. Nguyên lý này liên quan đến các giá trị cài đặt “tác động” (“trip” settings) của công tắc quá trình: giá trị mà tại đó công tắc đổi trạng thái khi đại lượng kích thích (stimulus) tăng không giống với giá trị mà nó đổi trạng thái khi đại lượng kích thích giảm.</li>
+</ul>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>“Installation and Service Manual – 1500 Induction Control Relays”, document 511 1500.M4R 02/05.Z145 10M, AMETEK Automation and Process Technologies, Clawson, MI, 2005.</p>
+
+<p>“Installation and Service Manual – 5200 Solid State Relays”, document 432 5200.M4R 05/07.Z152, AMETEK Automation and Process Technologies, Clawson, MI, 2007.</p></div><div class="chapter-nav"><a class="btn" href="ch08.html">← Chương 8: Kết nối Thiết bị Đo lường</a><a class="btn" href="ch10.html">Chương 10: Phần tử Điều khiển Rời rạc →</a></div></article>
+  </main>
+</body>
+</html>

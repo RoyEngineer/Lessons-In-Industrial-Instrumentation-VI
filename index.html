@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài học về Đo lường &amp; Điều khiển Công nghiệp (Bản tiếng Việt)</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="./assets/katex/katex.min.css" />
+  <script defer src="./assets/katex/katex.min.js"></script>
+  <script defer src="./assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="./assets/page_map.js"></script>
+  <script defer src="./assets/ebook.js"></script>
+</head>
+<body data-root-prefix="./" data-unit-id="__home__" data-unit-file="index.html" data-unit-title="Trang chủ">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="./index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="./chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit active"><a href="./index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="./chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="./chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="./chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="./chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="./chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="./chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="./chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="./chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="./chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="./chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="./chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="./chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="./chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="./chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="./chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="./chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="./chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="./chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="./chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="./chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="./chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="./chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="./chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="./chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="./chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="./chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="./chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="./chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="./chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="./chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="./chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="./chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="./chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="./chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="./chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="./chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="./chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="./chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="./chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="./chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="./chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="./chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="./chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="./chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="./chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="./chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="./chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="./chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="./chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="./chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="./Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    
+    <div class="reader-card" style="max-width:1120px;">
+      <section class="hero">
+        <h1>Bài học về Đo lường và Điều khiển Công nghiệp</h1>
+        <p><strong>Lessons In Industrial Instrumentation</strong> (Phiên bản 2.33 (development) – 9 October 2024) — Tác giả: Tony R. Kuphaldt</p>
+        <p style="font-size:0.9rem;opacity:0.9;">Bản dịch tiếng Việt chạy <strong>100% offline</strong> (đã nhúng sẵn KaTeX), giữ nguyên thuật ngữ tiếng Anh trong ngoặc, đầy đủ hình vẽ/sơ đồ gốc, tìm kiếm toàn văn, từ điển song ngữ, hoạt hình tương tác & bản EPUB 3.</p>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;font-size:0.86rem;flex-wrap:wrap;gap:6px;">
+          <span>Biên dịch: <strong>403/403</strong> phần (100.0%)</span>
+          <span id="studiedCountText">Tiến độ tự học: 0/43 phần (0.0%)</span>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="studyProgressFill" style="width:0%"></div></div>
+        <div class="hero-actions">
+          <a class="btn" href="chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="chapters/glossary.html">📖 Từ điển (12,008 từ)</a>
+          <a class="btn" href="Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải Anki (.csv)</a>
+          <a class="btn" href="Lessons_In_Industrial_Instrumentation_VI.epub" download>📱 Tải EPUB 3 (.epub)</a>
+          <a class="btn" href="chapters/book_index.html">🗂 Chỉ mục gốc</a>
+        </div>
+      </section>
+      <div class="resume-banner" id="resumeBanner"></div>
+      <h2 style="margin-top:12px;">Mục lục toàn bộ sách (43 phần)</h2>
+      <div class="unit-grid"><a class="unit-card" data-unit-id="frontmatter" href="chapters/frontmatter.html">  <div><div class="unit-card-title">Bìa &amp; Thông tin xuất bản</div>  <div class="unit-card-en">Cover &amp; Publication Info</div></div>  <div class="unit-card-meta"><span>PDF p.1–5 · 1 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch00" href="chapters/ch00_preface.html">  <div><div class="unit-card-title">Lời nói đầu</div>  <div class="unit-card-en">Preface</div></div>  <div class="unit-card-meta"><span>Trang 1–4 · 0 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch01" href="chapters/ch01.html">  <div><div class="unit-card-title">Chương 1: Giải tích</div>  <div class="unit-card-en">Calculus</div></div>  <div class="unit-card-meta"><span>Trang 5–54 · 41 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch02" href="chapters/ch02.html">  <div><div class="unit-card-title">Chương 2: Vật lý</div>  <div class="unit-card-en">Physics</div></div>  <div class="unit-card-meta"><span>Trang 55–224 · 134 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch03" href="chapters/ch03.html">  <div><div class="unit-card-title">Chương 3: Hóa học</div>  <div class="unit-card-en">Chemistry</div></div>  <div class="unit-card-meta"><span>Trang 225–290 · 41 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch04" href="chapters/ch04.html">  <div><div class="unit-card-title">Chương 4: Điện một chiều (DC)</div>  <div class="unit-card-en">DC electricity</div></div>  <div class="unit-card-meta"><span>Trang 291–354 · 63 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch05" href="chapters/ch05.html">  <div><div class="unit-card-title">Chương 5: Điện xoay chiều (AC)</div>  <div class="unit-card-en">AC electricity</div></div>  <div class="unit-card-meta"><span>Trang 355–496 · 127 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch06" href="chapters/ch06.html">  <div><div class="unit-card-title">Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</div>  <div class="unit-card-en">Introduction to industrial instrumentation</div></div>  <div class="unit-card-meta"><span>Trang 497–530 · 31 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch07" href="chapters/ch07.html">  <div><div class="unit-card-title">Chương 7: Tài liệu Kỹ thuật Đo lường</div>  <div class="unit-card-en">Instrumentation documents</div></div>  <div class="unit-card-meta"><span>Trang 531–562 · 28 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch08" href="chapters/ch08.html">  <div><div class="unit-card-title">Chương 8: Kết nối Thiết bị Đo lường</div>  <div class="unit-card-en">Instrument connections</div></div>  <div class="unit-card-meta"><span>Trang 563–654 · 105 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch09" href="chapters/ch09.html">  <div><div class="unit-card-title">Chương 9: Đo lường Quá trình Rời rạc</div>  <div class="unit-card-en">Discrete process measurement</div></div>  <div class="unit-card-meta"><span>Trang 655–690 · 38 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch10" href="chapters/ch10.html">  <div><div class="unit-card-title">Chương 10: Phần tử Điều khiển Rời rạc</div>  <div class="unit-card-en">Discrete control elements</div></div>  <div class="unit-card-meta"><span>Trang 691–748 · 65 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch11" href="chapters/ch11.html">  <div><div class="unit-card-title">Chương 11: Hệ thống Điều khiển Rơ-le</div>  <div class="unit-card-en">Relay control systems</div></div>  <div class="unit-card-meta"><span>Trang 749–766 · 23 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch12" href="chapters/ch12.html">  <div><div class="unit-card-title">Chương 12: Bộ điều khiển Logic Khả trình (PLC)</div>  <div class="unit-card-en">Programmable Logic Controllers</div></div>  <div class="unit-card-meta"><span>Trang 767–862 · 82 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch13" href="chapters/ch13.html">  <div><div class="unit-card-title">Chương 13: Thiết bị Đo lường Điện tử Tương tự</div>  <div class="unit-card-en">Analog electronic instrumentation</div></div>  <div class="unit-card-meta"><span>Trang 863–916 · 53 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch14" href="chapters/ch14.html">  <div><div class="unit-card-title">Chương 14: Thiết bị Đo lường Khí nén</div>  <div class="unit-card-en">Pneumatic instrumentation</div></div>  <div class="unit-card-meta"><span>Trang 917–974 · 64 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch15" href="chapters/ch15.html">  <div><div class="unit-card-title">Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</div>  <div class="unit-card-en">Digital data acquisition and networks</div></div>  <div class="unit-card-meta"><span>Trang 975–1134 · 122 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch16" href="chapters/ch16.html">  <div><div class="unit-card-title">Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</div>  <div class="unit-card-en">FOUNDATION Fieldbus instrumentation</div></div>  <div class="unit-card-meta"><span>Trang 1135–1208 · 52 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch17" href="chapters/ch17.html">  <div><div class="unit-card-title">Chương 17: Thiết bị Đo lường Không dây</div>  <div class="unit-card-en">Wireless instrumentation</div></div>  <div class="unit-card-meta"><span>Trang 1209–1254 · 33 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch18" href="chapters/ch18.html">  <div><div class="unit-card-title">Chương 18: Hiệu chuẩn Thiết bị Đo lường</div>  <div class="unit-card-en">Instrument calibration</div></div>  <div class="unit-card-meta"><span>Trang 1255–1310 · 43 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch19" href="chapters/ch19.html">  <div><div class="unit-card-title">Chương 19: Đo Áp suất Liên tục</div>  <div class="unit-card-en">Continuous pressure measurement</div></div>  <div class="unit-card-meta"><span>Trang 1311–1406 · 100 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch20" href="chapters/ch20.html">  <div><div class="unit-card-title">Chương 20: Đo Mức Liên tục</div>  <div class="unit-card-en">Continuous level measurement</div></div>  <div class="unit-card-meta"><span>Trang 1407–1512 · 94 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch21" href="chapters/ch21.html">  <div><div class="unit-card-title">Chương 21: Đo Nhiệt độ Liên tục</div>  <div class="unit-card-en">Continuous temperature measurement</div></div>  <div class="unit-card-meta"><span>Trang 1513–1584 · 71 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch22" href="chapters/ch22.html">  <div><div class="unit-card-title">Chương 22: Đo Lưu lượng Chất lưu Liên tục</div>  <div class="unit-card-en">Continuous fluid flow measurement</div></div>  <div class="unit-card-meta"><span>Trang 1585–1752 · 149 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch23" href="chapters/ch23.html">  <div><div class="unit-card-title">Chương 23: Đo lường Phân tích Liên tục</div>  <div class="unit-card-en">Continuous analytical measurement</div></div>  <div class="unit-card-meta"><span>Trang 1753–1874 · 104 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch24" href="chapters/ch24.html">  <div><div class="unit-card-title">Chương 24: Đo Độ rung Máy móc</div>  <div class="unit-card-en">Machine vibration measurement</div></div>  <div class="unit-card-meta"><span>Trang 1875–1898 · 23 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch25" href="chapters/ch25.html">  <div><div class="unit-card-title">Chương 25: Đo lường và Điều khiển Công suất Điện</div>  <div class="unit-card-en">Electric power measurement and control</div></div>  <div class="unit-card-meta"><span>Trang 1899–2058 · 159 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch26" href="chapters/ch26.html">  <div><div class="unit-card-title">Chương 26: Đặc tính hóa Tín hiệu</div>  <div class="unit-card-en">Signal characterization</div></div>  <div class="unit-card-meta"><span>Trang 2059–2082 · 24 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch27" href="chapters/ch27.html">  <div><div class="unit-card-title">Chương 27: Van Điều khiển</div>  <div class="unit-card-en">Control valves</div></div>  <div class="unit-card-meta"><span>Trang 2083–2238 · 154 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch28" href="chapters/ch28.html">  <div><div class="unit-card-title">Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</div>  <div class="unit-card-en">Variable-speed motor controls</div></div>  <div class="unit-card-meta"><span>Trang 2239–2268 · 25 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch29" href="chapters/ch29.html">  <div><div class="unit-card-title">Chương 29: Điều khiển Vòng kín</div>  <div class="unit-card-en">Closed-loop control</div></div>  <div class="unit-card-meta"><span>Trang 2269–2410 · 117 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch30" href="chapters/ch30.html">  <div><div class="unit-card-title">Chương 30: Động lực học Quá trình và Chỉnh định PID</div>  <div class="unit-card-en">Process dynamics and PID controller tuning</div></div>  <div class="unit-card-meta"><span>Trang 2411–2502 · 64 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch31" href="chapters/ch31.html">  <div><div class="unit-card-title">Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</div>  <div class="unit-card-en">Basic process control strategies</div></div>  <div class="unit-card-meta"><span>Trang 2503–2600 · 94 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch32" href="chapters/ch32.html">  <div><div class="unit-card-title">Chương 32: An toàn Quá trình và Thiết bị Đo lường</div>  <div class="unit-card-en">Process safety and instrumentation</div></div>  <div class="unit-card-meta"><span>Trang 2601–2710 · 73 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch33" href="chapters/ch33.html">  <div><div class="unit-card-title">Chương 33: An ninh mạng trong Hệ thống Đo lường</div>  <div class="unit-card-en">Instrumentation cyber-security</div></div>  <div class="unit-card-meta"><span>Trang 2711–2758 · 12 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="ch34" href="chapters/ch34.html">  <div><div class="unit-card-title">Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</div>  <div class="unit-card-en">Problem-solving and diagnostic strategies</div></div>  <div class="unit-card-meta"><span>Trang 2759–2828 · 57 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="appA" href="chapters/appA.html">  <div><div class="unit-card-title">Phụ lục A: Hoạt hình lật trang (Flip-book)</div>  <div class="unit-card-en">Flip-book animations</div></div>  <div class="unit-card-meta"><span>Trang 2829–3172 · 0 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="appB" href="chapters/appB.html">  <div><div class="unit-card-title">Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</div>  <div class="unit-card-en">Doctor Strangeflow, or how I learned to relax and love Reynolds numbers</div></div>  <div class="unit-card-meta"><span>Trang 3173–3182 · 4 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="appC" href="chapters/appC.html">  <div><div class="unit-card-title">Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</div>  <div class="unit-card-en">Disassembly of a sliding-stem control valve</div></div>  <div class="unit-card-meta"><span>Trang 3183–3192 · 13 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="appD" href="chapters/appD.html">  <div><div class="unit-card-title">Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</div>  <div class="unit-card-en">How to use this book – some advice for teachers</div></div>  <div class="unit-card-meta"><span>Trang 3193–3236 · 19 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="appE" href="chapters/appE.html">  <div><div class="unit-card-title">Phụ lục E: Những người Đóng góp</div>  <div class="unit-card-en">Contributors</div></div>  <div class="unit-card-meta"><span>Trang 3237–3244 · 0 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="appF" href="chapters/appF.html">  <div><div class="unit-card-title">Phụ lục F: Giấy phép Creative Commons Attribution</div>  <div class="unit-card-en">Creative Commons Attribution License</div></div>  <div class="unit-card-meta"><span>Trang 3245–3252 · 0 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a><a class="unit-card" data-unit-id="book_index" href="chapters/book_index.html">  <div><div class="unit-card-title">Chỉ mục (Index)</div>  <div class="unit-card-en">Index</div></div>  <div class="unit-card-meta"><span>Trang 3253–3284 · 0 hình</span>  <span class="toc-badge done">Hoàn tất</span></div></a></div>
+      <footer style="margin-top:34px;padding-top:14px;border-top:1px solid var(--border);font-size:0.82rem;color:var(--text-muted);">
+        Bản gốc thuộc giấy phép <strong>Creative Commons Attribution 4.0 International (CC BY 4.0)</strong> — © 2008–2024 Tony R. Kuphaldt.
+      </footer>
+    </div>
+    
+  </main>
+</body>
+</html>

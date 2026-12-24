@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 24: Đo Độ rung Máy móc — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch24" data-unit-file="ch24.html" data-unit-title="Chương 24: Đo Độ rung Máy móc">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-24">Chương 24: Đo lường rung động máy móc (Machine vibration measurement)</a></li>
+<li class="lvl-2"><a href="#s-24-1">24.1 Vật lý về rung động (Vibration physics)</a></li>
+<li class="lvl-3"><a href="#s-24-1-1">24.1.1 Rung động hình sin (Sinusoidal vibrations)</a></li>
+<li class="lvl-3"><a href="#s-24-1-2">24.1.2 Dao động không hình sin (Non-sinusoidal vibrations)</a></li>
+<li class="lvl-2"><a href="#s-24-2">24.2 Cảm biến rung động (Vibration sensors)</a></li>
+<li class="lvl-2"><a href="#s-24-3">24.3 Phần cứng giám sát (Monitoring hardware)</a></li>
+<li class="lvl-2"><a href="#s-24-4">24.4 Công tắc rung cơ học (Mechanical vibration switches)</a></li>
+<li class="lvl-2"><a href="#s-24-5">24.5 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 1875–1898 (PDF 1902–1925)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=1902" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.1902)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 24: Đo Độ rung Máy móc</h1>  <p class="chapter-subtitle">Machine vibration measurement</p></div><div class="reader-content"><a class="page-marker" id="p1875" href="../liii.pdf#page=1902" target="_blank" rel="noopener" title="Mở trang gốc PDF 1902 (Trang sách 1875) trong liii.pdf">Trang 1875 ↗ PDF</a>
+
+<h2 id="ch-24">Chương 24: Đo lường rung động máy móc (Machine vibration measurement)</h2>
+
+<p>Khác với hầu hết các phép đo quá trình (process measurements), việc đo rung động (vibration) của một máy quay (rotating machine) chủ yếu phục vụ cho lợi ích của chính thiết bị quá trình hơn là bản thân quá trình công nghệ. Chẳng hạn, giám sát rung động (vibration monitoring) trên một máy nén hơi amoniac (ammonia vapor compressor) có thể rất hữu ích trong việc kéo dài tuổi thọ vận hành của máy nén, nhưng lại ít mang lại lợi ích trực tiếp cho việc điều khiển hơi amoniac.</p>
+
+<p>Tuy nhiên, mức độ phổ biến của công nghệ đo lường rung động máy móc trong các ngành công nghiệp quá trình lớn đến mức kỹ thuật viên đo lường điều khiển (instrument technician) không thể bỏ qua. Các máy quay được trang bị cảm biến rung động (vibration sensors) thường được điều khiển bởi thiết bị bảo vệ (protection equipment) được thiết kế để tự động dừng máy trong trường hợp xảy ra rung động quá mức. Việc cấu hình và bảo trì các thiết bị bảo vệ này, cùng các cảm biến cung cấp dữ liệu rung động cho chúng, thường thuộc phạm vi công việc của kỹ thuật viên đo lường điều khiển.</p>
+
+<h2 id="s-24-1">24.1 Vật lý về rung động (Vibration physics)</h2>
+
+<p>Một đặc điểm rất thuận tiện của sóng (waves) là các tính chất của chúng mang tính phổ quát. Sóng nước trên đại dương, sóng âm trong không khí, dạng sóng tín hiệu điện tử, và thậm chí cả sóng rung động cơ học (mechanical vibration) đều có thể được biểu diễn dưới dạng toán học bằng các hàm lượng giác sin và cosin. Điều này có nghĩa là cùng một bộ công cụ (cả về mặt toán học lẫn công nghệ) có thể được áp dụng để phân tích các loại sóng khác nhau. Một ví dụ điển hình là phép biến đổi Fourier (Fourier Transform), được dùng để xác định phổ tần số (frequency spectrum) của một dạng sóng, có thể được áp dụng với giá trị hợp lệ như nhau cho bất kỳ loại sóng nào<sup>1</sup>.</p>
+
+<aside class="footnote">
+<p><sup>1</sup> Màn hình "máy phân tích phổ" (spectrum analyzer) thường thấy trên các thiết bị tái tạo âm thanh chất lượng cao như bộ cân bằng âm thanh (stereo equalizers) và bộ khuếch đại (amplifiers) là một ví dụ về việc áp dụng phép biến đổi Fourier vào âm nhạc. Chính công nghệ này có thể được áp dụng để phân tích rung động của máy nhằm chỉ ra các nguồn gây rung động, vì các bộ phận khác nhau của một máy có xu hướng tạo ra các sóng rung động ở những tần số khác nhau.</p>
+</aside>
+
+<a class="page-marker" id="p1876" href="../liii.pdf#page=1903" target="_blank" rel="noopener" title="Mở trang gốc PDF 1903 (Trang sách 1876) trong liii.pdf">Trang 1876 ↗ PDF</a>
+
+<h3 id="s-24-1-1">24.1.1 Rung động hình sin (Sinusoidal vibrations)</h3>
+
+<p>Nếu một bánh xe đang quay bị mất cân bằng (unbalanced) do sự hiện diện của một khối lượng lệch tâm (off-center mass), rung động sinh ra sẽ có dạng sóng cosin (cosine wave) khi được đo bằng một cảm biến dịch chuyển/vị trí (displacement/position sensor) đặt gần chu vi của vật thể (giả sử góc 0 được xác định tại vị trí của cảm biến dịch chuyển). Cảm biến dịch chuyển đo khe hở không khí (air gap) giữa đầu cảm biến và vành của bánh xe đang quay, tạo ra một tín hiệu điện tử (nhiều khả năng là điện áp) tỷ lệ thuận trực tiếp với khe hở đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1903_f01"><img src="../assets/images/ch24/p1903_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1876" /><figcaption>Hình minh họa — Trang sách 1876</figcaption></figure>
+
+<p>Vì trục của bánh xe bị "uốn cong" (bows) về phía khối lượng lệch tâm khi quay, khe hở giữa bánh xe và cảm biến sẽ đạt giá trị cực tiểu tại \(0^\circ\) và cực đại tại \(180^\circ\).</p>
+
+<a class="page-marker" id="p1877" href="../liii.pdf#page=1904" target="_blank" rel="noopener" title="Mở trang gốc PDF 1904 (Trang sách 1877) trong liii.pdf">Trang 1877 ↗ PDF</a>
+
+<p>Chúng ta có thể bắt đầu biểu diễn hiện tượng này về mặt toán học bằng hàm cosin:</p>
+
+\[x = D \cos \omega t + b\]
+
+<p>Trong đó:</p>
+<ul>
+<li>\(x =\) Độ dịch chuyển (displacement) do cảm biến đo được tại thời điểm \(t\)</li>
+<li>\(D =\) Biên độ dịch chuyển đỉnh (peak displacement amplitude)</li>
+<li>\(\omega =\) Vận tốc góc (angular velocity) (thường được biểu diễn bằng đơn vị radian trên giây)</li>
+<li>\(b =\) Khe hở không khí "thiên vị/nền" ("bias" air gap) đo được khi không có rung động</li>
+<li>\(t =\) Thời gian (giây)</li>
+</ul>
+
+<p>Vì hàm cosin dao động luân phiên giữa hai giá trị cực trị \(+1\) và \(-1\), hằng số \(D\) là cần thiết trong công thức với vai trò là hệ số liên hệ hàm cosin với độ dịch chuyển đỉnh. Đối số (argument) của hàm cosin (tức góc đưa vào hàm) cũng cần được giải thích thêm: tích \(\omega t\) là tích của vận tốc góc và thời gian, trong đó vận tốc góc thường đo bằng radian trên giây và thời gian thường đo bằng giây. Do đó, tích \(\omega t\) có đơn vị là radian. Tại thời điểm \(t = 0\) (khi khối lượng lệch tâm thẳng hàng với cảm biến), tích \(\omega t\) bằng 0 và giá trị của hàm cosin là \(+1\).</p>
+
+<p>Đối với một bánh xe quay ở tốc độ \(1720\text{ RPM}\) (xấp xỉ \(180.1\) radian trên giây), góc giữa khối lượng lệch tâm và cảm biến sẽ như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1904_f01"><img src="../assets/images/ch24/p1904_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1877" /><figcaption>Hình minh họa — Trang sách 1877</figcaption></figure>
+
+<p>Từ vật lý học, chúng ta biết rằng vận tốc (velocity) là đạo hàm theo thời gian (time-derivative) của độ dịch chuyển. Nghĩa là, vận tốc được định nghĩa là tốc độ biến thiên của độ dịch chuyển theo thời gian. Về mặt toán học, chúng ta có thể biểu diễn mối quan hệ này bằng ký hiệu đạo hàm trong giải tích:</p>
+
+\[v = \frac{dx}{dt} \quad \text{hoặc} \quad v = \frac{d}{dt}(x)\]
+
+<p>Trong đó:</p>
+<ul>
+<li>\(v =\) Vận tốc (velocity) của vật thể</li>
+<li>\(x =\) Độ dịch chuyển / vị trí (displacement/position) của vật thể</li>
+<li>\(t =\) Thời gian (time)</li>
+</ul>
+
+<a class="page-marker" id="p1878" href="../liii.pdf#page=1905" target="_blank" rel="noopener" title="Mở trang gốc PDF 1905 (Trang sách 1878) trong liii.pdf">Trang 1878 ↗ PDF</a>
+
+<p>Vì chúng ta đã biết phương trình mô tả độ dịch chuyển (\(x\)) trong hệ thống này, ta có thể lấy vi phân (differentiate) phương trình này để thu được phương trình vận tốc:</p>
+
+\[v = \frac{dx}{dt} = \frac{d}{dt}(D \cos \omega t + b)\]
+
+<p>Áp dụng quy tắc lấy vi phân (differentiation rule) rằng đạo hàm của một tổng bằng tổng các đạo hàm:</p>
+
+\[v = \frac{d}{dt}(D \cos \omega t) + \frac{d}{dt} b\]
+
+<p>Nhớ lại rằng \(D\), \(\omega\), và \(b\) đều là các hằng số trong phương trình này. Biến duy nhất ở đây là \(t\), là biến mà chúng ta đang lấy đạo hàm theo nó. Từ giải tích, ta biết rằng đạo hàm của hàm cosin đơn giản là trừ sin (\(\frac{d}{dx} \cos x = -\sin x\)), và sự xuất hiện của một thừa số hằng số trong đối số của hàm cosin sẽ dẫn đến việc thừa số đó được nhân vào toàn bộ đạo hàm<sup>2</sup> (\(\frac{d}{dx} \cos ax = -a \sin ax\)). Ta cũng biết rằng đạo hàm của bất kỳ hằng số nào đều bằng 0 (\(\frac{d}{dx} C = 0\)), điều này giúp loại bỏ số hạng \(b\):</p>
+
+\[v = -\omega D \sin \omega t\]
+
+<p>Phương trình này cho chúng ta thấy rằng với bất kỳ mức độ dịch chuyển đỉnh (\(D\)) nào cho trước, vận tốc "đảo/rung lắc" của bánh xe tăng tuyến tính theo tốc độ quay (\(\omega\)). Điều này không có gì đáng ngạc nhiên, vì ta biết rằng sự gia tăng tốc độ quay đồng nghĩa với việc bánh xe phải thực hiện cùng một quãng đường dịch chuyển rung động trong khoảng thời gian ngắn hơn, đòi hỏi vận tốc rung động phải cao hơn.</p>
+
+<p>Chúng ta có thể tiến thêm một bước nữa bằng cách lấy vi phân phương trình một lần nữa theo thời gian để thu được phương trình mô tả gia tốc rung động (vibrational acceleration) của vành bánh xe, vì ta biết gia tốc là đạo hàm theo thời gian của vận tốc (\(a = \frac{dv}{dt}\)):</p>
+
+\[a = \frac{dv}{dt} = \frac{d}{dt}(-\omega D \sin \omega t)\]
+
+<p>Từ giải tích, ta biết rằng đạo hàm của hàm sin là hàm cosin (\(\frac{d}{dx} \sin x = \cos x\)), và quy tắc tương tự đối với thừa số hằng số trong đối số của hàm cũng được áp dụng ở đây (\(\frac{d}{dx} \sin ax = a \cos ax\)):</p>
+
+\[a = -\omega^2 D \cos \omega t\]
+
+<p>Phương trình này cho chúng ta thấy rằng với bất kỳ mức độ dịch chuyển đỉnh (\(D\)) nào cho trước, gia tốc rung lắc của bánh xe tăng theo bình phương của tốc độ quay (\(\omega\)). Điều này có ý nghĩa vô cùng quan trọng đối với chúng ta, vì ta biết lực ngang (lateral force) tác dụng lên bánh xe (và trục) tỷ lệ thuận với gia tốc ngang và khối lượng của bánh xe, theo Định luật II Newton về chuyển động (Newton’s Second Law of Motion):</p>
+
+\[F = ma\]
+
+<aside class="footnote">
+<p><sup>2</sup> Quy tắc này cũng rất hợp lý về mặt trực giác: nếu một sóng sin hoặc sóng cosin tăng tần số trong khi vẫn giữ nguyên biên độ đỉnh-đỉnh (peak-to-peak amplitude), thì tốc độ tăng và giảm của nó cũng phải tăng lên, bởi vì tần số cao hơn đồng nghĩa với ít thời gian hơn (chu kỳ ngắn hơn) để sóng đi hết cùng một biên độ. Vì đạo hàm là tốc độ biến thiên của dạng sóng, điều này có nghĩa là đạo hàm của một dạng sóng phải tăng theo tần số của dạng sóng đó.</p>
+</aside>
+
+<a class="page-marker" id="p1879" href="../liii.pdf#page=1906" target="_blank" rel="noopener" title="Mở trang gốc PDF 1906 (Trang sách 1879) trong liii.pdf">Trang 1879 ↗ PDF</a>
+
+<p>Do đó, lực rung động (vibrational force) mà bánh xe này phải chịu tăng lên rất nhanh khi tốc độ quay tăng:</p>
+
+\[F = ma = -m\omega^2 D \cos \omega t\]
+
+<p>Đây là lý do tại sao rung động có thể tàn phá khủng khiếp đến vậy đối với các máy quay tốc độ cao. Ngay cả một lượng nhỏ độ dịch chuyển ngang gây ra bởi mất cân bằng khối lượng (mass imbalance) hoặc tác động khác cũng có thể tạo ra các lực khổng lồ lên (các) bộ phận quay, vì các lực này tăng theo bình phương tốc độ quay (ví dụ: tăng gấp đôi tốc độ làm lực tăng gấp 4 lần; tăng gấp ba tốc độ làm lực tăng gấp 9 lần). Tệ hơn nữa, các tỷ lệ này giả định độ dịch chuyển (\(D\)) là không đổi, vốn là kịch bản tốt nhất có thể. Thực tế hơn, ta có thể dự đoán rằng độ dịch chuyển thực chất sẽ tăng lên, do lực ly tâm (centrifugal force) sinh ra bởi khối lượng lệch tâm làm cong trục quay để đẩy khối lượng đó ra xa đường tâm trục (shaft centerline) hơn nữa. Vì vậy, việc tăng gấp đôi hoặc gấp ba tốc độ của một máy bị mất cân bằng có thể làm lực rung động tăng lên vượt xa mức 4 lần hoặc 9 lần tương ứng.</p>
+
+<p>Tại Hoa Kỳ, theo thông lệ, độ dịch chuyển rung động (\(D\)) được đo bằng đơn vị mil, với một "mil" bằng \(\frac{1}{1000}\) inch (\(0.001\text{ inch}\)). Vận tốc rung động được đo bằng inch trên giây (inches per second), đi theo đơn vị độ dịch chuyển là inch. Gia tốc, mặc dù có thể được biểu diễn bằng đơn vị inch trên giây bình phương, nhưng thường được biểu diễn hơn bằng đơn vị G: một bội số của gia tốc trọng trường (gravitational acceleration) của chính Trái Đất.</p>
+
+<p>Để có cái nhìn trực quan về các đơn vị này, sẽ rất hữu ích nếu xét một ứng dụng thực tế. Giả sử chúng ta có một máy quay đang rung động theo dạng hình sin (dạng sin hoặc cosin) với độ dịch chuyển đỉnh (\(D\)) là \(2\text{ mils}\) (\(0.002\text{ inch}\)) ở tốc độ quay \(1720\text{ RPM}\) (vòng/phút - revolutions per minute). Tần số của chuyển động quay này là \(28.667\text{ Hz}\) (vòng/giây - revolutions per second), hay \(180.1\text{ radian/giây}\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1906_f01"><img src="../assets/images/ch24/p1906_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1879" /><figcaption>Hình minh họa — Trang sách 1879</figcaption></figure>
+
+<a class="page-marker" id="p1880" href="../liii.pdf#page=1907" target="_blank" rel="noopener" title="Mở trang gốc PDF 1907 (Trang sách 1880) trong liii.pdf">Trang 1880 ↗ PDF</a>
+
+<p>Nếu \(D\) là độ dịch chuyển đỉnh của hình sin, thì \(\omega D\) phải là vận tốc đỉnh (peak velocity — tốc độ biến thiên cực đại theo thời gian) của hình sin đó<sup>3</sup>. Điều này cho ra vận tốc đỉnh là \(0.360\text{ inch/giây}\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1907_f01"><img src="../assets/images/ch24/p1907_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1880" /><figcaption>Hình minh họa — Trang sách 1880</figcaption></figure>
+
+<p>Chúng ta có thể áp dụng phép vi phân thêm một lần nữa để thu được gia tốc của bộ phận quay trên máy này. Nếu \(D\) là độ dịch chuyển đỉnh của hình sin, và \(\omega D\) là vận tốc đỉnh, thì \(\omega^2 D\) sẽ là gia tốc đỉnh (peak acceleration) của nó.</p>
+
+<ul>
+<li>\(D = \text{Độ dịch chuyển đỉnh} = 0.002\text{ in}\)</li>
+<li>\(\omega D = \text{Vận tốc đỉnh} = 0.360\text{ in/s}\)</li>
+<li>\(\omega^2 D = \text{Gia tốc đỉnh} = 64.9\text{ in/s}^2\)</li>
+</ul>
+
+<p>Giá trị trung bình của gia tốc trọng trường Trái Đất (\(g\)) là \(32.17\text{ feet/giây}^2\). Giá trị này tương đương với khoảng \(386\text{ inch/giây}^2\). Vì gia tốc rung động đỉnh của máy chúng ta là \(64.9\text{ inch/giây}^2\), giá trị này có thể được biểu diễn dưới dạng tỷ số "G" so với trọng lực Trái Đất:</p>
+
+\[\frac{64.9\text{ in/s}^2}{386\text{ in/s}^2} = 0.168\text{ G gia tốc đỉnh}\]
+
+<p>Việc sử dụng "G" làm đơn vị gia tốc giúp việc tính toán các lực tác dụng lên bộ phận quay trở nên rất dễ dàng. Nếu bộ phận quay của máy nặng \(1200\text{ pound}\) (trong môi trường \(1\text{ "G"}\) trọng lực Trái Đất), thì lực tác dụng lên bộ phận này bởi gia tốc rung động \(0.168\text{ G}\) sẽ bằng \(16.8\%\) trọng lượng của nó, tức là \(201.7\text{ pound}\).</p>
+
+<aside class="footnote">
+<p><sup>3</sup> Nhớ lại rằng đạo hàm của hàm sin \(\sin \omega t\) bằng \(\omega \cos \omega t\), và đạo hàm bậc hai của \(\sin \omega t\) bằng \(-\omega^2 \sin \omega t\). Sau mỗi lần lấy vi phân, hằng số vận tốc góc (\(\omega\)) được nhân vào toàn bộ hàm.</p>
+</aside>
+
+<a class="page-marker" id="p1881" href="../liii.pdf#page=1908" target="_blank" rel="noopener" title="Mở trang gốc PDF 1908 (Trang sách 1881) trong liii.pdf">Trang 1881 ↗ PDF</a>
+
+<h3 id="s-24-1-2">24.1.2 Dao động không hình sin (Non-sinusoidal vibrations)</h3>
+
+<p>Các dao động thông thường của máy móc hiếm khi có dạng sóng hình sin hoàn hảo (perfect sinusoidal waves). Mặc dù các dạng sóng dao động điển hình có tính tuần hoàn (periodic) (tức là chúng lặp lại một quy luật theo thời gian), nhưng hình dạng của chúng thường không giống sóng sin hay sóng cosin:</p>
+
+<p><em>Một dạng sóng tuần hoàn, không hình sin (A periodic, non-sinusoidal waveform)</em></p>
+
+<p>Một nhược điểm đáng tiếc của các dạng sóng không hình sin (non-sinusoidal waveforms) là chúng không dễ phân tích bằng toán học như sóng hình sin. Từ phần thảo luận trước về dao động hình sin, chúng ta đã thấy việc lấy đạo hàm (derivative) của một dạng sóng hình sin đơn giản như thế nào (\(\frac{d}{dt}\sin \omega t = \omega \cos \omega t\)), và cách làm này hiệu quả ra sao để dự đoán vận tốc (velocity) và gia tốc (acceleration) từ một hàm mô tả độ dịch chuyển (displacement). Tuy nhiên, hầu hết các dạng sóng không hình sin không thể biểu diễn đơn giản và gọn gàng như \(\sin \omega t\), do đó không dễ phân tích về mặt toán học.</p>
+
+<p>May mắn thay, có một cách để biểu diễn các dạng sóng không hình sin dưới dạng tổ hợp của các dạng sóng hình sin. Nhà toán học và vật lý học người Pháp Jean Baptiste Joseph Fourier (1768–1830) đã chứng minh bằng toán học rằng bất kỳ dạng sóng tuần hoàn nào, dù hình dạng của nó kỳ lạ hay bất đối xứng đến đâu, đều có thể được tái tạo bằng một tổng cụ thể của các sóng sin và cosin có tần số là bội số nguyên. Nghĩa là, mọi dạng sóng tuần hoàn (một hàm tuần hoàn theo thời gian, với \(f(\omega t)\) là biểu thức toán học tiêu chuẩn) đều tương đương với một chuỗi có dạng sau<sup>4</sup>:</p>
+
+\[f(\omega t) = A_1 \cos \omega t + B_1 \sin \omega t + A_2 \cos 2\omega t + B_2 \sin 2\omega t + \cdots A_n \cos n\omega t + B_n \sin n\omega t\]
+
+<p>Trong đó, \(\omega\) biểu thị tần số cơ bản (fundamental frequency) của dạng sóng, còn các bội số của \(\omega\) (ví dụ \(2\omega\), \(3\omega\), \(4\omega\), v.v.) biểu thị các tần số hài (harmonic frequencies) hoặc họa âm (overtone frequencies) của tần số cơ bản đó. Các hệ số \(A\) và \(B\) mô tả biên độ (amplitudes — độ cao) của từng sóng hình sin. Chúng ta có thể phân tách một chuỗi Fourier (Fourier series) điển hình dưới dạng bảng, gắn nhãn cho từng số hạng theo tần số:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1908_f01"><img src="../assets/images/ch24/p1908_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1881" /><figcaption>Hình minh họa — Trang sách 1881</figcaption></figure>
+
+<p>Một trong những ví dụ thuyết phục nhất về mặt trực quan cho định lý Fourier (Fourier’s theorem) là khả năng mô tả một sóng vuông (square wave) dưới dạng một chuỗi các sóng sin. Trực giác thông thường có thể khiến ta nghĩ rằng không thể tổng hợp một dạng sóng có cạnh sắc nhọn như sóng vuông chỉ bằng những đường hình sin uốn lượn tròn trịa, nhưng điều đó hoàn toàn khả thi nếu ta kết hợp một chuỗi vô hạn các sóng hình sin có tần số hài cao dần liên tiếp, với sự kết hợp chính xác giữa các tần số hài và biên độ của chúng.</p>
+
+<aside class="footnote">
+<p><sup>4</sup>Có một số hạng bổ sung bị lược bỏ trong chuỗi Fourier này, đó là số hạng “DC” hay “độ lệch” (bias) \(A_0\). Nhiều dạng sóng không hình sin có các giá trị đỉnh đối xứng quanh mức không trên đồ thị hoặc màn hình dao động ký (oscilloscope) thực chất lại có giá trị trung bình khác không, và số hạng \(A_0\) phản ánh điều này. Tuy nhiên, điều này thường không liên quan trong các thảo luận về dao động máy móc, đó là lý do tác giả chọn trình bày chuỗi Fourier rút gọn tại đây.</p>
+</aside>
+
+<a class="page-marker" id="p1882" href="../liii.pdf#page=1909" target="_blank" rel="noopener" title="Mở trang gốc PDF 1909 (Trang sách 1882) trong liii.pdf">Trang 1882 ↗ PDF</a>
+
+<p>Chuỗi Fourier cho một sóng vuông như sau:</p>
+
+\[\text{Sóng vuông} = 1\sin \omega t + \frac{1}{3}\sin 3\omega t + \frac{1}{5}\sin 5\omega t + \frac{1}{7}\sin 7\omega t + \cdots\]
+
+<p>Một chuỗi như vậy là không thể tính toán hết bằng số, nhưng chúng ta có thể xấp xỉ nó bằng cách cộng một vài hài bậc đầu (lớn nhất) lại với nhau để xem hình dạng thu được. Trong mỗi đồ thị sau đây, ta thấy các dạng sóng hài riêng lẻ được vẽ bằng màu đỏ, còn tổng của chúng được vẽ bằng màu xanh lam:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1909_f01"><img src="../assets/images/ch24/p1909_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1882" /><figcaption>Hình minh họa — Trang sách 1882</figcaption></figure>
+
+<a class="page-marker" id="p1883" href="../liii.pdf#page=1910" target="_blank" rel="noopener" title="Mở trang gốc PDF 1910 (Trang sách 1883) trong liii.pdf">Trang 1883 ↗ PDF</a>
+
+<p>Nếu chúng ta tiếp tục quy luật này đến hài bậc 13 (tuân theo đúng quy luật biên độ nghịch đảo giảm dần như thể hiện trong chuỗi Fourier của sóng vuông), ta thấy tổng thu được trông càng giống một sóng vuông hơn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1910_f01"><img src="../assets/images/ch24/p1910_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1883" /><figcaption>Hình minh họa — Trang sách 1883</figcaption></figure>
+
+<p>Tiếp tục đến hài bậc 35, tổng thu được trông giống như một sóng vuông với các gợn sóng (ripples) tại mỗi sườn lên và sườn xuống:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1910_f02"><img src="../assets/images/ch24/p1910_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1883" /><figcaption>Hình minh họa — Trang sách 1883</figcaption></figure>
+
+<p>Nếu tiếp tục cộng thêm các số hạng kế tiếp trong chuỗi vô hạn này, sự chồng chất (superposition) thu được của các sóng hình sin sẽ ngày càng giống một sóng vuông hoàn hảo hơn.</p>
+
+<a class="page-marker" id="p1884" href="../liii.pdf#page=1911" target="_blank" rel="noopener" title="Mở trang gốc PDF 1911 (Trang sách 1884) trong liii.pdf">Trang 1884 ↗ PDF</a>
+
+<p>Câu hỏi thực sự duy nhất trong bất kỳ ứng dụng thực tế nào là: “Các giá trị hệ số \(A\), \(B\) và \(\omega\) cần thiết để mô tả một dạng sóng cụ thể bằng chuỗi Fourier là gì?” Định lý Fourier cho chúng ta biết rằng ta có thể biểu diễn bất kỳ dạng sóng tuần hoàn nào – bất kể hình dạng của nó ra sao – bằng cách cộng một chuỗi các sóng hình sin với đúng biên độ và tần số, nhưng việc thực sự xác định các biên độ và tần số đó lại là một vấn đề hoàn toàn khác. May mắn thay, các kỹ thuật tính toán hiện đại như thuật toán Biến đổi Fourier Nhanh (Fast Fourier Transform — FFT) giúp việc lấy mẫu (sample) bất kỳ dạng sóng tuần hoàn nào và dùng máy tính kỹ thuật số tính toán biên độ tương đối cùng tần số của các hài thành phần trở nên rất dễ dàng. Kết quả của một phép phân tích FFT là bảng tổng hợp các biên độ, tần số, và (trong một số trường hợp) góc pha (phase angle) của từng hài.</p>
+
+<p>Để minh họa mối quan hệ giữa một dạng sóng được vẽ theo thời gian với một phép phân tích Fourier thể hiện các tần số thành phần, tôi sẽ trình bày một cặp đồ thị phổ Fourier (Fourier spectrum plots) cho hai dạng sóng – một dạng là sóng hình sin hoàn hảo và dạng còn lại là sóng không hình sin. Đầu tiên là sóng hình sin hoàn hảo:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1911_f01"><img src="../assets/images/ch24/p1911_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1884" /><figcaption>Hình minh họa — Trang sách 1884</figcaption></figure>
+
+<p>Phổ Fourier thường được gọi là đồ thị miền tần số (frequency-domain plots) vì trục hoành (“miền” – domain trong thuật ngữ toán học) là tần số. Một đồ thị kiểu dao động ký (oscilloscope) tiêu chuẩn được gọi là đồ thị miền thời gian (time-domain plot) vì trục hoành là thời gian. Trong bộ đồ thị đầu tiên này, ta thấy một sóng sin hoàn hảo được thu gọn thành một đỉnh duy nhất trên phổ Fourier, biểu thị một tín hiệu chỉ có một tần số (tần số cơ bản, hay hài bậc 1). Ở đây, phổ Fourier rất đơn giản vì chỉ có một tần số để hiển thị. Nói cách khác, chuỗi Fourier cho sóng hình sin hoàn hảo này sẽ là:</p>
+
+\[f(\omega t) = 0\cos \omega t + 1\sin \omega t + 0\cos 2\omega t + 0\sin 2\omega t + \cdots 0\cos n\omega t + 0\sin n\omega t\]
+
+<p>Chỉ có hệ số \(B_1\) mang giá trị khác không. Tất cả các hệ số khác đều bằng không vì chỉ cần một sóng hình sin duy nhất là đã biểu diễn hoàn hảo dạng sóng này.</p>
+
+<a class="page-marker" id="p1885" href="../liii.pdf#page=1912" target="_blank" rel="noopener" title="Mở trang gốc PDF 1912 (Trang sách 1885) trong liii.pdf">Trang 1885 ↗ PDF</a>
+
+<p>Tiếp theo, chúng ta sẽ khảo sát phép phân tích Fourier của một dạng sóng không hình sin:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1912_f01"><img src="../assets/images/ch24/p1912_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1885" /><figcaption>Hình minh họa — Trang sách 1885</figcaption></figure>
+
+<p>Trong bộ đồ thị thứ hai này, ta thấy dạng sóng tương tự như một sóng sin, ngoại trừ việc nó có vẻ bị “xén” (clipped) ở các đỉnh. Dạng sóng này rõ ràng không phải là một sóng hình sin hoàn hảo, và do đó không thể được mô tả chỉ bằng một số hạng (\(\sin \omega t\)) trong chuỗi Fourier. Tuy nhiên, nó có thể được mô tả tương đương với một chuỗi các sóng hình sin hoàn hảo cộng lại với nhau. Trong trường hợp này, phổ Fourier cho thấy một sóng hình sin tại tần số cơ bản, cộng thêm một sóng hình sin khác (nhỏ hơn) ở tần số gấp ba lần tần số cơ bản (\(3\omega\)), cộng thêm một sóng hình sin khác (nhỏ hơn nữa) ở hài bậc 5 và một sóng khác (còn nhỏ hơn nữa!) ở hài bậc 7: một chuỗi các hài bậc lẻ (odd-numbered harmonics).</p>
+
+<p>Nếu mỗi hài này đồng pha (in phase) với nhau<sup>5</sup>, chúng ta có thể viết chuỗi Fourier dưới dạng một tập hợp các số hạng sin:</p>
+
+\[f(\omega t) = (0\text{ dB})\sin \omega t + (-65\text{ dB})\sin 3\omega t + (-95\text{ dB})\sin 5\omega t + (-115\text{ dB})\sin 7\omega t\]
+
+<p>Chuyển đổi các giá trị biên độ decibel (dB) thành các hệ số thông thường, chúng ta có thể thấy các sóng hình sin hài này nhỏ đến mức nào so với tần số cơ bản:</p>
+
+\[f(\omega t) = 1\sin \omega t + 0.000562\sin 3\omega t + 0.0000178\sin 5\omega t + 0.00000178\sin 7\omega t\]
+
+<p>Nếu dạng sóng sai lệch nhiều hơn nữa so với một sóng hình sin hoàn hảo, ta sẽ thấy một phổ Fourier với các đỉnh hài cao hơn, và có thể có nhiều đỉnh hơn (có khả năng bao gồm cả một số hài bậc chẵn (even-numbered harmonics), không chỉ hài bậc lẻ), biểu thị một phổ “giàu” hài (harmonically “richer” spectrum) hơn.</p>
+
+<p>Trong chuyên ngành kỹ thuật phân tích dao động máy móc (machine vibration analysis), các dao động hài thường được gọi bằng các ký hiệu như 1X, 2X và 3X, trong đó số nguyên tương ứng với bậc hài (harmonic order) của dao động. Tần số cơ bản, hay hài bậc nhất, của một dao động sẽ được biểu thị bằng “1X” trong khi “2X” và “3X” lần lượt biểu thị các tần số hài bậc hai và bậc ba.</p>
+
+<aside class="footnote">
+<p><sup>5</sup>Chúng ta không có cách nào biết được điều này từ đồ thị phổ Fourier, vì đồ thị đó chỉ cho ta thấy biên độ (độ cao) và tần số (vị trí trên trục hoành).</p>
+</aside>
+
+<a class="page-marker" id="p1886" href="../liii.pdf#page=1913" target="_blank" rel="noopener" title="Mở trang gốc PDF 1913 (Trang sách 1886) trong liii.pdf">Trang 1886 ↗ PDF</a>
+
+<p>Về mặt thực tiễn, phép phân tích Fourier đối với dạng sóng dao động của một máy móc chứa đựng những manh mối giúp cân bằng động (balancing) thành công cho máy đó. Một dao động hài bậc nhất có thể được triệt tiêu bằng cách đặt một khối lượng lệch tâm (off-center mass) lên phần tử quay lệch pha 180 độ so với sóng hình sin gây nhiễu. Với pha phù hợp (\(180^\circ\) – đối nghịch chính xác) và độ lớn phù hợp, bất kỳ hài nào cũng có thể được đối trọng cân bằng (counterbalanced) bởi một khối lượng lệch tâm quay ở cùng tần số. Nói cách khác, ta có thể triệt tiêu bất kỳ dao động hài cụ thể nào bằng một dao động hài có độ lớn bằng và ngược chiều.</p>
+
+<p>Chẳng hạn, nếu bạn quan sát “trục khuỷu” (crankshaft) của một động cơ piston, bạn sẽ nhận thấy các đối trọng (counterweights) có các lỗ khoan mù (blind holes) tại những vị trí cụ thể để cân bằng. Những đối trọng được gia công cắt gọt chính xác này bù trừ cho các dao động tần số hài bậc nhất (cơ bản) phát sinh từ chuyển động tịnh tiến lên xuống của các piston bên trong xi-lanh. Tuy nhiên, ở một số thiết kế động cơ như cấu hình 4 xi-lanh thẳng hàng (inline 4-cylinder), có những dao động hài bậc cao hơn tần số cơ bản đáng kể, mà không thể cân bằng được bằng bất kỳ lượng khối lượng nào, tại bất kỳ vị trí nào trên trục khuỷu đang quay. Chuyển động tịnh tiến qua lại (reciprocating motion) của các piston và thanh truyền (connecting rods) tạo ra các dao động tuần hoàn không hình sin, và những dao động này (giống như mọi dạng sóng tuần hoàn, không hình sin) tương đương với một chuỗi các dao động hình sin có liên hệ theo bậc hài.</p>
+
+<p>Bất kỳ khối lượng nào gắn vào trục khuỷu sẽ chỉ tạo ra một dao động hình sin bậc nhất (cơ bản), và chỉ có vậy. Để triệt tiêu các dao động hài bậc cao hơn, động cơ cần các trục cân bằng (counterbalance shafts) quay ở những tốc độ tương ứng với các bậc cao hơn đó. Đây là lý do nhiều động cơ 4 xi-lanh thẳng hàng hiệu suất cao sử dụng các trục cân bằng quay với tốc độ gấp đôi tốc độ trục khuỷu: nhằm triệt tiêu các dao động hài bậc hai do các chi tiết chuyển động tịnh tiến gây ra. Nếu muốn, kỹ sư thiết kế động cơ có thể trang bị thêm nhiều trục cân bằng, mỗi trục quay ở một bội số khác nhau của tốc độ trục khuỷu, để triệt tiêu càng nhiều hài càng tốt. Tuy nhiên, đến một mức nào đó, việc lắp thêm tất cả các trục này cùng hệ thống bánh răng cần thiết để đảm bảo tốc độ và độ lệch pha chính xác sẽ gây cản trở đến các đặc tính thiết kế cơ bản hơn của động cơ, đó là lý do bạn thường không thấy một động cơ có nhiều trục cân bằng.</p>
+
+<p>Bản thân thành phần hài trong tín hiệu dao động của một máy móc tự nó chưa nói lên nhiều điều về tình trạng sức khỏe hay độ cân bằng của máy đó. Hoàn toàn có thể là bình thường nếu một máy có đặc trưng hài rất “giàu” do các chuyển động phức tạp của các bộ phận bên trong<sup>6</sup>. Tuy nhiên, phân tích Fourier cung cấp một phương pháp đơn giản để định lượng các dao động phức tạp và lưu trữ chúng nhằm tham chiếu trong tương lai. Ví dụ, chúng ta có thể thu thập dữ liệu dao động trên một máy mới ngay sau khi lắp đặt (bao gồm phổ Fourier của máy tại tất cả các điểm đo dao động) và lưu trữ dữ liệu này cẩn thận trong hồ sơ bảo trì. Sau này, nếu và khi nghi ngờ có sự cố liên quan đến dao động ở máy này, ta có thể thu thập dữ liệu dao động mới và so sánh với các phổ “đặc trưng” (signature spectra) ban đầu để xem có điều gì thay đổi đáng kể hay không. Sự thay đổi về biên độ hài và/hoặc sự xuất hiện của các hài mới có thể chỉ ra những vấn đề cụ thể bên trong máy. Thường cần có kiến thức chuyên môn sâu để diễn giải các thay đổi về phổ và nhận biết chính xác vấn đề cụ thể đó là gì, nhưng ít nhất kỹ thuật này thực sự mang lại giá trị chẩn đoán khi nằm trong tay người có chuyên môn.</p>
+
+<aside class="footnote">
+<p><sup>6</sup>Các máy có bộ phận chuyển động tịnh tiến qua lại, chẳng hạn như piston, con đội cam (cam followers), xupap nấm (poppet valves) và các chi tiết tương tự, nổi tiếng là tạo ra các đặc trưng dao động hoàn toàn không có dạng hình sin ngay cả trong điều kiện vận hành bình thường!</p>
+</aside>
+
+<a class="page-marker" id="p1887" href="../liii.pdf#page=1914" target="_blank" rel="noopener" title="Mở trang gốc PDF 1914 (Trang sách 1887) trong liii.pdf">Trang 1887 ↗ PDF</a>
+
+<h2 id="s-24-2">24.2 Cảm biến rung động (Vibration sensors)</h2>
+
+<p>Các cảm biến dùng để đo rung động (vibration) gồm ba loại cơ bản: độ dịch chuyển (displacement), vận tốc (velocity) và gia tốc (acceleration). Cảm biến độ dịch chuyển (displacement sensor) đo sự thay đổi khoảng cách giữa phần tử quay (rotating element) của máy và phần vỏ tĩnh (stationary housing/frame). Cảm biến độ dịch chuyển có dạng một đầu dò (probe) được vặn ren vào một lỗ khoan và ta-rô sẵn trên khung vỏ của máy, ngay phía trên bề mặt của trục quay (rotating shaft). Ngược lại, cảm biến vận tốc (velocity sensor) và cảm biến gia tốc (acceleration sensor) đo vận tốc hoặc gia tốc của chính bộ phận mà cảm biến được gắn lên, thường là một phần bên ngoài nào đó của khung máy<sup>7</sup>.</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1914_f01"><img src="../assets/images/ch24/p1914_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1887" /><figcaption>Hình minh họa — Trang sách 1887</figcaption></figure>
+
+<p>Một thiết kế cảm biến độ dịch chuyển do tập đoàn Bently-Nevada sản xuất sử dụng công nghệ dòng điện xoáy (eddy current) điện từ để cảm nhận khoảng cách giữa đầu mũi dò (probe tip) và trục máy đang quay. Bản thân cảm biến là một cuộn dây được bọc kín, được cấp kích thích bằng dòng điện xoay chiều (alternating current - AC) tần số cao.</p>
+
+<aside class="footnote">
+<p><sup>7</sup> Xét trên góc độ đo lường, lý tưởng nhất là gắn trực tiếp cảm biến đo vận tốc (velocimeter) hoặc gia tốc kế (accelerometer) lên phần tử quay của máy, nhưng điều này dẫn đến bài toán khó khăn là phải kết nối điện từ cảm biến (lúc này đang quay!) tới thiết bị phân tích đứng yên. Trừ khi cảm biến vận tốc hoặc gia tốc là loại không dây (wireless), vị trí lắp đặt khả thi duy nhất là trên khung vỏ đứng yên của máy.</p>
+</aside>
+
+<a class="page-marker" id="p1888" href="../liii.pdf#page=1915" target="_blank" rel="noopener" title="Mở trang gốc PDF 1915 (Trang sách 1888) trong liii.pdf">Trang 1888 ↗ PDF</a>
+
+<p>Từ trường do cuộn dây tạo ra sẽ cảm ứng các dòng điện xoáy trong trục kim loại của máy, giống như thể chi tiết kim loại đó là cuộn dây thứ cấp (secondary coil) bị ngắn mạch của một máy biến áp (transformer) (với cuộn dây của đầu dò đóng vai trò là cuộn dây sơ cấp - primary winding). Trục càng tiến lại gần đầu cảm biến thì sự ghép nối từ (magnetic coupling) giữa trục và cuộn dây cảm biến càng chặt chẽ, và các dòng điện xoáy càng mạnh.</p>
+
+<p>Mạch dao động (oscillator circuit) tần số cao cung cấp tín hiệu kích thích cho cuộn dây cảm biến sẽ bị mang tải (loaded) bởi các dòng điện xoáy cảm ứng này. Do đó, mức tải của mạch dao động trở thành một chỉ báo trực tiếp cho biết đầu mũi dò ở gần trục kim loại đến mức nào. Nguyên lý này không khác gì hoạt động của máy dò kim loại (metal detector): đo khoảng cách tiệm cận (proximity) của một cuộn dây tới bất kỳ vật thể kim loại nào thông qua mức độ tải gây ra bởi hiện tượng cảm ứng dòng điện xoáy.</p>
+
+<p>Trong thiết kế của Bently-Nevada, mạch dao động cung cấp tín hiệu kích thích cho cuộn dây cảm biến được gọi là bộ tiệm cận (proximitor). Mô-đun bộ tiệm cận được cấp nguồn bởi một nguồn điện một chiều (DC) bên ngoài và truyền dẫn động cho cuộn dây cảm biến thông qua cáp đồng trục (coaxial cable). Khoảng cách tiệm cận tới trục kim loại được biểu diễn bằng một điện áp đầu ra một chiều (DC voltage output) từ mô-đun bộ tiệm cận, với độ hiệu chuẩn tiêu chuẩn là 200 milivôn trên mỗi mil chuyển động (\(1\text{ mil} = \frac{1}{1000}\text{ inch}\)).</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1915_f01"><img src="../assets/images/ch24/p1915_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1888" /><figcaption>Hình minh họa — Trang sách 1888</figcaption></figure>
+
+<p>Vì điện áp đầu ra của bộ tiệm cận biểu diễn trực tiếp khoảng cách giữa đầu mũi dò và bề mặt trục, nên một tín hiệu "tĩnh" (không có rung động) sẽ là một điện áp DC thuần túy. Kỹ thuật viên sẽ điều chỉnh đầu dò sao cho điện áp tĩnh (quiescent voltage) này nằm trong giới hạn dải điện áp đầu ra của bộ tiệm cận. Bất kỳ rung động nào của trục cũng sẽ làm điện áp đầu ra của bộ tiệm cận biến thiên bám sát một cách chính xác. Chẳng hạn, một rung động trục có tần số \(28.67\text{ Hz}\) sẽ khiến tín hiệu đầu ra của bộ tiệm cận là một dạng sóng \(28.67\text{ Hz}\) chồng lên trên điện áp "phân cực" DC (DC "bias" voltage) được thiết lập bởi khe hở ban đầu giữa đầu dò và trục.</p>
+
+<a class="page-marker" id="p1889" href="../liii.pdf#page=1916" target="_blank" rel="noopener" title="Mở trang gốc PDF 1916 (Trang sách 1889) trong liii.pdf">Trang 1889 ↗ PDF</a>
+
+<p>Một máy hiện sóng (oscilloscope) được kết nối vào tín hiệu đầu ra này sẽ hiển thị trực tiếp biểu diễn của rung động trục, đo theo trục tọa độ của đầu dò. Trên thực tế, bất kỳ thiết bị đo kiểm điện tử nào có khả năng phân tích tín hiệu điện áp do bộ tiệm cận xuất ra đều có thể được dùng để phân tích rung động của máy: máy hiện sóng, máy phân tích phổ (spectrum analyzer), vôn kế chỉ thị đỉnh (peak-indicating voltmeter), vôn kế chỉ thị giá trị hiệu dụng (RMS-indicating voltmeter), v.v.</p>
+
+<p>Hình ảnh của một cảm biến độ dịch chuyển Bently-Nevada (đo rung động hướng trục trên một máy nén khí kiểu "vòng" - "ring" style air compressor) và hai mô-đun bộ tiệm cận được minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1916_f01"><img src="../assets/images/ch24/p1916_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1889" /><figcaption>Hình minh họa — Trang sách 1889</figcaption></figure>
+
+<a class="page-marker" id="p1890" href="../liii.pdf#page=1917" target="_blank" rel="noopener" title="Mở trang gốc PDF 1917 (Trang sách 1890) trong liii.pdf">Trang 1890 ↗ PDF</a>
+
+<p>Theo thông lệ, người ta thường bố trí một bộ gồm ba đầu dò độ dịch chuyển tại đầu trục máy để đo rung động: hai đầu dò hướng kính (radial probe) và một đầu dò hướng trục (axial probe hay thrust probe). Mục đích của cấu hình đầu dò ba trục (triaxial probe configuration) này là để đo rung động trục (và/hoặc độ dịch chuyển trục) trong cả ba chiều không gian:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1917_f01"><img src="../assets/images/ch24/p1917_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1890" /><figcaption>Hình minh họa — Trang sách 1890</figcaption></figure>
+
+<p>Bức ảnh sau đây cho thấy hai đầu dò độ dịch chuyển đang đo rung động theo các trục hướng kính X và Y cho một tua-bin trục đứng cỡ lớn tại nhà máy thủy điện đập Grand Coulee (Grand Coulee Dam):</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1917_f02"><img src="../assets/images/ch24/p1917_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1890" /><figcaption>Hình minh họa — Trang sách 1890</figcaption></figure>
+
+<a class="page-marker" id="p1891" href="../liii.pdf#page=1918" target="_blank" rel="noopener" title="Mở trang gốc PDF 1918 (Trang sách 1891) trong liii.pdf">Trang 1891 ↗ PDF</a>
+
+<p>Người ta cũng thường lắp đặt thêm một đầu dò tham chiếu pha (phase reference probe) trên trục máy, được định vị sao cho nó phát hiện được sự đi qua theo chu kỳ của một rãnh then (keyway) hoặc một đặc điểm bất đối xứng khác trên trục. Tín hiệu "keyphasor" (tín hiệu xung pha trục) sẽ bao gồm một xung lớn trên mỗi vòng quay:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1918_f01"><img src="../assets/images/ch24/p1918_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1891" /><figcaption>Hình minh họa — Trang sách 1891</figcaption></figure>
+
+<p>Mục đích của tín hiệu keyphasor gồm hai phần: cung cấp một điểm tham chiếu trong chuyển động quay của máy để đối chiếu tương quan với các tín hiệu rung động khác, và cung cấp một phương pháp đơn giản để đo tốc độ trục (shaft speed). Vị trí theo thời gian của xung biểu thị vị trí góc của trục, trong khi tần số của tín hiệu xung đó biểu thị tốc độ trục.</p>
+
+<p>Ví dụ, nếu một trong các cảm biến độ dịch chuyển hướng kính chỉ thị mức rung động cao ở cùng tần số với tốc độ quay của trục (tức là trục bị cong vênh về một phía, giống như một quả chuối đang xoay quanh trục dọc của nó), thì độ lệch pha (phase shift) giữa đỉnh hình sin của rung động và xung tham chiếu pha sẽ chỉ ra cho thợ cơ khí bảo trì biết vị trí nào trên máy đang bị mất cân bằng (out of balance). Điều này không khác gì các máy cân bằng lốp tự động được thiết kế để đo độ mất cân bằng trong cụm lốp và vành xe ô tô: máy phải có cách nào đó để chỉ báo cho người vận hành biết cần đặt đối trọng cân bằng ở vị trí nào, chứ không chỉ cho biết lốp bị mất cân bằng bao nhiêu. Trong trường hợp thiết bị giám sát rung động máy, tín hiệu keyphasor và một trong các tín hiệu độ dịch chuyển hướng trục (axial displacement) có thể được vẽ đồ thị đồng thời trên máy hiện sóng hai tia (dual-trace oscilloscope) nhằm mục đích xác định vị trí mất cân bằng trên trục máy.</p>
+
+<a class="page-marker" id="p1892" href="../liii.pdf#page=1919" target="_blank" rel="noopener" title="Mở trang gốc PDF 1919 (Trang sách 1892) trong liii.pdf">Trang 1892 ↗ PDF</a>
+
+<h2 id="s-24-3">24.3 Phần cứng giám sát (Monitoring hardware)</h2>
+
+<p>Bức ảnh sau đây cho thấy một máy thổi khí cỡ lớn trong một nhà máy xử lý nước thải được trang bị giá đỡ giám sát rung động (vibration monitoring rack) Bently-Nevada model 3300 (nằm ở phía bên trái – chính giữa trên bảng điều khiển ở tiền cảnh):</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1919_f01"><img src="../assets/images/ch24/p1919_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1892" /><figcaption>Hình minh họa — Trang sách 1892</figcaption></figure>
+
+<p>Năm thẻ mạch đo lường và hiển thị rung động (vibration measurement and display cards) được lắp đặt trong giá đỡ này, mỗi thẻ mạch có khả năng xử lý tới hai tín hiệu cảm biến độ dịch chuyển. Một thẻ giám sát nhiệt độ sáu kênh (six-channel temperature monitor card) cũng được lắp trong giá đỡ, dùng để hiển thị nhiệt độ của ổ đỡ (bearing) và các bộ phận máy khác. Giống như các thẻ đo rung động, thẻ nhiệt độ có khả năng tạo ra cả hai tín hiệu "cảnh báo" (alert) và "ngắt máy" (trip), lần lượt thực hiện việc giám sát sự xuất hiện của các tình trạng bất thường nhẹ và tự động thực hiện thao tác dừng máy (shut-down) trong trường hợp tình trạng bất thường trở nên nghiêm trọng quá mức.</p>
+
+<p>Góc nhìn cận cảnh hơn của một giá đỡ giám sát rung động Bently-Nevada model 3300 khác được thể hiện trong bức ảnh này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1919_f02"><img src="../assets/images/ch24/p1919_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1892" /><figcaption>Hình minh họa — Trang sách 1892</figcaption></figure>
+
+<p>Mỗi "thẻ mạch" (card) được cắm vào giá đỡ này thực hiện một chức năng đo lường khác nhau.</p>
+
+<a class="page-marker" id="p1893" href="../liii.pdf#page=1920" target="_blank" rel="noopener" title="Mở trang gốc PDF 1920 (Trang sách 1893) trong liii.pdf">Trang 1893 ↗ PDF</a>
+
+<p>Các bức ảnh dưới đây cho thấy góc nhìn cận cảnh hơn nữa của các thẻ mạch, làm rõ các thanh đồ thị hiển thị (display bargraphs) và đơn vị đo lường. Theo thứ tự từ trái sang phải: đo độ di trục (thrust measurement), đo rung động (vibration measurement), đo nhiệt độ (6 kênh) và đo tốc độ (speed measurement):</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1920_f01"><img src="../assets/images/ch24/p1920_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1893" /><figcaption>Hình minh họa — Trang sách 1893</figcaption></figure>
+
+<p>Các đầu nối cáp kiểu BNC ở mặt trước của các thẻ mạch cung cấp điểm kết nối thuận tiện cho các thiết bị đo kiểm điện tử như máy hiện sóng hoặc máy phân tích phổ. Điều này giúp loại bỏ nhu cầu phải tháo các mối nối dây trên các khối bộ tiệm cận để thực hiện các phép đo chẩn đoán. Mỗi thẻ mạch cũng cung cấp các mức ngưỡng "cảnh báo" (alert) và "nguy hiểm" (danger) cho phép đo tương ứng của mình, tạo ra tín hiệu đóng tiếp điểm (contact-closure signal) có thể được kết nối với hệ thống dừng máy tự động ("trip") nhằm thực hiện hành động bảo vệ nếu rung động hoặc độ dịch chuyển dọc trục (thrust displacement) vượt quá các giới hạn đã cài đặt trước.</p>
+
+<a class="page-marker" id="p1894" href="../liii.pdf#page=1921" target="_blank" rel="noopener" title="Mở trang gốc PDF 1921 (Trang sách 1894) trong liii.pdf">Trang 1894 ↗ PDF</a>
+
+<p>Một chủng loại phần cứng giám sát rung động khác là Bently-Nevada 1701 FieldMonitor. Phần cứng này không có các màn hình hiển thị ở mặt trước tiện lợi như model 3300, mà thay vào đó chọn cách truyền dữ liệu rung động dưới dạng số (digital form) tới bộ điều khiển logic khả trình (Programmable Logic Controller - PLC) Allen-Bradley. Điều này không chỉ giúp có thể hiển thị dữ liệu rung động từ xa thông qua các bảng giao diện người-máy (Human-Machine Interface - HMI), mà còn cho phép dữ liệu rung động kích hoạt logic lập trình "ngắt máy" (trip) tự động trong PLC để dừng máy trong trường hợp rung động quá mức. Bức ảnh tiếp theo cho thấy một số mô-đun FieldMonitor được cắm vào giá đỡ, thu thập dữ liệu độ dịch chuyển từ tám đầu dò tiệm cận (các phép đo hướng kính trục X và Y tại ba vị trí ổ đỡ của máy, cộng với một phép đo hướng trục – thrust – và một phép đo tham chiếu pha):</p>
+
+<figure class="ebook-figure" data-fig-id="ch24_p1921_f01"><img src="../assets/images/ch24/p1921_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1894" /><figcaption>Hình minh họa — Trang sách 1894</figcaption></figure>
+
+<a class="page-marker" id="p1895" href="../liii.pdf#page=1922" target="_blank" rel="noopener" title="Mở trang gốc PDF 1922 (Trang sách 1895) trong liii.pdf">Trang 1895 ↗ PDF</a>
+
+<h2 id="s-24-4">24.4 Công tắc rung cơ học (Mechanical vibration switches)</h2>
+<p>Một giải pháp thay thế đơn giản hơn nhiều so với các cảm biến rung liên tục (continuous vibration sensors) (đo độ dịch chuyển (displacement) hoặc gia tốc (acceleration)) và thiết bị giám sát (monitoring equipment) phù hợp cho các ứng dụng ít quan trọng hơn là một công tắc cơ học (mechanical switch) đơn giản được tác động bởi độ rung của máy. Tất nhiên, các công tắc này không thể phân tích định lượng (quantitatively analyze) rung động của máy, nhưng chúng đóng vai trò là thiết bị chỉ thị định tính (qualitative indicators) đối với rung động tổng thể lớn (gross vibration).</p>
+<p>Bức ảnh sau đây cho thấy một thiết bị Robertshaw “Vibraswitch”:</p>
+<figure class="ebook-figure" data-fig-id="ch24_p1922_f01"><img src="../assets/images/ch24/p1922_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1895" /><figcaption>Hình minh họa — Trang sách 1895</figcaption></figure>
+<p>Công tắc này hoạt động dựa trên nguyên lý một đòn bẩy có gắn quả nặng (weighted lever) tạo ra lực khi bị rung lắc. Một cặp nam châm (magnets) đặt tại đầu gắn quả nặng của đòn bẩy giữ nó ở vị trí “đặt lại” (“reset”, trạng thái bình thường) hoặc vị trí “tác động” (“tripped”):</p>
+<figure class="ebook-figure" data-fig-id="ch24_p1922_f02"><img src="../assets/images/ch24/p1922_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1895" /><figcaption>Hình minh họa — Trang sách 1895</figcaption></figure>
+<p>Khi ở trạng thái đặt lại (reset), đòn bẩy được tải trước (pre-loaded) bởi lực căng lò xo (spring tension) để bật sang vị trí “tác động” (“tripped”). Tất cả những gì cần thiết để thực hiện sự chuyển trạng thái đó là gia tốc đủ lớn nhằm tạo ra “lực tách rời” (“breakaway” force) cần thiết để kéo đòn bẩy ra khỏi nam châm giữ (holding magnet). Một khi lực gia tốc (acceleration force) vượt quá ngưỡng đó, đòn bẩy sẽ di chuyển về phía nam châm còn lại, nam châm này giữ chặt nó tại vị trí đó để công tắc không tự “đặt lại” (“reset”) khi có thêm rung động.</p>
+<a class="page-marker" id="p1896" href="../liii.pdf#page=1923" target="_blank" rel="noopener" title="Mở trang gốc PDF 1923 (Trang sách 1896) trong liii.pdf">Trang 1896 ↗ PDF</a>
+<p>Lò xo tải trước (pre-loading spring) này có thể được điều chỉnh bằng một vít nhỏ, giúp dễ dàng thay đổi độ nhạy (sensitivity) của công tắc:</p>
+<figure class="ebook-figure" data-fig-id="ch24_p1923_f01"><img src="../assets/images/ch24/p1923_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1896" /><figcaption>Hình minh họa — Trang sách 1896</figcaption></figure>
+<h2 id="s-24-5">24.5 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+<p>Dưới đây là danh sách một phần các nguyên lý được áp dụng trong nội dung của chương này, được đưa ra nhằm mục đích mở rộng góc nhìn của người đọc về các khái niệm trong chương và về mối liên hệ qua lại tổng quát của chúng với các khái niệm ở những phần khác trong sách. Khả năng giải quyết vấn đề và năng lực học tập suốt đời của bạn sẽ được nâng cao đáng kể khi làm chủ việc áp dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng phong phú càng tốt.</p>
+<ul>
+<li><strong>Định luật II Newton về chuyển động (Newton’s Second Law of motion):</strong> \(F = ma\), mô tả gia tốc (acceleration) của một vật tỷ lệ thuận với độ lớn của hợp lực (resultant force) tác dụng lên nó và tỷ lệ nghịch với khối lượng (mass) của vật. Liên quan đến việc tính toán lực sinh ra trên một bộ phận máy từ gia tốc và giảm tốc (deceleration) của rung động.</li>
+<li><strong>Phép vi phân trong giải tích (Differentiation - calculus):</strong> trong đó một biến tỷ lệ với tốc độ biến thiên (rate-of-change) của hai biến khác. Phép vi phân luôn dẫn đến phép chia (thương số - quotient) của các đơn vị. Liên quan đến việc chuyển đổi từ vị trí (position) sang vận tốc (velocity), và từ vận tốc sang gia tốc (acceleration): \(v = \frac{dx}{dt}\) và \(a = \frac{dv}{dt}\).</li>
+<li><strong>Phép tích phân trong giải tích (Integration - calculus):</strong> trong đó một biến tỷ lệ với sự tích lũy (accumulation) của tích giữa hai biến khác. Phép tích phân luôn dẫn đến phép nhân các đơn vị. Liên quan đến việc chuyển đổi từ gia tốc sang vận tốc, và từ vận tốc sang vị trí: \(v = \int a\,dt\) và \(x = \int v\,dt\).</li>
+<li><strong>Biến đổi Fourier (Fourier transforms):</strong> bất kỳ dạng sóng tuần hoàn (repetitive waveform) nào, bất kể hình dạng ra sao, về mặt toán học đều tương đương với một chuỗi các sóng hình sin (sinusoidal waves, gồm sin và cosin) có tần số (frequencies), biên độ (amplitudes) và độ lệch pha (phase shifts) khác nhau cộng lại với nhau. Tần số của các sóng hình sin này đều là bội số nguyên, được gọi là các sóng hài (harmonics). Liên quan đến việc phân tích tín hiệu sóng rung động (vibrational wave signals) thành các tần số hài thành phần (constituent harmonic frequencies) của chúng, nhằm xác định bộ phận nào của máy đang rung mạnh nhất.</li>
+</ul>
+<a class="page-marker" id="p1897" href="../liii.pdf#page=1924" target="_blank" rel="noopener" title="Mở trang gốc PDF 1924 (Trang sách 1897) trong liii.pdf">Trang 1897 ↗ PDF</a>
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+<p>Kaplan, Wilfred, <em>Advanced Mathematics for Engineers</em>, Addison-Wesley Publishing Company, Reading, MA, 1981.</p>
+<p>Smith, Steven W., <em>The Scientist and Engineer’s Guide to Digital Signal Processing</em>, California Technical Publishing, San Diego, CA, 1997.</p>
+<p>White, Glenn D., <em>Introduction to Machine Vibration</em>, version 1.76, part number 8569, DLI Engineering Corp., Bainbridge Island, WA, 1995.</p>
+<a class="page-marker" id="p1898" href="../liii.pdf#page=1925" target="_blank" rel="noopener" title="Mở trang gốc PDF 1925 (Trang sách 1898) trong liii.pdf">Trang 1898 ↗ PDF</a></div><div class="chapter-nav"><a class="btn" href="ch23.html">← Chương 23: Đo lường Phân tích Liên tục</a><a class="btn" href="ch25.html">Chương 25: Đo lường và Điều khiển Công suất Điện →</a></div></article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 1: Giải tích — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch01" data-unit-file="ch01.html" data-unit-title="Chương 1: Giải tích">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-1">Chương 1: Giải tích (Calculus)</a></li>
+<li class="lvl-3"><a href="#s-1-1">1.1 Giới thiệu về giải tích (Introduction to calculus)</a></li>
+<li class="lvl-2"><a href="#s-1-2">1.2 Khái niệm về phép vi phân (The concept of differentiation)</a></li>
+<li class="lvl-2"><a href="#s-1-3">1.3 Khái niệm về phép tích phân (The concept of integration)</a></li>
+<li class="lvl-2"><a href="#s-1-4">1.4 Mối liên hệ giữa đạo hàm và tích phân (How derivatives and integrals relate to one another)</a></li>
+<li class="lvl-2"><a href="#s-1-5">1.5 Giải tích ký hiệu so với giải tích số (Symbolic versus numerical calculus)</a></li>
+<li class="lvl-2"><a href="#s-1-6">1.6 Phép vi phân số (Numerical differentiation)</a></li>
+<li class="lvl-2"><a href="#s-1-7">1.7 Tích phân số (Numerical integration)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 5–54 (PDF 32–81)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=32" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.32)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 1: Giải tích</h1>  <p class="chapter-subtitle">Calculus</p></div><div class="reader-content"><a class="page-marker" id="p5" href="../liii.pdf#page=32" target="_blank" rel="noopener" title="Mở trang gốc PDF 32 (Trang sách 5) trong liii.pdf">Trang 5 ↗ PDF</a>
+
+<h2 id="ch-1">Chương 1: Giải tích (Calculus)</h2>
+
+<p>Toán học là quá trình khảo sát một thế giới nhân tạo: một vũ trụ bao gồm các thực thể trừu tượng (abstract entities) và những quy tắc nghiêm ngặt chi phối các thực thể đó. Các nhà toán học chuyên tâm nghiên cứu và phát triển toán học thuần túy (pure mathematics) có sự tôn trọng cực kỳ sâu sắc đối với các quy tắc này, bởi tính toàn vẹn của thế giới nhân tạo ấy phụ thuộc hoàn toàn vào chúng. Để bảo toàn tính toàn vẹn cho thế giới nhân tạo của mình, công trình chung của họ phải hết sức chặt chẽ (rigorous), không bao giờ cho phép xử lý quy tắc một cách cẩu thả hay để các bước nhảy trực giác mà không có chứng minh.</p>
+
+<p>Tuy nhiên, rất nhiều công cụ và kỹ thuật do các nhà toán học phát triển cho thế giới nhân tạo của họ lại tình cờ tỏ ra cực kỳ hữu ích trong việc tìm hiểu thế giới thực nơi chúng ta sinh sống và làm việc, và vấn đề cũng nảy sinh từ chính chỗ đó. Khi áp dụng các quy tắc toán học để nghiên cứu các hiện tượng trong thế giới thực, chúng ta thường tiếp cận theo hướng thực dụng (pragmatic approach) hơn nhiều so với mức mà bất kỳ nhà toán học nào có thể cảm thấy thoải mái.</p>
+
+<p>Sự căng thẳng giữa các nhà toán học thuần túy và những người ứng dụng toán học vào các bài toán thực tế cũng không khác gì sự căng thẳng giữa các nhà ngôn ngữ học và những người sử dụng ngôn ngữ trong đời sống hằng ngày. Mọi ngôn ngữ của loài người đều có quy tắc (dù không có ngôn ngữ nào chặt chẽ như toán học!), và các nhà ngôn ngữ học là những người canh giữ các quy tắc đó, nhưng đại đa số con người lại vận dụng quy tắc một cách khá tự do, linh hoạt khi dùng ngôn ngữ để mô tả và thấu hiểu thế giới xung quanh. Việc tuân thủ quy tắc một cách “cẩu thả” như vậy là tốt hay xấu còn tùy thuộc vào việc bạn đứng ở phe nào. Với người theo chủ nghĩa thuần túy, điều đó thật phản cảm; còn với người thực dụng, điều đó lại rất tiện lợi.</p>
+
+<p>Tôi thường nói với sinh viên của mình rằng toán học rất giống một ngôn ngữ. Bạn càng hiểu biết sâu về toán học, bạn sẽ càng sở hữu một “vốn từ vựng” phong phú hơn để mô tả các nguyên lý và hiện tượng mà bạn bắt gặp trong thế giới xung quanh. Sự thành thạo toán học cũng trao cho bạn khả năng nắm bắt mối quan hệ giữa các sự vật khác nhau, đây là một công cụ vô cùng mạnh mẽ để tiếp thu các khái niệm mới.</p>
+
+<p>Cuốn sách này không được viết dành cho (hay viết bởi!) các nhà toán học. Thay vào đó, sách được viết cho những người mong muốn hiểu rõ về đo lường và điều khiển quá trình công nghiệp (industrial process measurement and control). Chương này của cuốn sách được dành để trình bày một cách hết sức thực dụng về một số khái niệm toán học nhất định, với mục đích rõ ràng là áp dụng các khái niệm này vào các hệ thống trong thế giới thực.</p>
+
+<p>Các nhà toán học ơi, hãy che mắt lại cho phần còn lại của chương này nhé!</p>
+
+<a class="page-marker" id="p6" href="../liii.pdf#page=33" target="_blank" rel="noopener" title="Mở trang gốc PDF 33 (Trang sách 6) trong liii.pdf">Trang 6 ↗ PDF</a>
+
+<h3 id="s-1-1">1.1 Giới thiệu về giải tích (Introduction to calculus)</h3>
+
+<p>Ít có lĩnh vực toán học nào lại hữu ích một cách mạnh mẽ trong việc mô tả và phân tích thế giới vật lý như giải tích (calculus): ngành toán học nghiên cứu về sự biến thiên (changes). Giải tích cũng đồng thời tỏ ra cực kỳ khó hiểu đối với hầu hết sinh viên khi mới tiếp cận lần đầu. Phần lớn sự rối rắm này bắt nguồn từ việc các nhà toán học khăng khăng đòi hỏi tính chặt chẽ (rigor)<sup>1</sup> và phủ nhận trực giác.</p>
+
+<p>Hãy nhìn xung quanh bạn ngay lúc này. Bạn có thấy nhà toán học nào không? Nếu không, tốt rồi – bạn có thể yên tâm đọc tiếp. Nếu có, hãy tìm một chỗ khác để bắt đầu đọc phần còn lại của chương này. Tôi sẽ thường xuyên viện dẫn các ví dụ thực tế và trực giác để mô tả những nguyên lý cơ bản của giải tích một biến (single-variable calculus), nhằm mục đích mở rộng “vốn từ vựng” toán học của bạn để có thể mô tả và hiểu rõ hơn các hiện tượng biến thiên liên quan đến kỹ thuật đo lường và điều khiển (instrumentation).</p>
+
+<p>Silvanus P. Thompson, trong cuốn sách tuyệt vời của ông mang tên <em>Calculus Made Simple</em> xuất bản lần đầu vào năm 1910, đã mở đầu tác phẩm bằng một chương ngắn có tựa đề “Để giải thoát bạn khỏi những nỗi kinh hoàng ban đầu” (“To Deliver You From The Preliminary Terrors”)<sup>2</sup>. Tôi sẽ noi gương ông bằng cách giới thiệu tương tự cho bạn một số ký hiệu thường dùng trong giải tích, cùng với những định nghĩa hết sức đơn giản (dù không chặt chẽ về mặt toán học).</p>
+
+<p>Khi muốn nói về sự biến thiên giá trị của một biến nào đó (chẳng hạn là \(x\)), thông thường ta đặt trước biến đó chữ cái Hy Lạp viết hoa “delta” (\(\Delta\)) như sau:</p>
+
+<p>\[\Delta x = \text{“Độ biến thiên của } x\text{”}\]</p>
+
+<p>Một cách hiểu khác về ký hiệu “delta” (\(\Delta\)) là xem nó như biểu thị hiệu số (difference) giữa hai giá trị của cùng một biến. Do đó, \(\Delta x\) có thể được hiểu là “hiệu giữa hai giá trị của \(x\)”. Nguyên nhân của sự khác biệt này lúc này chưa quan trọng: đó có thể là hiệu giữa giá trị của \(x\) tại một thời điểm so với một thời điểm khác, có thể là hiệu giữa giá trị của \(x\) tại một vị trí trong không gian so với một vị trí khác, hoặc đơn giản chỉ là hiệu giữa các giá trị của \(x\) khi nó liên hệ với một biến khác (ví dụ \(y\)) trong một hàm số toán học. Nếu ta có một biến như \(x\) được biết là thay đổi giá trị tương đối so với một biến khác (ví dụ: thời gian, không gian, \(y\)), thật tiện lợi khi có thể biểu diễn sự thay đổi đó bằng các ký hiệu toán học chính xác, và đây chính là điều mà ký hiệu “delta” làm giúp chúng ta.</p>
+
+<aside class="footnote">
+<p><sup>1</sup> Trong toán học, thuật ngữ tính chặt chẽ (rigor) dùng để chỉ sự chú trọng tỉ mỉ đến từng chi tiết và yêu cầu rằng từng bước một trong chuỗi lập luận toán học phải được chứng minh thấu đáo bằng logic suy diễn, chứ không phải bằng trực giác hay phép loại suy.</p>
+<p><sup>2</sup> Phụ đề của cuốn sách tình cờ lại là: <em>Trình bày phần nhập môn đơn giản nhất về những phương pháp tính toán tuyệt đẹp thường được gọi bằng những cái tên đáng sợ là phép tính vi phân (differential calculus) và phép tính tích phân (integral calculus)</em>. Thompson không chỉ nhận ra giọng điệu thiếu thực tế mà giải tích thường bị đem ra giảng dạy, mà ông còn thổi vào tác phẩm của mình không ít nét hài hước.</p>
+</aside>
+
+<a class="page-marker" id="p7" href="../liii.pdf#page=34" target="_blank" rel="noopener" title="Mở trang gốc PDF 34 (Trang sách 7) trong liii.pdf">Trang 7 ↗ PDF</a>
+
+<p>Ví dụ, nếu nhiệt độ của một lò nung (furnace) (\(T\)) tăng theo thời gian, chúng ta có thể muốn mô tả độ biến thiên nhiệt độ đó là \(\Delta T\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0034_f01"><img src="../assets/images/ch01/p0034_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 7" /><figcaption>Hình minh họa — Trang sách 7</figcaption></figure>
+
+<p>Giá trị của \(\Delta T\) chẳng qua chỉ là hiệu số (phép trừ) giữa nhiệt độ gần đây và nhiệt độ trước đó. Do vậy, nhiệt độ tăng theo thời gian sẽ cho giá trị dương đối với \(\Delta T\), trong khi nhiệt độ giảm theo thời gian sẽ cho giá trị âm đối với \(\Delta T\).</p>
+
+<p>Chúng ta cũng có thể mô tả sự chênh lệch giữa nhiệt độ của hai vị trí (thay vì độ chênh lệch nhiệt độ giữa hai thời điểm) bằng ký hiệu \(\Delta T\), chẳng hạn như ví dụ sau về quá trình truyền nhiệt (heat transfer) qua một bức tường dẫn nhiệt (heat-conducting wall) trong đó một bên tường nóng hơn bên kia:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0034_f02"><img src="../assets/images/ch01/p0034_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 7" /><figcaption>Hình minh họa — Trang sách 7</figcaption></figure>
+
+<p>Một lần nữa, \(\Delta T\) được tính bằng cách lấy một nhiệt độ trừ đi nhiệt độ kia. Ở đây, dấu (dương hoặc âm) của \(\Delta T\) biểu thị chiều của dòng nhiệt (direction of heat flow) truyền qua bề dày của bức tường.</p>
+
+<a class="page-marker" id="p8" href="../liii.pdf#page=35" target="_blank" rel="noopener" title="Mở trang gốc PDF 35 (Trang sách 8) trong liii.pdf">Trang 8 ↗ PDF</a>
+
+<p>Một trong những mối quan tâm chính của giải tích là những biến thiên hay hiệu số giữa các giá trị biến nằm rất gần nhau. Trong bối cảnh một lò gia nhiệt (heating furnace), điều này có thể có nghĩa là mức tăng nhiệt độ trong những khoảng thời gian cực nhỏ. Trong bối cảnh nhiệt truyền qua một bức tường, điều này có thể có nghĩa là sự chênh lệch nhiệt độ được lấy mẫu giữa các điểm bên trong bức tường nằm kề sát ngay cạnh nhau. Nếu mong muốn của chúng ta là biểu diễn sự biến thiên của một biến giữa các điểm lân cận nhau dọc theo một môi trường liên tục (continuum) thay vì trên một khoảng rời rạc (discrete period) nào đó, ta có thể dùng một ký hiệu khác với chữ cái Hy Lạp viết hoa delta (\(\Delta\)); thay vào đó, ta dùng chữ cái Latin viết thường \(d\) (hoặc trong một số trường hợp là chữ cái Hy Lạp viết thường delta: \(\delta\)).</p>
+
+<p>Như vậy, độ biến thiên nhiệt độ lò nung từ khoảnh khắc này sang khoảnh khắc kế tiếp có thể được biểu diễn là \(dT\) (hoặc \(\delta T\)), và tương tự, độ chênh lệch nhiệt độ giữa hai vị trí kề nhau bên trong bức tường dẫn nhiệt cũng có thể được biểu diễn là \(dT\) (hoặc \(\delta T\)). Cũng giống như với ký hiệu “delta” (\(\Delta\)), các biến thiên được ký hiệu bằng \(d\) hay \(\delta\) đều có thể xảy ra trên nhiều miền (domains) khác nhau.</p>
+
+<p>Chúng ta thậm chí còn có một tên gọi riêng cho khái niệm các hiệu số cực nhỏ này: trong khi \(\Delta T\) được gọi là hiệu nhiệt độ hay sai phân nhiệt độ (difference in temperature), thì \(dT\) được gọi là vi phân nhiệt độ (differential of temperature). Khái niệm về vi phân (differential) lúc này có vẻ hơi thừa thãi đối với bạn, nhưng thực ra chúng cực kỳ mạnh mẽ để mô tả các biến thiên liên tục, đặc biệt là khi một vi phân này liên hệ với một vi phân khác thông qua tỉ số (một thứ mà chúng ta gọi là đạo hàm (derivative)).</p>
+
+<p>Một mối quan tâm lớn khác của giải tích là cách các đại lượng tích lũy (accumulate), đặc biệt là cách các đại lượng vi phân cộng dồn lại để tạo thành một tổng thể lớn hơn. Chẳng hạn, mức tăng nhiệt độ của lò nung kể từ lúc khởi động (\(\Delta T_{\text{total}}\)) có thể được biểu diễn như sự tích lũy (tổng) của nhiều độ chênh lệch nhiệt độ (\(\Delta T\)) được đo định kỳ. Tổng độ tăng nhiệt độ của lò nung tính từ việc lấy mẫu nhiệt độ mỗi phút một lần từ 9:45 đến 10:32 sáng có thể được viết là:</p>
+
+<p>\[\Delta T_{\text{total}} = \Delta T_{9:45} + \Delta T_{9:46} + \cdots \Delta T_{10:32} = \text{Tổng độ tăng nhiệt độ theo thời gian, từ 9:45 đến 10:32}\]</p>
+
+<p>Một cách biểu diễn tinh tế hơn cho chuỗi này sử dụng chữ cái Hy Lạp viết hoa sigma (\(\Sigma\), trong toán học có nghĩa là “tổng của”) cùng với các ký hiệu chỉ rõ cần cộng những độ chênh lệch nhiệt độ nào:</p>
+
+<p>\[\Delta T_{\text{total}} = \sum_{n=9:45}^{10:32} \Delta T_n = \text{Tổng độ tăng nhiệt độ theo thời gian, từ 9:45 đến 10:32}\]</p>
+
+<p>Tuy nhiên, nếu thiết bị giám sát nhiệt độ lò nung của chúng ta quét ở tốc độ vô hạn, đo các vi phân nhiệt độ (\(dT\)) và cộng dồn chúng liên tiếp nhanh chóng, chúng ta có thể biểu diễn chính mức tăng nhiệt độ tích lũy đó dưới dạng một tổng vô hạn của các biến thiên vô cùng bé (infinitesimal), thay vì một tổng hữu hạn của các biến thiên nhiệt độ đo mỗi phút một lần. Cũng giống như khi ta đưa ra một ký hiệu toán học riêng để biểu diễn vi phân (\(d\)) trên một miền liên tục thay cho sai phân (\(\Delta\)) trên các khoảng rời rạc, ta sẽ đưa ra một ký hiệu toán học riêng để biểu diễn phép lấy tổng các vi phân (\(\int\)) thay cho phép lấy tổng các sai phân (\(\sum\)):</p>
+
+<p>\[\Delta T_{\text{total}} = \int_{9:45}^{10:32} dT = \text{Tổng độ tăng nhiệt độ theo thời gian, từ 9:45 đến 10:32}\]</p>
+
+<p>Phép lấy tổng các đại lượng vô cùng bé này được gọi là phép tích phân (integration), và ký hiệu chữ “S” kéo dài (\(\int\)) là ký hiệu tích phân (integral symbol).</p>
+
+<p>Đây chính là hai ý tưởng và ký hiệu cốt lõi của giải tích: vi phân (differentials – những biến thiên cực nhỏ được biểu diễn bằng \(d\) hoặc \(\delta\)) và tích phân (integrals – sự tích lũy được biểu diễn bằng \(\int\)). Giờ thì điều đó đâu có đáng sợ đến thế, phải không?</p>
+
+<a class="page-marker" id="p9" href="../liii.pdf#page=36" target="_blank" rel="noopener" title="Mở trang gốc PDF 36 (Trang sách 9) trong liii.pdf">Trang 9 ↗ PDF</a>
+
+<h2 id="s-1-2">1.2 Khái niệm về phép vi phân (The concept of differentiation)</h2>
+
+<p>Giả sử chúng ta muốn đo lưu lượng khí propan (propane gas) chảy qua một ống dẫn tới mỏ hàn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0036_f01"><img src="../assets/images/ch01/p0036_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 9" /><figcaption>Hình minh họa — Trang sách 9</figcaption></figure>
+
+<p>Các lưu lượng kế (flowmeter) phù hợp để đo lưu lượng thấp của bất kỳ loại khí nào thường rất đắt tiền, khiến việc đo trực tiếp lưu lượng khí nhiên liệu propan mà mỏ hàn này tiêu thụ tại bất kỳ thời điểm nào trở nên không thực tế. Tuy nhiên, chúng ta có thể đo gián tiếp lưu lượng propan bằng cách đặt bình chứa lên một chiếc cân để theo dõi khối lượng (mass, \(m\)) của nó theo thời gian. Bằng cách thực hiện các phép đo khối lượng qua những khoảng thời gian ngắn (\(\Delta t\)), chúng ta có thể tính được độ chênh lệch khối lượng tương ứng (\(\Delta m\)), sau đó tính tỷ số khối lượng hao hụt theo thời gian để xác định lưu lượng khối lượng trung bình (average mass flow rate, \(W\)):</p>
+
+\[W = \frac{\Delta m}{\Delta t} = \text{Lưu lượng khối lượng trung bình}\]
+
+<p>Trong đó:</p>
+
+<ul>
+  <li>\(W\) = Lưu lượng khối lượng trung bình (average mass flow rate) trong mỗi khoảng thời gian (kilôgam trên phút)</li>
+  <li>\(\Delta m\) = Độ chênh lệch khối lượng đo được trong khoảng thời gian (kilôgam)</li>
+  <li>\(\Delta t\) = Khoảng thời gian lấy mẫu đo khối lượng (phút)</li>
+</ul>
+
+<p>Lưu ý rằng lưu lượng là một tỷ số (thương số) giữa sự thay đổi khối lượng và sự thay đổi thời gian. Ngay cả đơn vị dùng để biểu thị lưu lượng cũng phản ánh quá trình phép chia này: kilôgam trên phút (kilograms per minute).</p>
+
+\[W = \frac{[\text{kg}]}{[\text{min}]} = \text{Lưu lượng khối lượng trung bình} = \left[\frac{\text{kg}}{\text{min}}\right]\]
+
+<a class="page-marker" id="p10" href="../liii.pdf#page=37" target="_blank" rel="noopener" title="Mở trang gốc PDF 37 (Trang sách 10) trong liii.pdf">Trang 10 ↗ PDF</a>
+
+<p>Khi vẽ đồ thị dưới dạng một hàm theo thời gian, khối lượng của bình chứa sẽ giảm dần khi thời gian trôi qua. Mỗi chấm tròn biểu diễn một cặp tọa độ đo khối lượng và thời gian (ví dụ: 20 kilôgam lúc 7:38, 18,6 kilôgam lúc 7:51, v.v.):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0037_f01"><img src="../assets/images/ch01/p0037_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 10" /><figcaption>Hình minh họa — Trang sách 10</figcaption></figure>
+
+<p>Chúng ta nên nhớ lại từ hình học cơ bản rằng độ dốc (slope) của một đường thẳng hoặc đoạn thẳng được định nghĩa là độ cao đứng (rise) chia cho độ rộng ngang (run). Do đó, lưu lượng khối lượng trung bình được tính trong mỗi khoảng thời gian có thể được biểu diễn bằng độ nghiêng (độ dốc) của các đoạn thẳng nối các chấm tròn, vì lưu lượng khối lượng được định nghĩa là sự thay đổi khối lượng trên (chia cho) sự thay đổi thời gian.</p>
+
+<p>Những khoảng thời gian có lưu lượng propan cao (ngọn lửa lớn từ mỏ hàn) thể hiện trên đồ thị dưới dạng các đoạn thẳng dốc đứng. Những khoảng thời gian không có dòng propan hiện ra dưới dạng các phần nằm ngang trên đồ thị (không tăng hoặc giảm theo thời gian).</p>
+
+<p>Nếu việc xác định các lưu lượng trung bình giữa những khoảng thời gian đáng kể là đủ tốt cho ứng dụng của chúng ta, thì ta không cần phải làm gì thêm. Tuy nhiên, nếu muốn phát hiện lưu lượng khối lượng tại bất kỳ thời điểm tức thời (instant in time) cụ thể nào, chúng ta cần thực hiện cùng các phép đo lượng khối lượng hao hụt, khoảng thời gian trôi qua và phép chia hai đại lượng đó với tốc độ nhanh vô hạn.</p>
+
+<a class="page-marker" id="p11" href="../liii.pdf#page=38" target="_blank" rel="noopener" title="Mở trang gốc PDF 38 (Trang sách 11) trong liii.pdf">Trang 11 ↗ PDF</a>
+
+<p>Giả sử điều đó có thể thực hiện được, kết quả chúng ta thu được sẽ là một đồ thị trơn tru biểu diễn khối lượng tiêu thụ theo thời gian. Thay vì một vài đoạn thẳng xấp xỉ thô một đường cong, chúng ta sẽ có vô số đoạn thẳng ngắn vô hạn nối liền với nhau tạo thành một đường cong liền mạch. Lưu lượng tại bất kỳ thời điểm cụ thể nào sẽ là tỷ số của các vi phân khối lượng và thời gian (mass and time differentials) — tức là độ dốc của đoạn thẳng vi phân (infinitesimal line segment) — tại điểm đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0038_f01"><img src="../assets/images/ch01/p0038_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 11" /><figcaption>Hình minh họa — Trang sách 11</figcaption></figure>
+
+<p>Trong đó:</p>
+
+<ul>
+  <li>\(W\) = Lưu lượng khối lượng tức thời (instantaneous mass flow rate) tại một thời điểm nhất định (kilôgam trên phút)</li>
+  <li>\(dm\) = Vi phân khối lượng (mass differential) tại một thời điểm đơn lẻ (kilôgam)</li>
+  <li>\(dt\) = Vi phân thời gian (time differential) tại một thời điểm đơn lẻ (phút)</li>
+</ul>
+
+<p>Lưu lượng được tính hoàn toàn giống như trước: một thương số giữa độ chênh lệch khối lượng và thời gian, ngoại trừ ở đây các độ chênh lệch có độ lớn vô cùng bé (infinitesimal). Đơn vị đo lưu lượng cũng phản ánh quá trình phép chia này giống như trước, với lưu lượng khối lượng được biểu thị theo đơn vị kilôgam trên phút. Tương tự như trước, lưu lượng được biểu diễn trực quan bằng độ dốc của đồ thị: các điểm có độ dốc lớn trên đồ thị biểu thị những khoảnh khắc có lưu lượng cao, trong khi các điểm có độ dốc thoải trên đồ thị biểu thị những khoảnh khắc có lưu lượng thấp.</p>
+
+<a class="page-marker" id="p12" href="../liii.pdf#page=39" target="_blank" rel="noopener" title="Mở trang gốc PDF 39 (Trang sách 12) trong liii.pdf">Trang 12 ↗ PDF</a>
+
+<p>Tỷ số của các đại lượng vi phân như vậy được gọi là đạo hàm (derivative) trong giải tích (calculus)<sup>3</sup>. Các đạo hàm — đặc biệt là các đạo hàm theo thời gian (time-based derivatives) như lưu lượng — có rất nhiều ứng dụng trong lĩnh vực đo lường điều khiển (instrumentation) cũng như trong khoa học nói chung. Một số hàm đạo hàm theo thời gian phổ biến nhất bao gồm mối quan hệ giữa vị trí (position, \(x\)), vận tốc (velocity, \(v\)) và gia tốc (acceleration, \(a\)).</p>
+
+<p>Vận tốc (\(v\)) là tốc độ mà một vật thể thay đổi vị trí theo thời gian. Vì vị trí thường được ký hiệu bằng biến \(x\) và thời gian bằng biến \(t\), đạo hàm của vị trí theo thời gian có thể được viết như sau:</p>
+
+\[v = \frac{dx}{dt} \qquad \left[\text{mét/giây}\right] = \frac{\left[\text{mét}\right]}{\left[\text{giây}\right]}\]
+
+<p>Các đơn vị đo lường hệ mét<sup>4</sup> của vận tốc (mét trên giây, dặm trên giờ, v.v.) cho thấy rõ quá trình phép chia này: một vi phân vị trí (mét) chia cho một vi phân thời gian (giây).</p>
+
+<p>Gia tốc (\(a\)) là tốc độ mà một vật thể thay đổi vận tốc theo thời gian. Do đó, chúng ta có thể biểu diễn gia tốc dưới dạng đạo hàm theo thời gian của vận tốc, giống như cách vận tốc được biểu diễn dưới dạng đạo hàm theo thời gian của vị trí:</p>
+
+\[a = \frac{dv}{dt} \qquad \left[\text{mét/giây}^2\right] = \frac{\left[\text{mét/giây}\right]}{\left[\text{giây}\right]}\]
+
+<p>Chúng ta thậm chí có thể biểu diễn gia tốc như một hàm của vị trí (\(x\)), vì nó là tốc độ thay đổi của tốc độ thay đổi vị trí theo thời gian. Đại lượng này được gọi là đạo hàm bậc hai (second derivative), bởi vì nó áp dụng quá trình “lấy vi phân” (differentiation) hai lần:</p>
+
+\[a = \frac{d\left(\frac{dx}{dt}\right)}{dt} = \frac{d^2 x}{dt^2} \qquad \left[\text{mét/giây}^2\right] = \frac{\left[\text{mét}\right]}{\left[\text{giây}^2\right]}\]
+
+<p>Tương tự như vận tốc, các đơn vị đo lường của gia tốc (mét trên giây bình phương, hoặc nói cách khác là mét trên giây trên giây) gợi ý một thương số ghép (compounded quotient).</p>
+
+<aside class="footnote">
+  <p><sup>3</sup> Isaac Newton gọi đạo hàm là các <em>fluxion</em> (lượng biến thiên), và vào thời của Silvanus Thompson chúng được gọi là các <em>differential coefficient</em> (hệ số vi phân).</p>
+  <p><sup>4</sup> Các đơn vị đo lường hệ Anh (British units) cho vận tốc cũng chỉ ra quá trình phép chia tương tự: số feet đi được trong một khoảng thời gian tính bằng giây cho ra vận tốc theo đơn vị feet trên giây. Không có gì đặc biệt riêng ở các đơn vị hệ mét về khía cạnh này.</p>
+</aside>
+
+<a class="page-marker" id="p13" href="../liii.pdf#page=40" target="_blank" rel="noopener" title="Mở trang gốc PDF 40 (Trang sách 13) trong liii.pdf">Trang 13 ↗ PDF</a>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0040_f01"><img src="../assets/images/ch01/p0040_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 13" /><figcaption>Hình minh họa — Trang sách 13</figcaption></figure>
+
+<p>Nếu đặc tính làm việc của bộ khuếch đại (amplifier) là tuyến tính hoàn hảo (perfectly linear), sẽ không có sự khác biệt nào giữa hệ số khuếch đại (gain) được tính bằng các độ chênh lệch hữu hạn và hệ số khuếch đại được tính bằng các đại lượng vi phân (đạo hàm), vì độ dốc trung bình của một đường thẳng là giống hệt với độ dốc tức thời tại bất kỳ điểm nào dọc theo đường thẳng đó. Tuy nhiên, nếu bộ khuếch đại không hoạt động theo cách tuyến tính hoàn hảo, thì hệ số khuếch đại tính từ những thay đổi lớn về điện áp \(\left(\frac{\Delta V_{\text{out}}}{\Delta V_{\text{in}}}\right)\) sẽ không giống với hệ số khuếch đại tính từ những thay đổi vô cùng nhỏ tại các điểm khác nhau dọc theo dải điện áp hoạt động của bộ khuếch đại.</p>
+
+<a class="page-marker" id="p14" href="../liii.pdf#page=41" target="_blank" rel="noopener" title="Mở trang gốc PDF 41 (Trang sách 14) trong liii.pdf">Trang 14 ↗ PDF</a>
+
+<h2 id="s-1-3">1.3 Khái niệm về phép tích phân (The concept of integration)</h2>
+
+<p>Giả sử chúng ta muốn đo lượng tiêu thụ propan theo thời gian cho một bồn chứa propan lớn cung cấp nhiên liệu sưởi ấm cho một tòa nhà, vì bồn chứa không có bộ chỉ thị mức (level indicator) để cho biết còn lại bao nhiêu nhiên liệu tại bất kỳ thời điểm nào. Lưu lượng dòng chảy đủ lớn và nhiệm vụ đủ quan trọng để biện minh cho việc lắp đặt một lưu lượng kế khối lượng (mass flowmeter)<sup>5</sup>, thiết bị này sẽ ghi nhận lưu lượng tại một bộ chỉ thị bên trong tòa nhà:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0041_f01"><img src="../assets/images/ch01/p0041_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 14" /><figcaption>Hình minh họa — Trang sách 14</figcaption></figure>
+
+<p>Bằng cách đo lưu lượng khối lượng thực, ta có thể đo gián tiếp lượng propan đã được sử dụng tại bất kỳ thời điểm nào kể từ lần nạp đầy bồn gần nhất. Ví dụ, nếu lưu lượng khối lượng propan thoát ra khỏi bồn tình cờ là một hằng số 5 kilôgam trên giờ trong suốt 30 giờ liên tục, việc tính khối lượng đã tiêu thụ chỉ đơn giản là một phép nhân:</p>
+
+\[\left(\frac{5\text{ kg}}{\text{hr}}\right)\left(\frac{30\text{ hrs}}{1}\right) = 150\text{ kg propan đã tiêu thụ}\]
+
+<p>Biểu diễn điều này về mặt toán học dưới dạng một hàm của độ chênh lệch khối lượng và độ chênh lệch thời gian, chúng ta có thể viết phương trình sau:</p>
+
+\[\Delta m = W \Delta t\]
+
+<p>Trong đó:</p>
+
+<ul>
+  <li>\(W\) = Lưu lượng khối lượng trung bình (average mass flow rate) trong khoảng thời gian (kilôgam trên giờ)</li>
+  <li>\(\Delta m\) = Độ chênh lệch khối lượng trong khoảng thời gian (kilôgam)</li>
+  <li>\(\Delta t\) = Khoảng thời gian lấy mẫu đo lưu lượng (giờ)</li>
+</ul>
+
+<p>Rất dễ thấy phương trình này chỉ là một biến thể của phương trình thương số các độ chênh lệch đã được sử dụng trước đó trong chương này để định nghĩa lưu lượng khối lượng:</p>
+
+\[W = \frac{\Delta m}{\Delta t} = \text{Lưu lượng khối lượng trung bình}\]
+
+<p>Việc suy ra lưu lượng khối lượng từ sự thay đổi khối lượng qua các khoảng thời gian là một quá trình phép chia. Việc suy ra sự thay đổi khối lượng từ lưu lượng qua các khoảng thời gian là một quá trình phép nhân. Các đơn vị đo lường được sử dụng để biểu thị từng biến số làm cho điều này trở nên khá rõ ràng.</p>
+
+<aside class="footnote">
+  <p><sup>5</sup> Rất có thể là một lưu lượng kế khối lượng nhiệt (thermal mass flowmeter) hoặc một lưu lượng kế Coriolis (Coriolis flowmeter).</p>
+</aside>
+
+<a class="page-marker" id="p15" href="../liii.pdf#page=42" target="_blank" rel="noopener" title="Mở trang gốc PDF 42 (Trang sách 15) trong liii.pdf">Trang 15 ↗ PDF</a>
+
+<p>Như chúng ta đã tìm hiểu trước đây, quá trình lấy vi phân thực chất chỉ là việc xác định độ dốc của một đồ thị. Một đồ thị khối lượng nhiên liệu propan (\(m\)) được vẽ qua các điểm rời rạc theo thời gian (\(t\)) có độ dốc tương ứng với lưu lượng khối lượng \(\left(W = \frac{\Delta m}{\Delta t}\right)\). Ở đây, chúng ta đang cố gắng làm điều ngược lại: dữ liệu được thiết bị cảm biến (sensing instrument) báo cáo là lưu lượng khối lượng propan (\(W\)), và mục tiêu của chúng ta là xác định tổng khối lượng hao hụt (\(\Delta m\)) khi propan được tiêu thụ từ bồn chứa trong một khoảng thời gian (\(\Delta t\)). Phép toán này khác biệt về bản chất so với phép vi phân, điều đó có nghĩa là cách diễn giải đồ thị của nó sẽ không giống nhau. Thay vì tính độ dốc của đồ thị, chúng ta sẽ phải thực hiện một thao tác khác.</p>
+
+<p>Sử dụng ví dụ trước đó về lưu lượng kế propan đo được lưu lượng khối lượng không đổi (\(W\)) là 5 kilôgam propan trên giờ trong 30 giờ (cho tổng lượng tiêu thụ là 150 kilôgam), chúng ta có thể vẽ một đồ thị xu hướng (trend graph) biểu diễn lưu lượng (trục đứng) theo hàm của thời gian (trục ngang). Chúng ta biết lượng propan tiêu thụ là tích đơn giản (phép nhân) của lưu lượng không đổi và thời gian, điều này liên quan đến diện tích hình học (geometric area) được bao bởi đồ thị, vì diện tích của bất kỳ hình chữ nhật nào cũng bằng chiều cao nhân chiều rộng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0042_f01"><img src="../assets/images/ch01/p0042_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 15" /><figcaption>Hình minh họa — Trang sách 15</figcaption></figure>
+
+<p>Tóm lại: chiều cao của đồ thị này biểu diễn tốc độ propan thoát ra khỏi bồn chứa, chiều rộng của đồ thị biểu diễn khoảng thời gian propan đã được tiêu thụ từ bồn chứa, và diện tích hình học được bao bởi hai ranh giới này biểu diễn tổng khối lượng propan đã tiêu thụ trong khoảng thời gian đó.</p>
+
+<a class="page-marker" id="p16" href="../liii.pdf#page=43" target="_blank" rel="noopener" title="Mở trang gốc PDF 43 (Trang sách 16) trong liii.pdf">Trang 16 ↗ PDF</a>
+
+<p>Nhiệm vụ suy ra khối lượng hao hụt theo thời gian trở nên phức tạp hơn nếu lưu lượng propan không giữ nguyên không đổi theo thời gian. Hãy xem xét đồ thị sau đây, biểu diễn các giai đoạn lưu lượng tăng và giảm do các thiết bị dùng gas (gas-fired appliances) khác nhau bật và tắt bên trong tòa nhà:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0043_f01"><img src="../assets/images/ch01/p0043_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 16" /><figcaption>Hình minh họa — Trang sách 16</figcaption></figure>
+
+<p>Ở đây, lưu lượng khí propan không duy trì hằng số trong suốt toàn bộ khoảng thời gian mà đồ thị bao phủ. Đồ thị này rõ ràng khó phân tích hơn so với ví dụ trước khi lưu lượng propan là hằng số. Tuy nhiên, từ ví dụ trước đó, chúng ta đã biết rằng diện tích hình học được bao bởi các ranh giới chiều cao (lưu lượng) và chiều rộng (khoảng thời gian) của đồ thị mang ý nghĩa vật lý, biểu diễn tổng lượng propan đã đi qua lưu lượng kế. Mặc dù diện tích của đồ thị bây giờ phức tạp hơn để tính toán, nhưng nguyên lý cơ bản vẫn giữ nguyên như trước: phần diện tích được bao phủ biểu diễn lượng propan đã tiêu thụ.</p>
+
+<a class="page-marker" id="p17" href="../liii.pdf#page=44" target="_blank" rel="noopener" title="Mở trang gốc PDF 44 (Trang sách 17) trong liii.pdf">Trang 17 ↗ PDF</a>
+
+<p>Để tính toán chính xác lượng khối lượng propan mà tòa nhà tiêu thụ theo thời gian, chúng ta phải coi mỗi giai đoạn có lưu lượng không đổi là một phần lượng propan riêng biệt, tính khối lượng hao hụt trong từng giai đoạn, sau đó cộng tổng các độ chênh lệch khối lượng đó lại để thu được tổng khối lượng hao hụt cho toàn bộ khoảng thời gian được bao phủ bởi đồ thị. Vì chúng ta biết độ chênh lệch (hao hụt) khối lượng trong một khoảng thời gian bằng lưu lượng trung bình của khoảng đó nhân với độ dài khoảng thời gian (\(\Delta m = W \Delta t\)), nên chúng ta có thể tính khối lượng của mỗi giai đoạn như một phần diện tích nằm dưới đường đồ thị, mỗi diện tích hình chữ nhật bằng chiều cao (\(W\)) nhân với chiều rộng (\(\Delta t\)):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0044_f01"><img src="../assets/images/ch01/p0044_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 17" /><figcaption>Hình minh họa — Trang sách 17</figcaption></figure>
+
+<p>Mỗi diện tích hình chữ nhật nằm dưới đường lưu lượng trên đồ thị (\(W_n \Delta t_n\)) biểu diễn một lượng khí propan đã tiêu thụ trong khoảng thời gian đó. Để tìm tổng lượng propan đã tiêu thụ trong khoảng thời gian được biểu diễn bởi toàn bộ đồ thị, chúng ta phải cộng các đại lượng khối lượng này lại với nhau:</p>
+
+\[\Delta m = (W_1 \Delta t_1) + (W_2 \Delta t_2) + (W_3 \Delta t_3) + (W_4 \Delta t_4) + (W_5 \Delta t_5) + (W_6 \Delta t_6) + (W_7 \Delta t_7) + (W_8 \Delta t_8)\]
+
+<p>Một ký hiệu “viết tắt” cho tổng này sử dụng chữ cái Hy Lạp viết hoa sigma (\(\Sigma\)) để biểu diễn một chuỗi các tích lặp lại (phép nhân) giữa lưu lượng khối lượng và các khoảng thời gian cho tám diện tích hình chữ nhật được bao bởi đồ thị:</p>
+
+\[\Delta m = \sum_{n=1}^{8} W_n \Delta t_n\]
+
+<p>Trong khi \(W_n \Delta t_n\) biểu diễn diện tích của chỉ một trong các khoảng hình chữ nhật, thì \(\sum_{n=1}^{8} W_n \Delta t_n\) biểu diễn tổng diện tích kết hợp, trong ví dụ này biểu diễn tổng khối lượng propan đã tiêu thụ qua tám khoảng thời gian được hiển thị trên đồ thị.</p>
+
+<a class="page-marker" id="p18" href="../liii.pdf#page=45" target="_blank" rel="noopener" title="Mở trang gốc PDF 45 (Trang sách 18) trong liii.pdf">Trang 18 ↗ PDF</a>
+
+<p>Nhiệm vụ suy ra tổng khối lượng propan tiêu thụ theo thời gian thậm chí còn trở nên phức tạp hơn nếu lưu lượng không biến thiên theo kiểu bậc thang (stair-step fashion) như trong ví dụ trước. Giả sử tòa nhà được trang bị các thiết bị dùng gas điều chỉnh vô cấp (throttling gas appliances) thay vì các thiết bị dùng gas đóng/ngắt (on/off gas appliances), do đó tạo ra nhu cầu lưu lượng biến thiên liên tục theo thời gian. Một đồ thị lưu lượng điển hình có thể trông giống như thế này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0045_f01"><img src="../assets/images/ch01/p0045_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 18" /><figcaption>Hình minh họa — Trang sách 18</figcaption></figure>
+
+<p>Các quy luật vật lý về dòng chảy khí và khối lượng khí theo thời gian không hề thay đổi: tổng khối lượng propan tiêu thụ theo thời gian vẫn sẽ là diện tích nằm dưới đường cong lưu lượng. Sự khác biệt duy nhất giữa ví dụ này và hai ví dụ trước đó là mức độ phức tạp trong việc thực sự tính toán phần diện tích bị bao phủ đó.</p>
+
+<a class="page-marker" id="p19" href="../liii.pdf#page=46" target="_blank" rel="noopener" title="Mở trang gốc PDF 46 (Trang sách 19) trong liii.pdf">Trang 19 ↗ PDF</a>
+
+<p>Tuy nhiên, chúng ta có thể xấp xỉ diện tích bên dưới đường cong này bằng cách xếp phủ một chuỗi các hình chữ nhật, với diện tích của mỗi hình chữ nhật bằng chiều cao (\(W\)) nhân chiều rộng (\(\Delta t\)):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0046_f01"><img src="../assets/images/ch01/p0046_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 19" /><figcaption>Hình minh họa — Trang sách 19</figcaption></figure>
+
+<p>Có thể thấy một cách trực quan rằng chiến lược xấp xỉ diện tích bên dưới một đường cong này sẽ được cải thiện khi tăng số lượng hình chữ nhật sử dụng. Mỗi hình chữ nhật vẫn có diện tích \(W \Delta t\), nhưng vì các khoảng \(\Delta t\) ngắn hơn nên việc khớp các hình chữ nhật vào đường cong của đồ thị trở nên dễ dàng hơn. Phép cộng tổng một chuỗi các diện tích hình chữ nhật nhằm mục đích xấp xỉ diện tích được bao bởi một hàm số vẽ trên đồ thị thường được gọi là Tổng Riemann (Riemann Sum) để vinh danh nhà toán học Bernhard Riemann:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0046_f02"><img src="../assets/images/ch01/p0046_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 19" /><figcaption>Hình minh họa — Trang sách 19</figcaption></figure>
+
+<a class="page-marker" id="p20" href="../liii.pdf#page=47" target="_blank" rel="noopener" title="Mở trang gốc PDF 47 (Trang sách 20) trong liii.pdf">Trang 20 ↗ PDF</a>
+
+<p>Đưa ý tưởng này đến mức hiện thực hóa tối đa, chúng ta có thể tưởng tượng một siêu máy tính lấy mẫu lưu lượng khối lượng với tốc độ vô hạn, sau đó tính diện tích hình chữ nhật được phủ bởi mỗi giá trị lưu lượng (\(W\)) nhân với mỗi gia số thời gian vô cùng nhỏ (\(dt\)). Với các gia số thời gian có bề rộng không đáng kể, phép “xấp xỉ” diện tích bên dưới đồ thị thu được bằng cách cộng tất cả các hình chữ nhật này lại sẽ trở nên hoàn hảo — thực tế, nó sẽ không còn là một phép xấp xỉ nữa, mà là một kết quả khớp chính xác tuyệt đối:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0047_f01"><img src="../assets/images/ch01/p0047_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 20" /><figcaption>Hình minh họa — Trang sách 20</figcaption></figure>
+
+<p>Nếu chúng ta biểu diễn các gia số thời gian vô cùng nhỏ bằng ký hiệu “\(dt\)” trái ngược với ký hiệu “\(\Delta t\)” được dùng để biểu diễn các khoảng thời gian rời rạc, chúng ta cũng phải sử dụng một ký hiệu khác để biểu diễn tổng toán học của các đại lượng đó. Do đó, chúng ta sẽ thay thế ký hiệu “sigma” (\(\Sigma\)) dùng cho phép lấy tổng và thay bằng ký hiệu tích phân (\(\int\)), mang ý nghĩa là một phép lấy tổng liên tục của các đại lượng vô cùng nhỏ:</p>
+
+\[\Delta m = \sum_{n=0}^{x} W \Delta t_n \qquad \text{(Lấy tổng các đại lượng rời rạc } W\Delta t\text{)}\]
+
+\[\Delta m = \int_{0}^{x} W \, dt \qquad \text{(Lấy tổng các đại lượng liên tục } W\,dt\text{)}\]
+
+<p>Phương trình cuối cùng này cho chúng ta biết tổng độ thay đổi khối lượng (\(\Delta m\)) từ thời điểm \(0\) đến thời điểm \(x\) bằng tổng liên tục của các đại lượng khối lượng thu được bằng cách nhân các phép đo lưu lượng khối lượng (\(W\)) trên các gia số thời gian tương ứng (\(dt\)). Chúng ta gọi phép lấy tổng các đại lượng vô cùng nhỏ này là phép tích phân (integration) trong giải tích. Về mặt đồ thị, tích phân của một hàm số chính là diện tích hình học được bao bởi hàm số đó trên một khoảng xác định.</p>
+
+<a class="page-marker" id="p21" href="../liii.pdf#page=48" target="_blank" rel="noopener" title="Mở trang gốc PDF 48 (Trang sách 21) trong liii.pdf">Trang 21 ↗ PDF</a>
+<p>Một chi tiết quan trọng cần lưu ý là quá trình tích phân (integration) này (nhân các lưu lượng với các khoảng gia số thời gian vô cùng bé, sau đó cộng dồn các tích đó lại) chỉ cho chúng ta biết lượng khối lượng propane đã tiêu thụ là bao nhiêu – chứ không cho biết lượng propane còn lại trong bồn là bao nhiêu, vốn là mục đích ban đầu của việc lắp đặt lưu lượng kế khối lượng (mass flowmeter) và thực hiện tất cả các phép toán này! Tích phân của lưu lượng khối lượng theo thời gian (\(\int W \, dt\)) sẽ luôn là một đại lượng âm<sup>6</sup> trong ví dụ này, vì dòng khí propane chảy ra khỏi bồn biểu thị sự hao hụt khối lượng propane bên trong bồn. Để tính toán lượng khối lượng propane còn lại trong bồn, chúng ta cần biết giá trị ban đầu (initial value) của lượng propane trong bồn trước khi có bất kỳ lượng khí nào chảy vào tòa nhà, sau đó cộng đại lượng khối lượng ban đầu này (\(m_0\)) vào lượng khối lượng hao hụt mang dấu âm đã tính được bằng phép tích phân.</p>
+<p>Do đó, chúng ta sẽ biểu diễn khối lượng propane bên trong bồn tại thời điểm \(x\) về mặt toán học như sau<sup>7</sup>:</p>
+\[m_x = \int_{0}^{x} W \, dt + m_0\]
+<p>Giá trị ban đầu (initial value) này phải luôn được xem xét trong các bài toán tích phân nếu chúng ta muốn xác định giá trị tuyệt đối (absolute quantity) của một đại lượng tích phân nào đó. Nếu không, tất cả những gì tích phân trả về sẽ chỉ là một đại lượng tương đối (relative quantity — tức một đại lượng đã thay đổi bao nhiêu trong một khoảng thời gian).</p>
+<aside class="footnote">
+<p><sup>6</sup> Mặc dù chúng ta sẽ đo thời gian, và các vi phân thời gian (differentials of time), dưới dạng các đại lượng dương, lưu lượng kế khối lượng (mass flowmeter) nên được cấu hình để hiển thị lưu lượng âm (\(W\)) khi propane chảy từ bồn vào tòa nhà. Bằng cách này, biểu thức dưới dấu tích phân (integrand — tức tích nằm “bên trong” ký hiệu tích phân; \(W \, dt\)) sẽ là một đại lượng âm, và do đó tích phân trên một khoảng thời gian dương (từ \(0\) đến \(x\)) cũng sẽ là một đại lượng âm.</p>
+<p><sup>7</sup> Theo quy ước của giải tích (calculus), vi phân \(dt\) đánh dấu điểm kết thúc của biểu thức dưới dấu tích phân (integrand). Có thể coi ký hiệu chữ “S” kéo dài và vi phân (\(dx\), \(dt\), v.v.) như một cặp ký hiệu đóng mở ngoặc bổ trợ cho nhau để khai báo điểm bắt đầu và điểm kết thúc của biểu thức dưới dấu tích phân. Điều này cho biết \(m_0\) không phải là một phần của biểu thức dưới dấu tích phân, mà đứng sau nó. Sử dụng dấu ngoặc đơn để khai báo tường minh ranh giới của biểu thức dưới dấu tích phân, ta có thể viết lại biểu thức thành \(m_x = \left(\int_{0}^{x} W \, dt\right) + m_0\).</p>
+</aside>
+<a class="page-marker" id="p22" href="../liii.pdf#page=49" target="_blank" rel="noopener" title="Mở trang gốc PDF 49 (Trang sách 22) trong liii.pdf">Trang 22 ↗ PDF</a>
+<p>Bài toán về giá trị ban đầu (initial values) rất dễ liên hệ với trải nghiệm thực tế hàng ngày. Hãy xem xét chỉ số trên đồng hồ đo quãng đường (odometer) của một chiếc ô tô. Đây là một ví dụ về hàm tích phân (integral function), trong đó quãng đường đi được (\(x\)) là tích phân theo thời gian (time-integral)<sup>8</sup> của tốc độ (hoặc vận tốc - velocity, \(v\)):</p>
+<figure class="ebook-figure" data-fig-id="ch01_p0049_f01"><img src="../assets/images/ch01/p0049_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 22" /><figcaption>Hình minh họa — Trang sách 22</figcaption></figure>
+<p>Mặc dù đồng hồ đo quãng đường tích lũy lên các giá trị ngày càng lớn khi bạn lái xe, nhưng chỉ số của nó không nhất thiết cho tôi biết bạn đã lái chiếc xe đó bao nhiêu dặm. Ví dụ, nếu bạn mua chiếc ô tô khi đồng hồ đang chỉ 32411.6 miles, thì chỉ số hiện tại là 52704.8 miles có nghĩa là bạn đã lái nó được 20293.2 miles. Tổng quãng đường ô tô đã đi được kể từ khi xuất xưởng bằng quãng đường bạn đã tích lũy trong quá trình lái xe (\(\int v \, dt\)) cộng với số dặm ban đầu đã tích lũy tại thời điểm bạn tiếp nhận quyền sở hữu xe (\(x_0\)):</p>
+\[x_{\text{total}} = \int v \, dt + x_0\]
+<aside class="footnote">
+<p><sup>8</sup> Nhắc lại từ mục trước (“Khái niệm về phép vi phân” - “The Concept of Differentiation”) rằng vận tốc có thể được định nghĩa là đạo hàm theo thời gian (time-derivative) của vị trí: \(v = \frac{dx}{dt}\). Tất cả những gì chúng ta làm ở đây là giải đại số để tìm độ biến thiên của \(x\) bằng cách đầu tiên nhân cả hai vế của phương trình với \(dt\) để thu được \(dx = v \, dt\). Tiếp theo, ta lấy tích phân cả hai vế của phương trình nhằm “triệt tiêu” phép vi phân (\(d\)) đang áp dụng lên \(x\): \(\int dx = \int v \, dt\). Vì phép tích lũy (\(\int\)) của bất kỳ vi phân nào (\(dx\)) cũng cho ra một độ biến thiên rời rạc (discrete change) đối với biến số đó, ta có thể thay \(\Delta x\) cho \(\int dx\) và thu được kết quả cuối cùng là \(\Delta x = \int v \, dt\).</p>
+</aside>
+<a class="page-marker" id="p23" href="../liii.pdf#page=50" target="_blank" rel="noopener" title="Mở trang gốc PDF 50 (Trang sách 23) trong liii.pdf">Trang 23 ↗ PDF</a>
+<h2 id="s-1-4">1.4 Mối liên hệ giữa đạo hàm và tích phân (How derivatives and integrals relate to one another)</h2>
+<p>Trước tiên, hãy cùng ôn lại một số tính chất của vi phân (differentials) và đạo hàm (derivatives), tham chiếu đến biểu thức và đồ thị minh họa dưới đây:</p>
+<ul>
+<li>Vi phân (differential) là một gia số biến thiên vô cùng bé (hay độ sai phân - difference) của một biến số thay đổi liên tục nào đó, được ký hiệu bằng chữ cái La-tinh thường \(d\) hoặc chữ cái Hy Lạp thường “delta” (\(\delta\)). Một sự thay đổi như vậy theo thời gian được biểu diễn là \(dt\); một sự thay đổi tương tự về nhiệt độ là \(dT\); một sự thay đổi tương tự ở biến số \(x\) là \(dx\).</li>
+<li>Đạo hàm (derivative) luôn là một thương số của các độ sai phân (quotient of differences): là một quá trình phép trừ (để tính lượng thay đổi của mỗi biến) theo sau bởi phép chia (để tính tỷ lệ thay đổi của biến này so với sự thay đổi của biến kia).</li>
+<li>Đơn vị đo lường của một đạo hàm phản ánh quá trình phép chia sau cùng này: một đơn vị chia cho một đơn vị khác (ví dụ: gallon trên phút [gallons per minute], feet trên giây [feet per second]).</li>
+<li>Về mặt hình học, đạo hàm của một hàm số là độ dốc (slope) trên đồ thị của nó (tỷ số “độ nâng trên độ vươn” - “rise over run”).</li>
+<li>Khi tính giá trị của một đạo hàm, chúng ta phải chỉ rõ một điểm duy nhất dọc theo hàm số nơi cần tính độ dốc.</li>
+<li>Đường tiếp tuyến (tangent line) trùng với độ dốc tại điểm đó có giá trị “độ nâng trên độ vươn” bằng đúng đạo hàm của hàm số tại điểm đó.</li>
+</ul>
+<figure class="ebook-figure" data-fig-id="ch01_p0050_f01"><img src="../assets/images/ch01/p0050_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 23" /><figcaption>Hình minh họa — Trang sách 23</figcaption></figure>
+<a class="page-marker" id="p24" href="../liii.pdf#page=51" target="_blank" rel="noopener" title="Mở trang gốc PDF 51 (Trang sách 24) trong liii.pdf">Trang 24 ↗ PDF</a>
+<p>Tiếp theo, hãy cùng ôn lại một số tính chất của tích phân (integrals), tham chiếu đến biểu thức và đồ thị minh họa dưới đây:</p>
+<ul>
+<li>Tích phân (integral) luôn là một tổng của các tích (sum of products): là một quá trình phép nhân (để tính tích của hai biến số) theo sau bởi phép cộng (để cộng dồn các đại lượng đó thành một tổng thể).</li>
+<li>Đơn vị đo lường của một tích phân phản ánh quá trình phép nhân ban đầu này: một đơn vị nhân với một đơn vị khác (ví dụ: kilowatt-giờ [kilowatt-hours], foot-pound [foot-pounds], volt-giây [volt-seconds]).</li>
+<li>Khi tính giá trị của một tích phân, chúng ta phải chỉ rõ cả điểm bắt đầu và điểm kết thúc dọc theo hàm số để xác định khoảng lấy tích phân (interval of integration, \(a\) và \(b\)).</li>
+<li>Về mặt hình học, tích phân của một hàm số là diện tích trên đồ thị được giới hạn bởi đường hàm số và các biên của khoảng tích phân.</li>
+<li>Diện tích được giới hạn bởi hàm số có thể được hình dung như một tổng vô hạn các hình chữ nhật cực kỳ hẹp, mỗi hình chữ nhật có chiều cao bằng một biến số (\(y\)) và chiều rộng bằng vi phân của một biến số khác (\(dx\)).</li>
+</ul>
+<figure class="ebook-figure" data-fig-id="ch01_p0051_f01"><img src="../assets/images/ch01/p0051_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 24" /><figcaption>Hình minh họa — Trang sách 24</figcaption></figure>
+<a class="page-marker" id="p25" href="../liii.pdf#page=52" target="_blank" rel="noopener" title="Mở trang gốc PDF 52 (Trang sách 25) trong liii.pdf">Trang 25 ↗ PDF</a>
+<p>Cũng giống như phép chia và phép nhân là hai phép toán nghịch đảo nhau (tức là phép này “hoàn tác” phép kia), phép vi phân (differentiation) và phép tích phân (integration) cũng là hai phép toán nghịch đảo nhau. Hai ví dụ về đo lưu lượng và khối lượng khí propane được nêu bật trong các mục trước minh họa cho mối quan hệ bổ trợ lẫn nhau này. Chúng ta có thể sử dụng phép vi phân theo thời gian để chuyển đổi một phép đo khối lượng (\(m\)) thành phép đo lưu lượng khối lượng (\(W\), hay \(\frac{dm}{dt}\)). Ngược lại, chúng ta có thể sử dụng phép tích phân theo thời gian để chuyển đổi một phép đo lưu lượng khối lượng (\(W\), hay \(\frac{dm}{dt}\)) thành phép đo lượng khối lượng tăng thêm hoặc hao hụt đi (\(\Delta m\)).</p>
+<p>Tương tự như vậy, các ví dụ quen thuộc về vị trí (position, \(x\)), vận tốc (velocity, \(v\)) và gia tốc (acceleration, \(a\)) dùng để minh họa nguyên lý của phép vi phân cũng liên hệ với nhau thông qua quá trình tích phân. Ôn lại các mối quan hệ đạo hàm:</p>
+\[v = \frac{dx}{dt}\]
+<p>Vận tốc là đạo hàm của vị trí theo thời gian</p>
+\[a = \frac{dv}{dt}\]
+<p>Gia tốc là đạo hàm của vận tốc theo thời gian</p>
+<p>Bây giờ, biểu diễn vị trí và vận tốc lần lượt dưới dạng tích phân của vận tốc và gia tốc<sup>9</sup>:</p>
+\[x = \int v \, dt\]
+<p>Vị trí là tích phân của vận tốc theo thời gian</p>
+\[v = \int a \, dt\]
+<p>Vận tốc là tích phân của gia tốc theo thời gian</p>
+<p>Phép vi phân và phép tích phân có thể được xem là các quá trình biến đổi qua lại giữa các đại lượng này. Lưu ý sự biến đổi của đơn vị đo sau mỗi phép toán – phép vi phân luôn thực hiện phép chia trong khi phép tích phân luôn thực hiện phép nhân:</p>
+<figure class="ebook-figure" data-fig-id="ch01_p0052_f01"><img src="../assets/images/ch01/p0052_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 25" /><figcaption>Hình minh họa — Trang sách 25</figcaption></figure>
+<aside class="footnote">
+<p><sup>9</sup> Để hoàn toàn chính xác, chúng ta cũng phải bao gồm các giá trị ban đầu cho vị trí và vận tốc. Nói cách khác, \(x = \int v \, dt + x_0\) và \(v = \int a \, dt + v_0\).</p>
+</aside>
+<a class="page-marker" id="p26" href="../liii.pdf#page=53" target="_blank" rel="noopener" title="Mở trang gốc PDF 53 (Trang sách 26) trong liii.pdf">Trang 26 ↗ PDF</a>
+<p>Bản chất nghịch đảo của hai phép toán giải tích này được hệ thống hóa trong toán học thành Định lý cơ bản của giải tích (Fundamental Theorem of Calculus), được trình bày như sau:</p>
+\[\frac{d}{dx} \left[ \int_{a}^{b} f(x) \, dx \right] = f(x)\]
+<p>Phương trình này cho chúng ta biết rằng đạo hàm của tích phân của bất kỳ hàm số liên tục (continuous function) nào đều cho ra chính hàm số ban đầu đó. Nói cách khác, chúng ta có thể lấy bất kỳ hàm số toán học nào của một biến số mà ta biết là liên tục trên một miền nhất định – ở đây ký hiệu là \(f(x)\), với khoảng tích phân bắt đầu tại \(a\) và kết thúc tại \(b\) – thực hiện tích phân hàm số đó trên khoảng đã cho, rồi lấy đạo hàm của kết quả đó thì cuối cùng ta lại thu được hàm số ban đầu. Tương tự theo phép loại suy, ta có thể lấy căn bậc hai của một đại lượng bất kỳ, sau đó bình phương kết quả lên và thu lại được đại lượng ban đầu, bởi vì đây cũng là các phép toán nghịch đảo nhau.</p>
+<p>Một tính năng của cuốn sách này có thể giúp ích cho việc hiểu rõ về đạo hàm, tích phân và mối liên hệ giữa chúng nằm ở phần Phụ lục (Appendix A.4 bắt đầu từ trang 2922). Trong mục này, một loạt các hình minh họa cung cấp một dạng hoạt ảnh đơn giản mà bạn có thể “lật nhanh” qua các trang để quan sát quá trình nạp đầy và xả cạn của một bồn chứa nước, kèm theo các đồ thị biểu diễn thể tích tích trữ (\(V\)) và lưu lượng thể tích (volumetric flow rate, \(Q\)). Vì lưu lượng là đạo hàm theo thời gian của thể tích (\(Q = \frac{dV}{dt}\)) và độ biến thiên thể tích là tích phân theo thời gian của lưu lượng thể tích (\(\Delta V = \int Q \, dt\)), chuỗi hình hoạt ảnh này minh họa trực quan cả hai khái niệm đang vận hành.</p>
+<a class="page-marker" id="p27" href="../liii.pdf#page=54" target="_blank" rel="noopener" title="Mở trang gốc PDF 54 (Trang sách 27) trong liii.pdf">Trang 27 ↗ PDF</a>
+
+<h2 id="s-1-5">1.5 Giải tích ký hiệu so với giải tích số (Symbolic versus numerical calculus)</h2>
+
+<p>Giải tích (calculus) nổi tiếng là một môn học khó tiếp thu, và điều đó hoàn toàn có lý do. Cách tiếp cận truyền thống khi giảng dạy giải tích dựa trên việc biến đổi các ký hiệu (biến số - variables) trong phương trình, tìm hiểu xem các loại hàm số toán học khác nhau bị biến đổi như thế nào qua các phép toán giải tích là phép vi phân (differentiation) và phép tích phân (integration).</p>
+
+<p>Ví dụ, giả sử một sinh viên học giải tích học kỳ đầu được giao hàm số sau đây để lấy vi phân. Hàm số này được biểu diễn dưới dạng \(y\) theo \(x\):</p>
+
+\[y = \frac{3x^2 - 2x + 5}{x^2 - 8}\]
+
+<p>Một sinh viên giải tích trước tiên sẽ áp dụng hai quy tắc cơ bản của phép vi phân ký hiệu (symbolic differentiation) (cụ thể là Quy tắc lũy thừa (Power Rule) và Quy tắc thương số (Quotient Rule)), sau đó thực hiện nhân phân phối đại số và gộp các hạng tử đồng dạng để thu được đạo hàm (derivative) của \(y\) theo \(x\) (được viết là \(\frac{dy}{dx}\)) biểu diễn theo \(x\):</p>
+
+\[\frac{dy}{dx} = \frac{(x^2 - 8)(6x - 2) - (3x^2 - 2x + 5)(2x)}{(x^2 - 8)^2}\]
+
+\[\frac{dy}{dx} = \frac{6x^3 - 2x^2 - 48x + 16 - (6x^3 - 4x^2 + 10x)}{x^4 - 16x^2 + 64}\]
+
+\[\frac{dy}{dx} = \frac{2x^2 - 58x + 16}{x^4 - 16x^2 + 64}\]
+
+<p>Đạo hàm thu được biểu thị tốc độ biến thiên (rate-of-change) của \(y\) theo \(x\) của hàm gốc tại bất kỳ giá trị nào của \(x\). Nói cách khác, bất kỳ ai cũng có thể thay một giá trị \(x\) tùy ý mà họ muốn vào phương trình đạo hàm, và kết quả (\(\frac{dy}{dx}\)) sẽ cho họ biết độ dốc (slope) của hàm gốc tại chính giá trị \(x\) đó lớn đến mức nào<sup>10</sup>.</p>
+
+<p>Những quy tắc như Quy tắc lũy thừa và thậm chí cả Quy tắc thương số không khó để ghi nhớ, nhưng chúng hoàn toàn không mang tính trực quan. Mặc dù có thể chứng minh một cách hình thức từng quy tắc đó từ các nguyên lý cơ bản hơn của đại số, việc làm như vậy rất tẻ nhạt, vì thế hầu hết sinh viên đành chấp nhận học thuộc lòng tất cả các quy tắc vi phân và tích phân của giải tích. Có rất nhiều quy tắc như vậy cần phải ghi nhớ trong giải tích ký hiệu (symbolic calculus).</p>
+
+<p>Phép tích phân ký hiệu (symbolic integration) thậm chí còn khó học hơn cả phép vi phân ký hiệu. Hầu hết các sách giáo khoa giải tích đều dành nhiều trang ở phần cuối sách để liệt kê các quy tắc tổng quát về vi phân và tích phân. Trong khi một bảng các công thức đạo hàm có thể chỉ chiếm một trang trong sách giải tích, thì các bảng công thức tích phân có thể dài đến năm trang hoặc hơn!</p>
+
+<p>Chủ đề hợp lý tiếp theo trong trình tự của một chương trình giảng dạy giải tích là phương trình vi phân (differential equations). Một “phương trình vi phân” là một hàm liên hệ một biến nào đó với một hoặc nhiều đạo hàm của chính nó. Nếu sử dụng các biến \(y\) và \(x\), một phương trình vi phân sẽ là phương trình chứa cả \(y\) và ít nhất một đạo hàm của \(y\) (\(\frac{dy}{dx}\), \(\frac{d^2y}{dx^2}\), \(\frac{d^3y}{dx^3}\), v.v.). \(\frac{dV}{dt} = -kV\) là một ví dụ về phương trình vi phân đơn giản. Các dạng thức và kỹ thuật giải đối với những loại phương trình vi phân khác nhau là vô cùng nhiều và phức tạp.</p>
+
+<aside class="footnote"><p><sup>10</sup> Ví dụ, tại \(x = 1\), hàm gốc cho ta biết \(y\) sẽ bằng \(-\frac{6}{7}\). Nếu ta thay cùng giá trị \(1\) này vào \(x\) của hàm đạo hàm, kết quả \(\frac{dy}{dx} = -\frac{40}{49}\) cho ta biết hàm gốc \(y = f(x)\) có độ dốc là \(-\frac{40}{49}\) khi \(x = 1\).</p></aside>
+
+<a class="page-marker" id="p28" href="../liii.pdf#page=55" target="_blank" rel="noopener" title="Mở trang gốc PDF 55 (Trang sách 28) trong liii.pdf">Trang 28 ↗ PDF</a>
+
+<p>Người ta thường nói rằng các định luật của vũ trụ được viết bằng ngôn ngữ của giải tích. Điều này thể hiện rõ ràng ngay trong nghiên cứu vật lý, nhưng cũng đúng với hóa học, sinh học, thiên văn học và các ngành “khoa học thực nghiệm” (hard sciences) khác. Các lĩnh vực khoa học ứng dụng bao gồm kỹ thuật (hóa học, điện, cơ khí và xây dựng dân dụng) cũng như kinh tế học, thống kê học và di truyền học sẽ trở nên nghèo nàn đi rất nhiều nếu không có nhiều ứng dụng thực tiễn của giải tích ký hiệu. Khả năng biểu diễn một hàm của các đại lượng trong đời thực thành một tập hợp các ký hiệu, sau đó áp dụng các quy tắc giải tích lên các ký hiệu đó để biến đổi chúng thành các hàm liên hệ tốc độ biến thiên và sự tích lũy (accumulations) của những đại lượng thực tế ấy, quả thực là một công cụ mạnh mẽ đến kinh ngạc.</p>
+
+<p>Tuy nhiên, tồn tại hai vấn đề lớn đối với giải tích ký hiệu. Vấn đề thứ nhất của giải tích ký hiệu là tính phức tạp của nó, điều đóng vai trò như một rào cản đối với nhiều người đang cố gắng học nó. Chuyện sinh viên bỏ học môn giải tích hoặc chuyển ngành học ở đại học vì thấy môn này quá rối rắm và/hoặc gây nản lòng là điều khá phổ biến. Đây là một điều đáng tiếc, không chỉ vì những sinh viên đó bỏ lỡ cơ hội được nhìn nhận thế giới xung quanh theo một cách hoàn toàn mới, mà còn vì việc thông thạo giải tích là yêu cầu bắt buộc để bước vào nhiều ngành nghề. Ví dụ, một người không thể trở thành kỹ sư có giấy phép hành nghề tại Hoa Kỳ nếu không vượt qua hàng loạt khóa học giải tích tại một trường đại học được kiểm định và chứng minh được sự thông thạo các khái niệm giải tích đó qua một kỳ thi đầy thử thách.</p>
+
+<p>Vấn đề lớn thứ hai của giải tích ký hiệu là sự giới hạn của nó đối với một lớp hàm toán học nhất định. Để có thể lấy vi phân ký hiệu một hàm (ví dụ \(y = f(x)\)) nhằm xác định đạo hàm của nó (\(\frac{dy}{dx}\)), trước tiên chúng ta phải có một hàm được viết bằng các ký hiệu toán học để lấy vi phân. Sự thật hiển nhiên này trở thành rào cản khi dữ liệu chúng ta thu được từ một ứng dụng thực tế không thể biểu diễn được bằng ký hiệu toán học. Với một sinh viên giải tích học kỳ đầu, việc xác định đạo hàm của hàm \(V = 2t^2 - 4t + 9\) là chuyện tầm thường, nhưng điều gì xảy ra nếu \(V\) và \(t\) chỉ tồn tại dưới dạng các giá trị được ghi lại trong một bảng số liệu, hoặc dưới dạng một đường xu hướng (trend) do bộ ghi quá trình (process recorder) vẽ ra? Nếu không có một công thức toán học biểu diễn \(V\) như một hàm của \(t\), sẽ không có bất kỳ quy tắc nào học được trong môn giải tích về việc biến đổi các ký hiệu đó có thể áp dụng trực tiếp được. Vấn đề còn tệ hơn nữa đối với phương trình vi phân, nơi có vô số ví dụ cho đến nay vẫn thách thức mọi lời giải của những nhà toán học vĩ đại nhất.</p>
+
+<p>Đó chính là trường hợp xảy ra khi chúng ta áp dụng giải tích vào các giá trị được ghi nhận của biến quá trình (process variable - PV), điểm đặt (setpoint) và đầu ra bộ điều khiển (controller output) trong các quá trình tự động hóa ngoài thực tế. Một biểu đồ xu hướng hiển thị giá trị PV theo thời gian không bao giờ đi kèm sẵn một công thức cho bạn biết \(PV = f(t)\). Chúng ta phải tiếp cận những ứng dụng thực tế này từ một góc độ khác ngoài việc biến đổi ký hiệu nếu muốn hiểu giải tích liên hệ với chúng như thế nào. Sinh viên ngành đo lường và điều khiển (instrumentation) phải đối mặt với vấn đề này khi học về điều khiển PID (PID control): thuật toán cơ bản nhất của điều khiển hồi tiếp (feedback control), được sử dụng trong đại đa số các quá trình công nghiệp để điều chỉnh các biến quá trình về giá trị điểm đặt của chúng.</p>
+
+<p>Có tồn tại một cách tiếp cận khác đối với giải tích mà bất kỳ ai có khả năng thực hiện các phép tính số học cơ bản (cộng, trừ, nhân và chia) và phác thảo đồ thị (vẽ các đường thẳng và chấm điểm trên đồ thị) đều có thể dễ dàng hiểu được. Giải tích số (numerical calculus) sử dụng các phép tính số học đơn giản để xấp xỉ đạo hàm và tích phân trên dữ liệu thực tế. Kết quả không chính xác tuyệt đối như giải tích ký hiệu, nhưng kỹ thuật này hoạt động được trên mọi loại dữ liệu cũng như hầu hết các hàm toán học viết dưới dạng ký hiệu. Hơn nữa, sự đơn giản của các kỹ thuật này mở ra cánh cửa cho những người mà nếu không có nó có thể đã bị sự khắt khe toán học của giải tích ký hiệu làm cho e ngại. Bất kỳ cách nào giúp chúng ta phô diễn vẻ đẹp và tính thực tiễn của các nguyên lý giải tích đến với nhiều người hơn đều là một điều tốt đẹp!</p>
+
+<a class="page-marker" id="p29" href="../liii.pdf#page=56" target="_blank" rel="noopener" title="Mở trang gốc PDF 56 (Trang sách 29) trong liii.pdf">Trang 29 ↗ PDF</a>
+
+<p>Giả sử chúng ta cần tính đạo hàm của một hàm thực tế nào đó, chẳng hạn như thể tích chất lỏng chứa trong một bồn chứa (storage vessel). Đạo hàm của thể tích (\(V\)) theo thời gian (\(t\)) là lưu lượng thể tích (volumetric flow rate) (\(\frac{dV}{dt}\)), do đó đạo hàm theo thời gian của hàm thể tích bồn chứa tại bất kỳ thời điểm xác định nào sẽ chính là lưu lượng ròng chảy vào (hoặc chảy ra khỏi) bồn chứa đó tại thời điểm ấy.</p>
+
+<p>Để xác định bằng phương pháp số đạo hàm của thể tích từ dữ liệu thô, chúng ta có thể thực hiện theo các bước sau:</p>
+
+<ul>
+<li>Chọn hai giá trị thể tích cùng nằm gần thời điểm mà chúng ta quan tâm tính lưu lượng.</li>
+<li>Lấy hiệu của hai giá trị thể tích đó: đây sẽ là \(\Delta V\).</li>
+<li>Lấy hiệu của hai giá trị thời gian tương ứng với hai giá trị thể tích đó: đây sẽ là \(\Delta t\).</li>
+<li>Chia \(\Delta V\) cho \(\Delta t\) để tính xấp xỉ \(\frac{dV}{dt}\) giữa hai thời điểm đó.</li>
+</ul>
+
+<p>Một cách tiếp cận hơi khác đối với phép vi phân số (numerical differentiation) tuân theo các bước sau:</p>
+
+<ul>
+<li>Phác thảo một đồ thị biểu diễn dữ liệu thể tích theo thời gian cho bồn chứa này (nếu việc này chưa được một bộ ghi xu hướng (trend recorder) thực hiện sẵn cho bạn).</li>
+<li>Xác định vị trí thời điểm bạn quan tâm trên đồ thị này, và phác thảo một đường tiếp tuyến (tangent line) tại điểm đó (một đường thẳng có cùng độ dốc với dữ liệu trên đồ thị tại điểm đó).</li>
+<li>Ước lượng độ dốc theo tỷ lệ độ cao trên độ dài ngang (rise-over-run slope) của đường tiếp tuyến này để tính xấp xỉ \(\frac{dV}{dt}\) tại điểm này.</li>
+</ul>
+
+<p>Một hình minh họa là lời nhắc hữu ích về ý nghĩa của phép vi phân đối với bất kỳ hàm số nào được vẽ trên đồ thị: đó chính là độ dốc của hàm số tại một điểm xác định:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0056_f01"><img src="../assets/images/ch01/p0056_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 29" /><figcaption>Hình minh họa — Trang sách 29</figcaption></figure>
+
+<a class="page-marker" id="p30" href="../liii.pdf#page=57" target="_blank" rel="noopener" title="Mở trang gốc PDF 57 (Trang sách 30) trong liii.pdf">Trang 30 ↗ PDF</a>
+
+<p>Giả sử chúng ta cần tính tích phân của một hàm thực tế nào đó, chẳng hạn như lưu lượng chất lỏng chảy qua một đường ống. Tích phân của lưu lượng thể tích (\(Q\)) theo thời gian (\(t\)) là tổng thể tích (\(V\)), do đó tích phân theo thời gian của lưu lượng trên bất kỳ khoảng thời gian xác định nào sẽ chính là tổng thể tích chất lỏng đã chảy qua trong khoảng thời gian đó.</p>
+
+<p>Để xác định bằng phương pháp số tích phân của lưu lượng từ dữ liệu thô, chúng ta có thể thực hiện theo các bước sau:</p>
+
+<ul>
+<li>Xác định khoảng thời gian mà chúng ta dự định tính thể tích, và khoảng thời gian tồn tại của mỗi điểm dữ liệu đo được nằm trong khoảng thời gian đó.</li>
+<li>Nhân từng giá trị lưu lượng đo được với khoảng thời gian của phép đo đó (khoảng thời gian giữa phép đo đó và phép đo kế tiếp) để thu được một giá trị thể tích trong mỗi khoảng thời gian nhỏ.</li>
+<li>Lặp lại bước trên cho từng điểm dữ liệu lưu lượng một cho đến hết khoảng thời gian mà chúng ta quan tâm.</li>
+<li>Cộng tất cả các giá trị thể tích này lại với nhau – kết quả sẽ là thể tích chất lỏng xấp xỉ đã chảy qua đường ống trong khoảng thời gian xác định.</li>
+</ul>
+
+<p>Một cách tiếp cận hơi khác đối với phép tích phân số (numerical integration) tuân theo các bước sau:</p>
+
+<ul>
+<li>Phác thảo một đồ thị biểu diễn dữ liệu lưu lượng theo thời gian cho đường ống này (nếu việc này chưa được một bộ ghi xu hướng thực hiện sẵn cho bạn).</li>
+<li>Đánh dấu khoảng thời gian mà chúng ta dự định tính thể tích (hai đường thẳng đứng trên đồ thị).</li>
+<li>Sử dụng bất kỳ phương pháp hình học nào sẵn có để ước lượng diện tích được giới hạn bởi đường đồ thị và hai vạch thời gian thẳng đứng – kết quả sẽ là thể tích chất lỏng xấp xỉ đã chảy qua đường ống trong khoảng thời gian xác định.</li>
+</ul>
+
+<p>Một hình minh họa là lời nhắc hữu ích về ý nghĩa của phép tích phân đối với bất kỳ hàm số nào được vẽ trên đồ thị: đó chính là diện tích được bao quanh bởi hàm số đó trong một tập hợp các ranh giới xác định:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0057_f01"><img src="../assets/images/ch01/p0057_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 30" /><figcaption>Hình minh họa — Trang sách 30</figcaption></figure>
+
+<a class="page-marker" id="p31" href="../liii.pdf#page=58" target="_blank" rel="noopener" title="Mở trang gốc PDF 58 (Trang sách 31) trong liii.pdf">Trang 31 ↗ PDF</a>
+
+<p>Các mục tiếp theo của chương này sẽ đi sâu vào những chi tiết cụ thể hơn của phép vi phân số và phép tích phân số, kèm theo các ví dụ thực tế để minh họa.</p>
+
+<h2 id="s-1-6">1.6 Phép vi phân số (Numerical differentiation)</h2>
+
+<p>Như chúng ta đã thấy, khái niệm phép vi phân (differentiation) là việc tìm tốc độ thay đổi (rate-of-change) của một biến so với một biến khác (có liên quan). Trong mục này, chúng ta sẽ tìm hiểu ứng dụng thực tế của khái niệm này đối với dữ liệu thực nghiệm, nơi các giá trị số thực tế của các biến được sử dụng để tính toán tốc độ thay đổi tương đối.</p>
+
+<p>Ví dụ, trong lĩnh vực đo lường công nghiệp (industrial instrumentation), chúng ta thường quan tâm đến tốc độ thay đổi theo thời gian của một số biến quá trình (process variable) như áp suất (pressure), mức (level), nhiệt độ (temperature), lưu lượng (flow), v.v., và do đó ta có thể dùng máy tính để tính các tốc độ thay đổi đó, hoặc sau khi sự việc đã xảy ra (từ dữ liệu đã ghi lại) hoặc theo thời gian thực (real time - khi dữ liệu được các cảm biến tiếp nhận và máy tính thu thập). Tương tự, chúng ta cũng có thể quan tâm đến việc tính tốc độ mà một biến quá trình thay đổi theo một biến quá trình khác, khi cả hai đều được các thiết bị đo lường ghi nhận thành các bảng dữ liệu.</p>
+
+<p>Về cơ bản, phép vi phân số (numerical differentiation - dựa trên dữ liệu) là một quy trình số học gồm hai bước. Trước tiên, ta phải dùng phép trừ để tính độ thay đổi của một biến giữa hai điểm khác nhau. Thực tế, ta thực hiện bước này hai lần để xác định độ thay đổi của hai biến mà sau đó ta sẽ so sánh với nhau. Tiếp theo, ta phải dùng phép chia để tính tỉ số giữa độ thay đổi của hai biến đó (tức là độ dốc "tung độ trên hoành độ" — rise-over-run — của đồ thị hàm số).</p>
+
+<p>Ví dụ, hãy xem xét ứng dụng đo áp suất cho một đường ống dẫn (pipeline). Một trong những dấu hiệu chẩn đoán đường ống bị vỡ là áp suất đo được giảm nhanh chóng. Bản thân việc tồn tại áp suất thấp tự nó không hẳn là dấu hiệu cho thấy đường ống bị thủng, mà chính tốc độ sụt giảm của áp suất mới cho thấy đường ống đã bị vỡ. Vì lý do này, các hệ thống điều khiển đường ống (pipeline control systems) có thể được trang bị hệ thống dừng khẩn cấp tự động (automatic shut-down systems) được kích hoạt dựa trên các phép tính tốc độ thay đổi áp suất.</p>
+
+<p>Mối liên hệ giữa sự sụt áp nhanh và sự cố vỡ đường ống không phải là điều gì mới mẻ trong vận hành đường ống. Dưới đây là hình minh họa trích từ trang 566, tập 8 của tạp chí <em>Cassier’s Magazine</em> xuất bản năm 1895, cho thấy các phép đo áp suất nước được ghi bằng máy tự ghi băng giấy (paper strip chart recorder) trên một đường ống cấp nước chính của thành phố. Sự sụt áp gây ra bởi một vết vỡ trên đường ống 36 inch này được thể hiện và chú thích rất rõ trên bản ghi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0058_f01"><img src="../assets/images/ch01/p0058_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 31" /><figcaption>Hình minh họa — Trang sách 31</figcaption></figure>
+
+<a class="page-marker" id="p32" href="../liii.pdf#page=59" target="_blank" rel="noopener" title="Mở trang gốc PDF 59 (Trang sách 32) trong liii.pdf">Trang 32 ↗ PDF</a>
+
+<p>Một ví dụ về bản ghi xu hướng áp suất hiện đại<sup>11</sup> trong sự cố vỡ đường ống được minh họa như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0059_f01"><img src="../assets/images/ch01/p0059_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 32" /><figcaption>Hình minh họa — Trang sách 32</figcaption></figure>
+
+<p>Mặc dù có vẻ đáng ngạc nhiên khi áp suất đường ống lại phục hồi sau điểm thấp nhất ngay sau khi ống bị vỡ, điều quan trọng cần nhớ là nhiều đường ống là các quá trình được điều khiển áp suất (pressure-controlled processes). Sau khi đường ống bị vỡ, thiết bị bơm (pumping equipment) sẽ tự động cố gắng bù lại phần áp suất bị giảm, đó là lý do tại sao áp suất bật tăng trở lại (dù không đạt lại mức trước đó) sau cú sụt giảm ban đầu.</p>
+
+<p>Hiện tượng này giúp giải thích tại sao tốc độ thay đổi áp suất là một chỉ báo chẩn đoán đáng tin cậy hơn đối với sự cố vỡ ống so với việc chỉ dựa vào độ lớn áp suất: bất kỳ cơ chế phát hiện vỡ ống tự động nào chỉ dựa trên việc so sánh đơn giản giữa áp suất đường ống với một ngưỡng cài đặt trước (pre-set threshold) đều có thể không phát hiện chính xác sự cố vỡ ống nếu thiết bị điều chỉnh áp suất (pressure-regulating equipment) có thể nhanh chóng khôi phục áp suất đường ống ngay sau khi vỡ. Ngược lại, một hệ thống dựa trên tốc độ thay đổi sẽ vẫn phát hiện được sự cố vỡ ống dựa trên sự sụt giảm áp suất đột ngột ngay sau khi đứt gãy, ngay cả khi áp suất nhanh chóng phục hồi.</p>
+
+<aside class="footnote"><sup>11</sup>Không giống như bản ghi trích từ tạp chí <em>Cassier’s Magazine</em> chạy theo trình tự thời gian từ phải sang trái, tất cả các bản ghi biểu đồ hiện đại đều chạy từ trái sang phải.</aside>
+
+<a class="page-marker" id="p33" href="../liii.pdf#page=60" target="_blank" rel="noopener" title="Mở trang gốc PDF 60 (Trang sách 33) trong liii.pdf">Trang 33 ↗ PDF</a>
+
+<p>Một máy tính được giao nhiệm vụ tính tốc độ thay đổi áp suất theo thời gian (\(\frac{dP}{dt}\)) sẽ phải liên tục lấy mẫu (sample) giá trị áp suất trong các khoảng thời gian ngắn, sau đó tính thương số giữa độ thay đổi áp suất và độ thay đổi thời gian. Với tốc độ lấy mẫu mỗi 5 phút một lần, chúng ta thấy cách máy tính lập bảng dữ liệu áp suất theo thời gian như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0060_f01"><img src="../assets/images/ch01/p0060_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 33" /><figcaption>Hình minh họa — Trang sách 33</figcaption></figure>
+
+<a class="page-marker" id="p34" href="../liii.pdf#page=61" target="_blank" rel="noopener" title="Mở trang gốc PDF 61 (Trang sách 34) trong liii.pdf">Trang 34 ↗ PDF</a>
+
+<p>Để tính tốc độ thay đổi áp suất theo thời gian trong mỗi khoảng này, máy tính sẽ trừ hai giá trị áp suất liền kề nhau, trừ hai giá trị thời gian liền kề tương ứng, rồi chia hai hiệu số đó cho nhau để thu được kết quả có đơn vị là PSI mỗi phút (PSI per minute). Lấy hai tọa độ dữ liệu đầu tiên trong bảng làm ví dụ:</p>
+
+\[\frac{\Delta P}{\Delta t} = \frac{215.0\text{ PSI} - 217.5\text{ PSI}}{1:25 - 1:20} = \frac{-2.5\text{ PSI}}{5\text{ min}} = -0.5\text{ }\frac{\text{PSI}}{\text{min}}\]
+
+<p>Chu kỳ lấy mẫu mà tại đó máy tính sẽ phát hiện ra sự cố vỡ đường ống nằm giữa 1:35 và 1:40. Tính tốc độ thay đổi áp suất này:</p>
+
+\[\frac{\Delta P}{\Delta t} = \frac{150.0\text{ PSI} - 226.3\text{ PSI}}{1:40 - 1:35} = \frac{-76.3\text{ PSI}}{5\text{ min}} = -15.26\text{ }\frac{\text{PSI}}{\text{min}}\]
+
+<p>Rõ ràng, tốc độ sụt áp \(-15.26\text{ PSI}\) mỗi phút lớn hơn rất nhiều so với mức sụt thông thường là \(-0.5\text{ PSI}\) mỗi phút, qua đó phát tín hiệu cảnh báo vỡ đường ống.</p>
+
+<p>Như bạn có thể thấy, về mặt kỹ thuật, máy tính giám sát đường ống không tính đạo hàm (\(\frac{dP}{dt}\)), mà thực chất là tính các thương số sai phân (difference quotients) (\(\frac{\Delta P}{\Delta t}\)). Là một thiết bị số (digital device), điều tốt nhất mà nó có thể làm được là thực hiện các phép tính tại những điểm rời rạc theo thời gian thực. Rõ ràng là việc tính tốc độ thay đổi theo chu kỳ 5 phút sẽ bỏ sót rất nhiều chi tiết<sup>12</sup>. Tốc độ thay đổi thực tế tại điểm dốc nhất của quá trình sụt áp vượt xa mức \(-15.26\text{ PSI}\) mỗi phút.</p>
+
+<p>Chúng ta hoàn toàn có thể tính tốc độ thay đổi tức thời (instantaneous rate-of-change) của áp suất (\(\frac{dP}{dt}\)) tại thời điểm xảy ra vỡ ống bằng cách quan sát đồ thị và phác họa một đường thẳng gọi là tiếp tuyến (tangent line) trùng với độ dốc tại nơi đồ thị dốc nhất. Mục tiêu của chúng ta là tính chính xác độ dốc của điểm đơn lẻ (dốc nhất) đó trên đồ thị, thay vì một giá trị ước lượng độ dốc giữa hai điểm như máy tính đã làm. Về bản chất, máy tính đã "vẽ" các đoạn thẳng ngắn nối giữa các cặp điểm và tính độ dốc (tung độ trên hoành độ) của các đoạn thẳng đó. Độ dốc của mỗi đoạn thẳng<sup>13</sup> chính là một thương số sai phân: \(\frac{\Delta P}{\Delta t}\). Tuy nhiên, độ dốc của tiếp tuyến khớp với độ dốc tại một điểm duy nhất trên đồ thị hàm số mới chính là đạo hàm (derivative): \(\frac{dP}{dt}\).</p>
+
+<aside class="footnote"><sup>12</sup>Chu kỳ tính tốc độ 5 phút không chỉ làm mất nhiều chi tiết, mà còn gây ra độ trễ thời gian (lên tới) 5 phút khi phát hiện sự cố vỡ đường ống.</aside>
+
+<aside class="footnote"><sup>13</sup>Thuật ngữ kỹ thuật chỉ một đường thẳng đi qua một cặp điểm trên đường cong được gọi là cát tuyến (secant line).</aside>
+
+<a class="page-marker" id="p35" href="../liii.pdf#page=62" target="_blank" rel="noopener" title="Mở trang gốc PDF 62 (Trang sách 35) trong liii.pdf">Trang 35 ↗ PDF</a>
+
+<p>Trước tiên, ta phác họa (bằng tay) một đường tiếp tuyến trùng với phần dốc nhất của đồ thị xu hướng áp suất. Sau đó, ta tính độ dốc của đường tiếp tuyến bằng cách đánh dấu các điểm thuận tiện<sup>14</sup> nơi đường thẳng cắt các vạch chia chính trên thang đo chia độ của đồ thị, rồi tính tỉ số độ tăng theo phương đứng chia cho độ dịch chuyển theo phương ngang (rise over run):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0062_f01"><img src="../assets/images/ch01/p0062_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 35" /><figcaption>Hình minh họa — Trang sách 35</figcaption></figure>
+
+<p>\(\frac{\Delta P}{\Delta t}\)) và việc tính các giá trị đạo hàm thực (\(\frac{dP}{dt}\)) trở nên ngày càng ít khác biệt khi chu kỳ tính toán ngắn lại. Nếu máy tính có thể lấy mẫu và tính toán với tốc độ vô hạn, nó sẽ tạo ra các giá trị đạo hàm thực thay vì các giá trị đạo hàm xấp xỉ.</p>
+
+<aside class="footnote"><sup>14</sup>Xin lưu ý rằng áp suất đường ống thực tế không phải là \(340.0\text{ PSI}\) tại thời điểm 1:37:30. Đây đơn giản chỉ là một tọa độ thuận tiện để đánh dấu vì nó thẳng hàng với các vạch chia trên màn hình xu hướng. Chúng ta chọn các điểm tọa độ trên đường tiếp tuyến dễ quan sát bằng mắt, sau đó tính độ dốc của đường tiếp tuyến bằng các tọa độ đó.</aside>
+
+<a class="page-marker" id="p36" href="../liii.pdf#page=63" target="_blank" rel="noopener" title="Mở trang gốc PDF 63 (Trang sách 36) trong liii.pdf">Trang 36 ↗ PDF</a>
+
+<p>Một thuật toán (algorithm) có thể áp dụng để tính tốc độ thay đổi trong máy tính số được trình bày ở đây, sử dụng một hệ ký hiệu gọi là mã giả (pseudocode)<sup>15</sup>. Để biết thêm thông tin về mã giả, hãy tham khảo mục 29.15.1 bắt đầu ở trang 2392. Mỗi dòng văn bản trong đoạn mã này biểu thị một lệnh để máy tính số thực hiện, lần lượt từng lệnh một, theo thứ tự từ trên xuống dưới. Các từ khóa đánh dấu <code>LOOP</code> và <code>ENDLOOP</code> biểu thị ranh giới của một vòng lặp chương trình (program loop), nơi cùng một tập hợp các lệnh được bao bọc bên trong sẽ được thực thi lặp đi lặp lại theo chu kỳ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0063_f01"><img src="../assets/images/ch01/p0063_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 36" /><figcaption>Hình minh họa — Trang sách 36</figcaption></figure>
+
+<p>Mỗi lệnh <code>SET</code> yêu cầu máy tính gán một giá trị số cho biến ở vế trái của dấu bằng (<code>=</code>), theo giá trị của biến hoặc biểu thức ở vế phải của dấu bằng. Văn bản theo sau hai dấu gạch chéo (<code>//</code>) là phần chú thích (comments), được đưa vào chỉ nhằm giúp người đọc diễn giải mã lệnh chứ không dành cho máy tính.</p>
+
+<p>Chương trình máy tính này sử dụng hai biến để "ghi nhớ" các giá trị của đầu vào (<code>x</code>) và thời gian (<code>t</code>) từ chu kỳ quét trước đó, được đặt tên lần lượt là <code>last x</code> và <code>last t</code>. Các giá trị này được đem trừ khỏi giá trị hiện tại của <code>x</code> và <code>t</code> để thu được các hiệu số (lần lượt là <code>delta x</code> và <code>delta t</code>), sau đó được chia cho nhau để tạo ra một thương số sai phân. Thương số này (<code>rate</code> - tốc độ) có thể được lấy mẫu trong một phần khác của chương trình máy tính nhằm kích hoạt cảnh báo (alarm), thao tác dừng hệ thống (shutdown action), hoặc đơn giản là hiển thị và/hoặc ghi lại giá trị tốc độ phục vụ người vận hành.</p>
+
+<p>Khoảng thời gian (\(\Delta t\)) cho phép tính thương số sai phân của chương trình này đơn giản chính là tần suất thuật toán này "lặp" hay tự lặp lại. Đối với một bộ vi xử lý số (digital microprocessor) hiện đại, con số này có thể lên tới hàng nghìn lần mỗi giây.</p>
+
+<aside class="footnote"><sup>15</sup>"Mã giả" (Pseudocode) là tên gọi dùng để chỉ bất kỳ ngôn ngữ máy tính giả định nào được sử dụng nhằm minh họa một quy trình hay khái niệm mà không cần tham chiếu đến bất kỳ ngôn ngữ lập trình máy tính (thực tế) cụ thể nào. Tôi hoàn toàn có thể trình bày cho bạn cùng thuật toán này bằng mã BASIC, C hoặc Java, nhưng mã giả thực hiện điều đó tốt không kém mà không tạo gánh nặng phải giới thiệu cú pháp lạ lẫm cho người đọc.</aside>
+
+<a class="page-marker" id="p37" href="../liii.pdf#page=64" target="_blank" rel="noopener" title="Mở trang gốc PDF 64 (Trang sách 37) trong liii.pdf">Trang 37 ↗ PDF</a>
+
+<p>Nếu cần một phép tính gần như tức thời đối với biến tốc độ thay đổi, chúng ta có thể quay sang một công nghệ cũ hơn sử dụng mạch điện tử tương tự (analog electronic circuitry)<sup>16</sup>. Một mạch vi phân (differentiator circuit) như vậy sử dụng đặc tính tự nhiên của tụ điện (capacitor) để tạo ra điện áp đầu ra tỉ lệ thuận với tốc độ thay đổi tức thời của điện áp đầu vào:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0064_f01"><img src="../assets/images/ch01/p0064_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 37" /><figcaption>Hình minh họa — Trang sách 37</figcaption></figure>
+
+<p>Hồi tiếp âm (negative feedback) của bộ khuếch đại thuật toán (operational amplifier) tạo thành một điểm đất ảo (virtual ground) tại nút nối giữa tụ điện, điện trở và đầu vào đảo (inverting input). Điều này có nghĩa là tụ điện luôn "nhìn thấy" toàn bộ điện áp đầu vào (\(V_{\text{in}}\)) tại mọi thời điểm. Dòng điện đi qua tụ điện là hàm trực tiếp của đạo hàm điện áp theo thời gian:</p>
+
+\[I = C\frac{dV}{dt}\]
+
+<p>Dòng điện này đi qua điện trở hồi tiếp (feedback resistor), tạo ra một sụt áp (voltage drop) trở thành tín hiệu đầu ra (\(V_{\text{out}}\)). Do đó, điện áp đầu ra của mạch vi phân tương tự này tỉ lệ thuận trực tiếp với đạo hàm theo thời gian của điện áp đầu vào (tức là tốc độ thay đổi của điện áp đầu vào).</p>
+
+<p>Thật sự rất ấn tượng khi một mạch điện đơn giản như vậy, với số lượng linh kiện ít hơn nhiều so với một bộ vi xử lý, thực chất lại có khả năng tính đạo hàm theo thời gian thực của một tín hiệu đang biến thiên tốt hơn công nghệ số hiện đại. Những hạn chế thực sự duy nhất của thiết bị này là độ chính xác (dung sai của các linh kiện được sử dụng) và băng thông (bandwidth) của bộ khuếch đại thuật toán.</p>
+
+<p>Tuy nhiên, sẽ là một sai lầm nếu nghĩ rằng mạch vi phân tương tự phù hợp hơn cho các ứng dụng tính tốc độ trong công nghiệp so với máy tính số, ngay cả khi nó làm tốt hơn việc lấy vi phân các tín hiệu trực tiếp. Một lý lẽ rất xác đáng để ưu tiên các thương số sai phân hơn là đạo hàm thực chính là sự hiện diện của nhiễu (noise) trong tín hiệu đo được. Một bộ vi phân thực thụ, khi tính đạo hàm thực theo thời gian của một tín hiệu trực tiếp, sẽ bắt lấy bất kỳ sự tăng hoặc giảm nào của tín hiệu theo thời gian, bất kể nó diễn ra ngắn đến đâu. Đây là một vấn đề nghiêm trọng khi lấy vi phân các tín hiệu thực tế, bởi vì nhiễu (những lượng "rung lắc" - jittering - nhỏ trong tín hiệu do bất kỳ hiện tượng nào gây ra) sẽ bị một bộ vi phân lý tưởng diễn giải thành những tốc độ thay đổi theo thời gian cực kỳ lớn.</p>
+
+<aside class="footnote"><sup>16</sup>Hệ thống tương tự (analog system) là hệ thống trong đó một đại lượng biến thiên liên tục được biểu diễn một cách tương đồng bởi một đại lượng biến thiên liên tục khác. Trong trường hợp này, chúng ta sử dụng điện áp DC biến thiên để biểu diễn các đại lượng số đang biến thiên (ví dụ: áp suất đường ống).</aside>
+
+<a class="page-marker" id="p38" href="../liii.pdf#page=65" target="_blank" rel="noopener" title="Mở trang gốc PDF 65 (Trang sách 38) trong liii.pdf">Trang 38 ↗ PDF</a>
+
+<p>Nhìn kỹ vào biểu đồ xu hướng áp suất đường ống trước đó sẽ minh họa rõ vấn đề này. Hãy lưu ý các vùng được khoanh tròn (màu đỏ) trên đồ thị, biểu thị những mức tăng và giảm tương đối nhỏ của tín hiệu xảy ra trong những khoảng thời gian rất ngắn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0065_f01"><img src="../assets/images/ch01/p0065_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 38" /><figcaption>Hình minh họa — Trang sách 38</figcaption></figure>
+
+<p>Mặc dù mỗi "bước nhảy" (step) về áp suất tại các vị trí được khoanh tròn này có biên độ nhỏ, nhưng mỗi bước lại xảy ra trong một khoảng gia tăng thời gian cực kỳ ngắn. Vì vậy, mỗi bước nhảy này có tốc độ thay đổi gần như vô hạn (tức là có độ dốc thẳng đứng). Bất kỳ hệ thống cảm biến tốc độ thay đổi nào có khả năng áp dụng phép vi phân thực lên tín hiệu áp suất đều sẽ phát cảnh báo giả (điều kiện tốc độ thay đổi cao) mỗi khi gặp phải một trong các "bước nhảy" này trong tín hiệu. Điều này đồng nghĩa với việc ngay cả trong điều kiện vận hành hoàn toàn bình thường, hệ thống phát hiện tốc độ thay đổi cũng sẽ định kỳ báo động (hoặc thậm chí đóng ngắt cả đường ống!) do sự tồn tại tất yếu của các "dao động rung" nhỏ gây ra bởi nhiễu<sup>17</sup> trong tín hiệu.</p>
+
+<p>Giải pháp tốt nhất cho vấn đề này là sử dụng máy tính số để tính tốc độ thay đổi, thiết lập chu kỳ tính toán đủ chậm sao cho các "dao động rung" nhỏ này được lấy trung bình về các giá trị rất thấp, nhưng vẫn đủ nhanh để mọi tốc độ thay đổi áp suất nghiêm trọng đều sẽ được phát hiện nếu xảy ra. Quay lại thời kỳ mà các mạch điện tử tương tự là lựa chọn khả thi duy nhất để tính tốc độ thay đổi tín hiệu, giải pháp cho vấn đề này là đặt một bộ lọc thông thấp (low-pass filter) trước mạch vi phân để chặn loại nhiễu này không cho lọt tới bộ vi phân.</p>
+
+<p>Phép vi phân theo thời gian có rất nhiều ứng dụng, nhưng cũng có những ứng dụng khác của phép vi phân trong đo lường và điều khiển công nghiệp không dựa trên thời gian. Ví dụ, chúng ta có thể</p>
+
+<aside class="footnote"><sup>17</sup>Một nguồn gây rắc rối khác đối với phép vi phân tín hiệu trực tiếp là khi tín hiệu bắt nguồn từ một cảm biến số (digital sensor). Các thiết bị số, theo đúng bản chất của chúng, chia nhỏ các tín hiệu tương tự thành một chuỗi các bước biên độ rời rạc. Khi một bộ truyền tín hiệu quá trình số (digital process transmitter) gặp một biến quá trình tăng đều hoặc giảm đều, đầu ra của nó tăng hoặc giảm theo các "bước nhảy" rời rạc chứ không liên tục như một bộ truyền tương tự hoàn toàn. Tuy mỗi bước nhảy này khá nhỏ, nhưng vì mỗi bước xảy ra gần như tức thời nên nó vẫn chuyển hóa thành một tốc độ thay đổi cực lớn khi được phát hiện bởi một bộ vi phân lấy mẫu qua các khoảng thời gian nhỏ hoặc lấy mẫu liên tục (như trong trường hợp của mạch vi phân tương tự). Điều này có nghĩa là vấn đề tốc độ thay đổi giả vẫn tồn tại ngay cả trong các hệ thống hoàn toàn không có nhiễu, khi thiết bị phát hiện (và/hoặc kênh truyền thông tin đến hệ thống giám sát) là dạng số chứ không phải dạng tương tự.</aside>
+
+<a class="page-marker" id="p39" href="../liii.pdf#page=66" target="_blank" rel="noopener" title="Mở trang gốc PDF 66 (Trang sách 39) trong liii.pdf">Trang 39 ↗ PDF</a>
+
+<p>sử dụng phép vi phân để biểu diễn độ nhạy (sensitivity) của một thiết bị phi tuyến (non-linear device) theo tốc độ thay đổi của đầu ra trên đầu vào.</p>
+
+<p>Một ứng dụng như vậy là độ nhạy của một cơ cấu gọi là cụm lá chắn/vòi phun (baffle/nozzle assembly) được sử dụng trong nhiều thiết bị khí nén (pneumatic instruments) để chuyển đổi một chuyển động vật lý nhỏ (\(x\)) thành tín hiệu áp suất khí (\(P\)). Cơ cấu rất đơn giản này sử dụng một tấm kim loại phẳng (lá chắn - baffle) để hạn chế dòng khí thoát ra từ một vòi phun nhỏ (nozzle), làm xuất hiện một "áp suất ngược" (backpressure) biến thiên tại vòi phun khi khe hở giữa lá chắn và vòi phun thay đổi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0066_f01"><img src="../assets/images/ch01/p0066_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 39" /><figcaption>Hình minh họa — Trang sách 39</figcaption></figure>
+
+<p>Đồ thị biểu diễn mối quan hệ giữa \(P\) và \(x\) rõ ràng là phi tuyến, có các độ dốc (\(\frac{dP}{dx}\)) khác nhau tại các điểm khác nhau dọc theo dải làm việc của nó. Khi được sử dụng như một phần của cơ cấu hồi tiếp (feedback mechanism) cho một thiết bị tự cân bằng (self-balancing instrument), mục đích của cụm lá chắn/vòi phun là phát hiện chuyển động của lá chắn một cách nhạy nhất có thể: tức là tạo ra độ thay đổi áp suất (\(\Delta P\)) lớn nhất ứng với độ thay đổi chuyển động (\(\Delta x\)) nhỏ nhất. Điều này có nghĩa là người thiết kế thiết bị khí nén nên thiết kế sao cho khe hở lá chắn/vòi phun ở trạng thái bình thường nằm tại điểm có độ dốc cực đại (giá trị \(\frac{dP}{dx}\) cực đại) trên đồ thị.</p>
+
+<a class="page-marker" id="p40" href="../liii.pdf#page=67" target="_blank" rel="noopener" title="Mở trang gốc PDF 67 (Trang sách 40) trong liii.pdf">Trang 40 ↗ PDF</a>
+
+<p>Việc phác thảo một đường tiếp tuyến (tangent line) gần điểm có độ dốc cực đại (“độ dốc” lớn nhất trên đồ thị) cho phép chúng ta xấp xỉ tốc độ biến thiên (rate of change) tại điểm đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0067_f01"><img src="../assets/images/ch01/p0067_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 40" /><figcaption>Hình minh họa — Trang sách 40</figcaption></figure>
+
+<p>Bằng cách chọn các điểm thuận tiện<sup>18</sup> trên đường tiếp tuyến này sao cho trùng với các vạch chia chính trên thang đo của đồ thị, ta tìm được hai tọa độ có thể dùng để tính đạo hàm (derivative) của đường cong tại điểm dốc nhất của nó:</p>
+
+\[\frac{dP}{dx} = \frac{0\text{ PSI} - 18\text{ PSI}}{0.0025\text{ inch} - 0.001\text{ inch}} = \frac{-18\text{ PSI}}{0.0015\text{ inch}} = -12000\text{ PSI per inch}\]
+
+<p>Giá trị cực lớn \(-12000\text{ PSI}\) trên mỗi inch (\(\text{PSI per inch}\)) là tốc độ biến thiên áp suất theo biến thiên khe hở (khoảng hở lá chắn – vòi phun, baffle-nozzle gap). Đừng nhầm lẫn rằng giá trị này ngụ ý cơ cấu đó có thể tạo ra áp suất tới \(12000\text{ PSI}\) – nó đơn giản chỉ mô tả độ nhạy (sensitivity) cực cao của cơ cấu tính theo sự thay đổi \(\text{PSI}\) trên mỗi đơn vị thay đổi chuyển động của lá chắn (baffle). Nói một cách tương tự, việc một chiếc ô tô chạy với tốc độ \(70\) dặm mỗi giờ (\(70\text{ miles per hour}\)) không có nghĩa là nó bắt buộc phải đi hết quãng đường \(70\) dặm!</p>
+
+<p>Khi xem xét đồ thị, ta thấy rõ độ nhạy cao này kéo dài xấp xỉ trong khoảng giá trị áp suất từ \(9\) đến \(14\text{ PSI}\). Nằm ngoài các giá trị áp suất đó, độ dốc của đồ thị bắt đầu giảm dần. Mặc dù vẫn còn nhạy, cơ cấu lá chắn/vòi phun (baffle/nozzle mechanism) sẽ không nhạy với chuyển động của lá chắn ở ngoài khoảng áp suất này như ở bên trong khoảng đó.</p>
+
+<aside class="footnote">
+<p><sup>18</sup> Một lần nữa, chúng ta đang tìm kiếm các điểm mà tại đó đường tiếp tuyến tình cờ giao với các vạch chia chính trên thang đo của đồ thị. Điều này giúp việc tính độ dốc của đường thẳng trở nên tương đối dễ dàng, vì các giá trị áp suất và khoảng cách ứng với những tọa độ đó rất dễ đọc.</p>
+</aside>
+
+<a class="page-marker" id="p41" href="../liii.pdf#page=68" target="_blank" rel="noopener" title="Mở trang gốc PDF 68 (Trang sách 41) trong liii.pdf">Trang 41 ↗ PDF</a>
+
+<h2 id="s-1-7">1.7 Tích phân số (Numerical integration)</h2>
+
+<p>Như chúng ta đã thấy, khái niệm phép tích phân (integration) là tìm sự tích lũy của một biến nhân với một biến khác (có liên quan). Trong mục này, chúng ta sẽ tìm hiểu ứng dụng thực tế của khái niệm này vào dữ liệu thế giới thực, nơi các giá trị số thực tế của các biến được sử dụng để tính tổng tích lũy.</p>
+
+<p>Ví dụ, trong đo lường công nghiệp (industrial instrumentation), chúng ta thường quan tâm đến việc tính toán lượng tích lũy của một lưu chất quá trình (process fluid) nào đó dựa trên lưu lượng (flow rate) đo được của lưu chất đó. Tất nhiên, tốc độ dòng chảy được biểu thị bằng đơn vị khối lượng hoặc thể tích trên một đơn vị thời gian (ví dụ: gallon trên phút - gallons per minute), nhưng tổng lượng tích lũy sẽ được biểu thị đơn thuần bằng đơn vị khối lượng hoặc thể tích (ví dụ: gallon). Chúng ta có thể sử dụng máy tính để tính toán các lượng tích lũy này, hoặc sau khi sự việc đã xảy ra (từ dữ liệu đã ghi lại) hoặc theo thời gian thực (real time).</p>
+
+<p>Tích phân số (numerical integration — tích phân dựa trên dữ liệu) về cơ bản là một quá trình số học gồm hai bước. Đầu tiên, ta phải dùng phép nhân để tính tích của một biến với một số gia nhỏ (increment) của một biến khác (sự thay đổi của biến thứ hai giữa hai điểm khác nhau). Sau đó, ta phải dùng phép cộng để tính tổng tích lũy của các tích đó.</p>
+
+<p>Để minh họa, trước tiên chúng ta sẽ tập trung vào việc lấy tích phân một tín hiệu đo lưu lượng theo thời gian. Lưu lượng của bất kỳ lưu chất nào luôn được biểu thị bằng đơn vị thể tích hoặc khối lượng trên một đơn vị thời gian. Các đơn vị lưu lượng thể tích (volumetric flow) phổ biến là gallon trên phút (gallons per minute), lít trên giây (liters per second), foot khối trên ngày (cubic feet per day), v.v. Các đơn vị lưu lượng khối lượng (mass flow) phổ biến là pound trên giờ (pounds per hour), kilôgam trên phút (kilograms per minute), slug trên giây (slugs per second), v.v. Nếu muốn tính thể tích hoặc khối lượng lưu chất đã đi qua một đường ống – đại diện cho lượng lưu chất được thêm vào hoặc lấy ra khỏi một hệ thống – trong một khoảng thời gian nào đó, ta có thể thực hiện bằng cách tích phân lưu lượng theo thời gian:</p>
+
+\[\Delta V = \int_{a}^{b} Q \, dt\]
+
+\[\Delta m = \int_{a}^{b} W \, dt\]
+
+<p>Trong đó:</p>
+<ul>
+<li>\(\Delta V =\) Thể tích lưu chất được thêm vào hoặc lấy ra</li>
+<li>\(Q =\) Lưu lượng thể tích (volumetric flow rate) của lưu chất</li>
+<li>\(\Delta m =\) Khối lượng lưu chất được thêm vào hoặc lấy ra</li>
+<li>\(W =\) Lưu lượng khối lượng (mass flow rate) của lưu chất</li>
+<li>\(a =\) Điểm bắt đầu của khoảng lấy tích phân</li>
+<li>\(b =\) Điểm kết thúc của khoảng lấy tích phân</li>
+<li>\(t =\) Thời gian</li>
+</ul>
+
+<p>Như thường lệ, tích phân về bản chất là việc nhân một biến với các số gia nhỏ của một biến khác. Nếu một lưu lượng được tích phân theo thời gian, kết quả là đơn vị thời gian sẽ bị triệt tiêu. Chẳng hạn, gallon trên phút trở thành gallon sau khi lấy tích phân; kilôgam trên giây trở thành kilôgam; v.v.</p>
+
+<a class="page-marker" id="p42" href="../liii.pdf#page=69" target="_blank" rel="noopener" title="Mở trang gốc PDF 69 (Trang sách 42) trong liii.pdf">Trang 42 ↗ PDF</a>
+
+<p>Sự triệt tiêu đơn vị thời gian cũng thể hiện rõ nếu ta viết lại các biểu thức dưới dấu tích phân (integrand) trong các phương trình trên để biểu diễn lưu lượng thể tích và lưu lượng khối lượng (lần lượt là \(Q\) và \(W\)) đúng với bản chất tốc độ biến thiên của chúng (\(Q = \frac{dV}{dt}\) và \(W = \frac{dm}{dt}\)):</p>
+
+\[\Delta V = \int_{a}^{b} \frac{dV}{dt} \, dt\]
+
+\[\Delta m = \int_{a}^{b} \frac{dm}{dt} \, dt\]
+
+<p>Rõ ràng là các vi phân thời gian (\(dt\)) triệt tiêu lẫn nhau trong mỗi biểu thức dưới dấu tích phân, chỉ còn lại:</p>
+
+\[\Delta V = \int_{a}^{b} dV\]
+
+\[\Delta m = \int_{a}^{b} dm\]
+
+<p>Vì chúng ta biết ký hiệu tích phân (\(\int\)) đơn giản có nghĩa là “tổng liên tục của” bất cứ đại lượng nào theo sau nó, ta có thể kết luận trong mỗi trường hợp rằng tổng liên tục của các số gia vô cùng nhỏ của một biến chính là một độ biến thiên lớn hơn của chính biến đó. Tổng liên tục của \(dV\) đơn giản là tổng độ biến thiên của \(V\) trong khoảng bắt đầu tại thời điểm \(a\) và kết thúc tại thời điểm \(b\); tương tự, tổng liên tục của \(dm\) đơn giản là tổng độ biến thiên của \(m\) trong khoảng bắt đầu tại thời điểm \(a\) và kết thúc tại thời điểm \(b\).</p>
+
+<p>Một lưu lượng kế (flowmeter) đo lưu lượng của lưu chất sẽ xuất ra một tín hiệu đại diện cho đơn vị thể tích hoặc khối lượng đi qua trong mỗi đơn vị thời gian. Việc tích phân tín hiệu đó theo thời gian sẽ cho ra một giá trị đại diện cho tổng thể tích hoặc khối lượng đã đi qua đường ống trong một khoảng thời gian cụ thể. Một thiết bị vật lý được thiết kế để thực hiện nhiệm vụ tích phân tín hiệu theo thời gian này được gọi là bộ tích phân (integrator) hay bộ cộng dồn / bộ đếm tổng (totalizer):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0069_f01"><img src="../assets/images/ch01/p0069_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 42" /><figcaption>Hình minh họa — Trang sách 42</figcaption></figure>
+
+<a class="page-marker" id="p43" href="../liii.pdf#page=70" target="_blank" rel="noopener" title="Mở trang gốc PDF 70 (Trang sách 43) trong liii.pdf">Trang 43 ↗ PDF</a>
+
+<p>Một ví dụ về bộ tích phân lưu lượng (flow integrator), hay bộ cộng dồn lưu lượng (flow totalizer), được chế tạo cho các hệ thống đo lường khí nén (pneumatic instrument systems) là model 14 của Foxboro. Góc nhìn mặt trước của thiết bị này cho thấy màn hình hiển thị kiểu công-tơ-mét (odometer-style display), trong trường hợp cụ thể này đang hiển thị tổng số pound (\(\text{lb}\)) lưu chất đã đi qua đường ống, với hệ số nhân là \(10\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0070_f01"><img src="../assets/images/ch01/p0070_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 43" /><figcaption>Hình minh họa — Trang sách 43</figcaption></figure>
+
+<p>Việc màn hình hiển thị của thiết bị này giống với đồng hồ đo quãng đường (odometer) của ô tô không phải là sự trùng hợp ngẫu nhiên. Đồng hồ đo quãng đường thực chất chỉ là một dạng bộ tích phân cơ khí (mechanical integrator) khác, thực hiện “cộng dồn” quãng đường xe đã đi. Nếu đồng hồ tốc độ (speedometer) của xe ghi nhận tốc độ (\(v\)) theo đơn vị dặm trên giờ (miles per hour), thì đồng hồ đo quãng đường sẽ tích lũy quãng đường (\(\Delta x\)) theo đơn vị dặm (miles), bởi vì quãng đường (dặm) chính là tích phân theo thời gian của tốc độ (dặm trên giờ):</p>
+
+\[\Delta x = \int_{a}^{b} v \, dt \quad \dots\text{ hoặc }\dots \quad \Delta x = \int_{a}^{b} \frac{dx}{dt} \, dt\]
+
+\[[\text{miles}] = \int_{a}^{b} \left(\left[\frac{\text{miles}}{\text{hour}}\right]\right) [\text{hours}]\]
+
+<p>Trong trường hợp cụ thể này, khi lưu lượng kế đo bằng đơn vị pound trên giờ (pounds per hour) và bộ tích phân ghi nhận khối lượng tích lũy bằng pound (pounds), phép tích phân các đơn vị diễn ra như sau:</p>
+
+\[\Delta m = \int_{a}^{b} W \, dt \quad \dots\text{ hoặc }\dots \quad \Delta m = \int_{a}^{b} \frac{dm}{dt} \, dt\]
+
+\[[\text{pounds}] = \int_{a}^{b} \left(\left[\frac{\text{pounds}}{\text{hour}}\right]\right) [\text{hours}]\]
+
+<a class="page-marker" id="p44" href="../liii.pdf#page=71" target="_blank" rel="noopener" title="Mở trang gốc PDF 71 (Trang sách 44) trong liii.pdf">Trang 44 ↗ PDF</a>
+
+<p>Thiết bị Foxboro model 14 sử dụng một bánh xe tua-bin (turbine wheel) được dẫn động bởi một luồng khí nén từ vòi phun (nozzle). Tốc độ của bánh xe được thiết kế tỷ lệ thuận với lưu lượng lưu chất quá trình do bộ truyền tín hiệu chênh áp khí nén (pneumatic DP transmitter) cảm nhận. Khi lưu lượng quá trình tăng lên, bánh xe quay nhanh hơn. Bánh xe quay này dẫn động một cơ cấu giảm tốc bằng bánh răng (gear-reduction mechanism) để làm quay chậm rãi các chữ số kiểu công-tơ-mét, ghi nhận tổng lượng lưu chất đã đi qua lưu lượng kế:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0071_f01"><img src="../assets/images/ch01/p0071_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 44" /><figcaption>Hình minh họa — Trang sách 44</figcaption></figure>
+
+<p>Khi áp suất tín hiệu khí nén (\(3\text{-}15\text{ PSI}\)) từ một bộ truyền lưu lượng khí nén đi vào ống xếp bằng đồng thau (brass bellows) của thiết bị này, nó ấn xuống một đòn bẩy (lever), đẩy một lá chắn (baffle) tiến về phía vòi phun (nozzle). Khi áp suất ngược tại vòi phun (nozzle backpressure) tăng lên, áp suất khí được khuếch đại sẽ làm quay bánh xe tua-bin để dẫn động màn hình “công-tơ-mét” tích phân. Gắn trên bánh xe tua-bin là một bộ quả văng ly tâm (fly-weights), dưới tác dụng của lực ly tâm (centrifugal force) chúng sẽ đẩy ngược lên đòn bẩy để tái lập trạng thái cân bằng lực (force-balance) nhằm duy trì một khe hở lá chắn – vòi phun (tương đối) không đổi. Nhờ vậy, cơ cấu cân bằng lực hoạt động để thiết lập một mối quan hệ chính xác và có độ lặp lại cao<sup>19</sup> giữa áp suất tín hiệu đo lường và tốc độ tích phân.</p>
+
+<aside class="footnote">
+<p><sup>19</sup> Thiết kế của bộ cộng dồn Foxboro model 14 khá tài tình, vì lực ly tâm biến thiên theo bình phương vận tốc góc. Điều này tạo ra tác dụng tự nhiên là thực hiện phép đặc tính hóa căn bậc hai (square-root characterization) vốn cần thiết đối với hầu hết các thiết bị đo lưu lượng khí nén do bản chất bậc hai (quadratic nature) của đa số các phần tử cảm biến lưu lượng sơ cấp (ví dụ: tấm lỗ tiết lưu - orifice plate, ống venturi - venturi tubes, ống pitot - pitot tubes, v.v.).</p>
+</aside>
+
+<a class="page-marker" id="p45" href="../liii.pdf#page=72" target="_blank" rel="noopener" title="Mở trang gốc PDF 72 (Trang sách 45) trong liii.pdf">Trang 45 ↗ PDF</a>
+
+<p>Một kiểu bộ tích phân rất khác xuất hiện tại đây, đóng vai trò là một phần của bộ điều khiển cho máy nghiền bi (ball mill) dùng để nghiền đá vôi thành các mảnh nhỏ phục vụ sản xuất bê tông. Đá vôi được cấp vào máy nghiền bi trên một thiết bị gọi là băng tải định lượng / cân băng tải (weighfeeder), thiết bị này đo khối lượng đá vôi khi nó đi qua băng chuyền. Bộ điều khiển duy trì “lưu lượng” đá vôi ở một giá trị đặt (setpoint) được chỉ định bằng tấn trên giờ (tons per hour — lưu lượng khối lượng của vật liệu rắn). Màn hình kỹ thuật số LED màu đỏ hiển thị tổng số tấn đã đi qua máy nghiền:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0072_f01"><img src="../assets/images/ch01/p0072_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 45" /><figcaption>Hình minh họa — Trang sách 45</figcaption></figure>
+
+<p>Các đơn vị liên quan đến phép tích phân “dòng chảy” đá vôi đi vào máy nghiền bi có đôi chút khác biệt so với ví dụ minh họa với bộ cộng dồn Foxboro model 14, nhưng nguyên lý thì hoàn toàn giống nhau:</p>
+
+\[\Delta m = \int_{a}^{b} W \, dt\]
+
+\[[\text{tons}] = \int_{a}^{b} \left(\left[\frac{\text{tons}}{\text{hour}}\right]\right) [\text{hours}]\]
+
+<p>Cũng như mọi trường hợp tích phân số khác, một thông tin thiết yếu cần biết khi “cộng dồn” (totalizing) bất kỳ tốc độ nào là đại lượng ban đầu tại thời điểm bắt đầu khoảng cộng dồn. Đây chính là hằng số tích phân (constant of integration) đã được đề cập trước đó. Đối với phép cộng dồn lưu lượng, hằng số này sẽ là thể tích lưu chất ban đầu được ghi nhận tại thời điểm bắt đầu. Đối với đồng hồ đo quãng đường của ô tô, hằng số này là “số dặm” (mileage) ban đầu đã tích lũy trước khi lái xe thực hiện một chuyến đi<sup>20</sup>.</p>
+
+<aside class="footnote">
+<p><sup>20</sup> Các phương tiện được trang bị đồng hồ đo quãng đường hành trình (trip odometer) cho phép người lái đặt lại hằng số tích phân này về không tùy ý, nhờ đó có thể theo dõi quãng đường cho từng chuyến đi riêng lẻ thay vì tính trên toàn bộ vòng đời của chiếc ô tô.</p>
+</aside>
+
+<a class="page-marker" id="p46" href="../liii.pdf#page=73" target="_blank" rel="noopener" title="Mở trang gốc PDF 73 (Trang sách 46) trong liii.pdf">Trang 46 ↗ PDF</a>
+
+<p>Một thuật toán có thể áp dụng để tích phân các tín hiệu thực theo thời gian trong máy tính kỹ thuật số được trình bày tại đây, một lần nữa sử dụng “mã giả” (pseudocode) làm ngôn ngữ máy tính. Mỗi dòng văn bản trong danh sách này đại diện cho một lệnh để máy tính kỹ thuật số thực hiện, lần lượt từng lệnh một, theo thứ tự từ trên xuống dưới. Các mốc đánh dấu <code>LOOP</code> và <code>ENDLOOP</code> đại diện cho ranh giới của một vòng lặp chương trình (program loop), nơi cùng một tập hợp các lệnh được bao bọc bên trong sẽ được thực thi lặp đi lặp lại theo chu kỳ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0073_f01"><img src="../assets/images/ch01/p0073_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 46" /><figcaption>Hình minh họa — Trang sách 46</figcaption></figure>
+
+<p>Chương trình máy tính này sử dụng một biến để “ghi nhớ” giá trị thời gian (\(t\)) từ chu kỳ quét (scan) trước đó, có tên là <code>last t</code>. Giá trị này được trừ khỏi giá trị hiện tại của \(t\) để tạo ra một độ chênh lệch (<code>delta t</code>), sau đó được nhân với giá trị đầu vào \(x\) để tạo thành một tích. Tích này tiếp tục được cộng vào một tổng tích lũy (có tên là <code>total</code>), đại diện cho giá trị đã được tích phân. Giá trị “total” này có thể được lấy mẫu ở một phần khác của chương trình máy tính để kích hoạt cảnh báo (alarm), thao tác dừng khẩn cấp (shutdown action), hoặc đơn giản là hiển thị và/hoặc ghi lại giá trị tổng đã cộng dồn để phục vụ người vận hành.</p>
+
+<p>Chu kỳ thời gian (\(\Delta t\)) cho phép tính thương số sai phân (difference quotient) của chương trình này đơn giản là tần suất thuật toán này “lặp”, hay tự lặp lại. Đối với một bộ vi xử lý kỹ thuật số hiện đại, con số này có thể lên tới hàng nghìn lần mỗi giây. Không giống như phép vi phân (differentiation), nơi tốc độ lấy mẫu (sampling rate) quá cao có thể gây rắc rối do hiểu nhầm nhiễu (noise) thành tốc độ biến thiên cực lớn, không có nguy cơ nào khi lấy mẫu quá nhanh trong phép tích phân số. Máy tính có thể thực hiện tích phân nhanh hết mức có thể mà không gây ra tác động xấu nào.</p>
+
+<p>Một trong những đặc tính cơ bản của phép tích phân là nó bỏ qua nhiễu (noise), đây là một phẩm chất rất tốt cho việc xử lý tín hiệu công nghiệp (industrial signal processing). Những “dao động rung lắc” nhỏ (jittering) trong tín hiệu thường mang tính ngẫu nhiên, nghĩa là cứ mỗi xung nhiễu “lên” (up spike), người ta có thể kỳ vọng sẽ có một xung nhiễu “xuống” tương đương (hoặc một tập hợp các xung “xuống” có trọng lượng tương đương) tại một thời điểm nào đó sau này. Do đó, nhiễu có xu hướng tự triệt tiêu lẫn nhau khi được tích phân theo thời gian.</p>
+
+<p>Cũng giống như phép vi phân, tồn tại những ứng dụng của phép tích phân không dựa trên thời gian. Một ứng dụng như vậy là việc tính toán công cơ học (mechanical work), được định nghĩa là tích của lực (force) và độ dịch chuyển (displacement — quãng đường di chuyển được). Trong các hệ thống cơ học không có năng lượng bị tiêu tán do ma sát, công sẽ dẫn đến sự thay đổi năng lượng mà một vật thể sở hữu.</p>
+
+<a class="page-marker" id="p47" href="../liii.pdf#page=74" target="_blank" rel="noopener" title="Mở trang gốc PDF 74 (Trang sách 47) trong liii.pdf">Trang 47 ↗ PDF</a>
+
+<p>Ví dụ, nếu chúng ta sử dụng một tời nâng (hoist) để nâng một vật nặng \(700\text{ pounds}\) thẳng đứng lên trên chống lại trọng lực một quãng đường \(3\text{ feet}\), chúng ta sẽ thực hiện một công bằng \(2100\text{ foot-pounds}\). Công thực hiện lên vật làm tăng thế năng (potential energy, \(\Delta E\)) của nó thêm \(2100\text{ foot-pounds}\):</p>
+
+\[\Delta E = Fx\]
+
+<p>Trong đó:</p>
+<ul>
+<li>\(\Delta E =\) Độ biến thiên thế năng do công sinh ra, tính bằng joule (hệ mét - metric) hoặc foot-pound (hệ Anh - British)</li>
+<li>\(F =\) Lực thực hiện công, tính bằng newton (hệ mét) hoặc pound (hệ Anh)</li>
+<li>\(x =\) Độ dịch chuyển (displacement) mà trên đó công được thực hiện, tính bằng mét (hệ mét) hoặc foot (hệ Anh)</li>
+</ul>
+
+<p>Chúng ta cũng có thể biểu thị độ biến thiên thế năng này dưới dạng tích phân của lực (\(F\)) nhân với các số gia vô cùng nhỏ của độ dịch chuyển (\(dx\)) trên một khoảng nào đó (từ \(a\) đến \(b\)), bởi vì chúng ta biết tích phân chẳng qua chỉ là một cách tinh vi để nhân các đại lượng với nhau:</p>
+
+\[\Delta E = \int_{a}^{b} F \, dx\]
+
+<p>Giống như bất kỳ tích phân nào khác, sự thay đổi năng lượng tạo ra khi nâng vật nặng này theo phương thẳng đứng có thể được biểu diễn bằng đồ thị dưới dạng diện tích được bao bọc bởi đường đồ thị. Trong trường hợp này, diện tích rất đơn giản để tính toán, vì nó chỉ là một hình chữ nhật đơn giản (chiều cao nhân chiều rộng):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0074_f01"><img src="../assets/images/ch01/p0074_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 47" /><figcaption>Hình minh họa — Trang sách 47</figcaption></figure>
+
+<p>Việc nâng vật nặng lên theo phương thẳng đứng tạo thành một độ biến thiên thế năng dương cho vật thể này, bởi vì mỗi vi phân độ dịch chuyển (\(dx\)) là một đại lượng dương khi chúng ta di chuyển từ độ cao \(0\text{ feet}\) lên độ cao \(3\text{ feet}\):</p>
+
+\[2100\text{ ft-lbs} = \int_{0\text{ ft}}^{3\text{ ft}} (700\text{ lbs}) \, dx\]
+
+<a class="page-marker" id="p48" href="../liii.pdf#page=75" target="_blank" rel="noopener" title="Mở trang gốc PDF 75 (Trang sách 48) trong liii.pdf">Trang 48 ↗ PDF</a>
+
+<p>Một câu hỏi tự nhiên cần đặt ra lúc này là: độ biến thiên năng lượng thu được sẽ là bao nhiêu nếu chúng ta hạ vật nặng từ độ cao \(3\text{ feet}\) trở xuống \(0\text{ feet}\)? Làm như vậy sẽ đi qua chính xác cùng một quãng đường (\(3\text{ feet}\)) trong khi tác dụng chính xác cùng một lực treo (\(700\text{ lbs}\)), và vì thế ta có thể kết luận chắc chắn rằng công sẽ có độ lớn tuyệt đối là \(2100\text{ ft-lbs}\). Tuy nhiên, nếu chúng ta hạ vật xuống, mỗi vi phân độ dịch chuyển (\(dx\)) sẽ là một đại lượng âm<sup>21</sup> khi chúng ta đi từ độ cao lớn hơn xuống độ cao nhỏ hơn. Điều này làm cho công – và độ biến thiên năng lượng tương ứng – cũng trở thành một đại lượng âm:</p>
+
+\[-2100\text{ ft-lbs} = \int_{3\text{ ft}}^{0\text{ ft}} (700\text{ lbs}) \, dx\]
+
+<p>Điều này có nghĩa là nếu chúng ta nâng vật nặng lên độ cao \(3\text{ feet}\), rồi hạ nó trở lại độ cao ban đầu là \(0\text{ feet}\), tổng độ biến thiên thế năng sẽ bằng không:</p>
+
+\[0\text{ ft-lbs} = \int_{0\text{ ft}}^{3\text{ ft}} (700\text{ lbs}) \, dx + \int_{3\text{ ft}}^{0\text{ ft}} (700\text{ lbs}) \, dx\]
+
+<p>Điều này đúng với mọi tích phân có khoảng lấy tích phân bằng không (giá trị bắt đầu và kết thúc giống nhau), bất kể giá trị của biểu thức dưới dấu tích phân tại bất kỳ thời điểm nào là bao nhiêu:</p>
+
+\[0\text{ ft-lbs} = \int_{a}^{a} F \, dx\]
+
+<aside class="footnote">
+<p><sup>21</sup> Khi chúng ta hạ vật nặng xuống mức mặt đất, độ cao (\(x\)) đi từ một giá trị dương về không. Điều này có nghĩa là mỗi vi phân (sự thay đổi vô cùng nhỏ về giá trị) của \(x\) sẽ mang dấu âm, từ đó làm cho biểu thức dưới dấu tích phân \(F \, dx\) có giá trị âm và do đó làm cho tổng tích phân (công) cũng mang giá trị âm theo.</p>
+</aside>
+
+<a class="page-marker" id="p49" href="../liii.pdf#page=76" target="_blank" rel="noopener" title="Mở trang gốc PDF 76 (Trang sách 49) trong liii.pdf">Trang 49 ↗ PDF</a>
+
+<p>Phép tích phân lực và độ dịch chuyển (force and displacement) để tính độ biến thiên thế năng (potential energy) thực sự phát huy hữu ích khi lực thay đổi như một hàm của độ dịch chuyển. Một ví dụ kinh điển cho trường hợp này là sự nén của một lò xo cơ học (mechanical spring), được trình bày trong mục 2.8.3 bắt đầu từ trang 91.</p>
+
+<p>Một ví dụ thực tế cho dạng tính toán này là việc xác định năng lượng tích trữ trong một cây cung của cung thủ khi được kéo đến một độ dịch chuyển nhất định. Đường cong gọi là đường cong lực–độ kéo (force-draw curve) của cung dài (longbow) gần như lý tưởng giống một lò xo lý thuyết, với lực tăng tuyến tính khi dây cung được cung thủ kéo lùi lại. Trong khi đó, đường cong lực–độ kéo của cung trợ lực (compound bow)<sup>22</sup> lại khá phi tuyến tính, với lực giữ (holding force) cần thiết để duy trì cây cung ở trạng thái kéo căng hoàn toàn nhỏ hơn nhiều:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0076_f01"><img src="../assets/images/ch01/p0076_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 49" /><figcaption>Hình minh họa — Trang sách 49</figcaption></figure>
+
+<p>Lực cần thiết để kéo một cây cung trợ lực tăng vọt trong vài inch kéo đầu tiên, đạt đỉnh trong vùng mà cánh tay của cung thủ tạo góc lý tưởng để đạt lực kéo tối đa, sau đó “giảm tải” (lets off) về phía cuối hành trình nơi tay kéo của cung thủ yếu nhất ở vị trí “giữ” (holding position). Kết quả là một cây cung đòi hỏi lực lớn để kéo, nhưng lại tương đối dễ giữ ở trạng thái kéo căng hoàn toàn.</p>
+
+<aside class="footnote">
+<p><sup>22</sup> Tuy một cây cung dài (longbow) thực chất chỉ là một thanh gỗ dài và đàn hồi với sợi dây thẳng căng ngang qua, cung trợ lực (compound bow) lại là một cơ cấu máy móc tinh vi gồm nhiều vòng dây và các ròng rọc hình cam (cam-shaped pulleys) tạo nên mối quan hệ lực–độ kéo phi tuyến tính.</p>
+</aside>
+
+<a class="page-marker" id="p50" href="../liii.pdf#page=77" target="_blank" rel="noopener" title="Mở trang gốc PDF 77 (Trang sách 50) trong liii.pdf">Trang 50 ↗ PDF</a>
+
+<p>Mặc dù cung trợ lực có thể dễ giữ ở trạng thái kéo căng hoàn toàn hơn so với cung dài, với cùng một lực giữ bất kỳ, cung trợ lực tích trữ nhiều năng lượng hơn nhiều so với cung dài, nhờ vào phần diện tích (tích phân lực–độ dịch chuyển) nằm dưới đường cong lớn hơn hẳn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0077_f01"><img src="../assets/images/ch01/p0077_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 50" /><figcaption>Hình minh họa — Trang sách 50</figcaption></figure>
+
+<p>Đây là lý do tại sao cung trợ lực lại mạnh hơn nhiều so với cung dài hay cung “uốn ngược” (recurve bow) có cùng lực giữ: năng lượng được biểu thị bằng phần diện tích lớn hơn nằm dưới đường cong lực–độ kéo tương ứng với năng lượng truyền cho mũi tên khi buông dây lớn hơn, và do đó tạo ra động năng (kinetic energy) lớn hơn cho mũi tên trong khi bay.</p>
+
+<p>Giống như bất kỳ dạng công cơ học (mechanical work) nào khác, năng lượng mà cung thủ truyền vào cây cung có thể dễ dàng được tính toán và biểu thị bằng đơn vị của lực × độ dịch chuyển, thường là newton-mét (joule) trong hệ mét và foot-pound trong hệ Anh. Điều này hoàn toàn hợp lý, vì ta biết rằng phép tích phân (integration) về bản chất là việc nhân các đại lượng với nhau, trong trường hợp này là lực (lực kéo) và độ dịch chuyển (độ kéo dây).</p>
+
+<p>Để thực sự tính được lượng năng lượng tích trữ trong một cây cung ở trạng thái kéo căng hoàn toàn, ta có thể đo đồng thời cả lực và độ dịch chuyển bằng các cảm biến (sensors) khi cung thủ kéo cung, kèm theo một máy tính thực hiện tích phân số (numerical integration) lực theo từng gia số độ kéo theo thời gian thực (real time). Một phương pháp khác là đơn giản vẽ đồ thị lực theo độ kéo như chúng ta đã làm ở đây, rồi sử dụng các phương pháp hình học<sup>23</sup> để xấp xỉ diện tích nằm dưới đường cong.</p>
+
+<aside class="footnote">
+<p><sup>23</sup> Một cách đơn giản để làm điều này là phủ kín toàn bộ vùng tích phân chỉ bằng các hình chữ nhật và hình tam giác, sau đó đo kích thước tất cả các hình đã phác thảo để tính tổng diện tích của chúng.</p>
+</aside>
+
+<a class="page-marker" id="p51" href="../liii.pdf#page=78" target="_blank" rel="noopener" title="Mở trang gốc PDF 78 (Trang sách 51) trong liii.pdf">Trang 51 ↗ PDF</a>
+
+<p>Một ví dụ phức tạp hơn về việc sử dụng tích phân số để tính công là động cơ nhiệt (heat engine), trong đó một pít-tông (piston) nén một lượng khí kín bên trong xi-lanh (cylinder):</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0078_f01"><img src="../assets/images/ch01/p0078_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 51" /><figcaption>Hình minh họa — Trang sách 51</figcaption></figure>
+
+<p>Khi pít-tông được đẩy sâu hơn vào trong xi-lanh, chất khí bị nén lại, tạo ra lực tác dụng lên pít-tông lớn hơn. Điều này đòi hỏi phải tác dụng một lực ngày càng tăng để duy trì chuyển động của pít-tông. Không giống ví dụ nâng một khối lượng có trọng lượng không đổi chống lại lực hút của trọng lực, ở đây lực là một biến số thay đổi động (dynamically changing variable) chứ không phải hằng số. Đồ thị minh họa mối quan hệ giữa độ dịch chuyển của pít-tông và lực tác dụng lên pít-tông.</p>
+
+<a class="page-marker" id="p52" href="../liii.pdf#page=79" target="_blank" rel="noopener" title="Mở trang gốc PDF 79 (Trang sách 52) trong liii.pdf">Trang 52 ↗ PDF</a>
+
+<p>Nếu ta đẩy pít-tông vào trong xi-lanh, lực sẽ tăng khi độ dịch chuyển giảm. Độ biến thiên năng lượng được mô tả bởi tích phân của lực theo độ dịch chuyển, tương đương về mặt đồ thị với diện tích nằm dưới đường cong lực:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0079_f01"><img src="../assets/images/ch01/p0079_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 52" /><figcaption>Hình minh họa — Trang sách 52</figcaption></figure>
+
+<p>Nếu ta từ từ cho phép pít-tông trở về vị trí ban đầu (để áp suất của khối khí kín đẩy nó ra ngoài trở lại), lực của pít-tông giảm xuống khi độ dịch chuyển tăng lên. Mối quan hệ lực/độ dịch chuyển vẫn giống như trước, điểm khác biệt duy nhất là chiều chuyển động bị đảo ngược. Điều này có nghĩa là độ biến thiên năng lượng đang diễn ra trên cùng một khoảng, theo chiều ngược lại (bây giờ từ \(b\) đến \(a\) thay vì từ \(a\) đến \(b\)). Biểu diễn dưới dạng tích phân:</p>
+
+\[\Delta E = \int_b^a F\, dx\]
+
+<p>Như ta đã học, việc đảo ngược chiều đồng nghĩa với việc dấu của tích phân sẽ ngược lại. Nếu việc đẩy pít-tông sâu hơn vào trong xi-lanh biểu thị công được thực hiện lên khối khí kín bởi lực tác dụng, thì giờ đây khối khí sẽ thực hiện công ngược lại lên nguồn tạo lực khi pít-tông trở về vị trí duỗi ra.</p>
+
+<p>Điều này có nghĩa là công thực hiện tổng cộng (net work) sẽ bằng không khi ta đẩy pít-tông vào trong xi-lanh rồi để nó bật trở ra vị trí ban đầu, cũng giống như ta đã thực hiện công tổng cộng bằng không khi nâng một vật nặng lên cao 3 feet trong không khí rồi hạ nó xuống trở lại.</p>
+
+<a class="page-marker" id="p53" href="../liii.pdf#page=80" target="_blank" rel="noopener" title="Mở trang gốc PDF 80 (Trang sách 53) trong liii.pdf">Trang 53 ↗ PDF</a>
+
+<p>Để cơ cấu pít-tông/xi-lanh này có thể hoạt động như một động cơ (engine), ta phải có cách nào đó làm cho độ biến thiên năng lượng theo một chiều lớn hơn chiều kia. Điều này được thực hiện bằng cách gia nhiệt khối khí kín tại điểm nén lớn nhất. Trong động cơ đánh lửa cưỡng bức (spark-ignition engine), chất khí thực chất là hỗn hợp không khí và nhiên liệu, được đốt cháy bởi tia lửa điện. Trong động cơ tự cháy do nén (compression-ignition engine / động cơ diesel), chất khí là không khí sạch, với nhiên liệu được phun vào ở thời điểm cuối cùng để kích hoạt sự cháy. Việc bổ sung nhiệt lượng (từ quá trình đốt cháy) sẽ làm áp suất khí tăng vọt, tạo ra lực tác dụng lên pít-tông lớn hơn lực đã cần để nén khí khi còn nguội. Lực tăng thêm này sẽ dẫn đến độ biến thiên năng lượng lớn hơn khi pít-tông đi ra khỏi xi-lanh so với khi pít-tông đi vào:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0080_f01"><img src="../assets/images/ch01/p0080_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 53" /><figcaption>Hình minh họa — Trang sách 53</figcaption></figure>
+
+<p>Việc biểu diễn công do khí nóng thực hiện bằng diện tích giới hạn bởi đường cong làm sáng tỏ điều này: năng lượng cơ học được giải phóng khi pít-tông di chuyển từ \(b\) đến \(a\) trong “kỳ sinh công” (power stroke) lớn hơn lượng năng lượng đã đầu tư để nén khí khi pít-tông di chuyển từ \(a\) đến \(b\) trong “kỳ nén” (compression stroke). Như vậy, một động cơ đốt trong (internal combustion engine) tạo ra công suất cơ học bằng cách lặp đi lặp lại quá trình nén một lượng khí nguội, gia nhiệt lượng khí đó lên nhiệt độ cao hơn, và sau đó cho lượng khí nóng đó giãn nở để thu hồi năng lượng từ nó.</p>
+
+<a class="page-marker" id="p54" href="../liii.pdf#page=81" target="_blank" rel="noopener" title="Mở trang gốc PDF 81 (Trang sách 54) trong liii.pdf">Trang 54 ↗ PDF</a>
+
+<p>Khi kết thúc kỳ sinh công, một van (valve) mở ra để xả khí nóng và một van khác mở ra để nạp khí nguội. Điều này đưa pít-tông và xi-lanh trở về trạng thái ban đầu, sẵn sàng cho một chu trình các kỳ nén, đánh lửa và sinh công tiếp theo. Chu trình này đôi khi được biểu diễn dưới dạng một “vòng kín” (closed loop) trên đồ thị lực/độ dịch chuyển, như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch01_p0081_f01"><img src="../assets/images/ch01/p0081_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 54" /><figcaption>Hình minh họa — Trang sách 54</figcaption></figure>
+
+<p>Lượng năng lượng đầu ra thực (net energy output) của động cơ khi kết thúc mỗi chu trình tương đương với diện tích nằm bên trong vòng kín. Đây chính là hiệu số giữa các diện tích (các tích phân) của kỳ “nén” và kỳ “sinh công”. Bất kỳ thay đổi thiết kế nào đối với động cơ giúp tạo ra diện tích “vòng kín” lớn hơn (tức là cần ít năng lượng hơn để nén khí, và/hoặc thu được nhiều năng lượng hơn từ sự giãn nở của khí) đều cho ra một động cơ mạnh mẽ hơn. Đây là lý do tại sao các động cơ nhiệt cho công suất đầu ra lớn nhất khi chênh lệch nhiệt độ (giữa khí nguội và khí được gia nhiệt) là lớn nhất: độ chênh lệch nhiệt độ lớn hơn làm cho hai đường cong tách xa nhau hơn theo phương thẳng đứng, qua đó làm tăng diện tích được bao bọc bởi “vòng kín”.</p>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>Hague, Charles A. “The Recording Gauge Applied to Water Pressure and Other Uses”, Cassier’s Magazine Volume 8, London, England, 1895.</p>
+
+<p>Keisler, H. Jerome, Elementary Calculus – An Infinitesimal Approach, Second Edition, University of Wisconsin, 2000.</p>
+
+<p>Stewart, James, Calculus: Concepts and Contexts, 2nd Edition, Brooks/Cole, Pacific Grove, CA, 2001.</p>
+
+<p>Thompson, Silvanus P. and Gardner, Martin, Calculus Made Easy, St. Martin’s Press, New York, NY, 1998.</p></div><div class="chapter-nav"><a class="btn" href="ch00_preface.html">← Lời nói đầu</a><a class="btn" href="ch02.html">Chương 2: Vật lý →</a></div></article>
+  </main>
+</body>
+</html>

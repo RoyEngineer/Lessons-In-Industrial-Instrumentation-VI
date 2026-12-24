@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bìa &amp; Thông tin xuất bản — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="frontmatter" data-unit-file="frontmatter.html" data-unit-title="Bìa &amp; Thông tin xuất bản">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit active" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#lessons-in-industrial-instrumentation">Bài giảng về Đo lường Công nghiệp (Lessons In Industrial Instrumentation)</a></li>
+<li class="lvl-3"><a href="#revision-history">Lịch sử sửa đổi (Revision history)1</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang PDF 1–5</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=1" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.1)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Bìa &amp; Thông tin xuất bản</h1>  <p class="chapter-subtitle">Cover &amp; Publication Info</p></div><div class="reader-content"><figure class="ebook-figure" data-fig-id="frontmatter_cover"><img src="../assets/images/frontmatter/cover.jpg" loading="lazy" alt="Ảnh bìa — Lessons In Industrial Instrumentation" /><figcaption>Ảnh bìa — Lessons In Industrial Instrumentation</figcaption></figure>
+
+<!-- PDF Page 1 -->
+<h2 id="lessons-in-industrial-instrumentation">Bài giảng về Đo lường Công nghiệp (Lessons In Industrial Instrumentation)</h2>
+<p>© 2008-2024 bởi Tony R. Kuphaldt – theo các điều khoản và điều kiện của Giấy phép Công cộng Quốc tế Creative Commons Ghi công 4.0 (Creative Commons Attribution 4.0 International Public License)</p>
+<p>Phiên bản 2.33 (đang phát triển – development) – Cập nhật lần cuối ngày 9 tháng 10 năm 2024</p>
+
+<!-- PDF Page 2 -->
+<p>i</p>
+<p>Bài giảng về Đo lường Công nghiệp (Lessons In Industrial Instrumentation) © 2008-2024 bởi Tony R. Kuphaldt</p>
+<p>Cuốn sách này là một tác phẩm có bản quyền, nhưng được cấp phép theo Giấy phép Công cộng Quốc tế Creative Commons Ghi công 4.0 (Creative Commons Attribution 4.0 International Public License).</p>
+<p>Để xem bản sao của giấy phép này, hãy chuyển đến Phụ lục F (Appendix F), hoặc truy cập <a href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</a>, hoặc gửi thư đến Creative Commons, 171 Second Street, Suite 300, San Francisco, California, 94105, USA. Các điều khoản và điều kiện của giấy phép này cho phép công chúng tự do sao chép, phân phối và/hoặc sửa đổi tất cả các tác phẩm được cấp phép.</p>
+<h3 id="revision-history">Lịch sử sửa đổi (Revision history)<sup>1</sup></h3>
+<ul>
+<li>Phiên bản 0.1 – tháng 7 năm 2008 đến tháng 9 năm 2008 (phát triển ban đầu – initial development)</li>
+<li>Phiên bản 0.2 – phát hành ngày 29 tháng 9 năm 2008 cho sinh viên học kỳ mùa thu sử dụng (mã đăng ký SafeCreative 0810111072182)</li>
+<li>Phiên bản 0.4 – phát hành ngày 12 tháng 1 năm 2009 cho sinh viên học kỳ mùa đông sử dụng (mã đăng ký SafeCreative 0901122394919)</li>
+<li>Phiên bản 0.6 – phát hành ngày 21 tháng 4 năm 2009 cho công chúng sử dụng (mã đăng ký SafeCreative 0904213106101)</li>
+<li>Phiên bản 0.8 – phát hành ngày 8 tháng 9 năm 2009 cho công chúng sử dụng (mã đăng ký SafeCreative 0909094400980)</li>
+<li>Phiên bản 1.0 – phát hành ngày 28 tháng 9 năm 2009 cho công chúng sử dụng (mã đăng ký SafeCreative 0909284601913)</li>
+<li>Phiên bản 1.2 – phát hành ngày 12 tháng 1 năm 2010 cho công chúng sử dụng (mã đăng ký SafeCreative 1001125303242)</li>
+<li>Phiên bản 1.4 – phát hành ngày 11 tháng 4 năm 2010 cho công chúng sử dụng (mã đăng ký SafeCreative 1004125976416)</li>
+<li>Phiên bản 1.6 – phát hành ngày 4 tháng 5 năm 2010 cho công chúng sử dụng (mã đăng ký SafeCreative 1005046194859)</li>
+<li>Phiên bản 1.8 – phát hành ngày 1 tháng 6 năm 2010 cho công chúng sử dụng (mã đăng ký SafeCreative 1006016477958)</li>
+<li>Phiên bản 1.10 – phát hành ngày 28 tháng 6 năm 2010 cho công chúng sử dụng (mã đăng ký SafeCreative 1006286691573)</li>
+<li>Phiên bản 1.12 – phát hành ngày 20 tháng 9 năm 2010 cho công chúng sử dụng (mã đăng ký SafeCreative 1009217397803)</li>
+</ul>
+<aside class="footnote">
+<p><sup>1</sup>Các số phiên bản kết thúc bằng chữ số lẻ là bản đang phát triển (developmental, ví dụ: 0.7, 1.23, 4.5), trong đó chỉ bản sửa đổi mới nhất được công bố cho công chúng. Các số phiên bản kết thúc bằng chữ số chẵn (ví dụ: 0.6, 1.0, 2.14) được coi là bản “phát hành công khai” (public-release) và sẽ được lưu trữ. Các số phiên bản bắt đầu bằng số 0 (ví dụ: 0.1, 0.2, v.v.) đại diện cho các ấn bản đầu tiên còn chưa hoàn thiện đáng kể.</p>
+</aside>
+
+<!-- PDF Page 3 -->
+<p>ii</p>
+<ul>
+<li>Phiên bản 1.14 – phát hành ngày 11 tháng 1 năm 2011 cho công chúng sử dụng (mã đăng ký SafeCreative 1101118240391)</li>
+<li>Phiên bản 1.16 – phát hành ngày 11 tháng 4 năm 2011 cho công chúng sử dụng (mã đăng ký SafeCreative 1104118950581)</li>
+<li>Phiên bản 1.18 – phát hành ngày 4 tháng 7 năm 2011 cho công chúng sử dụng (mã đăng ký SafeCreative 1107069618739)</li>
+<li>Phiên bản 1.20 – phát hành ngày 19 tháng 9 năm 2011 cho công chúng sử dụng (mã đăng ký SafeCreative 1109190093232)</li>
+<li>Phiên bản 1.22 – phát hành ngày 8 tháng 1 năm 2012 cho công chúng sử dụng (mã đăng ký SafeCreative 1201090880285)</li>
+<li>Phiên bản 1.24 – phát hành ngày 8 tháng 4 năm 2012 cho công chúng sử dụng (mã đăng ký SafeCreative 1204091446627)</li>
+<li>Phiên bản 1.26 – phát hành ngày 30 tháng 6 năm 2012 cho công chúng sử dụng</li>
+<li>Phiên bản 1.28 – phát hành ngày 18 tháng 9 năm 2012 cho công chúng sử dụng</li>
+<li>Phiên bản 1.30 – phát hành ngày 5 tháng 1 năm 2013 cho công chúng sử dụng</li>
+<li>Phiên bản 1.32 – phát hành ngày 1 tháng 4 năm 2013 cho công chúng sử dụng</li>
+<li>Phiên bản 1.34 – phát hành ngày 1 tháng 7 năm 2013 cho công chúng sử dụng</li>
+<li>Phiên bản 1.36 – phát hành ngày 23 tháng 9 năm 2013 cho công chúng sử dụng</li>
+<li>Phiên bản 2.00 – phát hành ngày 12 tháng 1 năm 2014 cho công chúng sử dụng</li>
+<li>Phiên bản 2.02 – phát hành ngày 14 tháng 4 năm 2014 cho công chúng sử dụng</li>
+<li>Phiên bản 2.04 – phát hành ngày 8 tháng 8 năm 2014 cho công chúng sử dụng</li>
+<li>Phiên bản 2.06 – phát hành ngày 22 tháng 9 năm 2014 cho công chúng sử dụng</li>
+<li>Phiên bản 2.08 – phát hành ngày 12 tháng 1 năm 2015 cho công chúng sử dụng</li>
+<li>Phiên bản 2.10 – phát hành ngày 7 tháng 4 năm 2015 cho công chúng sử dụng</li>
+<li>Phiên bản 2.12 – phát hành ngày 29 tháng 6 năm 2015 cho công chúng sử dụng</li>
+<li>Phiên bản 2.14 – phát hành ngày 21 tháng 9 năm 2015 cho công chúng sử dụng</li>
+<li>Phiên bản 2.16 – phát hành ngày 1 tháng 1 năm 2016 cho công chúng sử dụng</li>
+<li>Phiên bản 2.18 – phát hành ngày 11 tháng 4 năm 2016 cho công chúng sử dụng</li>
+<li>Phiên bản 2.20 – phát hành ngày 16 tháng 9 năm 2016 cho công chúng sử dụng</li>
+<li>Phiên bản 2.22 – phát hành ngày 8 tháng 4 năm 2017 cho công chúng sử dụng</li>
+</ul>
+
+<!-- PDF Page 4 -->
+<p>iii</p>
+<ul>
+<li>Phiên bản 2.24 – phát hành ngày 4 tháng 7 năm 2017 cho công chúng sử dụng</li>
+<li>Phiên bản 2.26 – phát hành ngày 25 tháng 9 năm 2017 cho công chúng sử dụng</li>
+<li>Phiên bản 2.28 – phát hành ngày 1 tháng 4 năm 2018 cho công chúng sử dụng</li>
+<li>Phiên bản 2.30 – phát hành ngày 12 tháng 9 năm 2018 cho công chúng sử dụng</li>
+</ul>
+
+<!-- PDF Page 5 -->
+<p>iv</p></div><div class="chapter-nav"><a class="btn" href="../index.html">← Trang chủ</a><a class="btn" href="ch00_preface.html">Lời nói đầu →</a></div></article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch16" data-unit-file="ch16.html" data-unit-title="Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-16">Chương 16: Thiết bị đo lường FOUNDATION Fieldbus (FOUNDATION Fieldbus instrumentation)</a></li>
+<li class="lvl-3"><a href="#s-16-1">16.1 Triết lý thiết kế FF (FF design philosophy)</a></li>
+<li class="lvl-3"><a href="#s-16-2">16.2 Lớp vật lý H1 FF (H1 FF Physical layer)</a></li>
+<li class="lvl-3"><a href="#s-16-2-1">16.2.1 Cấu trúc liên kết đoạn mạng (Segment topology)</a></li>
+<li class="lvl-3"><a href="#s-16-2-2">16.2.2 Thiết bị ghép nối (Coupling devices)</a></li>
+<li class="lvl-3"><a href="#s-16-2-3">16.2.3 Các thông số điện (Electrical parameters)</a></li>
+<li class="lvl-3"><a href="#s-16-2-4">16.2.4 Các loại cáp (Cable types)</a></li>
+<li class="lvl-3"><a href="#s-16-2-5">16.2.5 Thiết kế phân đoạn mạng (Segment design)</a></li>
+<li class="lvl-2"><a href="#s-16-3">16.3 Tầng Liên kết Dữ liệu H1 FF (H1 FF Data Link layer)</a></li>
+<li class="lvl-3"><a href="#s-16-3-1">16.3.1 Định địa chỉ thiết bị (Device addressing)</a></li>
+<li class="lvl-3"><a href="#s-16-3-2">16.3.2 Quản lý truyền thông (Communication management)</a></li>
+<li class="lvl-3"><a href="#s-16-3-3">16.3.3 Khả năng của thiết bị (Device capability)</a></li>
+<li class="lvl-2"><a href="#s-16-4">16.4 Các khối chức năng FF (FF function blocks)</a></li>
+<li class="lvl-3"><a href="#s-16-4-1">16.4.1 Khối chức năng tương tự so với khối chức năng số (Analog function blocks versus digital function blocks)</a></li>
+<li class="lvl-3"><a href="#s-16-4-2">16.4.2 Vị trí khối chức năng (Function block location)</a></li>
+<li class="lvl-3"><a href="#s-16-4-3">16.4.3 Các khối chức năng tiêu chuẩn (Standard function blocks)</a></li>
+<li class="lvl-3"><a href="#s-16-4-4">16.4.4 Các khối chức năng đặc thù theo thiết bị (Device-specific function blocks)</a></li>
+<li class="lvl-3"><a href="#s-16-4-5">16.4.5 Trạng thái tín hiệu FF (FF signal status)</a></li>
+<li class="lvl-3"><a href="#s-16-4-6">16.4.6 Các chế độ của khối chức năng (Function block modes)</a></li>
+<li class="lvl-2"><a href="#s-16-5">16.5 Cấu hình và chạy thử thiết bị FF H1 (H1 FF device configuration and commissioning)</a></li>
+<li class="lvl-3"><a href="#s-16-5-1">16.5.1 Các tệp cấu hình (Configuration files)</a></li>
+<li class="lvl-3"><a href="#s-16-5-2">16.5.2 Chạy thử thiết bị (Device commissioning)</a></li>
+<li class="lvl-3"><a href="#s-16-5-3">16.5.3 Hiệu chuẩn và đặt dải đo (Calibration and ranging)</a></li>
+<li class="lvl-2"><a href="#s-16-6">16.6 Khắc phục sự cố phân đoạn FF H1 (H1 FF segment troubleshooting)</a></li>
+<li class="lvl-3"><a href="#s-16-6-1">16.6.1 Điện trở cáp (Cable resistance)</a></li>
+<li class="lvl-3"><a href="#s-16-6-2">16.6.2 Cường độ tín hiệu (Signal strength)</a></li>
+<li class="lvl-3"><a href="#s-16-6-3">16.6.3 Nhiễu điện (Electrical noise)</a></li>
+<li class="lvl-3"><a href="#s-16-6-4">16.6.4 Sử dụng máy hiện sóng trên các phân đoạn H1 (Using an oscilloscope on H1 segments)</a></li>
+<li class="lvl-3"><a href="#s-16-6-5">16.6.5 Truyền lại bản tin (Message re-transmissions)</a></li>
+<li class="lvl-2"><a href="#s-16-7">16.7 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#s-references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 1135–1208 (PDF 1162–1235)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=1162" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.1162)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</h1>  <p class="chapter-subtitle">FOUNDATION Fieldbus instrumentation</p></div><div class="reader-content"><a class="page-marker" id="p1135" href="../liii.pdf#page=1162" target="_blank" rel="noopener" title="Mở trang gốc PDF 1162 (Trang sách 1135) trong liii.pdf">Trang 1135 ↗ PDF</a>
+
+<h2 id="ch-16">Chương 16: Thiết bị đo lường FOUNDATION Fieldbus (FOUNDATION Fieldbus instrumentation)</h2>
+
+<p>FOUNDATION Fieldbus là một tiêu chuẩn dành cho thiết bị đo lường hiện trường kỹ thuật số (digital field instrumentation), cho phép các thiết bị hiện trường (field instruments) không chỉ giao tiếp kỹ thuật số với nhau mà còn thực thi toàn bộ các thuật toán điều khiển liên tục (continuous control algorithms) (như PID, điều khiển tỷ lệ (ratio control), điều khiển tầng (cascade control), điều khiển truyền thẳng (feedforward control), v.v.) vốn theo truyền thống được triển khai trong các thiết bị điều khiển chuyên dụng. Về bản chất, FOUNDATION Fieldbus mở rộng khái niệm tổng quát của hệ thống điều khiển phân tán (Distributed Control System - DCS) đến tận chính các thiết bị hiện trường. Theo cách này, FOUNDATION Fieldbus tạo nên sự khác biệt khi không chỉ đơn thuần là một “bus” truyền thông kỹ thuật số khác cho công nghiệp – mà thực sự đại diện cho một phương thức mới để triển khai các hệ thống đo lường và điều khiển. Chương này dành riêng để thảo luận về thiết bị đo lường FOUNDATION Fieldbus, dựa trên các khái niệm chung về thu thập dữ liệu kỹ thuật số (digital data acquisition) và truyền thông đã được tìm hiểu trước đó trong cuốn sách này.</p>
+
+<p>Để ngắn gọn, “FOUNDATION Fieldbus” sẽ được viết tắt là FF trong suốt phần còn lại của chương này.</p>
+
+<p>Tiêu chuẩn mạng công nghiệp (industrial network standard) đặc thù này lần đầu tiên được đề xuất dưới dạng ý tưởng vào năm 1984 và được chuẩn hóa chính thức bởi tổ chức Fieldbus Foundation (tổ chức giám sát toàn bộ các tiêu chuẩn và hoạt động kiểm định FF) vào năm 1996. Cho đến nay, việc áp dụng FF diễn ra có phần chậm chạp, chủ yếu giới hạn ở các dự án xây dựng mới. Một trong những “điểm bán hàng” nổi bật của FF là thời gian lắp đặt được rút ngắn, điều này khiến nó trở thành một công nghệ hấp dẫn hơn đối với các công trình lắp đặt mới hoàn toàn so với các dự án cải tạo nâng cấp (retrofit projects).</p>
+
+<a class="page-marker" id="p1136" href="../liii.pdf#page=1163" target="_blank" rel="noopener" title="Mở trang gốc PDF 1163 (Trang sách 1136) trong liii.pdf">Trang 1136 ↗ PDF</a>
+
+<h3 id="s-16-1">16.1 Triết lý thiết kế FF (FF design philosophy)</h3>
+
+<p>Để hiểu rõ mức độ khác biệt của FOUNDATION Fieldbus so với các hệ thống thiết bị đo lường kỹ thuật số khác, hãy xem xét một bố cục điển hình của hệ thống điều khiển phân tán (Distributed Control System - DCS), nơi mọi phép tính và “quyết định” logic đều được thực hiện trong các bộ điều khiển (controllers) chuyên dụng, thường có dạng một “giá cắm” (rack) nhiều bo mạch với (các) bộ xử lý (processor), các bo mạch ngõ vào tương tự (analog input cards), các bo mạch ngõ ra tương tự (analog output cards), và các loại bo mạch I/O (ngõ vào/ngõ ra - input/output) khác:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1163_f01"><img src="../assets/images/ch16/p1163_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1136" /><figcaption>Hình minh họa — Trang sách 1136</figcaption></figure>
+
+<p>Thông tin được truyền đạt ở dạng tương tự (analog form) giữa các bộ điều khiển DCS và các thiết bị hiện trường. Nếu được trang bị đúng loại bo mạch I/O, DCS thậm chí có thể giao tiếp kỹ thuật số với một số thiết bị hiện trường bằng giao thức HART (HART protocol). Điều này cho phép cấu hình từ xa và kiểm tra chẩn đoán (diagnostic testing) các thiết bị hiện trường từ hệ thống máy chủ (host system), hoặc từ bất kỳ đâu dọc theo đường cáp khi sử dụng thiết bị cầm tay giao tiếp HART (hand-held HART communicator).</p>
+
+<a class="page-marker" id="p1137" href="../liii.pdf#page=1164" target="_blank" rel="noopener" title="Mở trang gốc PDF 1164 (Trang sách 1137) trong liii.pdf">Trang 1137 ↗ PDF</a>
+
+<p>Thậm chí có thể xây dựng một hệ thống điều khiển xoay quanh DCS bằng cách sử dụng hoàn toàn các thiết bị hiện trường kỹ thuật số, dùng một giao thức như Profibus PA để trao đổi các tín hiệu biến quá trình (process variable - PV) và biến điều khiển (manipulated variable - MV) đến và đi từ các bộ điều khiển DCS ở tốc độ kỹ thuật số vượt xa tốc độ của HART:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1164_f01"><img src="../assets/images/ch16/p1164_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1137" /><figcaption>Hình minh họa — Trang sách 1137</figcaption></figure>
+
+<p>Lúc này, các thiết bị hiện trường đa biến (multivariable field instruments) có khả năng trao đổi nhanh dữ liệu của chúng với DCS, cùng với các thông tin liên quan đến bảo trì (dải hiệu chuẩn (calibration ranges), thông báo lỗi và cảnh báo (alarms)). Mỗi sợi cáp “fieldbus” là một mạng kỹ thuật số đa điểm (multi-drop digital network), cho phép nhiều thiết bị hiện trường dùng chung trên một sợi cáp và qua đó làm giảm tổng chiều dài cáp cũng như số lượng đầu nối. Các thiết bị ghép nối (coupling devices) có thể được sử dụng thay cho các khối đấu dây (terminal blocks) để kết nối thuận tiện nhiều thiết bị với nhau trên các mạng chung dẫn về DCS. Tuy nhiên, tất cả các thuật toán điều khiển tự động vẫn được triển khai bên trong DCS.</p>
+
+<a class="page-marker" id="p1138" href="../liii.pdf#page=1165" target="_blank" rel="noopener" title="Mở trang gốc PDF 1165 (Trang sách 1138) trong liii.pdf">Trang 1138 ↗ PDF</a>
+
+<p>Một hệ thống FOUNDATION Fieldbus tiến thêm một bước nữa bằng cách cho phép toàn bộ các thuật toán điều khiển được thực thi ngay bên trong các thiết bị hiện trường thay vì phụ thuộc vào các bộ điều khiển DCS để đưa ra các “quyết định” điều khiển tự động. Trên thực tế, DCS thậm chí sẽ không còn cần thiết nếu không có nhu cầu của nhân viên vận hành trong việc giám sát và thay đổi trạng thái hệ thống điều khiển:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1165_f01"><img src="../assets/images/ch16/p1165_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1138" /><figcaption>Hình minh họa — Trang sách 1138</figcaption></figure>
+
+<p>Mặc dù vậy, vẫn hoàn toàn khả thi (và trên thực tế là khá phổ biến) khi đặt các thuật toán điều khiển trong các bộ điều khiển DCS bên cạnh các thuật toán được thực thi bởi các thiết bị hiện trường FF.</p>
+
+<a class="page-marker" id="p1139" href="../liii.pdf#page=1166" target="_blank" rel="noopener" title="Mở trang gốc PDF 1166 (Trang sách 1139) trong liii.pdf">Trang 1139 ↗ PDF</a>
+
+<p>Vị trí của các thuật toán điều khiển – chính là các lệnh vi xử lý (microprocessor instructions) quyết định cách thức mạch vòng (loop) sẽ được điều khiển – trong những hệ thống khác nhau này xứng đáng được làm rõ thêm. Để minh họa điều này, tôi sẽ sử dụng ký hiệu khối chức năng (function block notation) nhằm chỉ ra nơi các thuật toán được thực thi trong từng loại hệ thống, với mỗi khối chức năng (function block) được thể hiện bằng một ô màu vàng trên sơ đồ.</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1166_f01"><img src="../assets/images/ch16/p1166_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1139" /><figcaption>Hình minh họa — Trang sách 1139</figcaption></figure>
+
+<p>Việc chuyển đổi các tín hiệu 4-20 mA từ các bộ truyền tín hiệu (transmitters) thành các giá trị số đã hiệu chỉnh tỷ lệ (scaled digital number values) bên trong DCS diễn ra tại các khối chức năng “ngõ vào tương tự” (analog input - AI) được lập trình trong DCS. Các giá trị đã chuyển đổi này sau đó đi tới các khối chức năng PID, nơi thực hiện các phép tính số học cho các quyết định của mạch vòng điều khiển. Cuối cùng, các giá trị ngõ ra kỹ thuật số của các khối PID được truyền tiếp đến các khối chức năng “ngõ ra tương tự” (analog output - AO), nơi các giá trị đó được chuyển đổi ngược lại thành tín hiệu tương tự 4-20 mA để điều khiển các van điều khiển (control valves), bộ biến tần (variable-frequency drives - VFDs) và các phần tử chấp hành cuối (final control elements) khác. Mỗi “khối chức năng” thực chất chỉ là một đoạn mã lập trình chỉ dẫn cho vi xử lý của DCS biết phải làm gì với các giá trị tín hiệu. Các khối chức năng thường được các kỹ sư và kỹ thuật viên bảo trì DCS lựa chọn và sắp xếp bằng phần mềm lập trình đồ họa (graphical programming software), cho phép đặt các khối chức năng lên một “bảng vẽ” (palette) và nối chúng bằng các đường liên kết để thể hiện nơi tín hiệu đi đến và xuất phát.</p>
+
+<a class="page-marker" id="p1140" href="../liii.pdf#page=1167" target="_blank" rel="noopener" title="Mở trang gốc PDF 1167 (Trang sách 1140) trong liii.pdf">Trang 1140 ↗ PDF</a>
+
+<p>Bây giờ hãy xem xét lại Profibus PA. Ở đây, các thiết bị hiện trường hoàn toàn là kỹ thuật số, giao tiếp với nhau thông qua tín hiệu kỹ thuật số trên một sợi cáp mạng nối về DCS. Điều này có nghĩa là không còn sợi cáp nào mang tín hiệu tương tự nữa, đòi hỏi quá trình chuyển đổi tương tự-số (A/D) và số-tương tự (D/A) phải diễn ra ngay bên trong bản thân các thiết bị hiện trường. Điều đó cũng đồng nghĩa với việc chúng ta có thể loại bỏ các bo mạch I/O tương tự kiểu cũ trong giá cắm DCS, thay thế chúng bằng một bo mạch giao tiếp mạng (network interface card) duy nhất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1167_f01"><img src="../assets/images/ch16/p1167_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1140" /><figcaption>Hình minh họa — Trang sách 1140</figcaption></figure>
+
+<p>Các quyết định điều khiển vẫn diễn ra bên trong vi xử lý của DCS, đó là lý do tại sao các khối chức năng PID vẫn được vẽ bên trong bo mạch bộ xử lý. Tuy nhiên, các phép chuyển đổi tín hiệu tương tự-kỹ thuật số và phép chia tỷ lệ (scaling operations) lại diễn ra ngay trong chính các thiết bị hiện trường. Bản chất của mạng kỹ thuật số là nhiều thiết bị có thể dùng chung cùng một đường cáp truyền thông về DCS, trong đó mỗi thiết bị “lần lượt” giao tiếp theo thời gian.</p>
+
+<a class="page-marker" id="p1141" href="../liii.pdf#page=1168" target="_blank" rel="noopener" title="Mở trang gốc PDF 1168 (Trang sách 1141) trong liii.pdf">Trang 1141 ↗ PDF</a>
+
+<p>Ngược lại, FOUNDATION Fieldbus cho phép ngay cả các quyết định điều khiển cũng diễn ra bên trong các thiết bị hiện trường, giúp giảm tải cho DCS để thực hiện các tác vụ cấp cao hơn khi cần thiết:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1168_f01"><img src="../assets/images/ch16/p1168_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1141" /><figcaption>Hình minh họa — Trang sách 1141</figcaption></figure>
+
+<p>Qua mỗi bước tiến hóa trong thiết kế hệ thống, xu hướng chung là “đẩy” các thuật toán điều khiển tiến sâu hơn ra hiện trường, tách rời khỏi hệ thống điều khiển trung tâm. FOUNDATION Fieldbus là hiện thực hóa tối thượng của xu hướng này, nơi bản thân các thiết bị hiện trường có thể tự đảm nhận mọi chức năng điều khiển cần thiết. Khi đó, những mục đích thiết yếu duy nhất mà DCS còn đảm nhiệm là:</p>
+
+<ul>
+<li>Làm công cụ cấu hình ban đầu và bảo trì cho các thiết bị FF</li>
+<li>Cung cấp cho người vận hành giao diện cho phép hiển thị và điều chỉnh các tham số điều khiển (control parameters)</li>
+<li>Ghi lại dữ liệu “lịch sử” (historical data) dài hạn về quá trình đang được điều khiển</li>
+</ul>
+
+<p>Trên thực tế, với một thiết kế hệ thống FF phù hợp, người ta thậm chí có thể ngắt kết nối DCS khỏi mạng FF, và các thiết bị FF vẫn sẽ tiếp tục điều khiển quá trình như trước đó!</p>
+
+<a class="page-marker" id="p1142" href="../liii.pdf#page=1169" target="_blank" rel="noopener" title="Mở trang gốc PDF 1169 (Trang sách 1142) trong liii.pdf">Trang 1142 ↗ PDF</a>
+
+<p>Điều này không có nghĩa là tất cả các thuật toán điều khiển bắt buộc phải được thực thi bên trong các thiết bị hiện trường trong một hệ thống điều khiển FOUNDATION Fieldbus. Trên thực tế, khá phổ biến việc bắt gặp các hệ thống điều khiển FF được triển khai theo cách máy chủ (DCS) thực hiện phần lớn nhiệm vụ điều khiển. FOUNDATION Fieldbus cho phép chứ không bắt buộc toàn bộ các tác vụ điều khiển phải nằm “tại hiện trường”.</p>
+
+<p>Khi tiêu chuẩn FF đang được thiết kế, hai cấp mạng khác nhau đã được hoạch định: một mạng “tốc độ thấp” (low speed) để kết nối các thiết bị hiện trường với nhau tạo thành các phân đoạn mạng (network segments), và một mạng “tốc độ cao” (high speed) dùng làm “mạng trục” (backbone) toàn nhà máy để truyền tải lượng lớn dữ liệu quá trình trên các khoảng cách xa hơn. Mạng tốc độ thấp (hiện trường) được đặt tên là H1, trong khi mạng tốc độ cao (nhà máy) được đặt tên là H2. Về sau trong quá trình phát triển tiêu chuẩn FF, người ta nhận thấy công nghệ Ethernet hiện có hoàn toàn đáp ứng mọi yêu cầu cơ bản của một “mạng trục” tốc độ cao, và vì vậy quyết định hủy bỏ việc phát triển tiêu chuẩn H2, thay vào đó chọn một phần mở rộng của Ethernet 100 Mbps gọi là HSE (“High Speed Ethernet” – Ethernet tốc độ cao) làm mạng trục FF.</p>
+
+<p>Phần lớn nội dung của chương này sẽ tập trung vào H1 thay vì HSE.</p>
+
+<h3 id="s-16-2">16.2 Lớp vật lý H1 FF (H1 FF Physical layer)</h3>
+
+<p>Lớp 1 (Layer 1) của Mô hình tham chiếu OSI (OSI Reference Model) là nơi định nghĩa các thành phần “vật lý” (physical) của một mạng dữ liệu kỹ thuật số. Mạng H1 FF có các đặc tính sau:</p>
+
+<ul>
+<li>Cáp mạng hai dây (không nối đất) (two-wire ungrounded network cable)</li>
+<li>Trở kháng đặc tính (characteristic impedance) 100 ohm (điển hình)</li>
+<li>Nguồn một chiều (DC power) được truyền trên cùng hai dây dẫn với dữ liệu kỹ thuật số</li>
+<li>Tốc độ dữ liệu (data rate) 31.25 kbps</li>
+<li>Truyền tín hiệu điện áp vi sai (differential voltage signaling) (ngưỡng phát tối thiểu 0.75 volt đỉnh-đỉnh (volts peak-to-peak); ngưỡng thu tối thiểu 0.15 volt đỉnh-đỉnh)</li>
+<li>Mã hóa Manchester (Manchester encoding)</li>
+</ul>
+
+<p>Vì nguồn DC được truyền tải trên cùng hai dây dẫn với dữ liệu kỹ thuật số, điều này có nghĩa là mỗi thiết bị chỉ cần kết nối với hai dây để hoạt động trên một phân đoạn mạng H1. Việc lựa chọn tốc độ dữ liệu (tương đối) chậm 31.25 kbps cho phép chấp nhận các đoạn cáp và đầu cuối (terminations) chưa hoàn hảo, vốn sẽ gây sự cố cho một mạng tốc độ cao hơn. Mã hóa Manchester nhúng xung nhịp mạng (network clock pulse) đi kèm cùng dữ liệu kỹ thuật số, giúp đơn giản hóa việc đồng bộ hóa (synchronization) giữa các thiết bị.</p>
+
+<p>Như bạn có thể thấy, các thông số thiết kế của lớp 1 đã được lựa chọn nhằm giúp mạng FF H1 dễ dàng xây dựng trong các môi trường công nghiệp khắc nghiệt. Lớp vật lý (physical layer) của FOUNDATION Fieldbus trùng hợp là giống hệt với lớp vật lý của Profibus-PA, giúp đơn giản hóa hơn nữa việc lắp đặt nhờ cho phép sử dụng chung các công cụ kiểm định mạng và phần cứng kết nối.</p>
+
+<a class="page-marker" id="p1143" href="../liii.pdf#page=1170" target="_blank" rel="noopener" title="Mở trang gốc PDF 1170 (Trang sách 1143) trong liii.pdf">Trang 1143 ↗ PDF</a>
+
+<h3 id="s-16-2-1">16.2.1 Cấu trúc liên kết đoạn mạng (Segment topology)</h3>
+<p>Một đoạn mạng (segment) FF H1 tối thiểu bao gồm một bộ nguồn một chiều (DC power supply), một “bộ điều hòa nguồn” (power conditioner), chính xác hai điện trở đầu cuối (terminator resistor)<sup>1</sup> (mỗi đầu mút của cáp một chiếc), một sợi cáp đôi xoắn có bọc chống nhiễu (shielded and twisted-pair cable), và tất nhiên là ít nhất hai thiết bị FF để giao tiếp với nhau. Sợi cáp nối từng thiết bị tới hộp đấu nối gần nhất được gọi là cáp nhánh (spur — đôi khi còn gọi là nhánh rẽ (stub) hoặc dây thả (drop)), trong khi sợi cáp nối tất cả các điểm đấu nối về nguồn cấp chính (nơi thường đặt hệ thống điều khiển phân tán chủ (host DCS)) được gọi là cáp trục chính (trunk — đôi khi gọi là đường chạy chính (home run) đối với đoạn dẫn trực tiếp về hệ thống chủ):</p>
+<figure class="ebook-figure" data-fig-id="ch16_p1170_f01"><img src="../assets/images/ch16/p1170_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1143" /><figcaption>Hình minh họa — Trang sách 1143</figcaption></figure>
+<p>Bộ điều hòa nguồn thể hiện trong sơ đồ này là một mô hình đơn giản hóa của thiết bị thực tế, với chức năng lọc bỏ các xung dữ liệu số (digital data pulses) để chúng không truyền ngược về bộ nguồn DC. Các bộ điều hòa nguồn Fieldbus thương mại là các mạch điện tử phức tạp chứ không đơn thuần là mạng lọc thụ động (passive filter network).</p>
+<p>Thông thường, chúng ta sẽ thấy nhiều hơn hai thiết bị FF được kết nối vào một cáp trục chính, cùng với một hệ thống “chủ” (host) chẳng hạn như thẻ giao tiếp FF của DCS (DCS FF card) để truy cập dữ liệu của các thiết bị FF, thực hiện các tác vụ bảo trì và tích hợp với các vòng điều khiển (control loop) khác. Tuy nhiên, bất kể có bao nhiêu (hoặc ít đến mức nào) thiết bị FF kết nối vào một đoạn mạng H1, luôn phải có chính xác hai điện trở đầu cuối (terminating resistor) trong mỗi đoạn mạng – một chiếc ở mỗi đầu<sup>2</sup> của cáp trục chính. Các mạng điện trở/tụ điện (resistor/capacitor network) này phục vụ mục đích duy nhất là triệt tiêu hiện tượng phản xạ tín hiệu (signal reflection) tại các đầu mút của cáp trục chính, khiến sợi cáp trông như dài vô tận dưới góc nhìn của các tín hiệu xung đang lan truyền. Việc thiếu điện trở đầu cuối sẽ dẫn đến hiện tượng phản xạ tín hiệu</p>
+<aside class="footnote">
+<p><sup>1</sup> Mỗi điện trở đầu cuối FF thực chất là một mạch nối tiếp điện trở/tụ điện (series resistor/capacitor network). Tụ điện chặn dòng điện một chiều (direct current), nhờ đó điện trở \(100\ \Omega\) không tạo ra tải DC lên hệ thống. Dòng điện đáng kể mà một điện trở \(100\text{ ohm}\) sẽ tiêu thụ khi mắc ngang nguồn \(24\text{ VDC}\) nếu không có tụ điện nối tiếp chặn lại (\(24\text{ V} / 100\text{ ohm} = 240\text{ mA}\)) không chỉ gây lãng phí công suất (gần \(6\text{ watt}\) cho mỗi điện trở!) mà dòng điện lớn như vậy còn gây sụt giảm điện áp nguồn không cần thiết tại các cực đấu dây của thiết bị hiện trường do sụt áp (voltage drop) dọc theo chiều dài dây dẫn của cáp đoạn mạng.</p>
+<p><sup>2</sup> Hãy chắc chắn kiểm tra thông số kỹ thuật của thẻ giao tiếp H1 (H1 interface card) thuộc hệ thống chủ, vì nhiều loại đã được tích hợp sẵn điện trở đầu cuối bên trong do mặc định rằng hệ thống chủ sẽ đấu nối vào một đầu xa của cáp trục chính!</p>
+</aside>
+<a class="page-marker" id="p1144" href="../liii.pdf#page=1171" target="_blank" rel="noopener" title="Mở trang gốc PDF 1171 (Trang sách 1144) trong liii.pdf">Trang 1144 ↗ PDF</a>
+<p>tại (các) đầu đường dây không được kết thúc, trong khi các điện trở đầu cuối dư thừa lại gây ra tác động bất lợi tương đương là làm suy giảm cường độ tín hiệu (cũng như có khả năng gây ra các phản xạ tín hiệu ngược pha).</p>
+<p>Tất cả các mạng H1 về bản chất đều là mạch điện song song (parallel electrical circuit), trong đó hai cực đấu nối của mỗi thiết bị hiện trường được mắc song song với nhau. Tuy nhiên, cách bố trí vật lý của các bộ truyền tín hiệu (transmitter) này có thể thay đổi rất đa dạng. Cách đơn giản nhất để nối các thiết bị FF H1 với nhau là phương pháp gọi là “nối chuỗi” (daisy-chain), trong đó mỗi thiết bị nối với hai đoạn cáp, tạo thành một mạng “chuỗi” liên tục từ đầu này sang đầu kia của đoạn mạng:</p>
+<figure class="ebook-figure" data-fig-id="ch16_p1171_f01"><img src="../assets/images/ch16/p1171_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1144" /><figcaption>Hình minh họa — Trang sách 1144</figcaption></figure>
+<p>Dù cấu trúc liên kết này đơn giản như vậy, nó lại mắc phải một nhược điểm lớn: không thể ngắt kết nối bất kỳ thiết bị nào trong đoạn mạng mà không làm gián đoạn tính liên tục của mạng. Việc ngắt kết nối (và cả kết nối lại) bất kỳ thiết bị nào chắc chắn khiến tất cả các thiết bị “phía sau” (downstream) bị mất tín hiệu, dù chỉ trong một khoảng thời gian ngắn. Đây là một rủi ro không thể chấp nhận được trong hầu hết các ứng dụng công nghiệp, vì nó gây phức tạp cho công tác bảo trì và bảo dưỡng từng thiết bị riêng lẻ trên đoạn mạng.</p>
+<a class="page-marker" id="p1145" href="../liii.pdf#page=1172" target="_blank" rel="noopener" title="Mở trang gốc PDF 1172 (Trang sách 1145) trong liii.pdf">Trang 1145 ↗ PDF</a>
+<p>Một cấu trúc liên kết thay thế là bố trí dạng bus (bus layout), trong đó các sợi cáp “nhánh” (spur) ngắn nối các thiết bị vào một sợi cáp “trục chính” (trunk) dài hơn. Các hàng kẹp đấu dây (terminal block) – hoặc thậm chí các khớp nối tháo lắp nhanh (quick-disconnect coupling) – bên trong mỗi hộp đấu nối (junction box) cung cấp phương tiện thuận tiện để ngắt kết nối từng thiết bị riêng lẻ khỏi đoạn mạng mà không làm gián đoạn truyền thông dữ liệu với các thiết bị khác:</p>
+<figure class="ebook-figure" data-fig-id="ch16_p1172_f01"><img src="../assets/images/ch16/p1172_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1145" /><figcaption>Hình minh họa — Trang sách 1145</figcaption></figure>
+<p>Cách bố trí lý tưởng cho mạng dạng “bus” là giảm thiểu chiều dài của từng cáp nhánh, nhằm giảm thiểu độ trễ của các tín hiệu phản xạ từ các đầu không kết thúc của các dây thả. Hãy nhớ rằng chỉ cho phép tối đa hai điện trở đầu cuối trong bất kỳ đoạn mạng liên thông điện nào, và vì thế quy tắc này nghiêm cấm việc gắn thêm điện trở đầu cuối vào đầu của mỗi cáp nhánh.</p>
+<a class="page-marker" id="p1146" href="../liii.pdf#page=1173" target="_blank" rel="noopener" title="Mở trang gốc PDF 1173 (Trang sách 1146) trong liii.pdf">Trang 1146 ↗ PDF</a>
+<p>Một cấu trúc liên kết thay thế nữa cho mạng H1 là cách bố trí gọi là dạng chân gà (chicken-foot arrangement), trong đó một sợi cáp trục chính dài kết thúc tại một bộ chia đa điểm (multi-point junction) cùng với nhiều thiết bị hiện trường và các cáp nhánh của chúng:</p>
+<figure class="ebook-figure" data-fig-id="ch16_p1173_f01"><img src="../assets/images/ch16/p1173_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1146" /><figcaption>Hình minh họa — Trang sách 1146</figcaption></figure>
+<p>Hầu hết các hệ thống FF đều có dạng kết hợp giữa cấu trúc “bus” và “chân gà”, trong đó nhiều thiết bị đấu nối đóng vai trò là điểm kết nối cho hai hoặc nhiều thiết bị hiện trường trên mỗi điểm đấu nối.</p>
+<a class="page-marker" id="p1147" href="../liii.pdf#page=1174" target="_blank" rel="noopener" title="Mở trang gốc PDF 1174 (Trang sách 1147) trong liii.pdf">Trang 1147 ↗ PDF</a>
+<h3 id="s-16-2-2">16.2.2 Thiết bị ghép nối (Coupling devices)</h3>
+<p>Để đơn giản hóa công việc đấu nối các thiết bị Fieldbus vào một đoạn mạng như vậy, nhiều nhà sản xuất bán các thiết bị ghép nối (coupling device — thường được gọi không chính thức là các khối ghép (brick)) có các đầu nối điện tháo lắp nhanh (quick-disconnect electrical fitting) để người dùng cuối không phải tự chế tạo và nghiệm thu các hộp đấu nối sử dụng hàng kẹp đấu dây tiêu chuẩn. Ảnh chụp một thiết bị ghép nối Fieldbus hiệu Turck được minh họa ở đây, cho thấy nhiều sợi cáp nhánh được cắm vào nó:</p>
+<figure class="ebook-figure" data-fig-id="ch16_p1174_f01"><img src="../assets/images/ch16/p1174_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1147" /><figcaption>Hình minh họa — Trang sách 1147</figcaption></figure>
+<p>Các thiết bị ghép nối được khuyến nghị mạnh mẽ cho mọi hệ thống fieldbus công nghiệp, dù là FF hay chuẩn khác. Các thiết bị này không chỉ cung cấp phương tiện thuận tiện để tạo các kết nối có độ tin cậy cao giữa thiết bị hiện trường và cáp trục chính, mà nhiều loại còn được trang bị các tính năng như bảo vệ ngắn mạch (short-circuit protection — để một cáp nhánh hoặc thiết bị hiện trường bị ngắn mạch không làm toàn bộ đoạn mạng ngừng giao tiếp) và đèn LED chỉ thị trạng thái của cáp nhánh.</p>
+<p>Cáp kết nối vào thiết bị ghép nối phải được gắn các đầu cắm (plug) chuyên dụng khớp với các ổ cắm (socket) trên bộ ghép nối (coupler). Điều này gây ra đôi chút vấn đề khi cố gắng kéo loại cáp như vậy qua ống luồn dây điện (electrical conduit): đầu cắm cồng kềnh đòi hỏi phải dùng ống luồn quá khổ để vừa bề rộng của đầu cắm, hoặc đòi hỏi phải lắp đầu cắm vào cáp sau khi đã kéo qua ống luồn. Cả hai phương án đều tốn kém: phương án đầu tốn chi phí đầu tư ban đầu và phương án sau tốn nhân công lắp đặt. Vì lý do này, nhiều đơn vị lắp đặt bỏ hẳn ống luồn dây điện để chuyển sang dùng cáp máng thiết bị đo ITC (“Instrument Tray Cable”).</p>
+<a class="page-marker" id="p1148" href="../liii.pdf#page=1175" target="_blank" rel="noopener" title="Mở trang gốc PDF 1175 (Trang sách 1148) trong liii.pdf">Trang 1148 ↗ PDF</a>
+<p>Một bức ảnh góc rộng hơn chụp thiết bị ghép nối vừa nêu cho thấy nhiều sợi cáp ITC và tuyến đi dây của chúng qua các máng cáp dạng “rổ” lưới thép (wire “basket” style tray) giữa các thiết bị đo quy trình và bồn chứa:</p>
+<figure class="ebook-figure" data-fig-id="ch16_p1175_f01"><img src="../assets/images/ch16/p1175_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1148" /><figcaption>Hình minh họa — Trang sách 1148</figcaption></figure>
+<p>Như có thể thấy rõ trong bức ảnh này, cáp ITC rõ ràng được định mức để chịu phơi nhiễm liên tục dưới ánh nắng mặt trời trực tiếp và độ ẩm, cũng như một mức độ tác động vật lý nhất định (mài mòn, nhiệt độ cao và thấp, v.v.). Điều 727 của Bộ luật Điện Quốc gia Hoa Kỳ (National Electrical Code - NEC) quy định các trường hợp sử dụng và lắp đặt hợp lệ đối với cáp ITC<sup>3</sup>.</p>
+<p>Cần lưu ý rằng mặc dù cáp FF được bọc chống nhiễu và nối đất đúng cách có khả năng chống nhiễu tần số vô tuyến (radio-frequency interference) khá tốt, nhưng các thiết bị ghép nối có thể tạo thành các “điểm yếu” nơi nhiễu vô tuyến có thể xâm nhập vào đoạn mạng. Các kiểu thiết bị ghép nối khác nhau mang lại mức độ miễn nhiễm khác nhau đối với nhiễu RF (Radio Frequency). Những loại làm bằng kim loại và được liên kết nối đất (bonded to ground) đúng cách sẽ được che chắn tốt, trong khi những loại làm bằng nhựa có các cực đấu nối để hở lại mang đến rất ít hoặc không có khả năng bảo vệ. Trong mọi trường hợp, một thực hành tốt là tránh “bấm phát” (keying) bất kỳ máy phát vô tuyến cầm tay (portable radio transmitter) nào ở gần khu vực lân cận của thiết bị ghép nối Fieldbus.</p>
+<aside class="footnote">
+<p><sup>3</sup> Bạn nên tham khảo sách quy chuẩn NEC về các giới hạn cụ thể đối với hệ thống dây ITC. Một số điểm chính bao gồm việc giới hạn chiều dài từng sợi cáp ITC riêng lẻ tối đa là \(50\text{ feet}\), và cố định cơ học sợi cáp theo các khoảng cách không vượt quá \(6\text{ feet}\).</p>
+</aside>
+<a class="page-marker" id="p1149" href="../liii.pdf#page=1176" target="_blank" rel="noopener" title="Mở trang gốc PDF 1176 (Trang sách 1149) trong liii.pdf">Trang 1149 ↗ PDF</a>
+<p>Không phải tất cả các bộ ghép nối Fieldbus đều được định mức cho lắp đặt ngoài trời. Một số được thiết kế để lắp đặt bên trong tủ điện (electrical enclosure), chẳng hạn như mẫu Pepperl+Fuchs này được minh họa lắp trên thanh DIN (DIN rail):</p>
+<figure class="ebook-figure" data-fig-id="ch16_p1176_f01"><img src="../assets/images/ch16/p1176_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1149" /><figcaption>Hình minh họa — Trang sách 1149</figcaption></figure>
+<p>Thiết bị ghép nối Fieldbus này được đặt tên rất trúng là bộ bảo vệ đoạn mạng (segment protector), vì nó không chỉ ghép nối các cáp nhánh vào cáp trục chính của đoạn mạng Fieldbus, mà còn ngăn ngừa tình trạng ngắn mạch ở các cáp nhánh và thiết bị nhánh làm gián đoạn truyền thông trên phần còn lại của đoạn mạng. Nếu quan sát kỹ ở góc trên bên trái của thiết bị ghép nối, bạn sẽ thấy một khối vuông bằng nhựa màu đen với hai chân dẫn được cắm vào hàng kẹp bắt vít: đây là một trong hai điện trở đầu cuối có trong đoạn mạng Fieldbus này, nghĩa là thiết bị ghép nối cụ thể này đang nằm ở vị trí “cuối đường dây” (end of the line) của đoạn mạng.</p>
+<p>Các thiết bị ghép nối được bảo vệ trong tủ điện không chỉ loại bỏ nhu cầu về các đầu nối chống chịu thời tiết đặc biệt và cáp máng thiết bị đo, mà còn được hưởng khả năng miễn nhiễm nhiễu vô tuyến<sup>4</sup> nhờ nằm bên trong một lớp vỏ bọc kim loại.</p>
+<aside class="footnote">
+<p><sup>4</sup> Với điều kiện cửa của tủ kim loại luôn được đóng kín mọi lúc! Việc bấm phát máy phát vô tuyến gần một thiết bị ghép nối như vậy trong khi cửa tủ đang mở sẽ tự rước lấy rắc rối.</p>
+</aside>
+<a class="page-marker" id="p1150" href="../liii.pdf#page=1177" target="_blank" rel="noopener" title="Mở trang gốc PDF 1177 (Trang sách 1150) trong liii.pdf">Trang 1150 ↗ PDF</a>
+
+<h3 id="s-16-2-3">16.2.3 Các thông số điện (Electrical parameters)</h3>
+
+<p>Các mạng FOUNDATION Fieldbus H1 sử dụng mã hóa Manchester (Manchester encoding) để biểu diễn các trạng thái bit: sự chuyển mức “từ cao xuống thấp” (high-to-low transition) biểu diễn mức logic không (0), trong khi sự chuyển mức “từ thấp lên cao” (low-to-high transition) biểu diễn mức logic một (1). Hình minh họa sau đây cho thấy chuỗi dữ liệu 00100 sẽ được biểu diễn như thế nào trong mã hóa Manchester:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1177_f01"><img src="../assets/images/ch16/p1177_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1150" /><figcaption>Hình minh họa — Trang sách 1150</figcaption></figure>
+
+<p>Các thiết bị FF phải có khả năng phân biệt chính xác giữa tín hiệu sườn lên (rising-edge) và sườn xuống (falling-edge) để diễn giải đúng các trạng thái bit của tín hiệu được mã hóa Manchester. Bất kỳ thiết bị nào diễn giải các sườn xung này “bị ngược” sẽ làm đảo mọi bit đơn lẻ! Rất may là vấn đề này dễ tránh bởi vì nguồn DC được cấp bởi hệ thống dây dẫn của phân đoạn mạng H1 (H1 segment) đóng vai trò như một “chìa khóa” để nhận diện dây nào là dây nào, và do đó xác định được xung nào là sườn lên so với xung nào là sườn xuống. Vì lý do này, nhiều (nhưng không phải tất cả!) thiết bị FF có đặc tính không phân biệt cực tính (polarity-insensitive), tự động phát hiện cực tính của phân đoạn mạng và tự bù trừ tương ứng.</p>
+
+<p>Mỗi thiết bị FF tiêu thụ ít nhất 10 mA dòng điện từ phân đoạn mạng, và dòng điện này không biến thiên theo cùng cách mà một thiết bị tương tự (analog) 4-20 mA tiêu thụ các mức dòng điện khác nhau dưới các điều kiện vận hành khác nhau. Luôn nhớ rằng một thiết bị Fieldbus truyền tín hiệu các biến của nó bằng kỹ thuật số (digitally), chứ không phải bằng cách thay đổi dòng điện. Thói quen cũ (và lối tư duy cũ) rất khó bỏ, vì vậy các hệ thống Fieldbus đặt ra những thách thức cho các kỹ thuật viên vốn quen thuộc với hành vi của thiết bị đo lường vòng dòng tương tự (analog current loop instrumentation). Lượng dòng điện tiêu thụ bởi bất kỳ thiết bị FF cụ thể nào phụ thuộc vào chức năng của thiết bị đó – rõ ràng, một số thiết bị sẽ cần nhiều dòng điện hơn<sup>5</sup> để hoạt động so với các thiết bị khác. Mức 10 mA đến 30 mA nên</p>
+
+<aside class="footnote"><sup>5</sup> Khi xem qua tài liệu về nhiều sản phẩm FF của Emerson/Rosemount, tôi tìm thấy các số liệu sau: bộ hiển thị (indicator) model 752 = 17.5 mA, khối logic model 848L = 22 mA, bộ truyền nhiệt độ model 848T = tối đa 22 mA, bộ truyền nhiệt độ model 3244MV = điển hình 17.5 mA, bộ định vị van (valve positioner) model DVC6000f = tối đa 18 mA, khối logic model 848L = 22 mA,</aside>
+
+<a class="page-marker" id="p1151" href="../liii.pdf#page=1178" target="_blank" rel="noopener" title="Mở trang gốc PDF 1178 (Trang sách 1151) trong liii.pdf">Trang 1151 ↗ PDF</a>
+
+<p>được xem là dải dòng điện tiêu thụ chung của mỗi thiết bị FF.</p>
+
+<p>Dải điện áp hoạt động tiêu chuẩn cho các thiết bị FF nằm trong khoảng từ 9 đến 32 V DC. Tuy nhiên, cần lưu ý rằng không phải tất cả các thiết bị của mọi nhà sản xuất đều tuân thủ hoàn toàn tiêu chuẩn của Fieldbus Foundation, và do đó một số thiết bị có thể không hoạt động đúng ở mức điện áp thấp (gần 9 V DC)! Điện áp hoạt động DC phổ biến nhất cho một phân đoạn mạng FF là 24 VDC (điển hình).</p>
+
+<p>Điện áp truyền tối thiểu của một thiết bị FF là 750 mV đỉnh-đỉnh (millivolts peak-to-peak), trong khi mức tín hiệu tối thiểu để một thiết bị FF thu nhận là 150 mV đỉnh-đỉnh. Điều này tương ứng với mức suy hao (attenuation) chấp nhận được là 5:1, hay −14 dB giữa hai thiết bị bất kỳ.</p>
+
+<aside class="footnote">bộ truyền nhiệt độ model 848T = tối đa 22 mA, bộ truyền nhiệt độ model 3244MV = điển hình 17.5 mA, bộ đo mức radar sóng dẫn hướng (guided-wave radar level) model 5500 = 21 mA, bộ đo lưu lượng (chênh áp - differential pressure) model 3095MV = xấp xỉ 17 mA, bộ định vị van model DVC6000f = tối đa 18 mA.</aside>
+
+<a class="page-marker" id="p1152" href="../liii.pdf#page=1179" target="_blank" rel="noopener" title="Mở trang gốc PDF 1179 (Trang sách 1152) trong liii.pdf">Trang 1152 ↗ PDF</a>
+
+<h3 id="s-16-2-4">16.2.4 Các loại cáp (Cable types)</h3>
+
+<p>Cáp Fieldbus được phân cấp theo mã bốn mức (A, B, C, hoặc D), mỗi chữ cái tiếp theo đại diện cho một loại cáp có chất lượng thấp hơn<sup>6</sup>. Bảng sau đây đưa ra các thông số kỹ thuật tối thiểu cho từng loại cáp FF:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1179_f01"><img src="../assets/images/ch16/p1179_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1152" /><figcaption>Hình minh họa — Trang sách 1152</figcaption></figure>
+
+<p>Hãy lưu ý rằng chiều dài tối đa được đưa ra cho mỗi loại cáp là tổng chiều dài của tất cả các đoạn cáp trong một phân đoạn mạng, tức là chiều dài cáp trục chính (trunk length) cộng với tất cả chiều dài cáp nhánh (spur lengths). Theo nguyên tắc chung, chiều dài cáp nhánh nên được giữ càng ngắn càng tốt. Việc đi tuyến cáp trục chính theo hình ngoằn ngoèo (serpentine fashion) để đặt các thiết bị ghép nối (coupling devices) gần với các thiết bị đo tương ứng của chúng sẽ tốt hơn là làm thẳng tuyến đi của cáp trục chính. Các hình minh họa sau đây đối chiếu hai cách tiếp cận này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1179_f02"><img src="../assets/images/ch16/p1179_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1152" /><figcaption>Hình minh họa — Trang sách 1152</figcaption></figure>
+
+<aside class="footnote"><sup>6</sup> Tôi đã xây dựng thành công một số hệ thống FF “trình diễn” bằng các loại cáp có chất lượng đáng ngờ, bao gồm cả dây điện đèn (lamp “zip” cord), mà không dùng bất kỳ điện trở đầu cuối (termination resistors) nào! Nếu khoảng cách liên quan là ngắn, hầu như bất kỳ loại cáp hay tình trạng cáp nào cũng đều dùng được. Tuy nhiên, khi lập kế hoạch lắp đặt bất kỳ hệ thống Fieldbus thực tế nào, bạn tuyệt đối không bao giờ nên cố tiết kiệm tiền bằng cách mua cáp cấp thấp hơn. Những rắc rối mà bạn có khả năng gặp phải do hậu quả của việc sử dụng cáp dưới chuẩn sẽ lớn hơn nhiều so với khoản chi phí ban đầu tiết kiệm được khi mua nó.</aside>
+
+<a class="page-marker" id="p1153" href="../liii.pdf#page=1180" target="_blank" rel="noopener" title="Mở trang gốc PDF 1180 (Trang sách 1153) trong liii.pdf">Trang 1153 ↗ PDF</a>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1180_f01"><img src="../assets/images/ch16/p1180_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1153" /><figcaption>Hình minh họa — Trang sách 1153</figcaption></figure>
+
+<p>Nếu cần khoảng cách lớn hơn cho một phân đoạn mạng, có thể bổ sung các thiết bị gọi là bộ lặp tín hiệu (repeaters) để cảm nhận và phát lại tín hiệu FF đã mã hóa Manchester giữa các tuyến cáp trục chính. Có thể sử dụng tối đa bốn bộ lặp tín hiệu để mở rộng bất kỳ phân đoạn H1 nào.</p>
+
+<a class="page-marker" id="p1154" href="../liii.pdf#page=1181" target="_blank" rel="noopener" title="Mở trang gốc PDF 1181 (Trang sách 1154) trong liii.pdf">Trang 1154 ↗ PDF</a>
+
+<p>Như thường lệ, việc đi dây gọn gàng giúp hệ thống thiết bị đo lường dễ bảo trì và dễ chẩn đoán hơn khi có sự cố xảy ra. Bức ảnh sau đây cho thấy một nhóm ba hộp đấu nối (junction boxes) FOUNDATION Fieldbus và các sợi cáp mạng (màu cam). Các thiết bị ghép nối nằm bên trong mỗi vỏ hộp liên kết từng sợi cáp nhánh với cáp trục chính:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1181_f01"><img src="../assets/images/ch16/p1181_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1154" /><figcaption>Hình minh họa — Trang sách 1154</figcaption></figure>
+
+<a class="page-marker" id="p1155" href="../liii.pdf#page=1182" target="_blank" rel="noopener" title="Mở trang gốc PDF 1182 (Trang sách 1155) trong liii.pdf">Trang 1155 ↗ PDF</a>
+
+<h3 id="s-16-2-5">16.2.5 Thiết kế phân đoạn mạng (Segment design)</h3>
+
+<p>Ngoài chiều dài cáp tối đa (tổng cộng) và số lượng bộ lặp tín hiệu, hàng loạt các chi tiết khác<sup>7</sup> cùng tác động để giới hạn cách thức đi dây cho bất kỳ phân đoạn H1 cụ thể nào. Để giúp cả kỹ sư lẫn kỹ thuật viên xử lý các chi tiết này, các nhà sản xuất thường cung cấp miễn phí phần mềm công cụ thiết kế phân đoạn (segment design tool software) nhằm kiểm tra xác nhận trước một thiết kế phân đoạn trên máy tính trước khi mua linh kiện và lắp đặt ngoài hiện trường. Ảnh chụp màn hình lấy từ phần mềm của Emerson cho thấy một bố cục phân đoạn FF điển hình có thể trông như thế nào:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1182_f01"><img src="../assets/images/ch16/p1182_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1155" /><figcaption>Hình minh họa — Trang sách 1155</figcaption></figure>
+
+<p>Một tính năng rất hữu ích của các gói phần mềm thiết kế phân đoạn này là cơ sở dữ liệu tích hợp sẵn về các thành phần FF. Mỗi khi bạn “chọn” một thành phần cụ thể để đặt vào phân đoạn mô phỏng của mình, chương trình sẽ tham chiếu dữ liệu về dòng điện tiêu thụ của thiết bị đó và các thông số điện khác liên quan đến hiệu năng của phân đoạn. Tất nhiên, mỗi nhà sản xuất sẽ có xu hướng làm nổi bật các thiết bị của riêng họ hơn, và vì thế đôi khi các công cụ phần mềm này mang cảm giác như một bài quảng cáo tiếp thị. Tuy nhiên, bất chấp khía cạnh thương mại trong thiết kế của chúng, chúng cực kỳ hữu ích trong các giai đoạn lập kế hoạch của một mạng FF, và nên được sử dụng bất cứ khi nào có thể.</p>
+
+<p>Một lý do khác để sử dụng phần mềm công cụ thiết kế phân đoạn là để lập tài liệu về hệ thống đi dây của từng phân đoạn FF. Một trong những thứ bị mất đi của mô hình Fieldbus mới là sơ đồ vòng điều khiển (loop diagram hay “loop sheet”) truyền thống, vốn có mục đích ghi lại hệ thống dây tín hiệu dành riêng cho từng vòng đo lường và điều khiển</p>
+
+<aside class="footnote"><sup>7</sup> Tổng dòng điện tiêu thụ của thiết bị, chiều dài cáp nhánh so với số lượng nhánh, các giới hạn về điện áp và dòng điện an toàn nội tại (intrinsic safety), v.v.</aside>
+
+<a class="page-marker" id="p1156" href="../liii.pdf#page=1183" target="_blank" rel="noopener" title="Mở trang gốc PDF 1183 (Trang sách 1156) trong liii.pdf">Trang 1156 ↗ PDF</a>
+
+<p>cụ thể. Trong FOUNDATION Fieldbus, “vòng” điều khiển mang tính ảo (virtual) hơn là vật lý (physical), bao gồm dữ liệu số được gửi qua lại giữa các thiết bị hiện trường, mà đường đi của dữ liệu đó được định nghĩa bởi việc lập trình của các thiết bị. Thực thể đi dây vật lý duy nhất cần lập tài liệu trong một hệ thống FF là phân đoạn mạng, và mỗi phân đoạn rất có thể chứa nhiều hơn một vòng đo lường và/hoặc điều khiển. Trừ khi và cho đến khi một định dạng tài liệu chuẩn hóa<sup>8</sup> được phát minh ra cho các phân đoạn mạng Fieldbus, hình ảnh đồ họa do phần mềm công cụ thiết kế phân đoạn cung cấp là tốt nhất có thể có.</p>
+
+<aside class="footnote"><sup>8</sup> Tại thời điểm viết tài liệu này (năm 2009), ISA vẫn chưa chuẩn hóa các phương pháp lập tài liệu FF mới theo phong cách của sơ đồ vòng (loop sheets) và P&amp;ID. Đây là một trong những trường hợp mà công nghệ đã đi trước quy ước.</aside>
+
+<a class="page-marker" id="p1157" href="../liii.pdf#page=1184" target="_blank" rel="noopener" title="Mở trang gốc PDF 1184 (Trang sách 1157) trong liii.pdf">Trang 1157 ↗ PDF</a>
+
+<h2 id="s-16-3">16.3 Tầng Liên kết Dữ liệu H1 FF (H1 FF Data Link layer)</h2>
+
+<p>Cũng giống như rất nhiều mạng dữ liệu công nghiệp khác, FOUNDATION Fieldbus là một loại mạng “không chuyển mạch” (unswitched) hay “quảng bá” (broadcast). Điều này có nghĩa là mọi quá trình truyền dữ liệu bởi tất cả các thiết bị trên mạng đều được tất cả các thiết bị khác cảm nhận thấy. Nói cách khác, không có thông điệp riêng tư giữa hai thiết bị trên một mạng dùng chung: mọi thiết bị đều “nghe thấy” mọi lượt truyền từ mọi thiết bị khác. Điều này có nghĩa là các thiết bị phải lần lượt giao tiếp với nhau, không được truyền đồng thời. Tầng 2 (Layer 2) của Mô hình tham chiếu OSI (OSI Reference Model) là nơi chúng ta định nghĩa các phần tử “liên kết dữ liệu” (data link) của một mạng dữ liệu số, mô tả cách thức từng thiết bị riêng lẻ thương lượng để giành quyền truyền dữ liệu trên mạng. Dưới đây là danh sách một số thuộc tính tầng 2 của các mạng H1 FF:</p>
+
+<ul>
+  <li>Hành vi mạng chủ/tớ (Master/slave) đối với truyền thông tuần hoàn (cyclic communications) (tức là một thiết bị hỏi vòng các thiết bị khác, và các thiết bị khác chỉ đơn thuần phản hồi)</li>
+  <li>Hành vi mạng truyền thẻ bài ủy quyền (Delegated token) đối với truyền thông phi tuần hoàn (acyclic communications) (tức là các thiết bị lần lượt được cấp thời gian để tự do phát quảng bá)</li>
+  <li>Thiết bị “bộ lập lịch” (scheduler) chuyên dụng để điều phối toàn bộ hoạt động truyền thông trên phân đoạn</li>
+  <li>Trường địa chỉ 8-bit (khả dụng từ 0 đến 255)</li>
+  <li>Tối đa 32 thiết bị “đang hoạt động” (live) trên một phân đoạn</li>
+</ul>
+
+<p>Trên một phân đoạn H1 đang vận hành, một thiết bị gọi là Bộ lập lịch Liên kết Chủ động (Link Active Scheduler, viết tắt là LAS) đóng vai trò là thiết bị “chủ” (master) để điều phối toàn bộ hoạt động truyền thông mạng, tương tự như một cảnh sát giao thông đang điều tiết xe cộ tại một ngã tư đường bộ. Thiết bị LAS có thể là một thiết bị hiện trường thông thường (ví dụ: bộ truyền tín hiệu transmitter, bộ định vị van) hoặc có thể là hệ thống máy chủ (tức là card giao diện phân đoạn H1 của một hệ thống DCS). Tiêu chuẩn FF cho phép có một thiết bị LAS đang vận hành, cùng với nhiều thiết bị LAS dự phòng (back-up LAS) chờ sẵn để tiếp quản nếu LAS chính gặp sự cố vì bất kỳ lý do gì.</p>
+
+<p>Một trong những nhiệm vụ của LAS là “bắt buộc” (compel) các thiết bị hiện trường khác nhau truyền dữ liệu điều khiển quá trình của chúng (các biến quá trình, giá trị đầu ra điều khiển PID, và các biến khác thiết yếu cho việc giám sát và điều khiển vòng), trong khi các thiết bị lập tức phản hồi để trả lời lệnh “compel data” (yêu cầu truyền dữ liệu) của LAS. Các giao tiếp quan trọng này diễn ra theo một lịch trình đều đặn, và do đó được gọi là truyền thông có lịch trình (scheduled) hoặc truyền thông tuần hoàn (cyclic communications). Truyền thông tuần hoàn hoạt động theo kiểu “chủ-tớ” (master-slave), với LAS đóng vai trò là chủ (ra lệnh cho các thiết bị tớ phát quảng bá dữ liệu cụ thể), và tất cả các thiết bị khác chỉ phản hồi khi được LAS gọi tới. Hình thức truyền thông này tương tự như một cảnh sát giao thông đích thân chỉ dẫn từng phương tiện một đi qua ngã tư theo một cách thức đã định trước.</p>
+
+<p>Các khoảng thời gian xen giữa những lượt truyền quan trọng này trên mạng H1 được sử dụng cho quá trình xử lý nội bộ của thiết bị (ví dụ: thực thi thuật toán PID, kiểm tra chẩn đoán) và cũng dành cho việc truyền dữ liệu ít quan trọng hơn. Chính trong những khoảng thời gian không theo lịch trình (unscheduled) hoặc phi tuần hoàn (acyclic) này, các thiết bị lần lượt được LAS cho phép (nhưng không bắt buộc) phát quảng bá các dữ liệu có tầm quan trọng thấp hơn như giá trị đặt của người vận hành (operator setpoints), cập nhật hằng số chỉnh định PID (PID tuning constant updates), xác nhận báo động (alarm acknowledgments), và các thông điệp chẩn đoán. Hình thức truyền thông này tương tự như một cảnh sát giao thông ra hiệu cho cả một làn xe tự do đi vào ngã tư theo ý muốn.</p>
+
+<p>Bản chất có lịch trình của truyền thông tuần hoàn đảm bảo một thời gian đáp ứng tối đa nhất định cho các chức năng điều khiển trọng yếu, một thuộc tính quan trọng của các mạng điều khiển được gọi là tính tất định (determinism). Nếu không có tính tất định, một hệ thống điều khiển không thể được tin cậy để thực hiện các chức năng điều chỉnh trọng yếu một cách kịp</p>
+
+<a class="page-marker" id="p1158" href="../liii.pdf#page=1185" target="_blank" rel="noopener" title="Mở trang gốc PDF 1185 (Trang sách 1158) trong liii.pdf">Trang 1158 ↗ PDF</a>
+
+<p>thời<sup>9</sup>, và trình tự thực thi (sequencing)<sup>10</sup> của các hàm điều khiển như PID, bộ cộng (summers), bộ trừ (subtractors), bộ nhân tỷ lệ (ratio multipliers), và các hàm tương tự có thể bị ảnh hưởng. Do đó, mọi biến trọng yếu của một vòng FF H1 đều được truyền thông giữa các thiết bị theo cách này.</p>
+
+<aside class="footnote"><sup>9</sup> Mặc dù nhiều hệ thống điều khiển công nghiệp đã được xây dựng bằng các mạng không có tính tất định chặt chẽ (ví dụ: Ethernet), nhìn chung hành vi điều khiển tốt vẫn sẽ đạt được nếu thời gian trễ mạng đủ ngắn một cách tùy ý. Việc thiếu tính tất định “cứng” (hard determinism) gây ra vấn đề nhiều hơn trong các hệ thống dừng khẩn cấp an toàn (safety shutdown systems), nơi hệ thống phải đáp ứng trong một khoảng thời gian nhất định để phát huy hiệu quả chức năng an toàn của nó. Một ví dụ công nghiệp về hệ thống an toàn đòi hỏi tính tất định “cứng” là điều khiển chống sụt áp máy nén (compressor surge control). Một ví dụ trong ngành ô tô đòi hỏi tính tất định “cứng” là điều khiển phanh chống bó cứng (anti-lock brake control).</aside>
+
+<aside class="footnote"><sup>10</sup> Bằng thuật ngữ “trình tự thực thi” (sequencing), tôi muốn nói đến việc thực thi tất cả các hàm điều khiển đứng trước (antecedent) trước các hàm “hạ nguồn” (downstream) vốn cần dữ liệu đã qua xử lý đó. Nếu trong một chuỗi các khối chức năng (function blocks) chúng ta có một số khối bị trễ trong quá trình thực thi, các khối khác phụ thuộc vào tín hiệu đầu ra của những khối bị trễ đó sẽ hoạt động dựa trên dữ liệu “cũ”. Điều này thực chất làm tăng thêm thời gian chết (dead time) cho toàn bộ hệ thống điều khiển. Càng có nhiều khối đứng trước trong chuỗi bị trễ về mặt thời gian so với nhu cầu của các khối đứng sau chúng, thì càng có nhiều thời gian chết hiện diện trong toàn hệ thống. Để minh họa, nếu khối A cấp dữ liệu vào khối B và khối B cấp dữ liệu vào khối C, nhưng các khối lại được thực thi theo thứ tự ngược lại (C, rồi đến B, rồi đến A) trên cùng một chu kỳ, thì một khoảng thời gian trễ bằng trọn ba chu kỳ thực thi sẽ biểu hiện rõ trong thuật toán A-B-C.</aside>
+
+<a class="page-marker" id="p1159" href="../liii.pdf#page=1186" target="_blank" rel="noopener" title="Mở trang gốc PDF 1186 (Trang sách 1159) trong liii.pdf">Trang 1159 ↗ PDF</a>
+
+<h3 id="s-16-3-1">16.3.1 Định địa chỉ thiết bị (Device addressing)</h3>
+
+<p>Các thiết bị FOUNDATION Fieldbus (còn gọi là nút mạng — node) được định địa chỉ bằng một số nhị phân tám bit (eight-bit binary number) khi hoạt động trên một phân đoạn H1 (H1 segment). Trường số nhị phân này tự nhiên hỗ trợ dải địa chỉ tối đa từ 0 đến 255 (hệ thập phân — decimal), hoặc từ 00 đến FF (hệ thập lục phân — hexadecimal). Dải địa chỉ này được Fieldbus Foundation chia thành các dải con sau đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1186_f01"><img src="../assets/images/ch16/p1186_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1159" /><figcaption>Hình minh họa — Trang sách 1159</figcaption></figure>
+
+<p>Các thiết bị thường được hệ thống chủ (host system — điển hình là một Hệ thống điều khiển phân tán (Distributed Control System - DCS) có khả năng hỗ trợ FF) cấp phát địa chỉ để hoạt động trên phân đoạn, mặc dù vẫn có thể đặt mua các thiết bị đo FF được cấu hình sẵn tại nhà máy với địa chỉ do khách hàng chỉ định khi đặt hàng. Các hệ thống chủ thường được cấu hình để tự động xác định địa chỉ thiết bị thay vì yêu cầu kỹ thuật viên hoặc kỹ sư phải gán thủ công từng địa chỉ. Điều này giúp quá trình chạy thử và nghiệm thu (commissioning) trở nên thuận tiện hơn.</p>
+
+<p>Số lượng tối đa các thiết bị “cố định” (các thiết bị đo trường được lắp đặt) cho phép trên một phân đoạn H1 vì các lý do vận hành là 32, và như bạn thấy, cơ chế định địa chỉ cung cấp số lượng địa chỉ hợp lệ nhiều hơn thế rất nhiều. Một trong nhiều nhiệm vụ được giao cho thiết bị Bộ lập lịch hoạt động liên kết (Link Active Scheduler - LAS) của phân đoạn là thăm dò (probe) các thiết bị mới kết nối vào phân đoạn. Việc này được thực hiện lần lượt từng thiết bị một, trong đó LAS tuần tự hỏi vòng (polling) các địa chỉ chưa được đưa vào vận hành (uncommissioned) trong dải địa chỉ hợp lệ. Rõ ràng, điều này có thể gây lãng phí thời gian khi chỉ có 32 địa chỉ có thể hoạt động đồng thời tại bất kỳ thời điểm nào trong khi có tới hơn 200 số địa chỉ hợp lệ. Một giải pháp thực tế cho vấn đề này là chỉ định một dải địa chỉ “chưa sử dụng” để LAS bỏ qua, nhằm tránh lãng phí thời gian thăm dò thiết bị (nút mạng) trong một phạm vi nhất định. Dải địa chỉ này được chỉ định dưới dạng một cặp gồm hai số: một số cho Nút chưa sử dụng đầu tiên (First Unused Node, viết tắt là <code>FUN</code>), và một số khác chỉ định Số lượng nút chưa sử dụng (Number of Unused Nodes, viết tắt là <code>NUN</code>). Ví dụ, nếu muốn LAS trên một phân đoạn H1 cụ thể bỏ qua các địa chỉ thiết bị từ 40 đến 211, ta sẽ cấu hình <code>FUN</code> bằng 40 và <code>NUN</code> bằng 172, vì dải địa chỉ từ 40 đến 211 gồm một trăm bảy mươi hai địa chỉ (tính cả 40 và 211).</p>
+
+<p>Ngay cả với giới hạn vận hành tối đa là 32 thiết bị trên một phân đoạn H1, cũng rất hiếm khi thấy các phân đoạn hoạt động với hơn 16 thiết bị. Một lý do cho điều này là tốc độ: khi có thêm thiết bị cần thời gian để phát quảng bá (broadcast) và xử lý dữ liệu, tổng thời gian chu kỳ vĩ mô (macrocycle time — khoảng thời gian giữa các lần truyền đảm bảo cùng một dữ liệu quá trình từ bất kỳ thiết bị nào, tức là thời gian tất định — determinism time) tất yếu phải tăng lên. Theo tài liệu hướng dẫn khuyến nghị kỹ thuật của Fieldbus Foundation, không nên có quá mười hai thiết bị trên một phân đoạn (bao gồm không quá hai phần tử điều khiển cuối — final control element) để đạt được thời gian chu kỳ vĩ mô từ 1 giây trở xuống. Đối với thời gian cập nhật nửa giây, mức tối đa được khuyến nghị là sáu thiết bị (với không quá hai phần tử điều khiển cuối). Đối với thời gian cập nhật một phần tư giây, giới hạn giảm xuống còn tổng cộng ba thiết bị, với không quá một phần tử điều khiển cuối. Thời gian chu kỳ vĩ mô về bản chất là thời gian chết (dead time), vốn tệ hơn thời gian trễ (lag time) đối với bất kỳ hình thức điều khiển hồi tiếp (feedback control) nào. Khi điều khiển một số quá trình nhanh (như áp suất chất lỏng hoặc lưu lượng), thời gian chết cỡ một giây là nguyên nhân chắc chắn dẫn đến mất ổn định.</p>
+
+<p>Một giới hạn khác đối với số lượng địa chỉ hoạt động trên một phân đoạn H1 là dòng tiêu thụ (current draw). Các thiết bị FF tiêu thụ dòng tối thiểu 10 mA. Một phân đoạn FF với mười sáu thiết bị đấu song song</p>
+
+<a class="page-marker" id="p1160" href="../liii.pdf#page=1187" target="_blank" rel="noopener" title="Mở trang gốc PDF 1187 (Trang sách 1160) trong liii.pdf">Trang 1160 ↗ PDF</a>
+
+<p>sẽ có tổng dòng tối thiểu là 160 mA, với giá trị thực tế thường vượt quá 300 mA.</p>
+
+<p>Bên cạnh địa chỉ mạng (network address), mỗi thiết bị FF còn mang một mã định danh hoàn toàn duy nhất (unique identifier — một số nhị phân 32 byte) để phân biệt nó với bất kỳ thiết bị FF nào khác đang tồn tại. Mã định danh này phục vụ mục đích gần giống như địa chỉ MAC (MAC address) trên thiết bị Ethernet. Tuy nhiên, trường mã định danh cho các thiết bị FF cho phép số lượng thiết bị lớn hơn rất nhiều so với Ethernet: 32 byte đối với thiết bị đo FF so với 48 bit đối với thiết bị Ethernet. Trong khi trường địa chỉ MAC của Ethernet chỉ cho phép con số khiêm tốn \(2.815 \times 10^{14}\) thiết bị duy nhất, mã định danh FF cho phép tới \(1.158 \times 10^{77}\) thiết bị! Sự khác biệt giữa địa chỉ mạng của một thiết bị FF và mã định danh của thiết bị đó gần như giống hệt sự khác biệt giữa địa chỉ IP của một thiết bị Ethernet do người dùng cuối gán và số địa chỉ MAC do nhà sản xuất gán.</p>
+
+<p>Giá trị mã định danh này thường được biểu diễn dưới dạng 32 ký tự mã hóa ASCII cho ngắn gọn (một ký tự chữ-số cho mỗi byte), và được chia nhỏ thành các nhóm byte như sau:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nhóm byte</th>
+      <th>Ý nghĩa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6 byte đầu tiên</td>
+      <td>Mã nhà sản xuất (Manufacturer code)</td>
+    </tr>
+    <tr>
+      <td>4 byte giữa</td>
+      <td>Mã loại thiết bị (Device type code)</td>
+    </tr>
+    <tr>
+      <td>22 byte cuối cùng</td>
+      <td>Số sê-ri (Serial number)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Ví dụ, mã định danh của tất cả các thiết bị mang thương hiệu Fisher đều bắt đầu bằng sáu ký tự đầu tiên là <code>005100</code>. Mã định danh của tất cả các thiết bị Smar đều bắt đầu bằng các ký tự <code>000302</code>. Mã định danh của tất cả các thiết bị mang thương hiệu Rosemount<sup>11</sup> đều bắt đầu bằng <code>001151</code>. Một mã định danh điển hình (cụ thể là mã này dành cho bộ định vị van — valve positioner — model DVC5000f của Fisher) hiển thị như sau:</p>
+
+<pre><code>005100 0100 FISHERDVC0440761498160</code></pre>
+
+<p>Thông thường, các mã định danh này xuất hiện dưới dạng chuỗi 32 ký tự, không có bất kỳ khoảng trắng nào. Tôi đã chèn thêm khoảng trắng vào chuỗi này để giúp các nhóm ký tự dễ nhìn hơn.</p>
+
+<aside class="footnote"><sup>11</sup>Các kỹ sư ở đó không phải là không có khiếu hài hước, khi chọn cho mã nhà sản xuất của họ cùng số hiệu model với bộ truyền áp suất chênh lệch (differential pressure transmitter) model 1151 lừng danh, có lẽ là thiết bị đo công nghiệp phổ biến nhất của Rosemount trong lịch sử công ty!</aside>
+
+<h3 id="s-16-3-2">16.3.2 Quản lý truyền thông (Communication management)</h3>
+
+<p>Trong một phân đoạn mạng FF, thiết bị Bộ lập lịch hoạt động liên kết (Link Active Scheduler - LAS) điều phối toàn bộ hoạt động truyền thông giữa các thiết bị trên phân đoạn. Trong số nhiều trách nhiệm mà LAS đảm nhận có các nhiệm vụ sau:</p>
+
+<ul>
+  <li>Ra lệnh cho các thiết bị không phải LAS phát quảng bá dữ liệu lên phân đoạn bằng các bản tin “Yêu cầu dữ liệu” (Compel Data - CD), được phát hành theo các khoảng thời gian đều đặn tới từng thiết bị cụ thể (một thiết bị tại một thời điểm)</li>
+  <li>Cho phép các thiết bị không phải LAS tự nguyện truyền thông bằng các bản tin “Chuyển thẻ bài” (Pass Token - PT), được phát hành trong các khe thời gian không lập lịch (unscheduled time slot) tới từng thiết bị cụ thể (một thiết bị tại một thời điểm, theo thứ tự tăng dần của số địa chỉ)</li>
+  <li>Giữ cho tất cả các thiết bị trên phân đoạn được đồng bộ bằng bản tin “Phân phối thời gian” (Time Distribution - TD) định kỳ</li>
+  <li>Thăm dò các thiết bị mới trên phân đoạn bằng bản tin “Thăm dò nút” (Probe Node - PN)</li>
+  <li>Duy trì và công bố danh sách tất cả các thiết bị đang hoạt động trên mạng (Danh sách hoạt động — Live List)</li>
+</ul>
+
+<a class="page-marker" id="p1161" href="../liii.pdf#page=1188" target="_blank" rel="noopener" title="Mở trang gốc PDF 1188 (Trang sách 1161) trong liii.pdf">Trang 1161 ↗ PDF</a>
+
+<h4>Truyền thông lập lịch so với không lập lịch (Scheduled versus unscheduled communication)</h4>
+
+<p>Như đã đề cập trước đó, truyền thông mạng Fieldbus H1 có thể được chia thành hai nhóm lớn: truyền thông lập lịch (scheduled — theo chu kỳ / cyclic) và truyền thông không lập lịch (unscheduled — phi chu kỳ / acyclic). Các sự kiện truyền thông lập lịch được dành riêng cho việc trao đổi dữ liệu điều khiển thiết yếu như các phép đo biến quá trình (process variable), giá trị đặt tầng (cascaded setpoint), và lệnh vị trí van (valve position command). Các truyền thông lập lịch này diễn ra theo một lịch trình định thời đều đặn sao cho tính tất định của vòng điều khiển (loop determinism) được đảm bảo. Ngược lại, truyền thông không lập lịch là cách thức truyền đạt mọi dữ liệu khác dọc theo một phân đoạn H1. Các thay đổi giá trị đặt thủ công, cập nhật cấu hình, cảnh báo (alarm) và các trao đổi dữ liệu khác có tầm quan trọng thấp hơn được trao đổi giữa các thiết bị trong khoảng thời gian xen giữa các sự kiện truyền thông lập lịch.</p>
+
+<p>Cả hai hình thức truyền thông đều được điều phối bởi thiết bị Bộ lập lịch hoạt động liên kết (Link Active Scheduler - LAS), mà tại bất kỳ thời điểm nào<sup>12</sup> trên một phân đoạn H1 chỉ có duy nhất một thiết bị đang hoạt động ở vai trò này. LAS phát hành các bản tin “thẻ bài” (token) tới các thiết bị không phải LAS để ra lệnh (hoặc chỉ đơn thuần là cấp phép) cho chúng phát quảng bá lên phân đoạn lần lượt từng thiết bị một. Mỗi bản tin thẻ bài do LAS phát hành sẽ trao quyền truyền dẫn (transmission rights) cho một thiết bị FF hoặc là vì một mục đích giới hạn (tức là chính xác bản tin cần truyền) hoặc là trong một khoảng thời gian giới hạn (tức là cho phép thiết bị đó tự do truyền bất kỳ dữ liệu nào nó muốn trong một khoảng thời gian ngắn), sau đó quyền truyền dẫn sẽ trả lại cho LAS.</p>
+
+<p>Các thẻ bài CD vừa mang tính bắt buộc vừa cụ thể theo bản tin: mỗi thẻ bài được LAS phát hành ra lệnh cho một thiết bị duy nhất phải phản hồi ngay lập tức bằng cách phát quảng bá một dữ liệu cụ thể nào đó. Đây là cách truyền thông lập lịch (theo chu kỳ) được quản lý, nhằm phục vụ việc truyền thông tất định các dữ liệu thiết yếu cho các chức năng điều khiển quá trình tự động. Ngược lại, các thẻ bài PT vừa mang tính tự nguyện vừa cụ thể theo thời gian: mỗi thẻ bài được LAS phát hành cấp cho một thiết bị duy nhất khoảng thời gian rảnh để truyền các dữ liệu có tầm quan trọng thấp hơn. Đây là cách truyền thông không lập lịch (phi chu kỳ) giữa các thiết bị được quản lý, nhằm phục vụ việc truyền thông phi tất định các bản tin trạng thái và các tương tác của con người với hệ thống điều khiển (ví dụ: thay đổi chế độ — mode change, bảo trì, cảnh báo, điều chỉnh tham số).</p>
+
+<p>LAS cũng phát hành một loại bản tin thẻ bài thứ ba: thẻ bài “Thăm dò nút” (Probe Node - PN) nhằm gợi mở phản hồi từ bất kỳ thiết bị mới nào được kết nối vào phân đoạn mạng. Các thẻ bài Probe Node được phát hành lần lượt từng cái một tới mỗi địa chỉ thiết bị chưa được gán (uncommitted) để tìm kiếm bất kỳ thiết bị mới nào.</p>
+
+<p>Ngoài việc truyền các thẻ bài – theo định nghĩa là các bản tin cấp phép cho một thiết bị khác được truyền lên mạng – LAS còn phát quảng bá các bản tin khác cần thiết cho hoạt động của một phân đoạn H1. Ví dụ, bản tin “Phân phối thời gian” (Time Distribution - TD) được LAS phát quảng bá thường xuyên giúp giữ cho đồng hồ nội bộ của tất cả các thiết bị được đồng bộ hóa, điều rất quan trọng cho việc truyền dữ liệu có phối hợp.</p>
+
+<p>Một trong những nhiệm vụ “nội bộ” của LAS không đòi hỏi phát quảng bá lên mạng là duy trì Danh sách hoạt động (Live List), tức là danh sách tất cả các thiết bị đã biết đang hoạt động trên phân đoạn mạng. Các thiết bị mới phản hồi bản tin “Probe Node” sẽ được thêm vào Live List khi được phát hiện. Các thiết bị không hoàn trả hoặc không sử dụng các thẻ bài PT được cấp cho chúng sẽ bị xóa khỏi Live List sau một số lần thử nhất định. Khi có các thiết bị LAS “dự phòng” (backup LAS) trên phân đoạn, LAS cũng công bố các bản sao cập nhật của Live List cho chúng, để chúng có phiên bản mới nhất phòng trường hợp cần tiếp quản thay cho LAS ban đầu (trong sự cố hỏng hóc thiết bị LAS).</p>
+
+<aside class="footnote"><sup>12</sup>Ngoài LAS chính, có thể có các thiết bị LAS “dự phòng” (backup) đang chờ sẵn sàng tiếp quản trong trường hợp LAS chính bị hỏng vì bất kỳ lý do gì. Đây là các thiết bị Link Master được cấu hình để đóng vai trò Bộ lập lịch hoạt động liên kết dự phòng khi cần thiết. Tuy nhiên, tại bất kỳ thời điểm nào cũng chỉ có một LAS duy nhất. Trong trường hợp xảy ra hỏng hóc thiết bị LAS, thiết bị Link Master có số địa chỉ thấp nhất sẽ “tiến lên” (step up) để trở thành LAS mới.</aside>
+
+<a class="page-marker" id="p1162" href="../liii.pdf#page=1189" target="_blank" rel="noopener" title="Mở trang gốc PDF 1189 (Trang sách 1162) trong liii.pdf">Trang 1162 ↗ PDF</a>
+
+<p>Trong các phân đoạn H1 “bận rộn” nơi nhiều thiết bị đang trao đổi dữ liệu với nhau, lưu lượng lớn của truyền thông lập lịch (các thẻ bài CD và phản hồi của chúng) khiến việc trao đổi dữ liệu không lập lịch (phi chu kỳ) đáng kể trở nên khó khăn. Ví dụ, nếu một thiết bị tình cờ đang duy trì một danh sách dài các yêu cầu khách/chủ (client/server request) trong hàng đợi của nó, mà nó chỉ có thể xử lý trong các khe thời gian phi chu kỳ được phân bổ (tức là khi nó được LAS cấp thẻ bài PT), rất có khả năng thẻ bài PT sẽ hết hạn trước khi tất cả các giao dịch của thiết bị đó được hoàn thành. Điều này có nghĩa là thiết bị sẽ phải đợi đến chu kỳ phi chu kỳ tiếp theo mới có thể hoàn tất tất cả các tác vụ truyền thông không lập lịch trong hàng đợi của mình. Fieldbus Foundation khuyến nghị các phân đoạn H1 mới nên được cấu hình sao cho truyền thông lập lịch chiếm không quá 30% trong mỗi chu kỳ vĩ mô (70% thời gian không lập lịch). Điều này sẽ để lại nhiều “thời gian rảnh” cho tất cả các truyền thông phi chu kỳ cần thiết diễn ra mà không phải thường xuyên chờ đợi qua nhiều chu kỳ vĩ mô.</p>
+
+<a class="page-marker" id="p1163" href="../liii.pdf#page=1190" target="_blank" rel="noopener" title="Mở trang gốc PDF 1190 (Trang sách 1163) trong liii.pdf">Trang 1163 ↗ PDF</a>
+
+<h4>Các mối quan hệ truyền thông ảo (Virtual Communication Relationships)</h4>
+
+<p>Một thuật ngữ bạn sẽ thường xuyên gặp trong tài liệu về FF là VCR, viết tắt của “Virtual Communication Relationship” (Mối quan hệ truyền thông ảo). Có ba loại VCR khác nhau trong FF, mô tả ba cách thức khác nhau mà dữ liệu được truyền thông giữa các thiết bị FF:</p>
+
+<ul>
+  <li>Nhà xuất bản/Người đăng ký (Publisher/Subscriber — lập lịch), hay còn gọi là Đơn hướng được đệm và lập lịch theo mạng (Buffered Network-scheduled Unidirectional - BNU)</li>
+  <li>Khách/Chủ (Client/Server — không lập lịch), hay còn gọi là Hai chiều theo hàng đợi do người dùng kích hoạt (Queued User-triggered Bidirectional - QUB)</li>
+  <li>Nguồn/Đích (Source/Sink — không lập lịch), hay còn gọi là Đơn hướng theo hàng đợi do người dùng kích hoạt (Queued User-triggered Unidirectional - QUU)</li>
+</ul>
+
+<p><strong>Publisher/Subscriber (Nhà xuất bản/Người đăng ký):</strong> VCR này mô tả hoạt động của một thẻ bài Yêu cầu dữ liệu (Compel Data - CD). Bộ lập lịch hoạt động liên kết (LAS) gọi một thiết bị cụ thể trên mạng truyền một dữ liệu cụ thể cho mục đích điều khiển nhạy cảm về thời gian (time-critical). Khi thiết bị được gọi phản hồi bằng dữ liệu của mình, nhiều thiết bị trên mạng đang “đăng ký” (subscribing) dữ liệu được xuất bản này sẽ nhận được nó đồng thời. Đây là cách các biến điều khiển quá trình (PV, đầu ra PID, v.v.) được truyền thông giữa các thiết bị đo cấu thành một vòng điều khiển FF. Mô hình VCR publisher/subscriber có tính tất định cao vì mọi truyền thông như vậy đều diễn ra theo một lịch trình được xác định chính xác.</p>
+
+<p><strong>Client/Server (Khách/Chủ):</strong> VCR này mô tả một lớp truyền thông không lập lịch, được phép thực hiện khi một thiết bị nhận được bản tin Chuyển thẻ bài (Pass Token - PT) từ LAS. Mỗi thiết bị duy trì một hàng đợi (danh sách) các yêu cầu dữ liệu do các thiết bị khác (client) gửi tới, và phản hồi chúng theo thứ tự ngay khi nhận được Pass Token. Bằng cách phản hồi các yêu cầu của client, thiết bị đóng vai trò là một server. Tương tự, mỗi thiết bị có thể sử dụng khoảng thời gian này để đóng vai trò là một client, gửi các yêu cầu của riêng mình tới các thiết bị khác, những thiết bị này sẽ đóng vai trò là server khi chúng nhận được thẻ bài PT từ LAS. Đây là cách các bản tin không thiết yếu về thời gian như dữ liệu bảo trì và cấu hình thiết bị, thay đổi giá trị đặt của người vận hành, xác nhận cảnh báo (alarm acknowledgment), các giá trị chỉnh định PID (PID tuning value), v.v. được trao đổi giữa các thiết bị trên một phân đoạn H1. Dữ liệu xu hướng (trend data — các biến quá trình được ghi lại theo thời gian và hiển thị ở dạng đồ thị miền thời gian) cũng có thể được truyền thông bằng loại VCR này, với một “cụm” (burst) các mẫu thu thập được truyền thông trên mỗi bản tin server<sup>13</sup>. Truyền thông client/server được phía nhận kiểm tra lỗi sai lệch dữ liệu (data corruption) để đảm bảo luồng dữ liệu tin cậy.</p>
+
+<p><strong>Source/Sink (Nguồn/Đích — còn gọi là Phân phối báo cáo / Report Distribution):</strong> VCR này mô tả một lớp truyền thông không lập lịch khác, được phép thực hiện khi một thiết bị nhận được bản tin Pass Token (PT) từ LAS. Đây là nơi một thiết bị phát quảng bá dữ liệu ra một “địa chỉ nhóm” (group address) đại diện cho nhiều thiết bị. Truyền thông source/sink không được kiểm tra lỗi sai lệch dữ liệu như truyền thông client/server. Ví dụ về các bản tin được truyền thông trong một phân đoạn FF bằng VCR source/sink bao gồm các báo cáo xu hướng (trend report) và cảnh báo (alarm).</p>
+
+<p>Một phép loại suy để dễ hiểu về các VCR là hãy tưởng tượng những đường thẳng được vẽ nối giữa các thiết bị FF trên một phân đoạn để kết nối các bản tin khác nhau của chúng tới các thiết bị khác. Mỗi đường thẳng đại diện cho một lượt truyền</p>
+
+<aside class="footnote"><sup>13</sup>VCR Source/Sink là phương pháp được ưu tiên để truyền thông dữ liệu xu hướng, nhưng dữ liệu xu hướng có thể được truyền thông qua bất kỳ loại nào trong ba loại VCR. Khi mọi yếu tố khác đều như nhau, truyền thông phi chu kỳ (hoặc Source/Sink hoặc Client/Server) đối với dữ liệu xu hướng chiếm ít băng thông mạng hơn so với truyền thông theo chu kỳ (Publisher/Subscriber).</aside>
+
+<a class="page-marker" id="p1164" href="../liii.pdf#page=1191" target="_blank" rel="noopener" title="Mở trang gốc PDF 1191 (Trang sách 1164) trong liii.pdf">Trang 1164 ↗ PDF</a>
+
+<p>vốn phải diễn ra vào một thời điểm nào đó trong suốt chu kỳ vĩ mô (macrocycle). Mỗi đường nối là một Quan hệ Truyền thông Ảo (Virtual Communication Relationship - VCR), một số được quản lý khác với số khác, một số có mức độ quan trọng cao hơn số khác, nhưng tất cả chúng đơn giản đều là các sự kiện truyền thông theo thời gian. Một ví dụ cụ thể về điều này nằm trong các sơ đồ khối chức năng (function block diagram) của một hệ thống điều khiển FF, nơi các đường nối giữa những khối chức năng nằm trong các thiết bị khác nhau biểu diễn các bản tin được gửi theo phương thức VCR Nhà xuất bản/Người đăng ký (Publisher/Subscriber VCR). Mỗi đường nối các khối chức năng giữa các thiết bị khác nhau là một bản tin phản hồi lại thẻ bài Buộc truyền dữ liệu (Compel Data - CD) do Bộ lập lịch Hoạt động Đường truyền (Link Active Scheduler - LAS) phát hành, nhằm bảo đảm việc truyền tải tất định (deterministic transfer) các dữ liệu điều khiển trọng yếu giữa các khối chức năng, vốn rất cần thiết để hệ thống điều khiển vận hành một cách tin cậy.</p>
+
+<a class="page-marker" id="p1165" href="../liii.pdf#page=1192" target="_blank" rel="noopener" title="Mở trang gốc PDF 1192 (Trang sách 1165) trong liii.pdf">Trang 1165 ↗ PDF</a>
+
+<p>Ví dụ, hãy xem xét phân đoạn H1 (H1 segment) này được kết nối với một thẻ giao tiếp (interface card) trên giá tủ của Hệ thống Điều khiển Phân tán (Distributed Control System - DCS), tiếp theo là một lưu đồ công nghệ và thiết bị đo (Piping and Instrumentation Diagram - P&amp;ID) thể hiện mối quan hệ giữa các thiết bị đo:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1192_f01"><img src="../assets/images/ch16/p1192_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1165" /><figcaption>Hình minh họa — Trang sách 1165</figcaption></figure>
+
+<p>Vòng điều khiển 211 (Loop 211) là một vòng điều khiển mức PID (PID level control) đơn giản, điều chỉnh mức chất lỏng trong bình phản ứng (reactor vessel) bằng cách xả chất lỏng từ phía đáy. Vòng 187 là một hệ thống chỉ thị/ghi dữ liệu (indicating/recording system) đơn giản cho nhiệt độ và lưu lượng, với các tín hiệu đến từ một bộ truyền tín hiệu đa biến (multivariable transmitter). Vòng 231 là một hệ thống điều khiển tầng (cascaded control system) áp suất/lưu lượng, với áp suất bình phản ứng là biến chủ (master variable) và lưu lượng cấp liệu là biến tớ (slave variable): bộ điều khiển áp suất (nằm bên trong bộ truyền tín hiệu áp suất PT-231) cung cấp các giá trị điểm đặt từ xa (remote setpoint) cho bộ điều khiển lưu lượng (nằm trong van điều khiển lưu lượng FV-231), từ đó điều chỉnh độ mở của van để đạt được lưu lượng cấp liệu mong muốn vào bình phản ứng cho đến khi áp suất bình phản ứng ổn định tại giá trị điểm đặt.</p>
+
+<p>Hãy lưu ý các loại đường nét khác nhau được sử dụng để biểu diễn tín hiệu số (digital signal) trên P&amp;ID: các đường có ký hiệu hình thoi</p>
+
+<a class="page-marker" id="p1166" href="../liii.pdf#page=1193" target="_blank" rel="noopener" title="Mở trang gốc PDF 1193 (Trang sách 1166) trong liii.pdf">Trang 1166 ↗ PDF</a>
+
+<p>biểu thị dữ liệu được truyền qua cáp Fieldbus, trong khi các đường có vòng tròn rỗng biểu thị dữ liệu được truyền giữa các chức năng bên trong cùng một thiết bị vật lý. Các liên kết dữ liệu “nội bộ” (internal data link) này giúp người đọc phân biệt được chức năng nào nằm trong thiết bị đo vật lý nào. Các chức năng nằm trong cùng một thiết bị FF cũng phải dùng chung một số vòng điều khiển (loop number). Các tiêu chuẩn ký hiệu P&amp;ID này bắt nguồn từ tài liệu Hướng dẫn Kỹ thuật Hệ thống của Fieldbus Foundation (System Engineering Guidelines, phiên bản 2.0, trang 72) và từ tiêu chuẩn ANSI/ISA-5.1-2009 “Ký hiệu và Định danh Thiết bị đo” (Instrumentation Symbols and Identification).</p>
+
+<p>Ví dụ, chức năng điều khiển PID được biểu diễn bởi FC-231 nằm bên trong bộ định vị van (valve positioner) FV-231, bởi vì hai vòng tròn ký hiệu thiết bị đó dùng chung một số vòng điều khiển và được nối với nhau bằng các đường có vòng tròn rỗng (nghĩa là chúng là các bộ phận của một hệ thống đồng nhất chứ không phải các thiết bị đo độc lập). Tương tự, cùng một hệ thống ký hiệu đường nét đó cho chúng ta biết rằng chức năng điều khiển áp suất PID PC-231 nằm bên trong bộ truyền tín hiệu áp suất PT-231.</p>
+
+<p>Các biến trọng yếu về mặt điều khiển (control-critical variable) được truyền qua phân đoạn mạng giữa các thiết bị bao gồm giá trị đầu ra của PC-231 (giá trị điểm đặt từ xa của bộ điều khiển lưu lượng tầng FC-231), phép đo biến quá trình (process variable) của bộ truyền tín hiệu lưu lượng FT-231, và biến quá trình từ bộ truyền tín hiệu mức LT-211. Tất cả đều là các VCR Nhà xuất bản/Người đăng ký (Publisher/Subscriber VCR), được truyền theo yêu cầu của thẻ bài Buộc truyền dữ liệu (Compel Data - CD) do thiết bị LAS phát hành theo một lịch trình được kiểm soát chặt chẽ. PC-231, FT-231 và LT-211 lần lượt xuất bản (publish) dữ liệu của chúng lên phân đoạn H1 tại từng thời điểm (mỗi lần phát quảng bá theo lệnh của một thẻ bài CD riêng biệt do LAS phát hành), trong đó FC-231 đăng ký nhận (subscribe) dữ liệu của PC-231 và FT-231, còn LC-211 đăng ký nhận dữ liệu của LT-211:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1193_f01"><img src="../assets/images/ch16/p1193_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1166" /><figcaption>Hình minh họa — Trang sách 1166</figcaption></figure>
+
+<a class="page-marker" id="p1167" href="../liii.pdf#page=1194" target="_blank" rel="noopener" title="Mở trang gốc PDF 1194 (Trang sách 1167) trong liii.pdf">Trang 1167 ↗ PDF</a>
+
+<p>Các bản tin như giá trị điểm đặt (setpoint) do người vận hành điều chỉnh và các tác vụ bảo trì diễn ra dưới dạng VCR Khách/Chủ (Client/Server VCR), được thực hiện trong các khoảng thời gian truyền thông “không theo lịch trình” (unscheduled communication) trong trình tự của LAS. Thiết bị LAS phát hành các bản tin Chuyển thẻ bài (Pass Token - PT) tới từng thiết bị, cấp quyền cho từng thiết bị (mỗi lần một thiết bị) truyền đi những thông tin như vậy khi cần thiết. Các ví dụ về những bản tin không trọng yếu như vậy trong hệ thống điều khiển bình phản ứng của chúng ta được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1194_f01"><img src="../assets/images/ch16/p1194_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1167" /><figcaption>Hình minh họa — Trang sách 1167</figcaption></figure>
+
+<p>Trong ví dụ này, LC-211 là máy khách (client) đối với bàn điều khiển hiển thị của người vận hành (operator’s display console), nơi đóng vai trò máy chủ phục vụ dữ liệu điểm đặt và tham số chỉnh định (tuning parameter) cho bộ điều khiển đó. Tương tự, PC-231 là máy khách nhận dữ liệu điểm đặt do bàn điều khiển của người vận hành cung cấp. FT-187 là máy khách đối với một thiết bị giao tiếp Fieldbus cầm tay hoặc đối với một trạm kỹ thuật (engineering workstation) trong hệ thống điều khiển, nơi kỹ thuật viên cung cấp các tham số dải đo biến quá trình mới cho nó.</p>
+
+<a class="page-marker" id="p1168" href="../liii.pdf#page=1195" target="_blank" rel="noopener" title="Mở trang gốc PDF 1195 (Trang sách 1168) trong liii.pdf">Trang 1168 ↗ PDF</a>
+
+<p>Cuối cùng, loại VCR thứ ba của chúng ta (Nguồn/Đích - Source/Sink) được ứng dụng trong hệ thống điều khiển bình phản ứng cho bộ truyền tín hiệu lưu lượng FT-187, phát quảng bá dữ liệu xu hướng lưu lượng (flow trend data) của nó trong các khoảng thời gian “không theo lịch trình” của chu kỳ LAS, cũng như cho các bản tin cảnh báo thiết bị đo (instrument alarm message). Giống như các bản tin Khách/Chủ, bản tin này được kích hoạt khi thiết bị nhận được một tín hiệu Chuyển thẻ bài (Pass Token - PT) đặc biệt từ LAS, cấp quyền tạm thời cho thiết bị đó phát quảng bá dữ liệu của mình:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1195_f01"><img src="../assets/images/ch16/p1195_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1168" /><figcaption>Hình minh họa — Trang sách 1168</figcaption></figure>
+
+<p>Trong ví dụ này, chúng ta thấy FT-231 đóng vai trò nguồn (source) gửi một bản tin cảnh báo tới bàn điều khiển của người vận hành, nơi đóng vai trò đích (sink) cho dữ liệu đó. Tương tự, cả TT-187 và FT-187 đều đóng vai trò nguồn phát dữ liệu xu hướng trong khi TIR-187 và FIR-187 lần lượt đóng vai trò đích nhận dữ liệu đó.</p>
+
+<a class="page-marker" id="p1169" href="../liii.pdf#page=1196" target="_blank" rel="noopener" title="Mở trang gốc PDF 1196 (Trang sách 1169) trong liii.pdf">Trang 1169 ↗ PDF</a>
+
+<h3 id="s-16-3-3">16.3.3 Khả năng của thiết bị (Device capability)</h3>
+
+<p>Không phải mọi thiết bị FF đều có khả năng ngang nhau về mặt các chức năng tầng Liên kết Dữ liệu (Data Link - layer 2). Tiêu chuẩn FF phân chia chức năng liên kết dữ liệu của thiết bị thành ba nhóm riêng biệt, được liệt kê dưới đây theo thứ tự khả năng tăng dần:</p>
+
+<ul>
+  <li>Thiết bị Cơ bản (Basic devices)</li>
+  <li>Thiết bị Chủ Đường truyền (Link Master devices)</li>
+  <li>Thiết bị Cầu nối (Bridge devices)</li>
+</ul>
+
+<p>Một Thiết bị Cơ bản (Basic device) là thiết bị có khả năng nhận và phản hồi lại các thẻ bài (token) do thiết bị Bộ lập lịch Hoạt động Đường truyền (Link Active Scheduler - LAS) phát hành. Như đã thảo luận trước đó, các thẻ bài này có thể ở dạng bản tin Buộc truyền dữ liệu (Compel Data - CD) ra lệnh phản hồi ngay lập tức từ Thiết bị Cơ bản, hoặc bản tin Chuyển thẻ bài (Pass Token - PT) cấp cho Thiết bị Cơ bản quyền truy cập phân đoạn mạng có giới hạn thời gian để sử dụng cho việc phát quảng bá các dữ liệu có mức độ quan trọng thấp hơn.</p>
+
+<p>Một Thiết bị Chủ Đường truyền (Link Master device) là thiết bị có khả năng được cấu hình làm LAS cho một phân đoạn mạng. Không phải tất cả các thiết bị FF đều có khả năng này, do hạn chế về năng lực xử lý, bộ nhớ hoặc cả hai<sup>14</sup>.</p>
+
+<p>Một Thiết bị Cầu nối (Bridge device) liên kết nhiều phân đoạn H1 lại với nhau để tạo thành một mạng lớn hơn. Các thiết bị đo hiện trường không bao giờ là Thiết bị Cầu nối – một Cầu nối (Bridge) là thiết bị chuyên dụng được chế tạo cho mục đích riêng là ghép nối hai hoặc nhiều phân đoạn mạng H1.</p>
+
+<h2 id="s-16-4">16.4 Các khối chức năng FF (FF function blocks)</h2>
+
+<p>Các mô-đun xử lý dữ liệu bên trong hệ thống FF được gọi là các khối chức năng (function blocks). Đôi khi các khối này chỉ đơn thuần dùng để phân loại dữ liệu, trong khi ở những trường hợp khác, các khối thực thi những thuật toán cụ thể hữu ích cho việc đo lường và điều khiển quá trình. Những “khối” này không phải là các thực thể vật lý, mà là các đối tượng phần mềm trừu tượng – chúng chỉ tồn tại dưới dạng các bit dữ liệu và câu lệnh trong bộ nhớ máy tính. Tuy nhiên, các khối này được biểu diễn trên màn hình cấu hình máy tính của FF dưới dạng các đối tượng hình chữ nhật có các cổng đầu vào (input port) ở phía bên trái và các cổng đầu ra (output port) ở phía bên phải. Việc xây dựng một hệ thống điều khiển hoạt động hoàn chỉnh bao gồm các thiết bị FF được thực hiện bằng cách liên kết đầu ra của một số khối chức năng với đầu vào của các khối chức năng khác thông qua phần mềm cấu hình và các công cụ trên máy tính. Việc này thường được thực hiện bằng cách sử dụng máy tính để vẽ các đường nối giữa các cổng đầu ra và đầu vào của những khối chức năng khác nhau.</p>
+
+<aside class="footnote"><sup>14</sup>Một số thiết bị FF có khả năng thực hiện các thuật toán khối chức năng nâng cao cho một số sơ đồ điều khiển quá trình nhất định có thể có đủ năng lực tính toán thô để làm một LAS, nhưng nhà sản xuất quyết định không tích hợp khả năng Chủ Đường truyền (Link Master) cho chúng chỉ đơn giản để dành toàn bộ năng lực tính toán đó cho việc xử lý khối chức năng thay vì phải chia sẻ giữa các tác vụ khối chức năng và các tác vụ LAS.</aside>
+
+<a class="page-marker" id="p1170" href="../liii.pdf#page=1197" target="_blank" rel="noopener" title="Mở trang gốc PDF 1197 (Trang sách 1170) trong liii.pdf">Trang 1170 ↗ PDF</a>
+
+<h3 id="s-16-4-1">16.4.1 Khối chức năng tương tự so với khối chức năng số (Analog function blocks versus digital function blocks)</h3>
+
+<p>Nhìn chung, việc lập trình khối chức năng (function-block programming) rất giống với triết lý thiết kế của các hệ thống máy tính tương tự (analog-based computer systems) thế hệ cũ, nơi các chức năng cụ thể (cộng, trừ, nhân, tỷ lệ, tích phân theo thời gian, giới hạn và các chức năng khác) được đóng gói trong các mạch khuếch đại thuật toán (operational amplifier) rời rạc, và toàn bộ hệ thống được xây dựng bằng cách kết nối các khối chức năng lại với nhau theo bất kỳ sơ đồ nào mong muốn để đạt được mục tiêu thiết kế. Tại đây với việc lập trình Fieldbus, các khối chức năng là dạng ảo (các bit và cấu trúc dữ liệu trong bộ nhớ số) chứ không phải các mạch tương tự thực thụ, và các kết nối giữa các khối chỉ đơn thuần là các phép gán con trỏ (pointer assignment) trong bộ nhớ số chứ không phải các kết nối “dây nối tạm” (patch cable) thực tế giữa các bảng mạch.</p>
+
+<p>Một ví dụ đối chiếu giữa thiết kế mạch tương tự và thiết kế khối chức năng Fieldbus được trình bày dưới đây, trong đó cả hai hệ thống đều chọn tín hiệu nhiệt độ lớn nhất làm đầu ra. Hệ thống ở phía bên trái nhận các tín hiệu điện áp tương tự từ ba cảm biến nhiệt độ, sử dụng một mạng gồm các bộ khuếch đại thuật toán, đi-ốt (diode) và điện trở (resistor) để chọn ra tín hiệu điện áp lớn nhất làm đầu ra. Hệ thống ở phía bên phải sử dụng ba bộ truyền tín hiệu Fieldbus để cảm nhận nhiệt độ, với tín hiệu nhiệt độ lớn nhất được chọn bởi một thuật toán (khối chức năng ISEL) chạy trong một thiết bị Fieldbus. Thiết bị chạy chức năng ISEL có thể là một trong ba bộ truyền tín hiệu nhiệt độ FF, hoặc một thiết bị khác trên phân đoạn mạng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1197_f01"><img src="../assets/images/ch16/p1197_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1170" /><figcaption>Hình minh họa — Trang sách 1170</figcaption></figure>
+
+<p>Thay vì các tín hiệu điện áp tương tự được truyền qua dây dẫn tới các mô-đun mạch chức năng chuyên biệt, FOUNDATION Fieldbus sử dụng các bản tin số được gửi qua một phân đoạn mạng H1 tới các “khối” phần mềm chức năng chuyên biệt đang chạy bên trong các thiết bị Fieldbus thông thường. Các đường nối những khối chức năng khác nhau lại với nhau trong một hệ thống FOUNDATION Fieldbus cho biết nguồn và đích của các bản tin số này. Nếu hai khối chức năng FF nằm trong hai thiết bị FF khác nhau, các đường nối biểu thị các chỉ định truyền thông nhà xuất bản/người đăng ký (publisher/subscriber) được điều phối bởi thiết bị Bộ lập lịch Hoạt động Đường truyền (Link Active Scheduler - LAS).</p>
+
+<a class="page-marker" id="p1171" href="../liii.pdf#page=1198" target="_blank" rel="noopener" title="Mở trang gốc PDF 1198 (Trang sách 1171) trong liii.pdf">Trang 1171 ↗ PDF</a>
+
+<h3 id="s-16-4-2">16.4.2 Vị trí khối chức năng (Function block location)</h3>
+
+<p>Thông thường, luôn có một mức độ tự do nhất định khi lựa chọn vị trí đặt các khối chức năng (function blocks) khác nhau trong một phân đoạn Foundation Fieldbus (FF segment). Chẳng hạn, hãy xét mạch vòng điều khiển lưu lượng (flow control loop) sau đây, trong đó một bộ truyền tín hiệu lưu lượng (flow transmitter) cung cấp dữ liệu lưu lượng đo được vào khối chức năng điều khiển PID (PID control function block), sau đó khối này điều khiển một van điều khiển (control valve) đến bất kỳ vị trí nào cần thiết để điều tiết lưu lượng. Bố trí thiết bị vật lý thực tế có thể trông giống như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1198_f01"><img src="../assets/images/ch16/p1198_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1171" /><figcaption>Hình minh họa — Trang sách 1171</figcaption></figure>
+
+<p>Các kết nối khối chức năng cần thiết để sơ đồ điều khiển (control scheme) này hoạt động được thể hiện trong sơ đồ tiếp theo, ghép nối khối AI (đầu vào tương tự - analog input) nằm trong bộ truyền tín hiệu với một khối điều khiển PID, rồi đến khối AO (đầu ra tương tự - analog output) nằm trong bộ định vị van (valve positioner):</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1198_f02"><img src="../assets/images/ch16/p1198_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1171" /><figcaption>Hình minh họa — Trang sách 1171</figcaption></figure>
+
+<p>Tất cả các đầu vào của khối chức năng đều nằm ở phía bên trái của khối, và tất cả các đầu ra đều nằm ở phía bên phải. Trong chương trình khối chức năng (function block program) này, dữ liệu từ khối đầu vào tương tự (AI) đi vào</p>
+
+<a class="page-marker" id="p1172" href="../liii.pdf#page=1199" target="_blank" rel="noopener" title="Mở trang gốc PDF 1199 (Trang sách 1172) trong liii.pdf">Trang 1172 ↗ PDF</a>
+
+<p>khối PID. Sau khi tính toán giá trị đầu ra thích hợp, khối PID gửi dữ liệu đến khối đầu ra tương tự (AO), nơi phần tử điều khiển cuối (final control element, ví dụ: van, động cơ biến tốc) được điều chỉnh. Đổi lại, khối AO gửi một tín hiệu “tính toán ngược” (back calculation) về cho khối PID để thông báo rằng phần tử điều khiển cuối đã đạt đến trạng thái được lệnh bởi đầu ra của khối PID một cách thành công. Điều này rất quan trọng để loại bỏ hiện tượng bão hòa tích phân (reset windup)<sup>15</sup> trong trường hợp phần tử điều khiển cuối không đáp ứng với tín hiệu đầu ra của khối PID.</p>
+
+<p>Rõ ràng là khối đầu vào tương tự (AI) phải nằm trong bộ truyền tín hiệu, đơn giản vì chỉ có bộ truyền tín hiệu mới có khả năng đo lưu lượng dòng chảy lưu chất của quá trình (process fluid flow rate). Tương tự như vậy, rõ ràng khối đầu ra tương tự (AO) phải nằm trong bộ định vị van điều khiển, đơn giản vì van là thiết bị duy nhất có khả năng tác động (gây ảnh hưởng lên) đối tượng nào đó. Tuy nhiên, do không có thiết bị bộ điều khiển riêng biệt, người cấu hình mạch vòng Fieldbus có thể chọn đặt khối PID trong bộ truyền tín hiệu hoặc trong bộ định vị van điều khiển. Miễn là cả bộ truyền tín hiệu FF và bộ định vị van FF đều có khả năng chạy khối chức năng PID, ta hoàn toàn có thể đặt khối chức năng PID ở bất kỳ thiết bị nào trong hai thiết bị này.</p>
+
+<aside class="footnote"><sup>15</sup> “Bão hòa đặt lại” (Reset windup), còn được gọi là “bão hòa tích phân” (integral windup), là hiện tượng xảy ra khi bất kỳ bộ điều khiển mạch vòng (loop controller) nào có tác động tích phân (reset/integral action) nhận thấy một sai lệch giữa giá trị quá trình (PV) và giá trị đặt (SP) mà nó không thể triệt tiêu được. Theo thời gian, tác động tích phân sẽ đẩy đầu ra của bộ điều khiển đến trạng thái bão hòa (saturation). Nếu nguyên nhân của vấn đề là do van điều khiển không thể đạt được vị trí mong muốn, bộ điều khiển sẽ tiếp tục “tích lũy tăng” (wind up) hoặc “tích lũy giảm” (wind down) trong một nỗ lực vô ích nhằm đưa van tới vị trí mà nó không thể đi tới. Trong hệ thống FF nơi phần tử điều khiển cuối cung cấp phản hồi “tính toán ngược” (back calculation) về thuật toán PID, bộ điều khiển sẽ không cố gắng điều khiển van vượt quá khả năng đáp ứng của nó.</aside>
+
+<a class="page-marker" id="p1173" href="../liii.pdf#page=1200" target="_blank" rel="noopener" title="Mở trang gốc PDF 1200 (Trang sách 1173) trong liii.pdf">Trang 1173 ↗ PDF</a>
+
+<p>Các hình minh họa sau đây cho thấy hai vị trí khả dĩ của khối chức năng PID trong hệ thống này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1200_f01"><img src="../assets/images/ch16/p1200_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1173" /><figcaption>Hình minh họa — Trang sách 1173</figcaption></figure>
+
+<p>Yếu tố duy nhất giúp vị trí đặt khối chức năng PID này ưu thế hơn vị trí kia là số lượng các bản tin truyền thông quảng bá (phân phối thẻ bài “Yêu cầu dữ liệu” – “Compel Data” token và các phản hồi) cần thiết trong mỗi chu trình vĩ mô (macrocycle). Hãy chú ý các đường nối giữa các khối chức năng thuộc hai thiết bị đo khác nhau trong các sơ đồ trước đó (các đường đi từ bong bóng màu xanh lam này sang bong bóng màu xanh lam khác). Mỗi đường này đại diện cho một VCR</p>
+
+<a class="page-marker" id="p1174" href="../liii.pdf#page=1201" target="_blank" rel="noopener" title="Mở trang gốc PDF 1201 (Trang sách 1174) trong liii.pdf">Trang 1174 ↗ PDF</a>
+
+<p>(Virtual Communication Relationship – Quan hệ truyền thông ảo) – một phiên trong mỗi chu trình vĩ mô mà dữ liệu phải được truyền qua phân đoạn mạng (network segment) từ thiết bị này sang thiết bị khác. Khi khối chức năng PID được đặt trong bộ truyền tín hiệu lưu lượng, có hai đường kết nối các khối nằm ở hai thiết bị vật lý khác nhau. Khi khối chức năng PID được đặt trong bộ định vị van, chỉ có một đường kết nối các khối nằm ở hai thiết bị vật lý khác nhau. Do đó, việc đặt khối chức năng PID trong bộ định vị van đồng nghĩa với việc chỉ cần một thông điệp/phản hồi CD mỗi chu trình vĩ mô, giúp truyền thông mạng hiệu quả hơn.</p>
+
+<p>Để minh họa sự khác biệt mà việc thay đổi vị trí khối PID này mang lại, chúng ta sẽ xem xét sơ đồ khối chức năng (function block diagram) và lịch trình định thời chu trình vĩ mô (macrocycle timing schedule) trên một mạch vòng FF điều khiển áp suất (pressure control FF loop) đơn giản, chạy trên hệ thống điều khiển phân tán (distributed control system - DCS) Emerson DeltaV. Ảnh chụp màn hình ghép đầu tiên cho thấy sơ đồ khối chức năng và lịch trình khi khối chức năng PID được đặt trong bộ truyền tín hiệu (PT 501):</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1201_f01"><img src="../assets/images/ch16/p1201_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1174" /><figcaption>Hình minh họa — Trang sách 1174</figcaption></figure>
+
+<p>Hãy chú ý hai sự kiện truyền thông theo lịch trình (hai thẻ bài CD và các phản hồi) cần thiết trong lịch trình chu trình vĩ mô để cho phép truyền thông giữa khối chức năng PID của bộ truyền tín hiệu áp suất PT 501 và khối chức năng đầu ra tương tự của bộ định vị van PV 501. Thẻ bài CD đầu tiên trong lịch trình chu trình vĩ mô này yêu cầu khối PID xuất bản (publish) tín hiệu “đầu ra” (output) của nó (được đăng ký nhận bởi khối đầu ra tương tự), trong khi thẻ bài thứ hai yêu cầu khối đầu ra tương tự xuất bản tín hiệu “tính toán ngược” (back calculation) của nó (được đăng ký nhận bởi khối PID). Tổng thời gian cần thiết cho việc thực thi khối chức năng và các giao tiếp nhà xuất bản/người đăng ký (publisher/subscriber) của chúng là 330 mili giây, với tổng thời gian chu trình vĩ mô là 1 giây<sup>16</sup>.</p>
+
+<aside class="footnote"><sup>16</sup> Đây không phải là thời gian thực thi mạch vòng bất hợp lý đối với một hệ thống điều khiển áp suất khí. Tuy nhiên, điều khiển áp suất chất lỏng nổi tiếng là tác động rất nhanh, và sẽ cho đáp ứng kém lý tưởng với thời gian trễ bộ điều khiển (controller dead time) lên tới một giây.</aside>
+
+<a class="page-marker" id="p1175" href="../liii.pdf#page=1202" target="_blank" rel="noopener" title="Mở trang gốc PDF 1202 (Trang sách 1175) trong liii.pdf">Trang 1175 ↗ PDF</a>
+
+<p>Bây giờ hãy xem xét chính hệ thống điều khiển áp suất PID đó khi khối chức năng PID được chuyển sang đặt ở van. Dưới đây bạn thấy sơ đồ khối chức năng, theo ngay sau là lịch trình chu trình vĩ mô đã được cập nhật:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1202_f01"><img src="../assets/images/ch16/p1202_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1175" /><figcaption>Hình minh họa — Trang sách 1175</figcaption></figure>
+
+<p>Trong lịch trình định thời chu trình vĩ mô này, chỉ cần một thẻ bài CD: yêu cầu khối đầu vào tương tự xuất bản tín hiệu đo của nó (được đăng ký nhận bởi khối PID). Điều này làm cho thời gian thực thi khối cộng với thời gian truyền thông theo lịch trình ngắn hơn 30 mili giây so với trước đó (tổng cộng 300 mili giây so với 330 mili giây), do có ít hơn một sự kiện truyền thông theo lịch trình diễn ra. Tổng thời gian chu trình vĩ mô là 1 giây vẫn không đổi, nhưng giờ đây chúng ta có thêm 30 mili giây thời gian không theo lịch trình (unscheduled time) mà trong đó các sự kiện truyền thông khác có thể diễn ra.</p>
+
+<a class="page-marker" id="p1176" href="../liii.pdf#page=1203" target="_blank" rel="noopener" title="Mở trang gốc PDF 1203 (Trang sách 1176) trong liii.pdf">Trang 1176 ↗ PDF</a>
+
+<h3 id="s-16-4-3">16.4.3 Các khối chức năng tiêu chuẩn (Standard function blocks)</h3>
+
+<p>Tiêu chuẩn FF quy định nhiều khối chức năng khác nhau để xây dựng các thuật toán điều khiển (control algorithms). Mười khối trong số đó được coi là các khối chức năng FF “cơ bản” (basic):</p>
+
+<ul>
+  <li>AI – Đầu vào tương tự (Analog Input)</li>
+  <li>AO – Đầu ra tương tự (Analog Output)</li>
+  <li>B – Độ lệch / Hệ số cộng (Bias)</li>
+  <li>CS – Bộ chọn điều khiển (Control Selector)</li>
+  <li>DI – Đầu vào rời rạc (Discrete Input)</li>
+  <li>DO – Đầu ra rời rạc (Discrete Output)</li>
+  <li>ML – Bộ nạp bằng tay (Manual Loader)</li>
+  <li>PD – Điều khiển Tỉ lệ/Vi phân (Proportional/Derivative control)</li>
+  <li>PID – Điều khiển Tỉ lệ/Tích phân/Vi phân (Proportional/Integral/Derivative control)</li>
+  <li>RA – Tỉ lệ (Ratio)</li>
+</ul>
+
+<p>Mười chín khối chức năng “Nâng cao” (Advanced) khác cũng được tích hợp trong tiêu chuẩn FF:</p>
+
+<ul>
+  <li>Đầu vào xung (Pulse Input)</li>
+  <li>Đầu ra tương tự phức hợp (Complex Analog Output)</li>
+  <li>Đầu ra rời rạc phức hợp (Complex Discrete Output)</li>
+  <li>PID đầu ra từng bước (Step Output PID)</li>
+  <li>Điều khiển thiết bị (Device Control)</li>
+  <li>Tăng/giảm dốc giá trị đặt (Setpoint Ramp)</li>
+  <li>Bộ chia tín hiệu (Splitter)</li>
+  <li>Bộ chọn đầu vào (Input Selector)</li>
+  <li>Bộ đặc tính hóa tín hiệu (Signal Characterizer)</li>
+  <li>Thời gian trễ (Dead Time)</li>
+  <li>Tính toán (Calculate)</li>
+  <li>Sớm pha/Trễ pha (Lead/Lag)</li>
+  <li>Số học (Arithmetic)</li>
+  <li>Bộ tích phân (Integrator)</li>
+</ul>
+
+<a class="page-marker" id="p1177" href="../liii.pdf#page=1204" target="_blank" rel="noopener" title="Mở trang gốc PDF 1204 (Trang sách 1177) trong liii.pdf">Trang 1177 ↗ PDF</a>
+
+<ul>
+  <li>Bộ định thời (Timer)</li>
+  <li>Cảnh báo tương tự (Analog Alarm)</li>
+  <li>Cảnh báo rời rạc (Discrete Alarm)</li>
+  <li>Giao diện người dùng tương tự (Analog Human Interface)</li>
+  <li>Giao diện người dùng rời rạc (Discrete Human Interface)</li>
+</ul>
+
+<p>Năm khối chức năng khác nữa cũng được quy định:</p>
+
+<ul>
+  <li>Đa đầu vào tương tự (Multiple Analog Input)</li>
+  <li>Đa đầu ra tương tự (Multiple Analog Output)</li>
+  <li>Đa đầu vào số (Multiple Digital Input)</li>
+  <li>Đa đầu ra số (Multiple Digital Output)</li>
+  <li>Khối chức năng linh hoạt (Flexible Function Block)</li>
+</ul>
+
+<p>Lợi ích chính của việc chuẩn hóa (standardization) là người dùng cuối (end-user) có thể lựa chọn các thiết bị đo FF được sản xuất bởi bất kỳ nhà cung cấp tuân thủ tiêu chuẩn nào, và các khối chức năng đó sẽ hoạt động giống hệt như các khối chức năng tương đương bên trong mẫu thiết bị FF của bất kỳ nhà sản xuất nào khác. Tất nhiên, vẫn có những trường hợp các nhà sản xuất trang bị cho thiết bị FF của họ những khối chức năng có khả năng “mở rộng” (extended) vượt ra ngoài tiêu chuẩn của Fieldbus Foundation, và người dùng cần phải lưu ý điều này.</p>
+
+<a class="page-marker" id="p1178" href="../liii.pdf#page=1205" target="_blank" rel="noopener" title="Mở trang gốc PDF 1205 (Trang sách 1178) trong liii.pdf">Trang 1178 ↗ PDF</a>
+
+<h3 id="s-16-4-4">16.4.4 Các khối chức năng đặc thù theo thiết bị (Device-specific function blocks)</h3>
+
+<p>Ngoài các khối chức năng cần thiết để xây dựng các sơ đồ điều khiển, tất cả các thiết bị đo FF đều chứa một khối Tài nguyên (Resource block) và thường có một hoặc nhiều khối Chuyển đổi đo lường (Transducer blocks) mô tả các chi tiết đặc thù của thiết bị đó. Ảnh chụp màn hình máy tính sau đây hiển thị tất cả các khối chức năng bên trong một bộ truyền tín hiệu Fieldbus Rosemount mẫu 3095MV:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1205_f01"><img src="../assets/images/ch16/p1205_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1178" /><figcaption>Hình minh họa — Trang sách 1178</figcaption></figure>
+
+<p>Khối Tài nguyên (Resource block) xuất hiện đầu tiên trong danh sách này, tiếp theo là ba khối chuyển đổi đo lường (transducer blocks), rồi sau đó là bảng chọn (palette) các khối chức năng chung dùng để xây dựng các thuật toán điều khiển. Thông tin chứa trong khối Tài nguyên của một thiết bị đo FF bao gồm các mục sau:</p>
+
+<ul>
+  <li>Mã định danh (Identifier – mã 32-byte duy nhất cho mỗi thiết bị FF)</li>
+  <li>Loại thiết bị (Type of device)</li>
+  <li>Cấp phiên bản thiết bị (Device revision level)</li>
+  <li>Tổng dung lượng bộ nhớ và dung lượng khả dụng (còn trống) (Memory total and available/free capacity)</li>
+  <li>Thời gian tính toán (Computation time)</li>
+  <li>Danh sách các tính năng khả dụng (Available features listing)</li>
+  <li>Trạng thái thiết bị hiện tại (Current device state: Đang khởi tạo - Initializing, Chờ - Standby, Trực tuyến - On-line, Lỗi - Failed, v.v.)</li>
+</ul>
+
+<p>Các khối Chuyển đổi đo lường (Transducer blocks) cung cấp phương tiện để tổ chức dữ liệu liên quan đến các đầu vào cảm biến thực tế, các đầu ra, các biến được tính toán (calculated variables) và màn hình hiển thị đồ họa của một thiết bị FF. Không nhất thiết phải có sự tương ứng một-một (one-to-one correspondence) giữa số lượng khối chuyển đổi đo lường trong một thiết bị FF và số lượng kênh I/O vật lý mà nó sở hữu. Ví dụ, trong bộ truyền tín hiệu đa biến (multivariable transmitter) Rosemount 3095MV, khối chuyển đổi đo lường 1100 quản lý tất cả các đầu vào đo lường vật lý (các cảm biến áp suất và nhiệt độ), trong khi khối chuyển đổi đo lường 1200 được dành riêng cho lưu lượng khối lượng suy luận (inferred mass flow – dựa trên các phép tính thực hiện trên các phép đo cảm biến thô) và khối chuyển đổi đo lường 1300 quản lý dữ liệu cho màn hình tinh thể lỏng (liquid crystal display - LCD).</p>
+
+<a class="page-marker" id="p1179" href="../liii.pdf#page=1206" target="_blank" rel="noopener" title="Mở trang gốc PDF 1206 (Trang sách 1179) trong liii.pdf">Trang 1179 ↗ PDF</a>
+
+<h3 id="s-16-4-5">16.4.5 Trạng thái tín hiệu FF (FF signal status)</h3>
+
+<p>Như đã đề cập trước đó, lập trình khối chức năng (function block programming) có sự tương đồng rất lớn với thiết kế mạch khối chức năng tương tự (analog function-block circuit design), trong đó các tác vụ cụ thể được chia nhỏ thành các phần tử rời rạc, và các phần tử này được kết nối với nhau để tạo thành một hệ thống lớn hơn với chức năng phức tạp hơn. Một trong những điểm khác biệt quan trọng giữa thiết kế mạch khối chức năng tương tự truyền thống và lập trình khối chức năng FF là nội dung dữ liệu trên các đường kết nối giữa các khối với nhau. Trong thế giới tương tự (analog), mỗi đường kết nối (dây dẫn) chỉ mang đúng một mẩu thông tin: một biến duy nhất được biểu diễn ở dạng tương tự bằng một tín hiệu điện áp. Trong thế giới Fieldbus, mỗi đường kết nối không chỉ mang giá trị số của biến mà còn mang cả trạng thái (status) và trong một số trường hợp là đơn vị kỹ thuật (engineering unit — đơn vị đo lường). Ví dụ, một bộ truyền tín hiệu Fieldbus (Fieldbus transmitter) đo nhiệt độ có thể xuất ra tín hiệu biến quá trình (process variable - PV) dạng số là “342 độ C, Tốt” (“342 degrees Celsius, Good”), trong khi một bộ truyền tín hiệu nhiệt độ với đầu ra tương tự (ví dụ 4-20 mA) chỉ có thể gửi một tín hiệu biểu diễn nhiệt độ (không có đơn vị đo lường hay thông tin trạng thái).</p>
+
+<p>Việc đính kèm trạng thái cùng với dữ liệu là một khái niệm mạnh mẽ, bắt nguồn từ thực tiễn khoa học. Theo nguyên tắc, các nhà khoa học luôn cố gắng hết sức để báo cáo mức độ tin cậy (degree of confidence) gắn liền với dữ liệu mà họ công bố từ các thí nghiệm. Dữ liệu tất nhiên là quan trọng, nhưng mức độ chắc chắn (degree of certainty) mà dữ liệu đó thu được cũng quan trọng không kém. Rõ ràng, dữ liệu thu thập bằng các thiết bị có chất lượng thấp (độ bất định cao) sẽ có ý nghĩa khác với dữ liệu thu thập bằng các thiết bị có độ chính xác (precision) cao và độ đúng (accuracy) hoàn hảo (độ bất định thấp). Bất kỳ nhà khoa học nào dựa trên một tập dữ liệu khoa học do một nhà khoa học khác công bố để nghiên cứu đều sẽ tiếp cận được mức độ chắc chắn của dữ liệu bên cạnh chính dữ liệu đó – một chi tiết vô cùng giá trị.</p>
+
+<p>Tương tự như vậy, dữ liệu được “công bố” bởi một thiết bị FF chỉ đáng tin cậy tương ứng với tình trạng sức khỏe (health) của thiết bị đó. Một bộ truyền tín hiệu FF có các phép đo bị nhiễu hoặc dao động dữ dội rất có thể đang tiến gần đến hư hỏng hoàn toàn, và do đó dữ liệu mà nó công bố cần phải được xem xét một cách hoài nghi. Vì các thiết bị FF là thiết bị “thông minh” (smart — nghĩa là, ngoài những đặc tính khác, chúng có khả năng tự chẩn đoán - self-diagnostic capability), nên chúng có khả năng gắn cờ dữ liệu của chính mình là “Bad” (Xấu/Lỗi) nếu phát hiện ra lỗi nội bộ. Dữ liệu vẫn được công bố và gửi đến các khối chức năng FF khác, nhưng trạng thái gửi kèm theo dữ liệu đó sẽ cảnh báo tất cả các khối phía sau (downstream blocks) về độ bất định của nó.</p>
+
+<p>Ba điều kiện trạng thái chính gắn với mọi tín hiệu FF được truyền giữa các khối chức năng là Good (Tốt), Bad (Xấu/Lỗi), và Uncertain (Không chắc chắn). Các trạng thái phụ (sub-status states) cũng tồn tại<sup>17</sup> để mô tả chi tiết hơn bản chất của độ bất định. “Sensor Failure” (Lỗi cảm biến) là một ví dụ về giá trị trạng thái phụ, mô tả nguyên nhân dẫn đến giá trị trạng thái “Bad” từ một bộ truyền tín hiệu quá trình (process transmitter).</p>
+
+<aside class="footnote">
+<p><sup>17</sup> Ví dụ, các trạng thái phụ cho trạng thái “Bad” bao gồm out of service (ngừng hoạt động/ngoài dịch vụ), device failure (lỗi thiết bị), sensor failure (lỗi cảm biến), và non-specific (không xác định cụ thể). Các trạng thái phụ cho trạng thái “Uncertain” bao gồm last usable value (LUV - giá trị khả dụng cuối cùng), sensor conversion not accurate (chuyển đổi cảm biến không chính xác), engineering unit range violation (vi phạm dải đơn vị kỹ thuật), sub-normal (dưới mức bình thường), và non-specific (không xác định cụ thể).</p>
+</aside>
+
+<a class="page-marker" id="p1180" href="../liii.pdf#page=1207" target="_blank" rel="noopener" title="Mở trang gốc PDF 1207 (Trang sách 1180) trong liii.pdf">Trang 1180 ↗ PDF</a>
+
+<p>Trong khoa học máy tính, có một chân lý hiển nhiên là “Rác vào thì rác ra” (“Garbage In equals Garbage Out”), đôi khi được viết tắt là GIGO. Không một thuật toán nào, dù tiên tiến đến đâu, có thể đảm bảo đầu ra là dữ liệu tốt từ một đầu vào là dữ liệu xấu<sup>18</sup>. Nguyên tắc này tìm thấy ứng dụng thông minh trong lập trình khối chức năng FF, khi các khối được lập trình để chuyển đổi chế độ (switch mode) khi phát hiện các trạng thái đầu vào là “Bad” hoặc “Uncertain”. Ví dụ, dưới đây là một số hành động khả dĩ mà một khối chức năng có thể được cấu hình để thực hiện khi phát hiện trạng thái tín hiệu đầu vào là “Bad”:</p>
+
+<ul>
+<li>Đặt tín hiệu đầu ra về giá trị “Good” cuối cùng</li>
+<li>Lỗi lên mức cao (Fail high — đặt tín hiệu đầu ra về giá trị đầu trên của dải đo)</li>
+<li>Lỗi xuống mức thấp (Fail low — đặt tín hiệu đầu ra về giá trị đầu dưới của dải đo)</li>
+</ul>
+
+<p>Hơn nữa, các giá trị trạng thái được lan truyền (propagated) trong hệ thống FF từ đầu vào đến đầu ra của mọi khối chức năng mắc nối tiếp (connected in series), phản ánh ảnh hưởng của độ bất định từ một tín hiệu đầu vào xuyên suốt toàn bộ mạch vòng điều khiển (control loop). Ví dụ, một khối đầu vào tương tự (analog input - AI) gửi tín hiệu có trạng thái “Bad” đến đầu vào biến quá trình của một khối điều khiển PID (PID control block) sẽ khiến trạng thái “Bad” của nó được lan truyền sang cả đầu ra của khối PID đó. Khi tín hiệu đầu ra PID mang trạng thái “Bad” này truyền đến khối chức năng đầu ra tương tự (analog output - AO), khối cuối cùng này biết rằng tín hiệu đó không đáng tin cậy, bởi vì nguồn gốc của nó (khối AI) không đáng tin cậy. Bất kỳ khối chức năng nào nhận tín hiệu đầu ra của khối PID cũng sẽ nhận biết được trạng thái “Bad” và tiếp tục lan truyền trạng thái đó sang (các) tín hiệu đầu ra của chúng. Cơ chế “lan truyền trạng thái” (status propagation) này đảm bảo tất cả các khối chức năng trong một hệ thống điều khiển Fieldbus đều “nhận thức” được trạng thái dữ liệu đầu vào, để một phép đo “Bad” không dẫn đến các quyết định điều khiển “tệ hại” được đưa ra dựa trên dữ liệu đó.</p>
+
+<aside class="footnote">
+<p><sup>18</sup> Nhà tiên phong vĩ đại của công nghệ tính toán cơ học, Charles Babbage, đã bình luận trong cuốn sách <em>Passages from the Life of a Philosopher</em> năm 1864 rằng không chỉ một mà tới hai thành viên của Nghị viện Anh đã hỏi ông liệu chiếc máy tính của ông (mà ông gọi là Máy sai phân - Difference Engine) có thể xuất ra câu trả lời đúng khi được cung cấp dữ liệu sai hay không. Phản ứng của ông vừa thẳng thắn vừa hài hước: “Tôi thực sự không thể hiểu nổi kiểu nhầm lẫn tư duy nào có thể khơi gợi nên một câu hỏi như vậy.”</p>
+</aside>
+
+<a class="page-marker" id="p1181" href="../liii.pdf#page=1208" target="_blank" rel="noopener" title="Mở trang gốc PDF 1208 (Trang sách 1181) trong liii.pdf">Trang 1181 ↗ PDF</a>
+
+<h3 id="s-16-4-6">16.4.6 Các chế độ của khối chức năng (Function block modes)</h3>
+
+<p>Tất cả các khối chức năng FF đều phải hỗ trợ nhiều chế độ vận hành (modes of operation), mô tả cách thức khối đó thực hiện chức năng dự định của nó. Một số chế độ khối chức năng khác nhau thường gặp đối với các khối chức năng FF, mặc dù không phải tất cả các khối chức năng FF đều hỗ trợ toàn bộ các chế độ này:</p>
+
+<ul>
+<li><strong>OOS (Out Of Service - Ngừng hoạt động)</strong> – Tất cả các khối chức năng đều bắt buộc phải hỗ trợ chế độ này, trong đó khối sẽ đóng băng đầu ra ở giá trị được tính toán cuối cùng và gắn kèm giá trị trạng thái “Bad”</li>
+<li><strong>Man (Manual - Bằng tay)</strong> – đầu ra của khối được cố định ở một giá trị do kỹ thuật viên xác định, kèm theo giá trị trạng thái “Good”</li>
+<li><strong>Auto (Automatic - Tự động)</strong> – khối chức năng xử lý thông tin một cách bình thường</li>
+<li><strong>Cas (Cascade - Nối tầng)</strong> – khối chức năng xử lý thông tin một cách bình thường</li>
+<li><strong>Iman (Initialization Manual - Bằng tay khởi tạo)</strong> – đầu ra của khối được cố định ở giá trị được tính toán cuối cùng, do đường dẫn tín hiệu đầu ra bị hở/chưa hoàn chỉnh</li>
+<li><strong>LO (Local Override - Khống chế cục bộ)</strong> – đầu ra của khối được cố định ở giá trị được tính toán cuối cùng, do phát hiện tình trạng lỗi bên trong thiết bị</li>
+<li><strong>RCas (Remote Cascade - Nối tầng từ xa)</strong> – khối chức năng xử lý thông tin bình thường dựa trên giá trị đặt (setpoint) được gửi từ một nguồn từ xa đến đầu vào <code>RCas In</code> của khối</li>
+<li><strong>ROut (Remote Output - Đầu ra từ xa)</strong> – khối chức năng truyền dữ liệu ra đầu ra của nó theo tín hiệu được gửi từ một nguồn từ xa đến đầu vào <code>ROut In</code> của khối</li>
+</ul>
+
+<p>Các kỹ thuật viên và chuyên gia đo lường điều khiển vốn đã quen thuộc với khái niệm một bộ điều khiển (controller) có các chế độ vận hành “Tự động” (Automatic), “Bằng tay” (Manual), và thậm chí là “Nối tầng” (Cascade), nhưng lập trình khối chức năng Fieldbus mở rộng khái niệm tổng quát này cho từng khối chức năng riêng lẻ. Với FF, mỗi khối có thể được đặt độc lập vào chế độ “Automatic” hoặc “Manual”, đây là một công cụ hữu ích để kiểm thử các thuật toán FF và khắc phục sự cố (troubleshooting) cho các sơ đồ điều khiển FF phức tạp. Chế độ “Out of Service”, chẳng hạn, thường được thiết lập khi thực hiện bảo trì định kỳ trên một thiết bị FF (ví dụ: kiểm tra hiệu chuẩn của một bộ truyền tín hiệu FF).</p>
+
+<p>Điều đáng lưu ý ở đây là sự khác biệt quan trọng giữa chế độ Manual và chế độ OOS (Out Of Service). Trong cả hai trường hợp, đầu ra của khối chức năng đều bị cố định tại một giá trị nào đó, nhưng sự khác biệt lớn giữa hai chế độ này nằm ở trạng thái đi kèm của chúng. Ở chế độ Manual, giá trị đầu ra bị cố định và trạng thái là “Good”, cho phép tất cả các khối chức năng phía sau tiếp tục vận hành. Ở chế độ OOS, giá trị đầu ra bị cố định và trạng thái là “Bad”, khiến tất cả các khối chức năng phía sau phản ứng như cách chúng làm khi nhận bất kỳ trạng thái tín hiệu “Bad” nào (thường là tự động hạ cấp về chế độ Manual - shedding to Manual mode). Việc đưa một khối chức năng sang chế độ Manual rất hữu ích khi thực hiện kiểm thử chiến lược điều khiển vì nó cho phép kỹ thuật viên hoặc kỹ sư mô phỏng các giá trị có thể đến từ các bộ truyền tín hiệu và các thiết bị “phía trước” (upstream) khác trong mạch vòng. Tất cả các khối chức năng nhận tín hiệu từ một khối ở chế độ Manual sẽ tiếp tục hoạt động đúng như thiết kế. Tuy nhiên, việc đưa một khối chức năng sang chế độ OOS lại hoàn toàn khác ở chỗ tất cả các khối chức năng nhận tín hiệu đó sẽ hành động như thể đang có một sự cố nghiêm trọng thay vì hoạt động bình thường.</p>
+
+<a class="page-marker" id="p1182" href="../liii.pdf#page=1209" target="_blank" rel="noopener" title="Mở trang gốc PDF 1209 (Trang sách 1182) trong liii.pdf">Trang 1182 ↗ PDF</a>
+
+<p>Bên cạnh các chế độ vận hành này cho khối chức năng FF (không phải tất cả đều được hỗ trợ bởi mọi khối FF), các khối chức năng FF còn có bốn hạng mục chế độ (mode categories) mô tả các chế độ hợp lệ mà khối có thể ở trong các điều kiện khác nhau:</p>
+
+<ul>
+<li><strong>Target</strong> (Mục tiêu)</li>
+<li><strong>Actual</strong> (Thực tế)</li>
+<li><strong>Permitted</strong> (Cho phép)</li>
+<li><strong>Normal</strong> (Bình thường)</li>
+</ul>
+
+<p>Chế độ “Target” của một khối là chế độ mà khối đó hướng tới để chuyển sang nếu có thể. Chế độ “Actual” là chế độ mà khối đang thực sự hoạt động tại thời điểm hiện tại. Các chế độ “Permitted” liệt kê tất cả các chế độ khác nhau có thể được dùng làm chế độ “target”. “Normal” là một hạng mục mô tả cho giao diện vận hành (operator interface) biết chế độ vận hành bình thường của một khối nên là gì, nhưng bản thân khối chức năng không tuân theo thiết lập này.</p>
+
+<h2 id="s-16-5">16.5 Cấu hình và chạy thử thiết bị FF H1 (H1 FF device configuration and commissioning)</h2>
+<p>Các thiết bị Fieldbus đòi hỏi nhiều sự chú ý hơn hẳn trong quá trình thiết lập ban đầu và chạy thử (commissioning) so với các thiết bị tương tự (analog) tương ứng. Chẳng hạn, không giống như một bộ truyền tín hiệu tương tự (analog transmitter), nơi các thiết lập “cấu hình” (configuration) duy nhất chỉ là việc hiệu chỉnh điểm không (zero) và khoảng đo (span), một bộ truyền tín hiệu FF có một số lượng đáng kể các tham số mô tả hành vi của nó. Một số tham số này phải do người dùng cuối thiết lập, trong khi các tham số khác được hệ thống chủ (host system) tự động cấu hình trong suốt quá trình khởi động ban đầu, mà chúng ta thường gọi là quá trình chạy thử (commissioning).</p>
+
+<a class="page-marker" id="p1183" href="../liii.pdf#page=1210" target="_blank" rel="noopener" title="Mở trang gốc PDF 1210 (Trang sách 1183) trong liii.pdf">Trang 1183 ↗ PDF</a>
+
+<h3 id="s-16-5-1">16.5.1 Các tệp cấu hình (Configuration files)</h3>
+<p>Để một thiết bị FF có thể hoạt động cùng với một hệ thống chủ (host system) (có thể do một công ty khác sản xuất), các khả năng của thiết bị phải được mô tả rõ ràng để hệ thống chủ “biết phải làm gì với nó”. Điều này tương tự như sự cần thiết của các tệp trình điều khiển (driver files) khi giao tiếp máy tính cá nhân với một thiết bị ngoại vi mới như máy in, máy quét hoặc modem.</p>
+<p>Có một ngôn ngữ chuẩn hóa dành cho thiết bị đo lường số được gọi là Ngôn ngữ Mô tả Thiết bị (Device Description Language - DDL). Tất cả các nhà sản xuất thiết bị FF đều bắt buộc phải lập tài liệu mô tả khả năng của thiết bị bằng ngôn ngữ định dạng chuẩn này, sau đó máy tính sẽ biên dịch thành một bộ tệp gọi là các tệp Mô tả Thiết bị (Device Description - DD) cho thiết bị đó. Bản thân DDL là một ngôn ngữ dạng văn bản, khá giống C hoặc Java, do lập trình viên viết ra. Các tệp DD được máy tính tạo ra từ tệp nguồn DDL, xuất ra dưới dạng dành cho quyền truy cập chỉ đọc của một máy tính khác. Đối với các thiết bị FF, tệp DD có phần mở rộng tên tệp là <code>.sym</code> và <code>.ffo</code>, và có thể tải miễn phí từ nhà sản xuất hoặc từ trang web của Tổ chức Fieldbus Foundation<sup>19</sup> (http://www.fieldbus.org). Tệp DD <code>.ffo</code> ở định dạng nhị phân (binary format), chỉ đọc được bởi máy tính có phần mềm “dịch vụ DD” (“DD services”) phù hợp đang hoạt động. Tệp DD <code>.sym</code> được mã hóa ASCII, cho phép con người xem được bằng chương trình soạn thảo văn bản (mặc dù bạn không nên cố chỉnh sửa nội dung của tệp <code>.sym</code>).</p>
+<p>Các tệp dành riêng cho từng thiết bị khác do hệ thống chủ của một phân đoạn (segment) FF lưu giữ là tệp Khả năng (Capability file) và tệp Giá trị (Value file), cả hai đều được gọi là Tệp Định dạng Chung (Common Format Files - tệp <code>.cff</code>). Đây cũng là các tệp số dạng văn bản đọc được (mã hóa ASCII) mô tả lần lượt khả năng của thiết bị và các giá trị cấu hình cụ thể cho thiết bị đó. Tệp Khả năng cho một thiết bị FF thường được tải xuống từ trang web của nhà sản xuất hoặc của Fieldbus Foundation cùng với hai tệp DD, tạo thành một bộ ba tệp (với phần mở rộng tên tệp lần lượt là <code>.cff</code>, <code>.sym</code> và <code>.ffo</code>). Tệp Giá trị được hệ thống chủ tạo ra trong quá trình cấu hình thiết bị, lưu trữ các giá trị cấu hình cụ thể cho thiết bị cụ thể đó và mã thẻ hệ thống (system tag number). Dữ liệu được lưu trữ trong tệp Giá trị có thể được dùng để sao chép chính xác cấu hình của một thiết bị FF bị hỏng, đảm bảo thiết bị mới thay thế sẽ chứa đầy đủ các tham số giống hệt.</p>
+<aside class="footnote"><p><sup>19</sup> Một trong những nhiệm vụ của Fieldbus Foundation là duy trì danh sách phê duyệt các thiết bị FF hiện đang được sản xuất. Nguyên tắc là bất cứ khi nào một nhà sản xuất giới thiệu một thiết bị FF mới, thiết bị đó phải được Fieldbus Foundation phê duyệt để nhận “huy hiệu” Fieldbus (logo với chữ “F” cách điệu). Các thiết bị được phê duyệt sẽ được Fieldbus Foundation lập danh mục đầy đủ cùng với bộ tệp DD của chúng. Quy trình phê duyệt này là cần thiết để đảm bảo tính tương thích vận hành (gọi là khả năng tương tác - interoperability) giữa các thiết bị FF của các nhà sản xuất khác nhau. Nếu không có một hình thức chuẩn hóa và phê duyệt tập trung nào, các nhà sản xuất khác nhau chắc chắn sẽ tạo ra những thiết bị không tương thích lẫn nhau.</p></aside>
+
+<a class="page-marker" id="p1184" href="../liii.pdf#page=1211" target="_blank" rel="noopener" title="Mở trang gốc PDF 1211 (Trang sách 1184) trong liii.pdf">Trang 1184 ↗ PDF</a>
+
+<p>Ảnh chụp màn hình của một tệp Khả năng <code>.cff</code> được mở trong chương trình soạn thảo văn bản được trình bày dưới đây, hiển thị vài dòng mã đầu tiên mô tả các khả năng của lưu lượng kế xoáy (vortex flowmeter) Yokogawa model DYF:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1211_f01"><img src="../assets/images/ch16/p1211_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1184" /><figcaption>Hình minh họa — Trang sách 1184</figcaption></figure>
+
+<p>Tương tự như các tệp “trình điều khiển” (driver) cần thiết để thiết bị ngoại vi của máy tính cá nhân hoạt động, điều quan trọng là phải cài đặt đúng phiên bản của các tệp Khả năng và tệp DD trên máy tính của hệ thống chủ trước khi tiến hành chạy thử thiết bị. Cho phép cài đặt các tệp Khả năng và DD mới hơn so với thiết bị vật lý, nhưng không được phép làm ngược lại (thiết bị vật lý mới hơn các tệp Khả năng và DD). Yêu cầu quản lý tệp cấu hình đúng cách này là một nhiệm vụ mới mà kỹ thuật viên và kỹ sư đo lường phải đảm nhiệm trong công việc của mình. Với mỗi thiết bị FF mới được lắp đặt trong hệ thống điều khiển, các tệp cấu hình phù hợp phải được thu thập, cài đặt và lưu trữ dự phòng để bảo toàn trong trường hợp mất dữ liệu (sự cố “treo/sập” - crash) ở hệ thống chủ.</p>
+
+<a class="page-marker" id="p1185" href="../liii.pdf#page=1212" target="_blank" rel="noopener" title="Mở trang gốc PDF 1212 (Trang sách 1185) trong liii.pdf">Trang 1185 ↗ PDF</a>
+
+<h3 id="s-16-5-2">16.5.2 Chạy thử thiết bị (Device commissioning)</h3>
+<p>Mục này minh họa quá trình chạy thử (commissioning) một thiết bị Fieldbus trên một phân đoạn (segment) thực tế, kèm theo các ảnh chụp màn hình trình đơn cấu hình của hệ thống chủ. Thiết bị cụ thể ở đây là bộ định vị van (valve positioner) Fisher DVC5000f, và hệ thống chủ là hệ thống điều khiển phân tán (distributed control system - DCS) DeltaV do hãng Emerson sản xuất. Tất cả các tệp cấu hình đã được cập nhật trong hệ thống này trước khi thực hiện chạy thử. Cần lưu ý rằng các bước cụ thể để chạy thử bất kỳ thiết bị FF nào sẽ khác nhau tùy theo từng hệ thống chủ và có thể không tuân theo đúng trình tự các bước minh họa ở đây.</p>
+
+<a class="page-marker" id="p1186" href="../liii.pdf#page=1213" target="_blank" rel="noopener" title="Mở trang gốc PDF 1213 (Trang sách 1186) trong liii.pdf">Trang 1186 ↗ PDF</a>
+
+<p>Nếu một thiết bị FF chưa được cấu hình được kết nối vào mạng H1, nó sẽ xuất hiện dưới dạng một thiết bị “chưa đưa vào vận hành” (decommissioned). Trên hệ thống chủ Emerson DeltaV, tất cả các thiết bị FF ở trạng thái decommissioned đều xuất hiện bên trong một thư mục riêng trong cây phân cấp “vùng chứa” (container hierarchy). Ở đây, thiết bị Fisher DVC5000 của tôi được hiển thị nổi bật bằng màu xanh lam. Một thiết bị FF đã được chạy thử (commissioned) xuất hiện ngay bên dưới nó (PT 501), hiển thị tất cả các khối chức năng (function blocks) khả dụng bên trong thiết bị đo đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1213_f01"><img src="../assets/images/ch16/p1213_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1186" /><figcaption>Hình minh họa — Trang sách 1186</figcaption></figure>
+
+<a class="page-marker" id="p1187" href="../liii.pdf#page=1214" target="_blank" rel="noopener" title="Mở trang gốc PDF 1214 (Trang sách 1187) trong liii.pdf">Trang 1187 ↗ PDF</a>
+
+<p>Trước khi bất kỳ thiết bị FF nào có thể được hệ thống chủ DeltaV nhận diện, cần phải tạo một “mục giữ chỗ” và tên thẻ (tag name) cho nó trong cây phân cấp phân đoạn (segment hierarchy). Để làm điều này, phải thêm một “New Fieldbus Device” (Thiết bị Fieldbus mới) vào cổng H1. Sau khi chọn tùy chọn này<sup>20</sup>, một cửa sổ sẽ mở ra cho phép đặt tên cho thiết bị mới này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1214_f01"><img src="../assets/images/ch16/p1214_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1187" /><figcaption>Hình minh họa — Trang sách 1187</figcaption></figure>
+
+<p>Ở đây, tên thẻ “PV 501” đã được chọn cho bộ định vị van Fisher, vì nó sẽ làm việc kết hợp với bộ truyền áp suất (pressure transmitter) PT 501 để tạo thành một vòng điều khiển áp suất (pressure control loop) hoàn chỉnh. Ngoài tên thẻ (PV 501), tôi cũng đã thêm mô tả văn bản (“Pressure control valve (positioner)” — Van điều khiển áp suất (bộ định vị)) và chỉ định loại thiết bị (Fisher DVC5000f có khả năng khối chức năng AO, PID và IS). Hệ thống chủ DeltaV đã tự động chọn một địa chỉ trống cho thiết bị này (35), mặc dù tại bước này bạn vẫn có thể chọn thủ công địa chỉ thiết bị mong muốn. Lưu ý hộp kiểm “Backup Link Master” (Bộ điều phối liên kết dự phòng) trong cửa sổ cấu hình này có màu xám (cho biết tùy chọn này không khả dụng đối với thiết bị này).</p>
+<aside class="footnote"><p><sup>20</sup> Trên hệ thống Emerson DeltaV, hầu hết các tùy chọn đều có sẵn dưới dạng các mục trong trình đơn thả xuống sau khi nhấp chuột phải vào biểu tượng tương ứng.</p></aside>
+
+<a class="page-marker" id="p1188" href="../liii.pdf#page=1215" target="_blank" rel="noopener" title="Mở trang gốc PDF 1215 (Trang sách 1188) trong liii.pdf">Trang 1188 ↗ PDF</a>
+
+<p>Sau khi thông tin thiết bị đã được nhập cho tên thẻ mới, một biểu tượng “giữ chỗ” xuất hiện trong cây phân cấp của phân đoạn H1 (được kết nối với Port 1). Bạn có thể thấy tên thẻ mới (PV 501) nằm bên dưới khối chức năng cuối cùng của thiết bị FF đã chạy thử (PT 501). Thiết bị thực tế vẫn đang ở trạng thái chưa đưa vào vận hành (decommissioned) và hiển thị đúng như vậy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1215_f01"><img src="../assets/images/ch16/p1215_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1188" /><figcaption>Hình minh họa — Trang sách 1188</figcaption></figure>
+
+<a class="page-marker" id="p1189" href="../liii.pdf#page=1216" target="_blank" rel="noopener" title="Mở trang gốc PDF 1216 (Trang sách 1189) trong liii.pdf">Trang 1189 ↗ PDF</a>
+
+<p>Bằng cách nhấp chuột phải vào tên thẻ mới và chọn tùy chọn “Commission” (Chạy thử), một cửa sổ mới sẽ mở ra cho phép bạn chọn thiết bị chưa đưa vào vận hành nào sẽ được gán tên thẻ mới này. Vì chỉ có một thiết bị ở trạng thái decommissioned trên phân đoạn H1 cụ thể này, nên chỉ có một tùy chọn xuất hiện trong cửa sổ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1216_f01"><img src="../assets/images/ch16/p1216_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1189" /><figcaption>Hình minh họa — Trang sách 1189</figcaption></figure>
+
+<a class="page-marker" id="p1190" href="../liii.pdf#page=1217" target="_blank" rel="noopener" title="Mở trang gốc PDF 1217 (Trang sách 1190) trong liii.pdf">Trang 1190 ↗ PDF</a>
+
+<p>Sau khi chọn thiết bị chưa đưa vào vận hành mà bạn muốn chạy thử, hệ thống chủ DeltaV sẽ nhắc bạn đối chiếu (reconcile) mọi sự khác biệt giữa mục giữ chỗ tên thẻ mới tạo và thiết bị chưa đưa vào vận hành đó. Nếu bạn muốn sử dụng các giá trị hiện có đang được lưu trữ trong thiết bị vật lý (chưa đưa vào vận hành), bạn bỏ qua bước “reconcile”. Nếu bạn muốn thay đổi các giá trị trong thiết bị so với trạng thái hiện tại của chúng, bạn chọn tùy chọn “reconcile”, khi đó một cửa sổ chỉnh sửa sẽ mở ra để bạn thiết lập các giá trị của thiết bị theo ý muốn.</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1217_f01"><img src="../assets/images/ch16/p1217_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1190" /><figcaption>Hình minh họa — Trang sách 1190</figcaption></figure>
+
+<a class="page-marker" id="p1191" href="../liii.pdf#page=1218" target="_blank" rel="noopener" title="Mở trang gốc PDF 1218 (Trang sách 1191) trong liii.pdf">Trang 1191 ↗ PDF</a>
+
+<p>Sau khi chọn (hoặc không chọn) tùy chọn “reconcile”, hệ thống DeltaV sẽ yêu cầu bạn xác nhận việc chạy thử thiết bị, sau đó hệ thống sẽ hiển thị một chuỗi hình ảnh động<sup>21</sup> khi thiết bị chuyển từ trạng thái “Standby” (Chờ) sang trạng thái “Commissioned” (Đã chạy thử):</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1218_f01"><img src="../assets/images/ch16/p1218_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1191" /><figcaption>Hình minh họa — Trang sách 1191</figcaption></figure>
+
+<p>Như bạn có thể thấy, quá trình chạy thử không hề nhanh chóng. Sau gần một phút chờ đợi, thiết bị vẫn đang ở trạng thái “Initializing” (Đang khởi tạo) và chưa chuyển sang “Commissioned”. Tốc độ mạng 31.25 kbps và mức độ ưu tiên của truyền thông theo lịch trình (scheduled communications) là những yếu tố giới hạn khi trao đổi một lượng lớn dữ liệu cấu hình qua một phân đoạn mạng FF H1. Để việc cấu hình thiết bị không làm gián đoạn hoặc làm chậm quá trình truyền dữ liệu quan trọng của quy trình (process-critical data transfers), mọi hoạt động trao đổi dữ liệu cấu hình đều phải chờ đến các khoảng thời gian không theo lịch trình (unscheduled time periods), và sau đó truyền đi ở tốc độ tương đối chậm là 31.25 kbps khi khoảng thời gian được phân bổ đến. Bất kỳ kỹ thuật viên nào đã quen với tốc độ truyền dữ liệu nhanh của các thiết bị Ethernet hiện đại sẽ có cảm giác như mình vừa quay ngược thời gian về thời kỳ máy tính còn chạy chậm hơn nhiều.</p>
+<aside class="footnote"><p><sup>21</sup> Đồ họa hoạt hình trên hệ thống điều khiển Emerson DeltaV nổi bật với hình ảnh một chiếc van cầu (globe valve) được nhân cách hóa tên là Duncan. Quả đúng là khiếu hài hước của một lập trình viên máy tính…</p></aside>
+
+<a class="page-marker" id="p1192" href="../liii.pdf#page=1219" target="_blank" rel="noopener" title="Mở trang gốc PDF 1219 (Trang sách 1192) trong liii.pdf">Trang 1192 ↗ PDF</a>
+
+<p>Sau khi chạy thử thiết bị này trên hệ thống chủ DeltaV, một số mục giữ chỗ trong cây phân cấp sẽ xuất hiện với các hình tam giác màu xanh lam bên cạnh. Trong hệ thống DeltaV, các biểu tượng tam giác màu xanh lam này biểu thị việc cần phải tải xuống (download) các thay đổi cơ sở dữ liệu tới các nút phân tán (distributed nodes) của hệ thống:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1219_f01"><img src="../assets/images/ch16/p1219_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 1192" /><figcaption>Hình minh họa — Trang sách 1192</figcaption></figure>
+
+<a class="page-marker" id="p1193" href="../liii.pdf#page=1220" target="_blank" rel="noopener" title="Mở trang gốc PDF 1220 (Trang sách 1193) trong liii.pdf">Trang 1193 ↗ PDF</a>
+
+<p>Sau khi “tải xuống” (download) dữ liệu, bộ định vị van FF mới sẽ hiển thị ngay bên dưới bộ truyền áp suất hiện có dưới dạng một thiết bị đã chạy thử và sẵn sàng hoạt động. Các khối chức năng của bộ truyền áp suất PT 501 đã được “thu gọn” trở lại vào biểu tượng của bộ truyền, còn các khối chức năng của bộ định vị van mới (PV 501) đã được “mở rộng” để quan sát:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1220_f01"><img src="../assets/images/ch16/p1220_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1193" /><figcaption>Hình minh họa — Trang sách 1193</figcaption></figure>
+
+<p>Như bạn có thể thấy, thiết bị mới (PV 501) không cung cấp nhiều khối chức năng như thiết bị FF ban đầu (PT 501). Số lượng khối chức năng Fieldbus mà bất kỳ thiết bị FF nào cung cấp phụ thuộc vào năng lực tính toán, tải tác vụ nội bộ của thiết bị đó và quyết định của các nhà thiết kế. Rõ ràng, đây là một yếu tố quan trọng cần cân nhắc khi thiết kế một phân đoạn FF: phải đảm bảo đưa vào các thiết bị có chứa đầy đủ tất cả các khối chức năng cần thiết để thực thi sơ đồ điều khiển (control scheme) mong muốn. Điều này cũng có thể trở thành vấn đề nếu một trong các thiết bị FF trong sơ đồ điều khiển được thay thế bằng thiết bị của nhà sản xuất hoặc model khác có ít khối chức năng khả dụng hơn. Nếu một hoặc nhiều khối chức năng thiết yếu cho nhiệm vụ (mission-critical function blocks) không có sẵn trong thiết bị thay thế, thì phải tìm kiếm một thiết bị thay thế khác.</p>
+
+<a class="page-marker" id="p1194" href="../liii.pdf#page=1221" target="_blank" rel="noopener" title="Mở trang gốc PDF 1221 (Trang sách 1194) trong liii.pdf">Trang 1194 ↗ PDF</a>
+
+<h3 id="s-16-5-3">16.5.3 Hiệu chuẩn và đặt dải đo (Calibration and ranging)</h3>
+
+<p>Việc hiệu chuẩn (calibration) và đặt dải đo (ranging) cho một thiết bị Foundation Fieldbus (FF) về nguyên lý tương tự như bất kỳ thiết bị đo lường “thông minh” (“smart” measurement instrument) nào khác. Không giống như các thiết bị tương tự (analog instruments), nơi các tinh chỉnh “điểm không” (“zero”) và “khoảng đo” (“span”) định nghĩa hoàn toàn việc hiệu chuẩn và dải đo của thiết bị, trong một thiết bị số (digital instrument), hiệu chuẩn và đặt dải đo là hai chức năng hoàn toàn khác nhau.</p>
+
+<p>Để bắt đầu, chúng ta sẽ xem xét sơ đồ khối (block diagram) của một bộ truyền tín hiệu áp suất tương tự (analog pressure transmitter) thể hiện các tinh chỉnh zero và span, với tín hiệu tương tự truyền giữa tất cả các khối chức năng bên trong bộ truyền:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1221_f01"><img src="../assets/images/ch16/p1221_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1194" /><figcaption>Hình minh họa — Trang sách 1194</figcaption></figure>
+
+<p>Các tinh chỉnh “zero” và “span” cùng nhau xác định mối quan hệ toán học giữa áp suất cảm nhận được và dòng điện đầu ra. Việc hiệu chuẩn một bộ truyền tương tự bao gồm việc cấp các kích thích đầu vào (input stimuli) đã biết (theo chuẩn tham chiếu - reference standard) vào thiết bị, rồi điều chỉnh các thiết lập “zero” và “span” cho đến khi đạt được các giá trị dòng điện đầu ra mong muốn. Mục tiêu của việc này là nhằm đảm bảo độ chính xác (accuracy) của phép đo.</p>
+
+<p>Khái niệm “dải đo” (“range”) của một bộ truyền đơn giản là các giá trị đầu vào tương ứng với tín hiệu đầu ra \(0\%\) và \(100\%\) (ví dụ: \(4\text{ mA}\) và \(20\text{ mA}\)). Việc đặt dải đo cho một bộ truyền tương tự (cũng) bao gồm việc điều chỉnh các thiết lập “zero” và “span” cho đến khi tín hiệu đầu ra tương ứng với các điểm giá trị dải dưới (Lower Range Value - LRV) và giá trị dải trên (Upper Range Value - URV) mong muốn của biến đo (measured variable). Đối với bộ truyền tương tự, các chức năng đặt dải đo và hiệu chuẩn luôn được kỹ thuật viên thực hiện đồng thời: hiệu chuẩn bộ truyền tương tự chính là đặt dải đo cho nó, và ngược lại.</p>
+
+<a class="page-marker" id="p1195" href="../liii.pdf#page=1222" target="_blank" rel="noopener" title="Mở trang gốc PDF 1222 (Trang sách 1195) trong liii.pdf">Trang 1195 ↗ PDF</a>
+
+<p>Ngược lại, một bộ truyền “thông minh” (số) được trang bị đầu ra dòng điện tương tự \(4\text{–}20\text{ mA}\) tách biệt rõ ràng hai chức năng hiệu chuẩn và đặt dải đo, mỗi chức năng được xác định bởi một tập hợp các tinh chỉnh khác nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1222_f01"><img src="../assets/images/ch16/p1222_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1195" /><figcaption>Hình minh họa — Trang sách 1195</figcaption></figure>
+
+<p>Việc hiệu chuẩn một bộ truyền “thông minh” bao gồm việc cấp các kích thích đầu vào đã biết (chuẩn tham chiếu) vào thiết bị và kích hoạt các chức năng “tinh chỉnh hiệu chuẩn” (“trim” functions) cho đến khi thiết bị ghi nhận chính xác các kích thích đầu vào đó. Đối với một bộ truyền “thông minh” có đầu ra điện tử tương tự (\(4\text{–}20\text{ mA}\)), có hai bộ tinh chỉnh hiệu chuẩn (calibration trim adjustments): một cho bộ chuyển đổi tương tự-sang-số (analog-to-digital converter - ADC) và một cho bộ chuyển đổi số-sang-tương tự (digital-to-analog converter - DAC).</p>
+
+<p>Trái lại, việc đặt dải đo thiết lập mối quan hệ toán học giữa giá trị đầu vào đo được và giá trị dòng điện đầu ra. Để minh họa sự khác biệt giữa hiệu chuẩn và đặt dải đo, hãy xét trường hợp một bộ truyền áp suất được dùng để đo áp suất nước trong một đường ống. Giả sử dải áp suất của bộ truyền từ \(0\) đến \(100\text{ PSI}\) chuyển đổi thành dòng điện đầu ra \(4\text{–}20\text{ mA}\). Nếu chúng ta muốn đặt lại dải đo (re-range) cho một bộ truyền tương tự để đo một khoảng đo áp suất lớn hơn (chẳng hạn, \(0\) đến \(150\text{ PSI}\)), chúng ta sẽ phải cấp lại các áp suất chuẩn \(0\text{ PSI}\) và \(150\text{ PSI}\) trong khi điều chỉnh các biến trở (potentiometers) zero và span sao cho đầu vào \(0\text{ PSI}\) cho ra giá trị dòng điện \(4\text{ mA}\) và đầu vào \(150\text{ PSI}\) cho ra giá trị dòng điện \(20\text{ mA}\). Cách duy nhất để đặt lại dải đo cho một bộ truyền tương tự là hiệu chuẩn lại (re-calibrate) toàn bộ thiết bị.</p>
+
+<p>Tuy nhiên, trong một thiết bị đo lường “thông minh” (số), việc hiệu chuẩn so với một nguồn chuẩn đã biết chỉ cần thực hiện theo các chu kỳ quy định nhằm đảm bảo độ chính xác trong thời gian dài</p>
+
+<a class="page-marker" id="p1196" href="../liii.pdf#page=1223" target="_blank" rel="noopener" title="Mở trang gốc PDF 1223 (Trang sách 1196) trong liii.pdf">Trang 1196 ↗ PDF</a>
+
+<p>trước sự trôi dạt (drift) tất yếu của thiết bị. Nếu bộ truyền giả định của chúng ta vừa được hiệu chuẩn gần đây theo một chuẩn áp suất đã biết và được tin tưởng là chưa bị trôi kể từ chu kỳ hiệu chuẩn gần nhất, chúng ta có thể đặt lại dải đo cho nó đơn giản bằng cách thay đổi giá trị URV (giá trị dải trên) sao cho áp suất tác động \(150\text{ PSI}\) lúc này ra lệnh cho thiết bị xuất ra \(20\text{ mA}\) thay vì áp suất \(100\text{ PSI}\) như yêu cầu trước đó. Thiết bị đo lường số cho phép chúng ta đặt lại dải đo mà không cần hiệu chuẩn lại, mang lại sự tiết kiệm to lớn về thời gian và công sức của kỹ thuật viên.</p>
+
+<p>Sự phân biệt giữa hiệu chuẩn và đặt dải đo thường gây nhầm lẫn cho mọi người, kể cả một số kỹ thuật viên giàu kinh nghiệm. Khi làm việc với bộ truyền tương tự, bạn không thể hiệu chuẩn mà không đồng thời thiết lập dải đo của thiết bị: hai chức năng này hòa làm một trong cùng quy trình điều chỉnh zero và span. Tuy nhiên, khi làm việc với bộ truyền số, chức năng hiệu chuẩn và chức năng đặt dải đo hoàn toàn tách biệt.</p>
+
+<p>Để xem phép loại suy (analogy) chi tiết giải thích sự khác biệt giữa hiệu chuẩn và đặt dải đo, hãy tham khảo mục 18.6 bắt đầu từ trang 1279.</p>
+
+<a class="page-marker" id="p1197" href="../liii.pdf#page=1224" target="_blank" rel="noopener" title="Mở trang gốc PDF 1224 (Trang sách 1197) trong liii.pdf">Trang 1197 ↗ PDF</a>
+
+<p>Tất nhiên, các thiết bị Fieldbus cũng “thông minh” theo cách tương tự, và sơ đồ khối bên trong của chúng trông gần giống như các bộ truyền “thông minh” có đầu ra dòng điện tương tự, mặc dù có số lượng tham số lớn hơn nhiều trong mỗi khối. Hình chữ nhật được gắn nhãn “XD” trong sơ đồ dưới đây là khối Chuyển đổi (Transducer block), trong khi hình chữ nhật gắn nhãn “AI” là khối Đầu vào Tương tự (Analog Input block):</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1224_f01"><img src="../assets/images/ch16/p1224_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1197" /><figcaption>Hình minh họa — Trang sách 1197</figcaption></figure>
+
+<p>Các giá trị hiệu chuẩn (trim) được thiết lập trong khối chuyển đổi (transducer block) cùng với đơn vị kỹ thuật (engineering unit), làm cho đầu ra của khối chuyển đổi trở thành một giá trị số được quy đổi tỷ lệ theo các đơn vị đo lường thực tế (ví dụ: \(\text{PSI}\), \(\text{kPa}\), \(\text{bar}\), \(\text{mm Hg}\), v.v.) thay vì một giá trị “đếm” (“count”) trừu tượng của ADC. Tham số <code>Channel</code> của khối chức năng đầu vào tương tự cho biết nó sẽ nhận đầu ra nào của bộ chuyển đổi<sup>22</sup> làm “Giá trị Sơ cấp” (“Primary Value”) đã được sơ quy đổi (pre-scaled), từ đó khối này có thể chuyển đổi tiếp sang một giá trị quy đổi tỷ lệ khác dựa trên mối quan hệ tỷ lệ giữa các giá trị thang đo bộ chuyển đổi (<code>XD Scale</code> cao và thấp) và các giá trị thang đo đầu ra (<code>OUT Scale</code> cao và thấp).</p>
+
+<p>Để hiệu chuẩn một bộ truyền như vậy, trước tiên khối chuyển đổi phải được đưa về chế độ Ngừng Hoạt Động (Out Of Service - OOS) bằng bộ giao tiếp cầm tay FF (handheld FF communicator) hoặc hệ thống máy chủ Fieldbus (Fieldbus host system). Tiếp theo, một áp suất chất lỏng chuẩn (cấp hiệu chuẩn - calibration-grade) được cấp vào cảm biến của bộ truyền và tham số <code>Cal Point Lo</code></p>
+
+<aside class="footnote">
+<p><sup>22</sup>Các bộ truyền Fieldbus thường có nhiều kênh dữ liệu đo để lựa chọn. Ví dụ, bộ truyền đa biến (multi-variable transmitter) Rosemount 3095MV gán kênh 1 là áp suất chênh lệch (differential pressure), kênh 2 là áp suất tĩnh (static pressure), kênh 3 là nhiệt độ quá trình (process temperature), kênh 4 là nhiệt độ cảm biến (sensor temperature), và kênh 5 là lưu lượng khối lượng tính toán (calculated mass flow). Do đó, việc thiết lập đúng tham số <code>Channel</code> trong khối AI là rất quan trọng để liên kết khối này với đúng biến đo.</p>
+</aside>
+
+<a class="page-marker" id="p1198" href="../liii.pdf#page=1225" target="_blank" rel="noopener" title="Mở trang gốc PDF 1225 (Trang sách 1198) trong liii.pdf">Trang 1198 ↗ PDF</a>
+
+<p>được đặt bằng giá trị áp suất đã cấp này. Sau đó, một áp suất lớn hơn được cấp vào cảm biến và tham số <code>Cal Point Hi</code> được đặt bằng giá trị áp suất đã cấp đó. Sau khi thiết lập các tham số lưu trữ hồ sơ hiệu chuẩn (calibration record-keeping parameters) khác nhau (ví dụ: <code>Sensor Cal Date</code>, <code>Sensor Cal Who</code>), chế độ của khối chuyển đổi có thể được đưa trở lại <code>Auto</code> và bộ truyền được sử dụng bình thường trở lại.</p>
+
+<p>Để đặt dải đo cho một bộ truyền như vậy, mối tương ứng giữa áp suất cảm nhận được và biến quá trình (process variable) phải được xác định và nhập vào các tham số <code>XD Scale</code> và <code>OUT Scale</code> của khối chức năng đầu vào tương tự. Nếu bộ truyền áp suất đang được dùng để đo gián tiếp một đại lượng khác ngoài áp suất, các tham số dải đo này sẽ trở nên rất hữu ích, không chỉ giúp định tỷ lệ các giá trị số của phép đo, mà còn quy đổi giá trị đầu ra số cuối cùng sang các “đơn vị kỹ thuật” (“engineering units” - đơn vị đo lường) mong muốn.</p>
+
+<p>Việc đặt dải đo ở các bộ truyền Fieldbus là một chủ đề có phần gây bối rối do những tên gọi không mấy hợp lý được đặt cho các tùy chọn khác nhau của tham số <code>L Type</code>. Dưới đây là danh sách các tùy chọn của tham số <code>L Type</code> kèm theo ý nghĩa của chúng:</p>
+
+<ul>
+<li><strong>Direct</strong> (Trực tiếp) = khối AI sẽ phát (publish) tín hiệu đầu ra từ khối XD lên mạng, bất kể dải <code>OUT Scale</code> được chỉ định là gì</li>
+</ul>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1225_f01"><img src="../assets/images/ch16/p1225_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1198" /><figcaption>Hình minh họa — Trang sách 1198</figcaption></figure>
+
+<ul>
+<li><strong>Indirect</strong> (Gián tiếp) = khối AI sẽ quy đổi tỷ lệ bằng toán học tín hiệu từ khối XD sang một dải được chỉ định bởi các tham số <code>OUT Scale</code> bằng một phương trình tuyến tính (ví dụ: \(y = mx + b\))</li>
+<li><strong>Indirect square root</strong> (Gián tiếp căn bậc hai) = giống như trên, ngoại trừ việc áp dụng thêm hàm căn bậc hai (square-root function) cho phần trăm của dải đo (hữu ích khi đặc tuyến hóa các bộ truyền lưu lượng dựa trên phép đo áp suất chênh lệch)</li>
+</ul>
+
+<p>Các thuật ngữ “direct” và “indirect” là những cách gọi không thỏa đáng<sup>23</sup>, bởi vì chúng thường khiến mọi người hiểu nhầm thành “tác động thuận” (“direct”) và “tác động nghịch” (“reverse”) (như thể <code>L Type</code> mô tả chiều tác động của khối chức năng). Đây không phải là ý nghĩa của các thuật ngữ này đối với khối AI! Giá trị “direct” cho <code>L Type</code> có nghĩa là giá trị thô (raw value) từ khối XD sẽ là giá trị được khối AI phát lên mạng Fieldbus. Giá trị “indirect” cho <code>L Type</code> có nghĩa là tín hiệu của khối XD sẽ được quy đổi tỷ lệ sang một dải khác (được chỉ định bởi tham số <code>OUT Scale</code>). Tóm lại, kỹ thuật viên phải đặt dải <code>XD Scale</code> theo tín hiệu sơ cấp do phần tử cảm biến (sensing element) của bộ truyền đo được, và đặt dải <code>OUT Scale</code> theo đại lượng mà phần còn lại của hệ thống điều khiển cần nhận tương ứng tỷ lệ với tín hiệu sơ cấp đó.</p>
+
+<aside class="footnote">
+<p><sup>23</sup>Nếu tôi được làm vua một ngày, tôi sẽ đổi tên hai nhãn “direct” và “indirect” lần lượt thành “raw” (thô) và “scaled” (đã quy đổi). Hoặc, tôi sẽ bỏ hẳn tùy chọn “direct”, vì ngay cả khi tùy chọn này được chọn thì dải <code>OUT Scale</code> vẫn tồn tại và có thể chứa các giá trị “đã quy đổi” mặc dù chúng bị bỏ qua ở chế độ “direct”!</p>
+</aside>
+
+<a class="page-marker" id="p1199" href="../liii.pdf#page=1226" target="_blank" rel="noopener" title="Mở trang gốc PDF 1226 (Trang sách 1199) trong liii.pdf">Trang 1199 ↗ PDF</a>
+
+<p>Khái niệm đặt dải đo cho bộ truyền FF trở nên dễ hiểu hơn khi được đặt trong bối cảnh một ứng dụng thực tế. Hãy xét ví dụ sau, trong đó một bộ truyền áp suất được dùng để đo mức (level) etanol (rượu etylic - ethyl alcohol) chứa trong một bồn cao \(40\text{ foot}\). Bộ truyền được nối với đáy bồn bằng một ống dẫn và nằm thấp hơn đáy bồn \(10\text{ feet}\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1226_f01"><img src="../assets/images/ch16/p1226_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1199" /><figcaption>Hình minh họa — Trang sách 1199</figcaption></figure>
+
+<p>Áp suất thủy tĩnh (hydrostatic pressure) tác dụng lên phần tử cảm biến của bộ truyền là tích của trọng lượng riêng chất lỏng (\(\gamma\)) và chiều cao cột chất lỏng thẳng đứng (\(h\)). Khi bồn cạn, vẫn còn một cột etanol thẳng đứng cao \(10\text{ feet}\) gây áp suất lên cổng áp suất “cao” (“high” pressure port) của bộ truyền. Do đó, áp suất mà bộ truyền cảm nhận được trong điều kiện “cạn” (“empty”) bằng:</p>
+
+\[P_{\text{empty}} = \gamma h_{\text{empty}} = (49.3\text{ lb/ft}^3)(10\text{ ft})\]
+
+\[P_{\text{empty}} = 493\text{ lb/ft}^2 = 3.424\text{ PSI}\]
+
+<p>Khi bồn đầy hoàn toàn (\(40\text{ feet}\)), bộ truyền chịu áp suất của một cột etanol thẳng đứng cao \(50\text{ feet}\) (chiều cao \(40\text{ foot}\) của bồn cộng với chiều cao nén/nâng điểm không - suppression height \(10\text{ feet}\) tạo ra do vị trí lắp đặt bộ truyền thấp hơn đáy bồn). Do đó, áp suất mà bộ truyền cảm nhận được trong điều kiện “đầy” (“full”) bằng:</p>
+
+\[P_{\text{full}} = \gamma h_{\text{full}} = (49.3\text{ lb/ft}^3)(40\text{ ft} + 10\text{ ft})\]
+
+\[P_{\text{full}} = 2465\text{ lb/ft}^2 = 17.12\text{ PSI}\]
+
+<p>Như vậy, khối chuyển đổi (XD) trong bộ truyền Fieldbus này sẽ cảm nhận một áp suất chất lỏng nằm trong dải từ \(3.424\text{ PSI}\) đến \(17.12\text{ PSI}\) trên toàn bộ dải sức chứa của bồn.</p>
+
+<a class="page-marker" id="p1200" href="../liii.pdf#page=1227" target="_blank" rel="noopener" title="Mở trang gốc PDF 1227 (Trang sách 1200) trong liii.pdf">Trang 1200 ↗ PDF</a>
+
+<p>Tuy nhiên, chúng ta không muốn bộ truyền này phát một tín hiệu lên mạng Fieldbus theo đơn vị \(\text{PSI}\), vì nhân viên vận hành (operations personnel) giám sát hệ thống điều khiển này muốn thấy số đo mức etanol bên trong bồn, chứ không phải áp suất thủy tĩnh ở đáy bồn. Chúng ta có thể tận dụng nguyên lý áp suất thủy tĩnh để cảm nhận mức etanol, nhưng chúng ta không muốn báo cáo phép đo này dưới dạng áp suất.</p>
+
+<p>Giải pháp đúng đắn cho ứng dụng này là đặt tham số <code>L Type</code> thành “indirect”, điều này sẽ chỉ thị cho khối chức năng AI quy đổi tỷ lệ bằng toán học tín hiệu áp suất của khối XD sang một dải khác. Sau đó, chúng ta phải chỉ định<sup>24</sup> dải áp suất dự kiến và dải mức tương ứng của nó lần lượt vào <code>XD Scale</code> và <code>OUT Scale</code><sup>25</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1227_f01"><img src="../assets/images/ch16/p1227_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1200" /><figcaption>Hình minh họa — Trang sách 1200</figcaption></figure>
+
+<p>Giờ đây, mức chất lỏng trong bồn etanol sẽ được biểu diễn chính xác bởi đầu ra của bộ truyền FF, cả về giá trị số lẫn đơn vị đo lường. Một bồn cạn tạo ra áp suất \(3.424\text{ PSI}\) làm cho bộ truyền xuất ra giá trị tín hiệu số “\(0\text{ feet}\)”, trong khi một bồn đầy tạo ra áp suất \(17.12\text{ PSI}\) làm cho bộ truyền xuất ra giá trị tín hiệu số “\(40\text{ feet}\)”. Mọi mức etanol nằm giữa \(0\) và \(40\text{ feet}\) cũng sẽ được bộ truyền biểu diễn tỷ lệ tương ứng.</p>
+
+<p>Nếu tại một thời điểm nào đó về sau có quyết định di dời bộ truyền sao cho nó không còn khoảng “nén điểm không” (“suppression”) \(10\text{ foot}\) so với đáy bồn nữa, các tham số <code>XD Scale</code> có thể được điều chỉnh để phản ánh sự dịch chuyển tương ứng trong dải áp suất, và bộ truyền vẫn sẽ biểu diễn chính xác mức etanol từ \(0\text{ feet}\) đến \(40\text{ feet}\), mà không cần hiệu chuẩn lại hay cấu hình lại bất kỳ thứ gì khác trong bộ truyền.</p>
+
+<p>Nếu muốn, chúng ta thậm chí có thể tính toán bằng toán học thể tích chất lỏng chứa bên trong bồn etanol này tại các áp suất cảm nhận khác nhau, rồi quy đổi tham số <code>OUT Scale</code> của khối AI để báo cáo thể tích theo đơn vị gallon, lít, foot khối (cubic feet), hoặc bất kỳ đơn vị thể tích thích hợp nào khác. Việc sử dụng chế độ “indirect” với các giá trị tham số <code>XD Scale</code> và <code>OUT Scale</code> phù hợp mang lại cho chúng ta sự linh hoạt rất lớn trong cách bộ truyền cảm nhận và biểu diễn dữ liệu quá trình.</p>
+
+<p>Tóm lại, chúng ta đặt tham số <code>XD Scale</code> theo dải đo vật lý mà bộ chuyển đổi cảm nhận trực tiếp, đặt tham số <code>OUT Scale</code> theo dải đo tương ứng mà chúng ta muốn bộ truyền báo cáo cho phần còn lại của hệ thống điều khiển, và đặt <code>L Type</code> thành “indirect” để kích hoạt phép chuyển đổi từ dải này sang dải khác này. Chúng ta chỉ nên dùng thiết lập <code>L Type</code> là “direct” nếu dải thô của bộ chuyển đổi là phù hợp để xuất ra cho phần còn lại của hệ thống điều khiển (ví dụ: nếu bộ truyền trực tiếp cảm nhận áp suất chất lỏng và chúng ta muốn chính giá trị áp suất đó được bộ truyền phát lên mạng Fieldbus, không qua quy đổi tỷ lệ).</p>
+
+<aside class="footnote">
+<p><sup>24</sup>Điều quan trọng cần lưu ý là bạn phải tính toán chính xác các giá trị tham số <code>XD Scale</code> và <code>OUT Scale</code> tương ứng thì việc này mới hoạt động được. Thiết bị Fieldbus không tự tính các tham số giúp bạn, vì nó không “biết” bao nhiêu \(\text{PSI}\) tương ứng với bao nhiêu feet mức chất lỏng trong bồn. Các giá trị này phải do một kỹ thuật viên hoặc kỹ sư am hiểu tính toán rồi nhập vào khối AI của thiết bị, sau đó thiết bị sẽ thực hiện phép quy đổi tỷ lệ đã chỉ định như một hàm toán học thuần túy.</p>
+<p><sup>25</sup>Khi cấu hình các giá trị dải cao và thấp của <code>XD Scale</code>, hãy đảm bảo duy trì sự nhất quán với đơn vị của tham số <code>Primary Value Range</code> thuộc khối chuyển đổi. Sai sót có thể phát sinh nếu không khớp đơn vị đo lường giữa kênh đo của khối chuyển đổi và tham số <code>XD Scale</code> của khối đầu vào tương tự.</p>
+</aside>
+
+<a class="page-marker" id="p1201" href="../liii.pdf#page=1228" target="_blank" rel="noopener" title="Mở trang gốc PDF 1228 (Trang sách 1201) trong liii.pdf">Trang 1201 ↗ PDF</a>
+
+<p>Dưới đây là một ứng dụng đặt dải đo bộ truyền Fieldbus khác: lần này là một bộ truyền áp suất chênh lệch (differential pressure transmitter) cảm nhận độ sụt áp (pressure drop) qua một tấm lỗ tiết lưu (orifice plate) nhằm suy ra lưu lượng (rate of flow) của chất lỏng bên trong đường ống. Bộ truyền cảm nhận các lượng chênh áp nhỏ (biểu thị bằng một đơn vị áp suất gọi là inch cột nước - inches water column), nhưng điều chúng ta muốn nó báo cáo lên mạng Fieldbus là lưu lượng thực tế tính bằng gallon trên phút (gallons per minute).</p>
+
+<p>Nếu chúng ta biết được rằng tấm lỗ tiết lưu này tạo ra độ sụt áp là \(125\text{ inches}\) cột nước (\(125\text{ ”WC}\)) tại lưu lượng \(350\text{ gallons}\) trên phút (\(350\text{ GPM}\)), chúng ta có thể thiết lập các tham số quy đổi tỷ lệ như minh họa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1228_f01"><img src="../assets/images/ch16/p1228_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1201" /><figcaption>Hình minh họa — Trang sách 1201</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1228_f02"><img src="../assets/images/ch16/p1228_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1201" /><figcaption>Hình minh họa — Trang sách 1201</figcaption></figure>
+
+<p>Lưu ý việc sử dụng giá trị tham số <code>L Type</code> là “indirect square root” thay vì chỉ là “indirect” như chúng ta đã dùng trong ví dụ bồn etanol. Hàm căn bậc hai là cần thiết trong ứng dụng này vì mối quan hệ giữa áp suất chênh lệch (\(\Delta P\)) và lưu lượng (\(Q\)) qua một lỗ tiết lưu là phi tuyến (nonlinear), được mô tả bởi công thức sau:</p>
+
+\[Q = k \sqrt{\Delta P}\]
+
+<p>Tính phi tuyến đặc thù này là nét riêng của các phép đo lưu lượng chất lỏng dựa trên áp suất, và không xuất hiện ở bất kỳ dạng đo lường quá trình nào khác.</p>
+
+<p>Tuy nhiên, cũng như trước đây, chúng ta thấy một điểm chung đối với các dải tham số <code>XD Scale</code> và <code>OUT Scale</code>: chúng ta đặt tham số <code>XD Scale</code> theo dải đo vật lý mà bộ chuyển đổi cảm nhận trực tiếp, đặt tham số <code>OUT Scale</code> theo dải đo tương ứng mà chúng ta muốn bộ truyền báo cáo cho phần còn lại của hệ thống điều khiển, và đặt <code>L Type</code> thành “indirect” để kích hoạt phép chuyển đổi từ dải này sang dải khác này.</p>
+
+<a class="page-marker" id="p1202" href="../liii.pdf#page=1229" target="_blank" rel="noopener" title="Mở trang gốc PDF 1229 (Trang sách 1202) trong liii.pdf">Trang 1202 ↗ PDF</a>
+
+<h2 id="s-16-6">16.6 Khắc phục sự cố phân đoạn FF H1 (H1 FF segment troubleshooting)</h2>
+
+<p>Phản hồi thu được từ những người dùng công nghiệp của FF cho thấy một quy luật chung: Fieldbus là một công nghệ mạnh mẽ và đáng tin cậy, nhưng chỉ khi được lắp đặt đúng cách. Việc lắp đặt kém chất lượng, thường xuất phát từ mong muốn cắt giảm chi phí đầu tư (capital expenses), sẽ gây ra vô số vấn đề trong quá trình chạy thử nghiệm thu (commissioning) và vận hành.</p>
+
+<p>Một cách tương đối dễ dàng để tránh các sự cố do ngắn mạch (short-circuit) trong hệ thống đi dây FF là sử dụng các bộ ghép nối (coupling devices) có tích hợp bảo vệ ngắn mạch (built-in short-circuit protection). Tính năng này không làm tăng đáng kể chi phí của bộ ghép nối và sẽ ngăn ngừa toàn bộ phân đoạn (segment) bị mất kết nối do ngắn mạch trên một cáp nhánh đơn lẻ (spur cable) hoặc bên trong một thiết bị. Hãy sử dụng các bộ ghép nối có đèn LED chỉ thị (indicator LEDs), vì chúng giúp dễ dàng kiểm tra trực quan nguồn mạng (network power), điều này có thể đẩy nhanh đáng kể quá trình khắc phục sự cố phân đoạn FF khi phát sinh nhu cầu.</p>
+
+<h3 id="s-16-6-1">16.6.1 Điện trở cáp (Cable resistance)</h3>
+
+<p>Một phép kiểm tra đơn giản đối với hệ thống cáp của phân đoạn H1 bao gồm một loạt các phép đo điện trở (resistance measurements) được thực hiện khi phân đoạn không cấp nguồn (theo đúng tiêu chuẩn của mọi phép kiểm tra điện trở), khi tất cả các thiết bị FF đã được ngắt kết nối, và khi cáp đã được ngắt kết nối hoàn toàn (cả ba dây dẫn) ở phía hệ thống chủ (host end). Bảng dưới đây trình bày các hướng dẫn do Fieldbus Foundation công bố cho các phép đo điện trở cáp phân đoạn H1:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1229_f01"><img src="../assets/images/ch16/p1229_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1202" /><figcaption>Hình minh họa — Trang sách 1202</figcaption></figure>
+
+<p>Phép kiểm tra điện trở cuối cùng được trình bày trong bảng nhằm kiểm tra sự hiện diện của các kết nối nối đất (ground connections) trên dây dẫn vỏ bọc chống nhiễu (shield conductor), ngoài điểm nối đất duy nhất ở phía hệ thống chủ (vốn đã được ngắt ra để phục vụ phép thử). Vì vỏ bọc chống nhiễu chỉ nên được nối đất tại một điểm duy nhất<sup>26</sup> (để tránh các vòng lặp nối đất — ground loops), và điểm duy nhất này đã được ngắt kết nối, nên dây dẫn vỏ bọc chống nhiễu không được ghi nhận bất kỳ sự thông mạch (continuity) nào với đất (earth ground) trong suốt phép thử.</p>
+
+<p>Việc bắt buộc phải ngắt kết nối tất cả các thiết bị FF và giao diện hệ thống chủ (host system interfaces) là điều thiết yếu để các phép đo điện trở phản ánh đúng tình trạng của cáp chứ không phải bất kỳ thành phần nào khác. Sự hiện diện của bất kỳ thiết bị FF nào trên phân đoạn sẽ ảnh hưởng đáng kể đến các phép đo điện trở, đặc biệt là điện trở giữa hai dây dẫn tín hiệu (+ và −).</p>
+
+<aside class="footnote">
+<p><sup>26</sup> Một phương pháp nối đất vỏ bọc chống nhiễu (shield grounding) thay thế là nối trực tiếp nó với đất ở một đầu, sau đó ghép nối điện dung (capacitively couple) nó xuống đất tại các điểm khác dọc theo chiều dài phân đoạn. Các tụ điện (capacitor) cung cấp một đường dẫn xoay chiều (AC path) xuống đất để “xả bỏ” bất kỳ nhiễu AC cảm ứng nào mà không tạo ra đường dẫn một chiều (DC path) vốn sẽ gây ra vòng lặp nối đất.</p>
+</aside>
+
+<a class="page-marker" id="p1203" href="../liii.pdf#page=1230" target="_blank" rel="noopener" title="Mở trang gốc PDF 1230 (Trang sách 1203) trong liii.pdf">Trang 1203 ↗ PDF</a>
+
+<h3 id="s-16-6-2">16.6.2 Cường độ tín hiệu (Signal strength)</h3>
+
+<p>Fieldbus Foundation quy định dải điện áp tín hiệu đỉnh-đến-đỉnh (peak-to-peak signal voltage) từ 350 mV đến 700 mV cho một phân đoạn FF hoạt động bình thường. Mức điện áp tín hiệu quá cao cho thấy tình trạng thiếu điện trở đầu cuối (terminator resistor), trong khi mức điện áp không đủ lại chỉ ra tình trạng thừa điện trở đầu cuối (hoặc thậm chí có thể là ngắn mạch ở thiết bị):</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1230_f01"><img src="../assets/images/ch16/p1230_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1203" /><figcaption>Hình minh họa — Trang sách 1203</figcaption></figure>
+
+<h3 id="s-16-6-3">16.6.3 Nhiễu điện (Electrical noise)</h3>
+
+<p>FF, giống như tất cả các mạng truyền thông số (digital networks), không bị ảnh hưởng bởi điện áp nhiễu (noise voltage) nằm dưới một ngưỡng nhất định. Tuy nhiên, nếu điện áp nhiễu xuất hiện ở mức độ quá lớn, nó có thể làm các bit bị hiểu sai, dẫn đến lỗi dữ liệu (data errors). Fieldbus Foundation đưa ra các khuyến nghị sau đây<sup>27</sup> về mức điện áp nhiễu trên một phân đoạn FF:</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1230_f02"><img src="../assets/images/ch16/p1230_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 1203" /><figcaption>Hình minh họa — Trang sách 1203</figcaption></figure>
+
+<p>Các công cụ chẩn đoán Fieldbus đo nhiễu trên phân đoạn mạng trong khoảng thời gian giữa các khung bản tin (message frames), khi mà giữa hai dây dẫn lẽ ra chỉ có điện áp DC thuần túy.</p>
+
+<aside class="footnote">
+<p><sup>27</sup> Cần lưu ý rằng mức nhiễu có thể chấp nhận được cũng sẽ thay đổi tùy theo mức điện áp tín hiệu. Khi mọi yếu tố khác đều như nhau, một tín hiệu mạnh ít bị ảnh hưởng bởi sự hiện diện của nhiễu hơn so với một tín hiệu yếu (tức là tỷ số tín hiệu trên nhiễu — signal-to-noise ratio, hay SNR, đóng vai trò tối quan trọng).</p>
+</aside>
+
+<a class="page-marker" id="p1204" href="../liii.pdf#page=1231" target="_blank" rel="noopener" title="Mở trang gốc PDF 1231 (Trang sách 1204) trong liii.pdf">Trang 1204 ↗ PDF</a>
+
+<h3 id="s-16-6-4">16.6.4 Sử dụng máy hiện sóng trên các phân đoạn H1 (Using an oscilloscope on H1 segments)</h3>
+
+<p>Một công cụ sẵn có tại hầu hết các xưởng thiết bị đo lường là máy hiện sóng lưu trữ số (digital-storage oscilloscope), có thể dùng để đo và hiển thị các dạng sóng tín hiệu (signal waveforms) FF H1 nhằm phân tích sự cố. Máy hiện sóng tương tự (analog oscilloscopes) cũng hữu ích cho việc khắc phục sự cố mạng, nhưng ở mức độ hạn chế hơn<sup>28</sup>.</p>
+
+<p>Khi sử dụng máy hiện sóng để đo các tín hiệu FF H1, điều cực kỳ quan trọng là không được nối bất kỳ dây dẫn nào của phân đoạn FF xuống đất thông qua máy hiện sóng. Việc vô tình tạo ra một “lỗi chạm đất” (ground fault) như vậy cho phân đoạn mạng gần như chắc chắn sẽ gây ra các vấn đề truyền thông, cộng thêm vào những sự cố vốn đã tồn tại khiến bạn phải chẩn đoán bằng máy hiện sóng. Nếu một kênh đơn (single channel) của máy hiện sóng được nối ngang qua các dây phân đoạn, kẹp “mát” (ground clip) của que đo (probe) sẽ ép một trong các dây dẫn đó về điện thế đất thông qua khung vỏ kim loại (metal chassis) của máy hiện sóng, vốn được nối đất an toàn qua chân thứ ba của phích cắm nguồn. Một ngoại lệ đối với quy tắc này là khi bản thân máy hiện sóng chạy bằng pin và có vỏ cách điện, không có bất kỳ kết nối nối đất nào qua bề mặt mà nó đặt lên hoặc bàn tay người cầm nó. Nếu không, việc sử dụng một kênh đơn trên máy hiện sóng dùng nguồn lưới (line-powered oscilloscope) để đo tín hiệu mạng chẳng khác nào tự chuốc lấy rắc rối.</p>
+
+<aside class="footnote">
+<p><sup>28</sup> Không thể “khóa” (lock in) hay kích hoạt đồng bộ (trigger) các dạng sóng không tuần hoàn (non-periodic waveforms) trên máy hiện sóng tương tự, do đó hầu hết hoạt động truyền thông mạng sẽ hiện lên như một vệt nhòe khó hiểu khi quan sát trên loại thiết bị đo này. Máy hiện sóng số có khả năng “bắt giữ” (capture) và hiển thị các chuỗi xung tức thời (momentary pulse streams), giúp có thể “đóng băng” (freeze) bất kỳ phần nào của tín hiệu mạng để phân tích trực quan.</p>
+</aside>
+
+<a class="page-marker" id="p1205" href="../liii.pdf#page=1232" target="_blank" rel="noopener" title="Mở trang gốc PDF 1232 (Trang sách 1205) trong liii.pdf">Trang 1205 ↗ PDF</a>
+
+<p>Nếu bắt buộc phải sử dụng máy hiện sóng dùng nguồn lưới, cách cấu hình đúng là sử dụng chế độ đo kênh vi sai (differential channel measurement). Ở chế độ này, máy hiện sóng sẽ ghi nhận điện áp giữa hai đầu que đo (probe tips), thay vì ghi nhận điện áp giữa một đầu que đo và đất.</p>
+
+<figure class="ebook-figure" data-fig-id="ch16_p1232_f01"><img src="../assets/images/ch16/p1232_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 1205" /><figcaption>Hình minh họa — Trang sách 1205</figcaption></figure>
+
+<p>Việc cấu hình một máy hiện sóng hai tia (dual-trace oscilloscope) sang chế độ vi sai khá đơn giản. Trên mặt trước của máy hiện sóng, bạn phải đặt cụm điều khiển đa tia (multi-trace controls) về chế độ Cộng (Add mode), trong đó một đường tia trên màn hình biểu diễn tổng tức thời của hai đầu vào (kênh “A” và “B”). “Độ nhạy” vôn trên mỗi ô chia (volts per division “sensitivity”) của cả hai kênh phải được đặt ở cùng một giá trị chính xác như nhau. Ngoài ra, nút Đảo cực (Invert) phải được kích hoạt cho kênh đầu vào thứ hai, buộc tín hiệu của kênh đó bị đảo ngược (hiển thị lộn ngược trên màn hình). Phép cộng của kênh “A” với kênh “B” đã đảo cực tương đương với phép hiệu toán học (phép trừ) giữa “A” và “B”, điều đó có nghĩa là đường tia duy nhất trên màn hình lúc này biểu diễn hiệu điện thế giữa hai đầu que đo. Máy hiện sóng bây giờ hoạt động như một vôn kế không nối đất (ungrounded voltmeter), trong đó không có que đo nào được tham chiếu với đất.</p>
+
+<a class="page-marker" id="p1206" href="../liii.pdf#page=1233" target="_blank" rel="noopener" title="Mở trang gốc PDF 1233 (Trang sách 1206) trong liii.pdf">Trang 1206 ↗ PDF</a>
+
+<h3 id="s-16-6-5">16.6.5 Truyền lại bản tin (Message re-transmissions)</h3>
+
+<p>Bên cạnh các thông số điện áp (cường độ tín hiệu, biên độ nhiễu), một chỉ số tốt khác đánh giá tình trạng hoạt động của phân đoạn FF là số lần truyền lại bản tin (message re-transmissions) theo thời gian. Một số dạng truyền thông trên phân đoạn H1 đòi hỏi phải xác nhận tín hiệu đã nhận (đặc biệt là các quan hệ truyền thông ảo khách/chủ — client/server VCRs, chẳng hạn như các VCR dùng để truyền thay đổi giá trị đặt của người vận hành và các bản tin chẩn đoán). Nếu tín hiệu mà thiết bị FF phía khách (client) nhận được có dấu hiệu bị lỗi, thiết bị đó sẽ yêu cầu thiết bị phía chủ (server) truyền lại bản tin. Do đó, các sự kiện truyền lại là một dấu hiệu cho thấy tần suất bản tin bị hỏng, vốn là hàm trực tiếp của tính toàn vẹn tín hiệu (signal integrity) trong một phân đoạn Fieldbus.</p>
+
+<p>Hầu hết các hệ thống chủ (host systems) đều cung cấp thống kê truyền lại bản tin theo cách rất giống với việc các máy tính giao tiếp qua giao thức TCP/IP có khả năng hiển thị số lượng gói dữ liệu bị “mất” (lost data packets) theo thời gian. Vì gần như mọi phân đoạn FF đều hoạt động cùng với một hệ thống chủ được kết nối, đây trở thành một công cụ chẩn đoán tích hợp sẵn để các kỹ thuật viên khắc phục sự cố các phân đoạn mạng FF.</p>
+
+<p>Các thiết bị chẩn đoán cầm tay (hand-held diagnostic tools) cũng được sản xuất để phát hiện mức điện áp tín hiệu, mức điện áp nhiễu và số lần truyền lại bản tin. Tại thời điểm viết tài liệu này (năm 2009), hãng Relcom sản xuất cả hai mẫu thiết bị kiểm tra Fieldbus cầm tay là FBT-3 và FBT-6, trong đó FBT-6 là thiết bị đo có nhiều tính năng hơn.</p>
+
+<h2 id="s-16-7">16.7 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách một phần các nguyên lý được áp dụng trong nội dung của chương này, được đưa ra nhằm mở rộng góc nhìn của người đọc về các khái niệm trong chương này và mối liên hệ tổng quát của chúng với các khái niệm ở những phần khác trong sách. Khả năng giải quyết vấn đề và năng lực học tập suốt đời của bạn sẽ được nâng cao đáng kể khi làm chủ việc áp dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng đa dạng càng tốt.</p>
+
+<ul>
+<li><strong>Tín hiệu tương tự so với tín hiệu số (Analog vs. digital signals):</strong> tín hiệu tương tự có độ phân giải vô hạn (infinite resolution) nhưng dễ bị suy giảm chất lượng bởi nhiễu. Tín hiệu số có độ phân giải hữu hạn nhưng có khả năng chống chịu được bất kỳ mức nhiễu nào nhỏ hơn hiệu điện thế giữa các ngưỡng của trạng thái cao (high state) và trạng thái thấp (low state).</li>
+<li><strong>Định lý xếp chồng (Superposition theorem):</strong> bất kỳ mạng điện tuyến tính, hai chiều (linear, bilateral electrical network) nào có nhiều nguồn đều có thể được phân tích bằng cách xét từng nguồn một tại một thời điểm (đồng thời thay thế tất cả các nguồn khác bằng giá trị trở kháng nội — internal impedance — của chúng) và phân tích mọi điện áp và dòng điện, sau đó xếp chồng (cộng đại số) các giá trị điện áp và dòng điện đó để thu được điện áp và dòng điện khi tất cả các nguồn cùng tác động. Nguyên lý này liên quan đến việc phân tích mạng FOUNDATION Fieldbus H1 truyền tải đồng thời nguồn DC và các tín hiệu AC.</li>
+<li><strong>Đường dây truyền dẫn (Transmission lines):</strong> các tín hiệu điện thời gian ngắn (dạng xung — pulsed) lan truyền dọc theo cáp với tốc độ gần bằng tốc độ ánh sáng, và sẽ bị phản xạ ngược lại từ đầu cuối của sợi cáp đó nếu không được phối hợp trở kháng đầu cuối (terminated) đúng cách. Nguyên lý này liên quan đến các cáp tín hiệu truyền tải tín hiệu tần số cao.</li>
+</ul>
+
+<a class="page-marker" id="p1207" href="../liii.pdf#page=1234" target="_blank" rel="noopener" title="Mở trang gốc PDF 1234 (Trang sách 1207) trong liii.pdf">Trang 1207 ↗ PDF</a>
+
+<h2 id="s-references">Tài liệu tham khảo (References)</h2>
+
+<ul>
+<li>ANSI/ISA-5.1-2009, <em>Instrumentation Symbols and Identification</em>, Research Triangle Park, NC, 2009.</li>
+<li>“Fieldbus Book – A Tutorial” (TI 38K02A01-01E) 1st Edition, Yokogawa Electric Corporation, Tokyo, Japan, 2001.</li>
+<li>“FOUNDATION Fieldbus Application Guide – 31.25 kbit/s Intrinsically Safe Systems” (AG 163) Revision 2.0, The Fieldbus Foundation, Austin, TX, 2004.</li>
+<li>“FOUNDATION Fieldbus Blocks” (00809-0100-4783) Revision BA, Rosemount, Inc., Chanhassen, MN, 2000.</li>
+<li>“FOUNDATION Fieldbus System Engineering Guidelines” (AG 181) Revision 2.0, The Fieldbus Foundation, Austin, TX, 2004.</li>
+<li>“FOUNDATION Specification System Architecture” (FF 581) Revision FS 1.1, The Fieldbus Foundation, Austin, TX, 2000.</li>
+<li>Lipták, Béla G. et al., <em>Instrument Engineers’ Handbook – Process Software and Digital Networks</em>, Third Edition, CRC Press, New York, NY, 2002.</li>
+<li>“Model 3051 Transmitter with FOUNDATION Fieldbus” (00809-0100-4774) Revision AA, Rosemount, Inc., Chanhassen, MN, 1999.</li>
+<li>“RSFieldbus – Configuring and Programming Foundation Fieldbus Devices Application Guide” (RSFBUS-AT001A-EN-E), Rockwell Software, Inc., Milwaukee, WI, 2004.</li>
+<li>Smith, John I., <em>Modern Operational Circuit Design</em>, Wiley-Interscience, John Wiley &amp; Sons, Inc., New York, NY, 1971.</li>
+<li>Park, John; Mackay, Steve; Wright, Edwin; <em>Practical Data Communications for Instrumentation and Control</em>, IDC Technologies, published by Newnes (an imprint of Elsevier), Oxford, England, 2003.</li>
+<li>“Rosemount 3095 MultiVariable Mass Flow Transmitter with HART or FOUNDATION Fieldbus Protocol” (00809-0100-4716) Revision JA, Rosemount, Inc., Chanhassen, MN, 2008.</li>
+<li>“The FOUNDATION Fieldbus Primer” Revision 1.1, Fieldbus Inc., Austin, TX, 2001.</li>
+<li>“Wiring and Installation 31.25 kbit/s, Voltage Mode, Wire Medium Application Guide” (AG-140) Revision 1.0, Fieldbus Foundation, Austin, TX, 2000.</li>
+</ul>
+
+<a class="page-marker" id="p1208" href="../liii.pdf#page=1235" target="_blank" rel="noopener" title="Mở trang gốc PDF 1235 (Trang sách 1208) trong liii.pdf">Trang 1208 ↗ PDF</a></div><div class="chapter-nav"><a class="btn" href="ch15.html">← Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</a><a class="btn" href="ch17.html">Chương 17: Thiết bị Đo lường Không dây →</a></div></article>
+  </main>
+</body>
+</html>

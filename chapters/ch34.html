@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch34" data-unit-file="ch34.html" data-unit-title="Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#s-34">Chương 34: Các chiến lược giải quyết vấn đề và chẩn đoán (Problem-solving and diagnostic strategies)</a></li>
+<li class="lvl-2"><a href="#s-34-1">34.1 Học nguyên lý, không học quy trình (Learn principles, not procedures)</a></li>
+<li class="lvl-2"><a href="#s-34-2">34.2 Đọc chủ động (Active reading)</a></li>
+<li class="lvl-3"><a href="#s-34-2-1">34.2.1 Đừng tự giới hạn bản thân ở một cuốn sách! (Don’t limit yourself to one text!)</a></li>
+<li class="lvl-3"><a href="#s-34-2-2">34.2.2 Đánh dấu sách so với lập dàn ý tài liệu (Marking versus outlining a text)</a></li>
+<li class="lvl-2"><a href="#s-34-3">34.3 Các kỹ thuật giải quyết vấn đề tổng quát (General problem-solving techniques)</a></li>
+<li class="lvl-3"><a href="#s-34-3-1">34.3.1 Xác định và phân loại tất cả các điều kiện “đã biết”</a></li>
+<li class="lvl-3"><a href="#s-34-3-2">34.3.2 Chuyển đổi bài toán sang một định dạng khác</a></li>
+<li class="lvl-3"><a href="#s-34-3-3">34.3.3 Giải ngược từ một lời giải đã biết (Working backwards from a known solution)</a></li>
+<li class="lvl-3"><a href="#s-34-3-4">34.3.4 Sử dụng thí nghiệm tư duy (Thought experiments)</a></li>
+<li class="lvl-3"><a href="#s-34-3-5">34.3.5 Ghi chú rõ ràng các suy nghĩ của bạn (Explicitly annotating your thoughts)</a></li>
+<li class="lvl-2"><a href="#s-34-4">34.4 Các kỹ thuật giải quyết vấn đề toán học (Mathematical problem-solving techniques)</a></li>
+<li class="lvl-3"><a href="#s-34-4-1">34.4.1 Biến đổi phương trình đại số (Manipulating algebraic equations)</a></li>
+<li class="lvl-3"><a href="#s-34-4-2">34.4.2 Liên kết các công thức để giải bài toán (Linking formulae to solve mathematical problems)</a></li>
+<li class="lvl-3"><a href="#example-gas-pressure-inside-a-cylinder">Ví dụ: Áp suất khí bên trong xi-lanh (gas pressure inside a cylinder)</a></li>
+<li class="lvl-3"><a href="#s-34-4-3">34.4.3 Kiểm tra lại kết quả tính toán (Double-checking calculations)</a></li>
+<li class="lvl-3"><a href="#s-34-4-4">34.4.4 Duy trì ý nghĩa thực tiễn của các phép tính trung gian (Maintaining relevance of intermediate calculations)</a></li>
+<li class="lvl-2"><a href="#s-34-5">34.5 Giải quyết vấn đề bằng phương pháp đơn giản hóa (Problem-solving by simplification)</a></li>
+<li class="lvl-3"><a href="#s-34-5-1">34.5.1 Các trường hợp giới hạn (Limiting cases)</a></li>
+<li class="lvl-2"><a href="#s-34-6">34.6 Chẩn đoán hệ thống theo phương pháp khoa học (Scientific system diagnosis)</a></li>
+<li class="lvl-3"><a href="#s-34-6-1">34.6.1 Phương pháp khoa học (Scientific method)</a></li>
+<li class="lvl-3"><a href="#s-34-6-2">34.6.2 Dao cạo Occam (Occam’s Razor)</a></li>
+<li class="lvl-3"><a href="#s-34-6-3">34.6.3 Chẩn đoán các sự cố gián đoạn (Diagnosing intermittent problems)</a></li>
+<li class="lvl-3"><a href="#s-34-6-4">34.6.4 Chiến lược: truy vết đường truyền dữ liệu (Strategy: tracing data paths)</a></li>
+<li class="lvl-2"><a href="#s-34-7">34.7 Các sai lầm phổ biến trong chẩn đoán (Common diagnostic mistakes)</a></li>
+<li class="lvl-3"><a href="#s-34-7-1">34.7.1 Không thu thập dữ liệu (Failing to gather data)</a></li>
+<li class="lvl-3"><a href="#s-34-7-2">34.7.2 Không sử dụng tài liệu kỹ thuật liên quan (Failing to use relevant documentation)</a></li>
+<li class="lvl-3"><a href="#s-34-7-3">34.7.3 Cố chấp vào giả thuyết đầu tiên (Fixating on the first hypothesis)</a></li>
+<li class="lvl-3"><a href="#s-34-7-4">34.7.4 Không xây dựng và kiểm thử hệ thống mới theo từng giai đoạn (Failing to build and test a new system in stages)</a></li>
+<li class="lvl-2"><a href="#s-34-8">34.8 Các “mẹo” hữu ích khi sử dụng đồng hồ vạn năng số (Helpful “tricks” using a digital multimeter (DMM))</a></li>
+<li class="lvl-3"><a href="#s-34-8-1">34.8.1 Ghi nhận các phép đo không cần giám sát (Recording unattended measurements)</a></li>
+<li class="lvl-3"><a href="#s-34-8-2">34.8.2 Tránh các giá trị đọc điện áp “ảo” (Avoiding “phantom” voltage readings)</a></li>
+<li class="lvl-3"><a href="#s-34-8-3">34.8.3 Phát hiện điện áp AC không tiếp xúc (Non-contact AC voltage detection)</a></li>
+<li class="lvl-3"><a href="#s-34-8-4">34.8.4 Phát hiện sóng hài nguồn điện AC (Detecting AC power harmonics)</a></li>
+<li class="lvl-3"><a href="#s-34-8-5">34.8.5 Nhận diện nhiễu trên đường truyền tín hiệu một chiều (Identifying noise in DC signal paths)</a></li>
+<li class="lvl-3"><a href="#s-34-8-6">34.8.6 Tạo điện áp thử nghiệm (Generating test voltages)</a></li>
+<li class="lvl-3"><a href="#s-34-8-7">34.8.7 Sử dụng đồng hồ làm dây nối tắt tạm thời (Using the meter as a temporary jumper)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 2759–2828 (PDF 2786–2855)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=2786" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.2786)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</h1>  <p class="chapter-subtitle">Problem-solving and diagnostic strategies</p></div><div class="reader-content"><a class="page-marker" id="p2759" href="../liii.pdf#page=2786" target="_blank" rel="noopener" title="Mở trang gốc PDF 2786 (Trang sách 2759) trong liii.pdf">Trang 2759 ↗ PDF</a>
+<h2 id="s-34">Chương 34: Các chiến lược giải quyết vấn đề và chẩn đoán (Problem-solving and diagnostic strategies)</h2>
+
+<p>Khả năng giải quyết các vấn đề phức tạp (problem-solving) là kỹ năng kỹ thuật giá trị nhất mà một chuyên gia đo lường và điều khiển (instrumentation) có thể trau dồi. Rất nhiều công việc gắn liền với nghề đo lường có thể được chia nhỏ thành các hướng dẫn từng bước đơn giản mà bất kỳ người nào có trình độ tối thiểu cũng có thể thực hiện được, nhưng việc giải quyết vấn đề hiệu quả lại khác. Giải quyết vấn đề đòi hỏi sự sáng tạo, chú ý đến chi tiết và khả năng tiếp cận vấn đề từ nhiều góc độ tư duy khác nhau.</p>
+
+<p>“Giải quyết vấn đề” thường dùng để chỉ việc tìm lời giải cho các bài toán trừu tượng, chẳng hạn như các bài toán “có lời văn” trong lớp toán. Tuy nhiên, trong lĩnh vực đo lường và điều khiển công nghiệp (industrial instrumentation), nó thường được ứng dụng nhiều nhất dưới dạng “xử lý sự cố” (troubleshooting): tức là chẩn đoán (diagnosis) và khắc phục các sự cố trong hệ thống thiết bị đo lường (instrumented systems). Xử lý sự cố thực chất chỉ là một dạng giải quyết vấn đề được áp dụng cho các hệ thống vật lý thực tế thay vì các kịch bản trừu tượng. Vì vậy, nhiều kỹ thuật được phát triển để giải quyết các bài toán trừu tượng cũng phát huy tác dụng rất tốt trong việc chẩn đoán sự cố của hệ thống thực. Như chúng ta sẽ thấy trong chương này, giải quyết vấn đề nói chung và xử lý sự cố nói riêng có mối liên hệ mật thiết với phương pháp khoa học (scientific method), nơi các giả thuyết (hypotheses) được đề xuất, kiểm chứng và điều chỉnh trong quá trình truy tìm nguyên nhân và kết quả (cause and effect).</p>
+
+<p>Giống như mọi kỹ năng khác, khả năng giải quyết vấn đề có thể được cải thiện thông qua thực hành và sự kiên trì. Mục tiêu của chương này là phác thảo một số công cụ và kỹ thuật giải quyết vấn đề.</p>
+
+<a class="page-marker" id="p2760" href="../liii.pdf#page=2787" target="_blank" rel="noopener" title="Mở trang gốc PDF 2787 (Trang sách 2760) trong liii.pdf">Trang 2760 ↗ PDF</a>
+<h2 id="s-34-1">34.1 Học nguyên lý, không học quy trình (Learn principles, not procedures)</h2>
+
+<blockquote>
+<p>“Về phương pháp thì có thể có đến cả triệu cách và hơn thế nữa, nhưng nguyên lý thì chỉ có vài. Người nắm vững nguyên lý có thể tự chọn phương pháp cho riêng mình một cách thành công. Kẻ chỉ thử các phương pháp mà phớt lờ nguyên lý chắc chắn sẽ gặp rắc rối.” – Ralph Waldo Emerson</p>
+</blockquote>
+
+<p>Những người giải quyết vấn đề hiệu quả luôn suy luận từ các nguyên lý cơ bản (fundamental principles), thay vì làm theo các quy trình (procedures) được học thuộc lòng. Theo logic này, chiến lược khôn ngoan cho bất kỳ sinh viên nào đang học cách giải quyết mọi loại vấn đề là thấm nhuần càng nhiều nguyên lý tổng quát càng tốt, và kết nối các mạch nguyên lý chung đó với những ứng dụng và kịch bản khác nhau.</p>
+
+<p>Một cách hay để bất kỳ sinh viên nào tự kiểm tra xem trọng tâm của mình có thực sự nằm ở nguyên lý thay vì quy trình hay không là liên tục tự hỏi liệu mình có thể giải thích <em>tại sao</em> những gì mình đã học lại đúng hay không. Có thể giải thích được những gì bạn đã học là một chuyện, nhưng giải thích được tại sao kiến thức mới đó lại có giá trị đúng đắn lại là chuyện hoàn toàn khác. “Tại sao” (Why) có lẽ là câu hỏi quan trọng nhất mà bạn từng đặt ra, và bạn cần phải hỏi nó thường xuyên.</p>
+
+<h2 id="s-34-2">34.2 Đọc chủ động (Active reading)</h2>
+
+<p>Học hỏi từ việc đọc văn bản in tự thân nó đã là một hoạt động giải quyết vấn đề. Bài toán đặt ra là làm thế nào để tiếp thu thông tin mới từ các trang sách, và lời giải đòi hỏi sự tham gia chủ động của trí óc trong khi bạn đọc. Điều này thường khó hơn vẻ bề ngoài lúc ban đầu, đặc biệt khi nội dung chuyên môn phức tạp và/hoặc tài liệu nguồn được viết kém. Xét trên thực tế rằng lượng thông tin kỹ thuật có sẵn ở dạng văn bản nhiều hơn bất kỳ định dạng nào khác, đồng thời việc học tập liên tục là điều tối cần thiết trong lĩnh vực đo lường và điều khiển, đọc chủ động (active reading) là một công cụ không thể thiếu cho sự thành công của sinh viên cũng như cho sự phát triển chuyên môn bền vững trong ngành đo lường.</p>
+
+<a class="page-marker" id="p2761" href="../liii.pdf#page=2788" target="_blank" rel="noopener" title="Mở trang gốc PDF 2788 (Trang sách 2761) trong liii.pdf">Trang 2761 ↗ PDF</a>
+<h3 id="s-34-2-1">34.2.1 Đừng tự giới hạn bản thân ở một cuốn sách! (Don’t limit yourself to one text!)</h3>
+
+<p>Một sai lầm rất phổ biến của những sinh viên đang gặp khó khăn là tự giới hạn mình trong tài liệu đọc do giảng viên chỉ định, trong khi có thể có những cuốn sách hay hơn. Nếu bài tập về nhà được giao từ một giáo trình chỉ định cụ thể, ta có thể hiểu được tại sao sinh viên lại nghĩ đó là tài liệu duy nhất phù hợp để sử dụng. Tuy nhiên, việc lựa chọn giáo trình là một quá trình không hoàn hảo, thường bị chi phối bởi các yếu tố khác ngoài hiệu quả học tập tối ưu (ví dụ: thiên kiến của giảng viên, ảnh hưởng của nhà xuất bản, v.v.). Đáng buồn thay, đôi khi giáo trình được chọn không phải dựa trên giá trị của nó như một nguồn tài liệu học tập, mà dựa trên việc nó có đi kèm sẵn các bài tập và đề kiểm tra để sử dụng trên lớp hay không (nhờ đó giúp giảng viên đỡ tốn nhiều công sức tự soạn). Là một người học, bạn phải chịu trách nhiệm cho việc học của chính mình và tìm kiếm những cuốn sách tốt nhất hiện có để học, ngay cả khi điều đó có nghĩa là bạn chỉ dùng giáo trình được giao làm nguồn lấy bài tập về nhà!</p>
+
+<p>Nhờ có internet, việc tìm kiếm các cuốn sách chất lượng cao trở nên rất dễ dàng. Bạn không chỉ có thể xem qua tên sách và các bài đánh giá, mà nhiều nhà sách còn cho phép xem trước một phần nội dung trực tuyến để bạn trực tiếp thấy cách viết của sách và quyết định xem từng cuốn có phù hợp với nhu cầu của mình hay không.</p>
+
+<p>Nếu bạn là sinh viên và đến hỏi giảng viên về những tài liệu khác để đọc thêm về môn học, bạn có thể sẽ phát hiện ra giảng viên của mình cũng chẳng thích cuốn giáo trình được giao hơn bạn chút nào, và đã có sẵn những lựa chọn thay thế để gợi ý. Điều này thường xảy ra ở các khóa học mà giáo trình được lựa chọn bởi một hội đồng.</p>
+
+<p>Nếu bạn xem qua tủ sách cá nhân của bất kỳ kỹ thuật viên hay kỹ sư giỏi nào, nhiều khả năng bạn sẽ thấy nhiều cuốn sách khác nhau cùng viết về các chủ đề tương tự. Tự xây dựng một bộ sưu tập các tài liệu hữu ích cho việc học là một chiến lược đúng đắn. Bạn không chỉ có thể tra cứu những cuốn sách này trong suốt sự nghiệp của mình, mà còn nhận thấy việc tiếp cận nhiều cách giải thích khác nhau cho cùng một khái niệm chung sẽ giúp bạn học dễ dàng hơn nhiều so với việc tự bó hẹp mình vào một góc nhìn duy nhất.</p>
+
+<a class="page-marker" id="p2762" href="../liii.pdf#page=2789" target="_blank" rel="noopener" title="Mở trang gốc PDF 2789 (Trang sách 2762) trong liii.pdf">Trang 2762 ↗ PDF</a>
+<h3 id="s-34-2-2">34.2.2 Đánh dấu sách so với lập dàn ý tài liệu (Marking versus outlining a text)</h3>
+
+<p>Một phương pháp thực tế và phổ biến để tăng mức độ tập trung chủ động khi đọc là “đánh dấu” (marking) lên các trang giấy của cuốn sách bằng những ghi chú, với ý tưởng là ghi nhận các điểm đáng chú ý và qua đó kích thích tư duy khi bạn đọc. Để có một tài liệu nhập môn ngắn gọn về chủ đề này, tôi khuyên bạn nên đọc bài tiểu luận <em>How to Mark a Book</em> (Cách đánh dấu một cuốn sách) của Mortimer Adler.</p>
+
+<p>Chúng ta sẽ bắt đầu khám phá việc đọc chủ động bằng một ví dụ lấy từ trang 101 của cuốn sách kinh điển <em>The Measurement of High Temperatures</em> (Đo lường nhiệt độ cao) do George Burgess và Henry Louis Le Châtelier viết năm 1912. Một lý do để chọn một cuốn sách cổ như vậy là phong cách hành văn xưa sẽ tạo thêm một thử thách nữa cho việc đọc. Đối với những ai đã quen thuộc với chủ đề đo nhiệt độ (temperature measurement), lối viết cổ điển này sẽ giúp bạn có được góc nhìn của một sinh viên mới, lần đầu tiếp xúc với một điều gì đó xa lạ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2789_f01"><img src="../assets/images/ch34/p2789_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2762" /><figcaption>Hình minh họa — Trang sách 2762</figcaption></figure>
+
+<p>Đây là văn bản gốc như nó xuất hiện ở trang 101 của cuốn sách. Tiếp theo, chúng ta sẽ tìm hiểu các cách “đánh dấu” văn bản khác nhau, như thể chúng ta là một người đọc mới tiếp cận chủ đề này.</p>
+
+<a class="page-marker" id="p2763" href="../liii.pdf#page=2790" target="_blank" rel="noopener" title="Mở trang gốc PDF 2790 (Trang sách 2763) trong liii.pdf">Trang 2763 ↗ PDF</a>
+<p>Phương pháp đánh dấu sách sơ khai nhất bao gồm việc gạch chân và/hoặc tô sáng (highlighting) bằng bút dạ quang:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2790_f01"><img src="../assets/images/ch34/p2790_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2763" /><figcaption>Hình minh họa — Trang sách 2763</figcaption></figure>
+
+<p>Ở đây bạn có thể thấy người đọc đã tô màu vàng cho các từ mở đầu đoạn văn, gạch chân màu xanh lục dưới tên người và mốc thời gian, và gạch chân màu đỏ dưới các khái niệm. Mặc dù những thao tác như vậy có thể giúp người đọc giữ được sự tỉnh táo cũng như tạo ra các dấu hiệu gợi nhớ để học nhồi nhét về sau, nhưng rất đáng ngờ liệu chúng có giúp người đọc hiểu được các khái niệm hay không. Phần lớn lỗi cho thói quen học tập khá hời hợt và kém hiệu quả này có thể quy cho các chương trình giảng dạy nhấn mạnh việc ghi nhớ máy móc và thực hiện quy trình hơn là thấu hiểu khái niệm. Nói một cách đơn giản, đây là điều bạn nhận được khi sinh viên kỳ vọng sẽ bị kiểm tra các mẩu dữ liệu rời rạc: bạn sẽ hình thành những thói quen học tập tệ hại như thế này. Đáng tiếc là cách tiếp cận này không chỉ thất bại trong việc mang lại sự hiểu biết sâu sắc về các khái niệm, mà còn biến việc đọc sách thành một công việc nặng nhọc nhàm chán. Khi những thói quen như vậy trở nên quá phổ biến, chẳng có gì ngạc nhiên khi rất nhiều sinh viên chán ghét việc đọc tài liệu học thuật.</p>
+
+<a class="page-marker" id="p2764" href="../liii.pdf#page=2791" target="_blank" rel="noopener" title="Mở trang gốc PDF 2791 (Trang sách 2764) trong liii.pdf">Trang 2764 ↗ PDF</a>
+<p>Việc lựa chọn tô sáng hay gạch chân, hoặc dùng màu này thay vì màu khác, tương đối không quan trọng. Bất kỳ quá trình “đánh dấu” sách nào chỉ dừng lại ở việc thu hút sự chú ý vào một số từ ngữ nhất định trong sách đều mắc cùng một nhược điểm: tất cả những gì bạn đang làm chỉ là nhấn mạnh các từ và cụm từ cụ thể, chứ không đưa suy nghĩ của chính bạn vào văn bản. Để thực sự tham gia chủ động vào việc đọc, bạn phải bộc lộ suy nghĩ và sự suy ngẫm của riêng mình về những gì bạn đọc, chứ không chỉ nhấn mạnh những phát biểu cụ thể của tác giả. Như Adler đã chỉ ra:</p>
+
+<blockquote>
+<p>“Sự thấu hiểu là một quá trình hai chiều; việc học không phải là trở thành một chiếc bình rỗng. Người học phải tự chất vấn bản thân và chất vấn người thầy. Người đó thậm chí phải tranh luận với người thầy, một khi đã hiểu những gì người thầy đang nói. Và việc đánh dấu một cuốn sách theo nghĩa đen chính là sự thể hiện những điểm bất đồng hoặc đồng tình về quan điểm với tác giả.”</p>
+</blockquote>
+
+<p>Ý cốt lõi trong bài tiểu luận của Adler là người đọc đạt được sự thấu hiểu sâu sắc nhất về một văn bản bằng cách bày tỏ suy nghĩ của riêng mình về những gì họ đang đọc: nêu rõ các câu hỏi, rút ra kết luận, liên kết các ý tưởng, và nói cách khác là trở thành một người tham gia tích cực vào quá trình đọc thay vì một người quan sát thụ động.</p>
+
+<a class="page-marker" id="p2765" href="../liii.pdf#page=2792" target="_blank" rel="noopener" title="Mở trang gốc PDF 2792 (Trang sách 2765) trong liii.pdf">Trang 2765 ↗ PDF</a>
+<p>Với tinh thần đó, hãy tiếp cận lại văn bản trên. Thay vì chỉ đơn thuần nhấn mạnh các từ và cụm từ, giờ đây chúng ta sẽ minh họa cách một người đọc có thể diễn đạt một số suy nghĩ của riêng họ ngay trên cùng trang sách đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2792_f01"><img src="../assets/images/ch34/p2792_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2765" /><figcaption>Hình minh họa — Trang sách 2765</figcaption></figure>
+
+<p>Ở đây bạn có thể thấy trọng tâm đã chuyển hoàn toàn khỏi các dữ kiện và con số rời rạc để hướng về các khái niệm. Hãy chú ý những câu hỏi do người đọc đặt ra, hoặc là nghi ngờ sự hiểu biết của chính mình về cuốn sách, hoặc là nghi ngờ các khẳng định của tác giả. Những câu hỏi này không nhất thiết phải được giải đáp triệt để ngay khi đọc xong. Thực tế, đây có thể là những chủ đề tuyệt vời để nêu ra trên lớp khi sinh viên quay lại trường và có sự chú ý của giảng viên. Các câu hỏi nên được xem là một dấu hiệu tích cực của việc đọc chủ động chứ không phải dấu hiệu của sự rắc rối: nếu bạn đọc một đoạn văn dài mà không nảy ra bất kỳ câu hỏi nào của riêng mình, có lẽ bạn đã chưa suy nghĩ đủ sâu!</p>
+
+<p>Nếu cách ghi chú trực tiếp lên sách như thế này có vẻ lộn xộn và rối mắt, bạn có thể chọn ghi toàn bộ các chú thích đó ra một tờ giấy riêng, hoặc thậm chí gõ vào máy tính để in ra và tra cứu sau này.</p>
+
+<a class="page-marker" id="p2766" href="../liii.pdf#page=2793" target="_blank" rel="noopener" title="Mở trang gốc PDF 2793 (Trang sách 2766) trong liii.pdf">Trang 2766 ↗ PDF</a>
+<p>Mức độ tập trung và gắn kết sâu sắc hơn nữa có thể đạt được nếu bạn dành thời gian viết một dàn ý (outline) cho các ý tưởng trong tài liệu. Đây là một bài tập tốt nhất nên thực hiện trên một tờ giấy riêng, hoặc sử dụng máy tính. Một ví dụ được trình bày dưới đây, đặt song song với văn bản gốc. Hãy lưu ý cách một dàn ý có thể bao gồm cả các hình vẽ phác thảo bên cạnh từ ngữ, và cách nó tham chiếu số trang của tài liệu nguồn để dễ dàng quay lại nguồn đọc kỹ hơn nếu cần:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2793_f01"><img src="../assets/images/ch34/p2793_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2766" /><figcaption>Hình minh họa — Trang sách 2766</figcaption></figure>
+
+<p>Những gì bạn thấy ở đây chỉ là ghi chép cho một trang duy nhất trong cuốn sách của Burgess và Le Châtelier. Mặc dù không có quy tắc tuyệt đối nào về mức độ chi tiết của ghi chép, chúng nên được diễn đạt bằng ngôn từ của chính bạn thay vì chép lại nguyên văn lời tác giả, và tối thiểu phải thể hiện được ít nhất một nhận định và/hoặc một câu hỏi của người đọc cho mỗi đoạn văn trong tài liệu nguồn, vì mỗi đoạn văn thường chứa một ý riêng biệt về chủ đề đang xét. Một dàn ý đầy đủ về hỏa kế nhiệt điện (thermocouple pyrometers / thermoelectric pyrometers) tất nhiên sẽ bao phủ nhiều trang của tài liệu nguồn chứ không chỉ một trang như hình minh họa. Hãy chú ý cách bản dàn ý bao gồm các gợi ý cho việc học tiếp theo – những dấu hiệu cho thấy chủ đề này còn nhiều nội dung hơn những gì được trình bày ngay trên trang sách này.</p>
+
+<p>Việc tự viết dàn ý cho một văn bản đặc biệt hữu ích khi văn bản đó chứa dày đặc ý tưởng và/hoặc khó hiểu, bởi bản thân hành động lập dàn ý đóng vai trò như một phép tự kiểm tra mức độ hiểu bài của chính bạn. Với việc tô sáng và gạch chân, bạn rất dễ đọc lướt chữ một cách lười biếng và đánh dấu mà không thực sự hiểu văn bản đang nói gì. Trong khi lập dàn ý, bạn sẽ biết rất rõ khi nào mình chưa hiểu văn bản vì đơn giản là bạn sẽ không thể diễn đạt lại nó bằng lời của chính mình. Thay vì tiếp tục tô sáng trong trạng thái vô tư không hay biết mình chưa hiểu, bạn sẽ thấy mình bị chững lại và không thể viết tiếp dàn ý. Điều này thúc đẩy bạn quay lại và xem xét kỹ lưỡng văn bản, đọc lại cẩn thận hơn trước, cho đến khi bạn thấy mình có thể tiếp tục lập dàn ý
+<a class="page-marker" id="p2767" href="../liii.pdf#page=2794" target="_blank" rel="noopener" title="Mở trang gốc PDF 2794 (Trang sách 2767) trong liii.pdf">Trang 2767 ↗ PDF</a>
+trở lại.</p>
+
+<p>Có lẽ lời phản đối phổ biến nhất đối với việc lập dàn ý khi đọc là quá trình này diễn ra chậm. Điều này nêu bật một điểm rất quan trọng, đó là đọc chủ động vốn dĩ nên chậm. Các dữ kiện và con số có thể đọc lướt, nhưng những ý tưởng phức tạp cần thời gian để thấm vào tâm trí bạn. Việc lập dàn ý không chỉ buộc bạn phải chậm lại khi cần thiết, mà còn đóng vai trò như một thước đo cho quá trình học tập về sau khi bạn xem lại chính những ghi chép của mình để kiểm tra xem liệu bạn có còn đồng tình với chúng hay không. Trong quá trình nghiên cứu một chủ đề nào đó, bạn sẽ thường xuyên nhận thấy cách hiểu của mình về chủ đề ấy thay đổi so với ấn tượng ban đầu. Tự mình nhìn thấy sự thay đổi này cho phép bạn hiểu rõ hơn cách bản thân học hỏi, và qua đó mang lại cho bạn cái nhìn thực tế sâu sắc về cách vận hành của chính tư duy mình khi đến lúc phải học một điều gì đó mới.</p>
+
+<h2 id="s-34-3">34.3 Các kỹ thuật giải quyết vấn đề tổng quát (General problem-solving techniques)</h2>
+<p>Nhiều kỹ thuật giải quyết vấn đề (problem-solving techniques) đã được giới thiệu cho sinh viên trong suốt nhiều năm qua, và tất cả đều hữu ích khi xử lý các bài toán cả trong lớp học lẫn trong thực tế. Một số kỹ thuật tiêu biểu được trình bày trong mục này.</p>
+
+<h3 id="s-34-3-1">34.3.1 Xác định và phân loại tất cả các điều kiện “đã biết”</h3>
+<p>Một bước quan trọng trong việc giải quyết một số dạng bài toán nhất định, đặc biệt là các bài toán định lượng (quantitative problems) đòi hỏi phải tính toán để thu được đáp án chính xác, là thường xuyên liệt kê tất cả các đại lượng đã biết (known quantities) liên quan đến bài toán. Tương tự, việc dành thời gian liệt kê tất cả các công thức toán học có liên quan (và có khả năng liên quan) mà ta có thể áp dụng cho lời giải cũng là một bước rất hữu ích.</p>
+<p>Một cách tiết kiệm thời gian khi áp dụng gợi ý thứ hai trong môi trường lớp học là chuẩn bị một thẻ tham chiếu (reference card) hoặc tệp tài liệu ngắn gọn ghi chép các công thức bạn đã học trong khóa học đó. Bạn có thể tra cứu tài liệu tham chiếu này thường xuyên khi cần mà không phải viết lại các phương trình cho từng bài toán một, qua đó loại bỏ những công sức không cần thiết.</p>
+
+<h3 id="s-34-3-2">34.3.2 Chuyển đổi bài toán sang một định dạng khác</h3>
+<p>Nhiều người thấy dễ nắm bắt bản chất của một vấn đề – và từ đó tìm ra lời giải của vấn đề đó – hơn nếu họ có thể nhìn vào một hình ảnh minh họa (illustration) của vấn đề. Do đó, một bước hữu ích khi giải quyết các bài toán được mô tả bằng lời văn là chuyển những câu chữ đó thành một hình vẽ để quan sát.</p>
+<p>Nếu bạn thuộc nhóm người thấy việc vẽ vời là một thử thách, hãy yên tâm rằng đây là một kỹ năng hoàn toàn có thể rèn luyện được. Thực hành chính là chìa khóa để trau dồi kỹ năng này. Với suy nghĩ đó, hãy tạo thói quen phác thảo (sketch) một dạng hình minh họa nào đó cho mọi bài toán bạn được yêu cầu giải quyết. Nếu bạn làm việc theo nhóm để giải quyết vấn đề, một bản phác thảo chung sẽ giúp ích rất nhiều trong việc điều phối nỗ lực giải quyết vấn đề và đảm bảo mọi thành viên trong nhóm đều có cùng một góc nhìn về bài toán.</p>
+<p>Đối với một số người, việc mô tả bài toán bằng lời lại giúp ích cho quá trình giải quyết. Nếu bộ não của bạn có xu hướng hoạt động theo cách này – hiểu rõ hơn các khái niệm và tình huống khi chúng được diễn đạt thành văn xuôi mạch lạc – thì bạn có thể thấy hữu ích khi trước tiên tự viết nháp một đoạn văn giải thích bài toán theo cách diễn đạt của riêng mình. Đây cũng là một bài tập rất phù hợp cho việc giải quyết vấn đề theo nhóm, vì cả nhóm có thể hỗ trợ lẫn nhau mô tả bản chất của vấn đề.</p>
+
+<a class="page-marker" id="p2768" href="../liii.pdf#page=2795" target="_blank" rel="noopener" title="Mở trang gốc PDF 2795 (Trang sách 2768) trong liii.pdf">Trang 2768 ↗ PDF</a>
+
+<h3 id="s-34-3-3">34.3.3 Giải ngược từ một lời giải đã biết (Working backwards from a known solution)</h3>
+<p>Đôi khi chúng ta có thể có được cái nhìn sâu sắc về lời giải của một bài toán bằng cách giả sử rằng mình đã biết đáp án của một bài toán tương tự, rồi làm việc “ngược lại” để tìm ra bài toán xuất phát từ lời giải giả định đó.</p>
+<p>Một ứng dụng của chiến lược giải quyết vấn đề này được thấy khi học cách giải mã (decode) các bit nhị phân đã được mã hóa (encode) theo chuẩn Manchester (Manchester standard). Với mã hóa Manchester (Manchester encoding), các bit nhị phân được biểu diễn bằng các cạnh lên (rising edges) và cạnh xuống (falling edges) của dạng sóng vuông (square-shaped waveforms) chứ không phải bằng chính các trạng thái mức cao (high) và mức thấp (low). Ví dụ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2795_f01"><img src="../assets/images/ch34/p2795_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2768" /><figcaption>Hình minh họa — Trang sách 2768</figcaption></figure>
+
+<p>Quan sát ví dụ này, ta nhận thấy mỗi bit nhị phân “0” được biểu diễn bằng một cạnh xuống, trong khi mỗi bit “1” được biểu diễn bằng một cạnh lên.</p>
+<p>Nơi mà hầu hết sinh viên gặp khó khăn là trong các tình huống được cho trước một dạng sóng mã hóa Manchester và phải giải mã nó thành chuỗi bit (bit stream) tương ứng. Hãy lấy ví dụ sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2795_f02"><img src="../assets/images/ch34/p2795_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2768" /><figcaption>Hình minh họa — Trang sách 2768</figcaption></figure>
+
+<p>Phản xạ đầu tiên của phần lớn sinh viên là hỏi giảng viên hoặc bạn cùng lớp một thuật toán (algorithm) để giải mã dạng sóng. Họ sẽ hỏi: “Em cần thực hiện những bước nào để xác định đâu là các bit dữ liệu?”. Tư duy kiểu “cho em xin đáp án” như vậy luôn cần phải tránh, bởi vì nó hoàn toàn trái ngược với kỹ thuật giải quyết vấn đề thực thụ, nơi người học tự mình tìm kiếm các quy luật một cách có phương pháp và tự xây dựng thuật toán.</p>
+<p>Một cách tiếp cận tốt hơn là khuyến khích chiến lược giải ngược bài toán: bắt đầu với một chuỗi bit nhị phân đã biết, sau đó dựng nên dạng sóng Manchester từ chuỗi đó. Chính hành động mã hóa một chuỗi nhị phân sẽ mang lại sự thấu hiểu hữu ích cho việc giải mã dạng sóng Manchester tiếp theo mà họ gặp phải.</p>
+
+<a class="page-marker" id="p2769" href="../liii.pdf#page=2796" target="_blank" rel="noopener" title="Mở trang gốc PDF 2796 (Trang sách 2769) trong liii.pdf">Trang 2769 ↗ PDF</a>
+
+<p>Ví dụ, hãy bắt đầu với chuỗi nhị phân <code>100011101</code>:</p>
+<p><code>1 0 0 0 1 1 1 0 1</code></p>
+<p>Ta có thể bắt đầu quá trình mã hóa chuỗi này sang định dạng Manchester bằng cách phác thảo các cạnh lên và cạnh xuống mà ta biết chắc mình sẽ cần cho từng bit:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2796_f01"><img src="../assets/images/ch34/p2796_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2769" /><figcaption>Hình minh họa — Trang sách 2769</figcaption></figure>
+
+<p>Tiếp theo, ta có thể thử nối phần đỉnh và phần đáy của các cạnh xung (pulse edges) này lại với nhau để tạo thành một dạng sóng hoàn chỉnh. Tuy nhiên, ta sẽ sớm nhận ra rằng điều này chỉ thực hiện được ở những chỗ các trạng thái bit trái ngược nằm kề nhau. Ở những chỗ các bit giống nhau nối tiếp nhau, ta phải đối mặt với các cạnh lên liên tiếp hoặc các cạnh xuống liên tiếp, mà ta không thể đơn giản nối ở phần đỉnh hay phần đáy để tạo thành một xung đầy đủ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2796_f02"><img src="../assets/images/ch34/p2796_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2769" /><figcaption>Hình minh họa — Trang sách 2769</figcaption></figure>
+
+<p>Quan sát này dẫn đến việc nhận ra lý do vì sao ta cần các bước đảo chiều (reversals) trong một dạng sóng Manchester. Cách duy nhất để nối các cạnh của những bit lặp lại với nhau là dạng sóng phải đi qua một cạnh lên hoặc cạnh xuống khác nhằm chuẩn bị đúng trạng thái cho cạnh tiếp theo mà ta cần để biểu diễn một bit:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2796_f03"><img src="../assets/images/ch34/p2796_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 2769" /><figcaption>Hình minh họa — Trang sách 2769</figcaption></figure>
+
+<a class="page-marker" id="p2770" href="../liii.pdf#page=2797" target="_blank" rel="noopener" title="Mở trang gốc PDF 2797 (Trang sách 2770) trong liii.pdf">Trang 2770 ↗ PDF</a>
+
+<p>Ở đây, ta thấy được sức mạnh và tính hữu ích của việc giải một bài toán “ngược lại”: nó tiết lộ cho chúng ta lý do tại sao mọi thứ lại vận hành theo cách như vậy. Nếu thiếu đi sự thấu hiểu này, việc giải quyết vấn đề chẳng khác nào học vẹt các thuật toán và bị hạn chế trong ứng dụng. Mọi bài toán đều trở nên đơn giản hơn để giải quyết một khi ta hiểu trọn vẹn nguyên lý cốt lõi của nó.</p>
+<p>Một khi đã nhận ra mục đích của các bước đảo chiều trong dạng sóng Manchester, ta dễ dàng thấy rằng các bước đảo chiều này luôn nằm giữa các điểm chuyển tiếp bit (bit transitions), và do đó luôn lệch nhịp với tần số của các bit. Những chuyển tiếp cạnh biểu diễn các bit dữ liệu thực sự luôn phải rơi vào một khoảng thời gian đều đặn (regular timed interval), còn các bước đảo chiều là những “nửa bước” nằm xen giữa các khoảng thời gian đó. Ta chỉ cần tìm những khoảng thời gian giãn cách rộng nhất trong một dạng sóng Manchester để phân biệt các cạnh xung biểu diễn bit dữ liệu thực sự, và khi đó ta biết cần bỏ qua mọi cạnh xung lệch nhịp với chúng.</p>
+<p>Quay trở lại bài toán mẫu của chúng ta, nơi ta được cho một dạng sóng Manchester và được yêu cầu giải mã nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2797_f01"><img src="../assets/images/ch34/p2797_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2770" /><figcaption>Hình minh họa — Trang sách 2770</figcaption></figure>
+
+<p>Bây giờ, khi đã biết những cạnh xung nào biểu diễn các bit, ta có thể bỏ qua những cạnh không phải (các bước đảo chiều) và giải mã dạng sóng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2797_f02"><img src="../assets/images/ch34/p2797_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2770" /><figcaption>Hình minh họa — Trang sách 2770</figcaption></figure>
+
+<a class="page-marker" id="p2771" href="../liii.pdf#page=2798" target="_blank" rel="noopener" title="Mở trang gốc PDF 2798 (Trang sách 2771) trong liii.pdf">Trang 2771 ↗ PDF</a>
+
+<h3 id="s-34-3-4">34.3.4 Sử dụng thí nghiệm tư duy (Thought experiments)</h3>
+<p>Một trong những kỹ thuật giải quyết vấn đề mạnh mẽ nhất có thể áp dụng rộng rãi là phương pháp gọi là thí nghiệm tư duy (thought experiment). Các nhà khoa học sử dụng thí nghiệm để xác nhận hoặc bác bỏ các giả thuyết (hypotheses), kiểm chứng lời giải thích của mình bằng cách xem liệu họ có thể dự đoán thành công kết quả của một tình huống nhất định hay không thông qua việc đối chiếu dự đoán với kết quả thực tế. Mặc dù kỹ thuật này cực kỳ hữu ích, nhưng không phải lúc nào nó cũng khả thi hoặc thuận tiện về mặt thời gian. Một giải pháp thay thế hữu hiệu cho thí nghiệm thực tế là “mô hình hóa” (model) hệ thống trong tâm trí, rồi tưởng tượng việc thay đổi một số phần tử hoặc biến số nhất định trong mô hình đó để suy luận ra các hệ quả.</p>
+<p>Albert Einstein nổi tiếng với việc áp dụng các “thí nghiệm tư duy” vào quá trình xây dựng Thuyết Tương đối (Theory of Relativity), vì một lý do rất đơn giản là ông thiếu nguồn lực và công nghệ để thực sự kiểm chứng các ý tưởng của mình ngoài đời thực. Khi còn làm nhân viên văn phòng cấp bằng sáng chế, ông thường tưởng tượng điều gì sẽ xảy ra nếu một người quan sát chuyển động với vận tốc bằng hoặc gần bằng vận tốc ánh sáng (speed of light). Một ví dụ điển hình cho điều này là giai thoại về việc Einstein quan sát một tháp đồng hồ khi ông ngồi trên một toa xe điện đang chạy ra xa khỏi tháp. Ông tự hỏi: “Một người quan sát sẽ nhìn thấy gì khi hướng mắt về mặt đồng hồ trong lúc đang di chuyển ra xa khỏi nó với vận tốc ánh sáng?”. Việc kết luận rằng mặt đồng hồ sẽ có vẻ như bị đóng băng theo thời gian chính là một trong những kết quả “thực nghiệm” gây kinh ngạc, dẫn dắt Einstein đi tới việc khảo sát chặt chẽ hơn các hiệu ứng vật lý ở những vận tốc cực lớn.</p>
+<p>“Thí nghiệm tư duy” hữu ích trong việc giải quyết rất nhiều loại bài toán khác nhau, vì chúng cho phép ta kiểm tra mức độ hiểu biết của mình về hành vi của một hệ thống. Bằng cách tưởng tượng một số điều kiện hoặc biến số thay đổi trong hệ thống rồi tự hỏi hệ quả sẽ là gì, ta tự thăm dò mức độ nắm vững hệ thống của chính mình, và kết quả thường là ta có thể dự đoán được hành vi của hệ thống dưới những điều kiện mà ban đầu tưởng chừng làm ta bối rối.</p>
+<p>Bạn sẽ bắt gặp các “thí nghiệm tư duy” xuất hiện rải rác xuyên suốt cuốn sách này, vừa đóng vai trò minh họa cho các chiến lược giải quyết vấn đề, vừa là công cụ để giải thích nguyên lý hoạt động của một số công nghệ nhất định. Một ví dụ về điều này là phần giải thích các máy phân tích không tán sắc (non-dispersive analyzers) – những thiết bị sử dụng sự hấp thụ ánh sáng (absorption of light) của một số loại hóa chất nhất định để phát hiện sự hiện diện và đo lường hàm lượng của các hóa chất đó. Bắt đầu từ mục 23.6 ở trang 1819, một loạt các “thí nghiệm tư duy” được sử dụng để khám phá các nguyên lý dùng để nhận diện hóa chất bằng sự hấp thụ ánh sáng. Chuỗi thí nghiệm ảo (virtual experiments) này trở nên giá trị nhất khi mục đó đi sâu phân tích khả năng của máy phân tích trong việc đo lường có chọn lọc sự hiện diện của một hóa chất hấp thụ ánh sáng, loại trừ ảnh hưởng của các hóa chất hấp thụ ánh sáng khác có trong cùng hỗn hợp.</p>
+
+<a class="page-marker" id="p2772" href="../liii.pdf#page=2799" target="_blank" rel="noopener" title="Mở trang gốc PDF 2799 (Trang sách 2772) trong liii.pdf">Trang 2772 ↗ PDF</a>
+
+<h3 id="s-34-3-5">34.3.5 Ghi chú rõ ràng các suy nghĩ của bạn (Explicitly annotating your thoughts)</h3>
+
+<p>Giả sử bạn được yêu cầu giải bài toán phép nhân sau đây mà không được sử dụng bất kỳ loại máy tính nào, nhưng có giấy và bút viết:</p>
+
+\[\begin{array}{r}
+3418 \\
+\times\ 572
+\end{array}\]
+
+<p>Chương trình giáo dục tiểu học hẳn đã trang bị cho bạn khả năng giải các bài toán số học sơ cấp dạng này thông qua quy trình nhân và cộng từng chữ số, để đi đến đáp án là 1,955,096. Quy trình này tuy tẻ nhạt nhưng khá đơn giản: nhân thủ công số ở trên ba lần với các chữ số liên tiếp của số ở dưới, ghi chú lại mọi giá trị “nhớ” (carried quantities) trong quá trình thực hiện, sau đó cộng ba tích riêng phần (subtotals) đó lại với nhau (đệm thêm các chữ số không để biểu diễn hàng giá trị của chữ số thuộc thừa số dưới) để thu được tích cuối cùng.</p>
+
+<p>Bây giờ hãy giả sử bạn được yêu cầu giải chính xác bài toán nhân đó, nhưng lần này phải thực hiện toàn bộ phép tính số học từng chữ số hoàn toàn trong đầu, không dùng bút viết để ghi chú quá trình làm bài. Đột nhiên, tác vụ sơ cấp này trở nên gần như bất khả thi đối với bất kỳ ai không phải là thiên tài toán học. Điều gì đã tạo nên sự khác biệt giữa cùng một bài toán khi là bài tập cơ bản và khi trở thành một thử thách gần như không thể thực hiện? Câu trả lời cho câu hỏi này nằm ở trí nhớ ngắn hạn (short-term memory): hầu hết mọi người không sở hữu trí nhớ ngắn hạn đủ tốt để tự quản lý trong đầu tất cả các phép tính trung gian cần thiết nhằm hoàn thành bài toán. Đây là lý do mọi người học cách ghi chú (annotate) bài làm khi thực hiện phép nhân thủ công, để họ không phải phụ thuộc vào trí nhớ ngắn hạn vốn có giới hạn của mình. Sự tự do được viết các bước tính ra giấy biến một việc vốn đòi hỏi nỗ lực số học phi thường thành một bài tập khá đơn giản.</p>
+
+<p>Việc ghi chú các bước trung gian khi giải quyết vấn đề thực chất là một chiến lược giải quyết vấn đề tổng quát tuyệt vời, có thể áp dụng rộng rãi hơn nhiều so với chỉ riêng môn số học. Một số ví dụ về việc ghi chú các bước trung gian được liệt kê dưới đây:</p>
+
+<ul>
+  <li><strong>Đọc một tài liệu phức tạp:</strong> ghi chú lại các suy nghĩ, câu hỏi và những phát hiện bất ngờ (epiphanies) trong lúc đọc văn bản giúp bạn hiểu sâu sắc hơn về toàn bộ nội dung tài liệu.</li>
+  <li><strong>Học một ứng dụng máy tính mới:</strong> ghi lại cách truy cập các tính năng và xác định những điều kiện cần thiết để mỗi tính năng hoạt động giúp bạn điều hướng phần mềm hiệu quả hơn.</li>
+  <li><strong>Đi theo lộ trình trên bản đồ:</strong> đánh dấu điểm xuất phát, điểm đến và quãng đường bạn đã đi được cho đến hiện tại giúp bạn thấy mình còn phải đi bao xa nữa và những tuyến đường thay thế nào đang sẵn có.</li>
+  <li><strong>Phân tích mạch điện (electric circuit):</strong> ghi chú toàn bộ các giá trị điện áp (voltage), dòng điện (current) và trở kháng (impedance) đã tính toán lên sơ đồ giúp bạn theo dõi những gì mình đã biết về mạch và biết bước tiếp theo trong quá trình phân tích cần đi đâu.</li>
+  <li><strong>Xử lý sự cố hệ thống (troubleshooting):</strong> ghi lại tất cả các bước chẩn đoán và kết luận dọc theo quá trình giúp bạn xác nhận hoặc bác bỏ các giả thuyết.</li>
+</ul>
+
+<a class="page-marker" id="p2773" href="../liii.pdf#page=2800" target="_blank" rel="noopener" title="Mở trang gốc PDF 2800 (Trang sách 2773) trong liii.pdf">Trang 2773 ↗ PDF</a>
+
+<p>Đáng buồn thay, nhiều học viên cố gắng giải quyết các dạng bài toán mới theo cách tương tự như thực hiện phép nhân không có giấy bút: họ cố gắng tự quản lý trong đầu mọi bước trung gian mà không viết xuống bất cứ điều gì có thể giúp ích về sau. Kết quả là học viên thường bị “mất phương hướng” khi cố giải các bài toán mới chỉ vì họ không thể tra cứu lại dễ dàng toàn bộ dòng suy nghĩ của mình trong quá trình giải. Hầu hết mọi người đơn giản là bỏ cuộc khi bắt đầu cảm thấy “mất phương hướng” trước một bài toán, vì nghĩ rằng nếu không thể hình dung toàn bộ lời giải trong đầu thì họ không có hy vọng tìm ra nó. Hãy thử nghĩ thực tế xem: bạn sẽ bỏ cuộc sau bao lâu khi phải nhân \(3418 \times 572\) không có máy tính nếu bạn tin rằng lựa chọn duy nhất là nhẩm toàn bộ phép tính trong đầu?</p>
+
+<p>Một lý do khiến học viên mặc định chọn cách tiếp cận “chỉ dùng trí óc” khi đối mặt với các bài toán mới là do trải nghiệm học tập của họ trước đây chỉ giới thiệu việc ghi chú cho một số dạng bài cụ thể. Do đó, việc đánh dấu tất cả các số nhớ và tích riêng phần là việc họ “chỉ làm” khi thực hiện phép nhân bằng tay; việc đánh dấu điện áp và dòng điện đã tính trên sơ đồ nguyên lý (schematic diagram) là việc họ “chỉ làm” khi giải mạch điện trở một chiều (DC resistor circuits); việc ghi chép khi đọc sách là việc họ “chỉ làm” khi hoàn thành bài báo cáo sách. Nói cách khác, học viên chỉ nhìn thấy việc ghi chú trong những ngữ cảnh rất hẹp, và do đó họ có thể không nhận ra mức độ áp dụng rộng rãi của việc ghi chú như một chiến lược giải quyết vấn đề. Điều mà người giảng dạy nên làm là làm mẫu và khuyến khích việc ghi chú như một kỹ thuật giải quyết vấn đề cho mọi loại bài toán, chứ không chỉ một vài dạng bài nhất định.</p>
+
+<p>Để minh họa cách thực hiện điều này trong ngữ cảnh phân tích hệ thống điều khiển (control system analysis), hãy giả sử chúng ta được yêu cầu xác định ảnh hưởng của việc bộ truyền tín hiệu lưu lượng (flow transmitter) FT-24 gặp sự cố xuất tín hiệu mức thấp (không có lưu lượng) (low / no-flow signal) trong hệ thống điều khiển tỷ lệ (ratio control system) dưới đây, vốn là một phần của quy trình sản xuất phân bón amoni nitrat (ammonium nitrate):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2800_f01"><img src="../assets/images/ch34/p2800_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2773" /><figcaption>Hình minh họa — Trang sách 2773</figcaption></figure>
+
+<a class="page-marker" id="p2774" href="../liii.pdf#page=2801" target="_blank" rel="noopener" title="Mở trang gốc PDF 2801 (Trang sách 2774) trong liii.pdf">Trang 2774 ↗ PDF</a>
+
+<p>Trước khi có thể phân tích tác động của một sự cố bộ truyền tín hiệu, trước tiên chúng ta phải xác định hệ thống cần hoạt động như thế nào trong điều kiện vận hành bình thường. Những câu hỏi tự nhiên nên đặt ra có thể bao gồm:</p>
+
+<ul>
+  <li>Các tín hiệu đo lường và điều khiển (instrument signals) xuất phát từ đâu và đi đến đâu?</li>
+  <li>Mỗi tín hiệu thiết bị đại diện cho đại lượng nào?</li>
+  <li>Chiều tác động (direction of action) của mỗi bộ điều khiển (controller) trong hệ thống là gì?</li>
+</ul>
+
+<p>Chỉ cần nắm vững hiểu biết cơ bản về các hệ thống điều khiển tỷ lệ, chúng ta có thể trả lời toàn bộ những câu hỏi này bằng cách kiểm tra kỹ phân đoạn lưu đồ đường ống và thiết bị (P&amp;ID), đồng thời ghi chú lại những suy nghĩ và kết luận đó ngay trên sơ đồ để hỗ trợ việc phân tích đáp ứng của hệ thống. Bắt đầu với hai câu hỏi đầu tiên về nơi tín hiệu bắt nguồn, nơi kết thúc và ý nghĩa của từng tín hiệu, chúng ta có thể chú thích điều này bằng các mũi tên và văn bản (hiển thị bằng màu đỏ):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2801_f01"><img src="../assets/images/ch34/p2801_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2774" /><figcaption>Hình minh họa — Trang sách 2774</figcaption></figure>
+
+<p>Chúng ta biết rằng mọi bộ truyền tín hiệu (transmitter) đều xuất dữ liệu ra, do đó tất cả các mũi tên tín hiệu phải hướng ra khỏi mọi bộ truyền tín hiệu và hướng về phía các bộ điều khiển. Chúng ta biết rằng mọi van đều nhận dữ liệu, nghĩa là mũi tên phải hướng về phía van điều khiển (control valve). Chữ cái mã hiệu đầu tiên của mỗi bộ truyền tín hiệu (AIT, FT) cho chúng ta biết chức năng đo lường của nó: lần lượt là độ pH hóa học (chemical pH) và lưu lượng (flow). Thực tế là FT-23 được lắp trên cùng đường ống với FV-23 cho thấy FT-23 phải gửi cho bộ điều khiển FFC-23 biến quá trình (process variable - PV) của nó (dòng phụ thuộc / captive flow), khiến tín hiệu lưu lượng còn lại (từ FT-24) trở thành dòng tự do (“wild” flow) trong sơ đồ điều khiển tỷ lệ này. Nhiệm vụ của AIC-28 là điều khiển độ pH đầu ra của bồn trung hòa (neutralizer), vì vậy chúng ta biết tín hiệu đầu ra của nó phải yêu cầu cấp thêm tác nhân trung hòa (neutralizing reagent), trong trường hợp này là axit nitric (nitric acid). Điều này cho chúng ta biết tín hiệu giữa AIC-28 và FFC-23 phải là một liên kết tầng đầu ra – giá trị đặt (cascade output-setpoint link), với AIC-28 đóng vai trò là bộ điều khiển chính (master controller) và FFC-23 là bộ điều khiển phụ (slave controller).</p>
+
+<a class="page-marker" id="p2775" href="../liii.pdf#page=2802" target="_blank" rel="noopener" title="Mở trang gốc PDF 2802 (Trang sách 2775) trong liii.pdf">Trang 2775 ↗ PDF</a>
+
+<p>Bây giờ chúng ta chuyển sang câu hỏi về tác động của bộ điều khiển (controller action), vì chúng ta biết chiều tác động của mỗi bộ điều khiển (ví dụ: tác động thuận (direct action) hay tác động nghịch (reverse action)) có ý nghĩa quyết định đối với cách mỗi bộ điều khiển phản ứng trước bất kỳ thay đổi tín hiệu nào. Ở đây, các “thí nghiệm tư duy” (thought experiments) tỏ ra rất hữu ích khi chúng ta tưởng tượng biến quá trình thay đổi do một điều kiện tải (load condition) nào đó, rồi xác định bộ điều khiển phải đáp ứng ra sao để đưa biến quá trình đó quay trở về giá trị đặt (setpoint - SP).</p>
+
+<p>Khi chú thích tác động của từng bộ điều khiển, tốt nhất nên dùng các ký hiệu mang tính mô tả rõ ràng hơn hai từ “thuận” và “nghịch”, đặc biệt do sự nhầm lẫn thường nảy sinh khi phân biệt tác động của tín hiệu PV thay đổi so với tín hiệu SP thay đổi. Trong trường hợp này, chúng ta sẽ viết một công thức ngắn bên cạnh mỗi bộ điều khiển để biểu thị tác động của nó theo cách tính sai lệch (error): \(e = \text{PV} - \text{SP}\) cho tác động thuận và \(e = \text{SP} - \text{PV}\) cho tác động nghịch. Chúng ta cũng có thể viết các ký hiệu “+” và “−” bên cạnh từng ngõ vào trên mỗi bộ điều khiển để củng cố thêm chiều ảnh hưởng của từng tín hiệu:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2802_f01"><img src="../assets/images/ch34/p2802_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2775" /><figcaption>Hình minh họa — Trang sách 2775</figcaption></figure>
+
+<p>FFC-23 là bộ điều khiển tốt nhất để bắt đầu, vì nó là bộ điều khiển phụ (nằm trong vòng điều khiển trong cùng (inner-most control loop) của hệ thống tầng/tỷ lệ này). Ở đây, ta thấy FFC-23 phải có tác động nghịch (reverse-acting), bởi vì nếu FT-23 báo lưu lượng cao hơn thì chúng ta muốn FV-23 đóng bớt lại. Điều này có nghĩa là ngõ vào giá trị đặt từ xa (remote SP) phải có tác động không đảo (non-inverting effect) lên đầu ra: tín hiệu lớn hơn từ AIC-28 sẽ làm tăng lưu lượng axit nitric đi vào bồn trung hòa. Theo lập luận này, ta thấy AIC-28 phải có tác động thuận (direct-acting), yêu cầu cấp nhiều lưu lượng axit nitric hơn vào bồn trung hòa khi độ pH sản phẩm trở nên kiềm hơn (độ pH tăng lên).</p>
+
+<p>Mục đích của chiến lược điều khiển tỷ lệ là cân bằng dòng amoniac (ammonia) “tự do” đi vào bồn trung hòa với một lưu lượng axit nitric tỷ lệ tương ứng. Điều này tuân theo các nguyên lý của phản ứng hóa học (tỷ lượng hóa học (stoichiometry)) và cân bằng khối lượng (mass balance). Do đó, chúng ta kỳ vọng rằng sự gia tăng lưu lượng amoniac sẽ kéo theo sự gia tăng tương ứng về lưu lượng axit nitric, khiến tín hiệu dòng tự do có tác động không đảo</p>
+
+<a class="page-marker" id="p2776" href="../liii.pdf#page=2803" target="_blank" rel="noopener" title="Mở trang gốc PDF 2803 (Trang sách 2776) trong liii.pdf">Trang 2776 ↗ PDF</a>
+
+<p>lên FFC-23.</p>
+
+<p>Chỉ đến thời điểm này, chúng ta mới hoàn toàn sẵn sàng phân tích ảnh hưởng của việc FT-24 gặp sự cố xuất tín hiệu lưu lượng thấp (low-flow signal). Một lần nữa, chúng ta cũng có thể chú thích sự cố ngay trên sơ đồ, tùy ý chọn sử dụng các mũi tên “lên” và “xuống” màu xanh dương cùng chữ in đậm để biểu thị chiều thay đổi của từng tín hiệu ngay sau khi FT-24 gặp sự cố:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2803_f01"><img src="../assets/images/ch34/p2803_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2776" /><figcaption>Hình minh họa — Trang sách 2776</figcaption></figure>
+
+<p>Khi tín hiệu của FT-24 bị lỗi xuống mức thấp, tín hiệu dòng “tự do” gửi đến FFC-23 cũng giảm xuống thấp theo. Vì chúng ta đã xác định được ngõ vào đó có tác động không đảo lên bộ điều khiển tỷ lệ, nên có thể kết luận rằng van điều khiển FV-23 sẽ đóng lại như một hệ quả, làm giảm lưu lượng axit nitric đi vào bồn trung hòa. Phân tích này trở nên vô cùng đơn giản sau khi chúng ta đã thực hiện công việc ghi chú lên sơ đồ bằng chính các ghi chép của mình về cách các thiết bị được thiết kế để vận hành. Nếu không có bước chuẩn bị này, nhiệm vụ phân tích ảnh hưởng khi FT-24 gặp sự cố tín hiệu thấp sẽ khó khăn hơn nhiều.</p>
+
+<h2 id="s-34-4">34.4 Các kỹ thuật giải quyết vấn đề toán học (Mathematical problem-solving techniques)</h2>
+
+<p>Một số kỹ thuật giải quyết vấn đề là đặc thù cho các bài toán định lượng (quantitative problems), liên quan đến các phép tính toán học. Trong mục này, chúng ta sẽ khám phá một số mẹo hữu ích giúp bạn giải quyết những bài toán như vậy.</p>
+
+<a class="page-marker" id="p2777" href="../liii.pdf#page=2804" target="_blank" rel="noopener" title="Mở trang gốc PDF 2804 (Trang sách 2777) trong liii.pdf">Trang 2777 ↗ PDF</a>
+
+<h3 id="s-34-4-1">34.4.1 Biến đổi phương trình đại số (Manipulating algebraic equations)</h3>
+
+<p>Một trong những kỹ thuật giải quyết vấn đề hữu ích nhất trong toàn bộ đại số (algebra) là nghệ thuật biến đổi (manipulating), hay viết lại, các phương trình để giải tìm một biến cụ thể. Chìa khóa của kỹ thuật này nằm ở thực tế là chúng ta có thể áp dụng bất kỳ phép toán nào mong muốn lên một phương trình, miễn là chúng ta áp dụng cùng một phép toán đó cho cả hai vế của phương trình.</p>
+
+<p>Hãy bắt đầu với một minh họa cho thấy lý do tại sao điều này đúng. Chúng ta sẽ biểu diễn phương trình \(x + 9 = y\) dưới dạng một cân đòn thăng bằng (balance-beam scale), đặt đại lượng \(x + 9\) ở một đĩa cân và \(y\) ở đĩa cân còn lại:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2804_f01"><img src="../assets/images/ch34/p2804_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2777" /><figcaption>Hình minh họa — Trang sách 2777</figcaption></figure>
+
+<p>Phép ẩn dụ cân đòn đơn giản biểu thị thực tế rằng hai biểu thức \(x + 9\) và \(y\) bằng nhau; nghĩa là chúng sở hữu cùng một giá trị toán học như được mô tả bởi phương trình \(x + 9 = y\). Một cách trực giác, rõ ràng là sự bằng nhau này sẽ không thay đổi nếu chúng ta cộng thêm một đại lượng bằng nhau vào cả hai vế của phương trình, chẳng hạn như số \(3\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2804_f02"><img src="../assets/images/ch34/p2804_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2777" /><figcaption>Hình minh họa — Trang sách 2777</figcaption></figure>
+
+<p>Nếu đại lượng bên trái bây giờ lớn hơn \(3\) đơn vị, và đại lượng bên phải cũng lớn hơn \(3\) đơn vị, trong khi hai đại lượng đó ban đầu bằng nhau, thì hai đại lượng đó vẫn phải tiếp tục bằng nhau. Chúng ta đã không làm thay đổi “tính đúng đắn” của phương trình khi cộng \(3\) vào cả hai vế, cũng giống như việc chúng ta không hề làm mất thăng bằng của một chiếc cân thực tế khi đặt thêm \(3\) đơn vị khối lượng vào cả hai đĩa cân.</p>
+
+<a class="page-marker" id="p2778" href="../liii.pdf#page=2805" target="_blank" rel="noopener" title="Mở trang gốc PDF 2805 (Trang sách 2778) trong liii.pdf">Trang 2778 ↗ PDF</a>
+
+<p>Tương tự, chúng ta có thể nhân mỗi đại lượng này với cùng một thừa số (chẳng hạn \(4\)) mà chúng vẫn bằng nhau. Tính hợp lệ của phương trình \(x + 9 = y\) không hề bị ảnh hưởng khi nhân cả hai vế với \(4\) để được \(4(x + 9) = 4y\). Tương tự, chúng ta có thể lấy căn bậc hai (square-root) cả hai vế để được \(\sqrt{x + 9} = \sqrt{y}\) và vẫn giữ được đẳng thức. Chúng ta có thể lấy nghịch đảo (reciprocate) cả hai vế để được \(\frac{1}{x + 9} = \frac{1}{y}\) và vẫn giữ được đẳng thức. Chúng ta có thể lấy lôgarit (logarithm) cả hai vế để được \(\log(x + 9) = \log y\) và vẫn giữ được đẳng thức. Chúng ta có thể nâng cả hai vế lên lũy thừa \(z\) để được \((x + 9)^z = y^z\) và vẫn giữ được đẳng thức. Bài học ở đây cần phải hoàn toàn rõ ràng: nếu chúng ta bắt đầu với một phương trình (hai biểu thức bằng nhau), và áp dụng cùng một phép toán cho cả hai vế của phương trình đó, chúng ta vẫn sẽ thu được một phương trình (hai biểu thức bằng nhau).</p>
+
+<p>Thực tế này – rằng chúng ta có thể áp dụng bất kỳ phép toán nào một cách đồng đều lên cả hai vế của một phương trình mà không làm hỏng tính hợp lệ của phương trình đó – thoạt đầu có vẻ vô nghĩa. Tuy nhiên, nó lại hóa ra là một công cụ cực kỳ mạnh mẽ để cô lập biến (isolating variables) bên trong một phương trình. Nếu chúng ta sáng tạo trong việc lựa chọn (các) phép toán áp dụng lên một phương trình, chúng ta có thể làm theo cách giúp cô lập một biến đứng riêng lẻ, đưa tất cả các phần còn lại của phương trình sang phía bên kia của dấu “bằng”.</p>
+
+<p>Quay lại biểu thức \(x + 9 = y\), giả sử chúng ta được giao nhiệm vụ giải tìm \(x\). Nói cách khác, chúng ta cần biến đổi phương trình này để đưa \(x\) đứng một mình ở một vế của dấu bằng, còn mọi thứ khác nằm ở vế bên kia của dấu bằng. Rõ ràng, vấn đề ở đây là làm thế nào để loại bỏ số “\(9\)” đang được cộng vào \(x\) ở vế trái của phương trình. Một cách để làm điều này là trừ \(9\) khỏi cả hai vế của phương trình, nhờ đó triệt tiêu số “\(9\)” ở vế trái và chuyển nó sang vế phải. Kết quả là \(x\) đứng hoàn toàn một mình ở vế trái của phương trình, đúng như chúng ta mong muốn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2805_f01"><img src="../assets/images/ch34/p2805_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2778" /><figcaption>Hình minh họa — Trang sách 2778</figcaption></figure>
+
+<p>Mặc dù về mặt toán học chúng ta có quyền tự do làm bất cứ điều gì mình muốn đối với cả hai vế của phương trình miễn là thực hiện đồng đều, nhưng ở đây ta có thể thấy chỉ có một phép toán giúp cô lập được \(x\) đứng riêng lẻ. Do đó, thách thức của việc biến đổi đại số là: làm thế nào để xác định (những) phép toán nào chúng ta nên áp dụng cho cả hai vế nhằm viết lại phương trình theo đúng cách mình muốn?</p>
+
+<a class="page-marker" id="p2779" href="../liii.pdf#page=2806" target="_blank" rel="noopener" title="Mở trang gốc PDF 2806 (Trang sách 2779) trong liii.pdf">Trang 2779 ↗ PDF</a>
+
+<p>Một nguyên lý chung giúp chúng ta giải quyết thách thức này là nguyên lý về các phép toán ngược (inverse functions): tức là các cặp phép toán được biết đến là “triệt tiêu” lẫn nhau. Phép toán ngược của phép cộng là phép trừ, đó là lý do tại sao chúng ta trừ \(9\) khỏi mỗi vế của phương trình \(x + 9 = y\) để “gỡ bỏ” phép cộng \(9\) vào \(x\) ở vế trái. Nói cách khác, chúng ta xác định phép toán đang được áp dụng lên biến mà mình muốn cô lập, rồi chủ động áp dụng phép toán ngược lại lên cả hai vế của phương trình để “bóc tách” phép toán gây cản trở đó.</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2806_f01"><img src="../assets/images/ch34/p2806_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2779" /><figcaption>Hình minh họa — Trang sách 2779</figcaption></figure>
+
+<p>Cần lưu ý rằng đôi khi chúng ta có thể dùng chính cùng một phép toán để tự “triệt tiêu” nó nếu biết áp dụng đại lượng một cách sáng tạo. Ví dụ, thay vì trừ \(9\) khỏi mỗi vế của phương trình \(x + 9 = y\) để giải tìm \(x\), chúng ta hoàn toàn có thể cộng \(-9\) vào cả hai vế, điều này tương đương về mặt toán học. Tương tự, thay vì dùng phép chia để “gỡ bỏ” phép nhân, chúng ta chỉ cần nhân với số nghịch đảo (reciprocal), như trong ví dụ sau đây khi ta muốn giải tìm \(x\) trong phương trình \(\frac{5}{3}x = y\). Vì ta thấy phân số \(\frac{5}{3}\) đang được nhân với \(x\), nên ta có thể loại bỏ phân số này bằng cách nhân cả hai vế với nghịch đảo của nó là \(\left(\frac{3}{5}\right)\), để lại \(x\) nhân với hệ số \(1\), tức là chính \(x\) đứng một mình:</p>
+
+\[\frac{5}{3}x = y\]
+
+\[\left(\frac{3}{5}\right)\frac{5}{3}x = \left(\frac{3}{5}\right)y\]
+
+\[\frac{1}{1}x = \left(\frac{3}{5}\right)y\]
+
+\[x = \frac{3}{5}y\]
+
+<p>Nếu chúng ta chọn chia cả hai vế của phương trình này cho phân số \(\frac{5}{3}\), ta vẫn thu được một kết quả đúng về mặt toán học, nhưng nó sẽ ở dạng một phân số phức (compound fraction), vốn không phải là một cách trình bày “gọn đẹp”:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2806_f02"><img src="../assets/images/ch34/p2806_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2779" /><figcaption>Hình minh họa — Trang sách 2779</figcaption></figure>
+
+<a class="page-marker" id="p2780" href="../liii.pdf#page=2807" target="_blank" rel="noopener" title="Mở trang gốc PDF 2807 (Trang sách 2780) trong liii.pdf">Trang 2780 ↗ PDF</a>
+
+<p>Nhiệm vụ giải tìm một biến trở nên phức tạp hơn khi có nhiều phép toán cần phải bóc tách để cô lập một biến cụ thể. Lấy ví dụ phương trình \(5x - 4 = y\), trong đó ta muốn giải tìm \(x\). Rõ ràng, chúng ta phải tìm cách “gỡ bỏ” phép trừ \(4\), cũng như phép nhân với \(5\), nhưng ta nên áp dụng phép toán ngược nào trước? Chìa khóa ở đây là nhận diện đúng thứ tự thực hiện phép tính (order of operations) được thể hiện trong phương trình ban đầu.</p>
+
+<p>Nếu chúng ta tính giá trị của phương trình \(5x - 4 = y\) để tìm giá trị của \(y\) khi biết trước giá trị của \(x\), thứ tự thực hiện phép tính đúng sẽ là trước tiên nhân \(x\) với \(5\), sau đó trừ đi \(4\). Phép nhân/chia đi trước phép cộng/trừ, nếu không có các yếu tố ảnh hưởng khác như dấu ngoặc đơn (parentheses). Nếu mục tiêu của chúng ta là “gỡ bỏ” từng phép toán này để đưa \(x\) về đứng một mình, chúng ta phải thực hiện theo thứ tự ngược lại của thứ tự phép tính. Điều này có nghĩa là trước tiên phải gỡ bỏ phép trừ \(4\), rồi sau đó mới gỡ bỏ phép nhân với \(5\). Các bước sau đây minh họa cách thực hiện điều này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2807_f01"><img src="../assets/images/ch34/p2807_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2780" /><figcaption>Hình minh họa — Trang sách 2780</figcaption></figure>
+
+<p>Lưu ý cách các bước này sẽ khác đi như thế nào nếu phương trình ban đầu được viết với một thứ tự thực hiện phép tính khác, chẳng hạn như \(5(x - 4) = y\). Với dấu ngoặc đơn ép buộc thứ tự thực hiện phép tính sao cho phép trừ diễn ra trước phép nhân, các bước để cô lập \(x\) của chúng ta cũng phải đảo ngược theo – trước tiên ta phải chia cho \(5\), sau đó mới cộng \(4\):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2807_f02"><img src="../assets/images/ch34/p2807_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2780" /><figcaption>Hình minh họa — Trang sách 2780</figcaption></figure>
+
+<h3 id="s-34-4-2">34.4.2 Liên kết các công thức để giải bài toán (Linking formulae to solve mathematical problems)</h3>
+
+<p>Hầu hết các bài toán thực tế có lời giải toán học không đi kèm sẵn một công thức phù hợp được đóng gói trước để ta sử dụng. Thay vào đó, chúng ta phải xác định các công thức liên quan kết nối các biến đã cho với nhau, rồi sử dụng kết hợp các công thức đó để giải tìm đại lượng mình cần tìm. Nhiệm vụ liên kết các công thức để giải bài toán là điều mà nhiều sinh viên thấy khá thử thách, vì vậy việc tìm hiểu vấn đề này một cách chi tiết là rất xứng đáng.</p>
+
+<a class="page-marker" id="p2781" href="../liii.pdf#page=2808" target="_blank" rel="noopener" title="Mở trang gốc PDF 2808 (Trang sách 2781) trong liii.pdf">Trang 2781 ↗ PDF</a>
+
+<h4>Ví dụ: Cảm biến vị trí van (sensing valve position)</h4>
+
+<p>Đối với ví dụ đầu tiên, chúng ta sẽ xem xét một tình huống trong đó ta muốn một máy tính cảm nhận được vị trí ty van (stem position) của một van điều khiển (control valve). Một biến trở tuyến tính (linear potentiometer) ghép nối với ty van sẽ cung cấp cho chúng ta một cảm biến phù hợp để chuyển đổi vị trí ty van thành tín hiệu điện mà máy tính có thể đo được bằng phần cứng vào/ra tương tự (analog I/O hardware) thích hợp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2808_f01"><img src="../assets/images/ch34/p2808_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2781" /><figcaption>Hình minh họa — Trang sách 2781</figcaption></figure>
+
+<p>Biến trở này có thể được sử dụng làm một nửa của một mạch phân áp (voltage divider network), với một nguồn cấp điện áp không đổi (constant-voltage power supply) làm nguồn, và một điện trở cố định (fixed resistor) để ngõ vào/ra tương tự của máy tính đọc sụt áp (voltage drop) trên nó. Khi vị trí ty van thay đổi, điện trở của biến trở trong mạch này sẽ thay đổi, qua đó làm thay đổi điện áp mà mô-đun ngõ vào tương tự (analog input module) kết nối với máy tính đo được:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2808_f02"><img src="../assets/images/ch34/p2808_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2781" /><figcaption>Hình minh họa — Trang sách 2781</figcaption></figure>
+
+<a class="page-marker" id="p2782" href="../liii.pdf#page=2809" target="_blank" rel="noopener" title="Mở trang gốc PDF 2809 (Trang sách 2782) trong liii.pdf">Trang 2782 ↗ PDF</a>
+
+<p>Vấn đề chúng ta đang phải đối mặt lúc này là: làm thế nào để lập trình máy tính hiển thị vị trí ty van theo phần trăm (trên dải từ \(0\%\) đến \(100\%\)), khi tất cả những gì nó trực tiếp cảm nhận từ mạch chỉ là một điện áp một chiều (DC voltage) biến thiên? Chắc chắn sẽ không hữu ích nếu máy tính hiển thị tín hiệu thô bằng đơn vị vôn (volts). Điều chúng ta cần là một công thức toán học để chuyển đổi sụt áp đo được trên điện trở \(2200\text{ ohm}\) thành một giá trị phần trăm biểu diễn vị trí ty van.</p>
+
+<p>Bước đầu tiên của chúng ta là xác định tất cả các công thức toán học liên quan trong bài toán này. Vì máy tính đang đo sụt áp trên một trong hai điện trở trong mạch mắc nối tiếp (series circuit), có thể thấy công thức phân áp (voltage divider formula) là công thức liên quan ở đây (liên hệ giữa điện áp nguồn và các điện trở trong mạch với các sụt áp):</p>
+
+\[V = V_{\text{source}} \left(\frac{R}{R_{\text{total}}}\right)\]
+
+<p>Chúng ta cũng cần bằng cách nào đó liên hệ vị trí ty van (ta sẽ dùng \(x\) để biểu diễn giá trị theo đơn vị tương đối – per unit value – của độ mở van) với điện trở của biến trở. Nếu vị trí ty van \(0\%\) (tức \(x = 0\), van đóng hoàn toàn) kéo con chạy biến trở (potentiometer wiper) xuống hết mức và vị trí ty van \(100\%\) (tức \(x = 1\), van mở hoàn toàn) kéo con chạy lên hết mức, thì điện trở của biến trở trong mạch này sẽ tỷ lệ thuận đơn giản với giá trị toàn phần \(10000\text{ ohm}\) của nó:</p>
+
+\[R_{\text{pot}} = 10000x\]
+
+<p>Bây giờ, khi đã có một công thức liên hệ vị trí ty van với điện trở, và một công thức khác liên hệ điện trở với sụt áp, chúng ta đã sẵn sàng liên kết hai công thức này với nhau và rút ra một hàm biểu diễn sụt áp theo vị trí ty van (hoặc ngược lại).</p>
+
+<p>Một chiến lược hữu ích để xác định cách nhiều công thức liên kết với nhau là “đánh dấu” (mark up) các công thức đó trên giấy nhằm thể hiện mối liên hệ giữa các biến của chúng với thông tin đã cho cũng như với nhau. Một quy ước mà tôi thấy dễ nhớ và dễ áp dụng là vẽ một vòng tròn quanh biến mà tôi cần giải tìm giá trị, và vẽ một hình vuông hoặc hình chữ nhật quanh bất kỳ biến nào đã biết giá trị. Để bắt đầu quá trình này, tôi sẽ viết cả công thức phân áp và công thức tỷ lệ biến trở gần nhau, sau đó khoanh tròn \(x\) (vị trí ty van, theo giá trị trên đơn vị – per unit) như là biến tôi cần giải tìm:</p>
+
+\[R_{\text{pot}} = 10000x\]
+
+<p>Tất nhiên, một quy tắc cơ bản của đại số là đối với bất kỳ một công thức đơn lẻ nào thì chỉ có thể giải tìm giá trị của một biến. Điều này có nghĩa là tất cả các đại lượng khác trong công thức đều phải được biết để giải tìm một biến đó. Trong công thức \(R_{\text{pot}}\), chúng ta có \(x\) là biến đang cần giải tìm giá trị, giá trị điện trở toàn thang (full-scale resistance value) là \(10000\text{ ohm}\) đã được cho trong đề bài, và giá trị điện trở thể hiện của biến trở trong mạch (\(R_{\text{pot}}\)). Vì \(10000\) là một hằng số, thông tin duy nhất còn lại ta cần trong công thức này để giải tìm \(x\) chính là giá trị điện trở \(R_{\text{pot}}\). Việc biến \(R_{\text{pot}}\) vẫn chưa được đánh dấu làm rõ điều này: \(R_{\text{pot}}\) là mảnh ghép còn thiếu của bài toán để giải tìm \(x\).</p>
+
+<a class="page-marker" id="p2783" href="../liii.pdf#page=2810" target="_blank" rel="noopener" title="Mở trang gốc PDF 2810 (Trang sách 2783) trong liii.pdf">Trang 2783 ↗ PDF</a>
+
+<p>Tại thời điểm này, ta nhìn sang công thức còn lại đang có trong tay để xem liệu có biến nào của nó cung cấp cho ta thông tin còn thiếu này không. Ở đây, cần thấy rõ rằng ta phải tìm xem \(R_{\text{pot}}\) có thể nằm ở đâu trong công thức phân áp. Biến \(R\) ở tử số của phân số trong công thức này chỉ điện trở mà trên đó chúng ta đang đo sụt áp \(V\). Trong trường hợp này, \(R\) phải là điện trở cố định \(2200\text{ ohm}\), vì vậy chúng ta sẽ đóng khung \(R\) trong một hình vuông để thể hiện rằng ta đã biết giá trị của nó. Vì điện áp của nguồn cấp là không đổi, ta cũng có thể đóng khung \(V_{\text{source}}\) trong một hình chữ nhật để cho thấy giá trị đó sẽ luôn có sẵn cho chúng ta:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2810_f01"><img src="../assets/images/ch34/p2810_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2783" /><figcaption>Hình minh họa — Trang sách 2783</figcaption></figure>
+
+<p>Biến điện trở duy nhất còn lại trong công thức phân áp là \(R_{\text{total}}\), dùng để chỉ tổng trở (total resistance) của các điện trở mắc nối tiếp (series-connected resistors) trong mạch phân áp. Mạch cụ thể này có hai điện trở: điện trở cố định \(2200\text{ ohm}\) và biến trở. Chúng ta biết rằng tổng trở trong mạch nối tiếp gồm hai điện trở bằng tổng giá trị riêng lẻ của hai điện trở đó (\(R_{\text{total}} = R_1 + R_2\)), nên chúng ta sẽ viết biểu thức này thành công thức thứ ba trong tập hợp của mình, với \(R_1\) là điện trở cố định \(2200\text{ ohm}\) và \(R_2\) là điện trở của biến trở:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2810_f02"><img src="../assets/images/ch34/p2810_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2783" /><figcaption>Hình minh họa — Trang sách 2783</figcaption></figure>
+
+\[R_{\text{total}} = 2200 + R_{\text{pot}}\]
+
+<a class="page-marker" id="p2784" href="../liii.pdf#page=2811" target="_blank" rel="noopener" title="Mở trang gốc PDF 2811 (Trang sách 2784) trong liii.pdf">Trang 2784 ↗ PDF</a>
+
+<p>Bây giờ chúng ta đã sẵn sàng liên kết các công thức này lại với nhau. Hãy nhớ lại cách chúng ta cần tìm giá trị của \(R_{\text{pot}}\) trong công thức biến trở trước khi có thể tính được giá trị của \(x\) (vị trí ty van). Lưu ý cách công thức \(R_{\text{total}}\) liên hệ giá trị điện trở của biến trở đó với các điện trở khác trong mạch. Điều này có nghĩa là công thức tổng trở có thể cung cấp cho ta giá trị của \(R_{\text{pot}}\) mà ta cần để giải tìm \(x\). Chúng ta sẽ vẽ một vòng tròn quanh \(R_{\text{pot}}\) trong công thức tổng trở để nhắc bản thân rằng ta cần giá trị đó, rồi thể hiện mối liên kết giữa công thức này với công thức biến trở bằng cách vẽ một mũi tên nối từ công thức này sang công thức kia:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2811_f01"><img src="../assets/images/ch34/p2811_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2784" /><figcaption>Hình minh họa — Trang sách 2784</figcaption></figure>
+
+<p>Cho đến lúc này, phần đánh dấu cho ta biết \(R_{\text{pot}}\) là mảnh ghép còn thiếu để tính \(x\), và \(R_{\text{total}}\) là mảnh ghép còn thiếu để tính \(R_{\text{pot}}\).</p>
+
+<p>Nhìn vào ba công thức của mình, chúng ta thấy công thức phân áp có thể cung cấp cho ta giá trị của \(R_{\text{total}}\), vốn là đại lượng ta cần để tính \(R_{\text{pot}}\), vốn lại là đại lượng ta cần để tính \(x\). Chúng ta sẽ khoanh tròn \(R_{\text{total}}\) trong công thức phân áp và vẽ thêm một mũi tên nữa để chỉ ra mối liên kết:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2811_f02"><img src="../assets/images/ch34/p2811_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2784" /><figcaption>Hình minh họa — Trang sách 2784</figcaption></figure>
+
+<a class="page-marker" id="p2785" href="../liii.pdf#page=2812" target="_blank" rel="noopener" title="Mở trang gốc PDF 2812 (Trang sách 2785) trong liii.pdf">Trang 2785 ↗ PDF</a>
+
+<p>Biến duy nhất chưa được đánh dấu và chưa được liên kết lúc này là \(V\), tức là điện áp mà mô-đun ngõ vào tương tự của máy tính cảm nhận được. Đây hiện là biến độc lập (independent variable) duy nhất sẽ cho ta biết vị trí của ty van (\(x\)).</p>
+
+<p>Mỗi mũi tên liên kết các công thức lại với nhau cho ta thấy nơi một công thức sẽ được thế vào một biến trong công thức khác. Điều duy nhất chúng ta phải làm ngay bây giờ trước khi thực hiện phép thế này là biến đổi đại số từng công thức để giải tìm đúng một biến được khoanh tròn bên trong công thức đó. Tôi sẽ bỏ qua các bước biến đổi đại số này cho ngắn gọn, và chỉ đơn giản viết lại ba công thức ở dạng đã biến đổi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2812_f01"><img src="../assets/images/ch34/p2812_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2785" /><figcaption>Hình minh họa — Trang sách 2785</figcaption></figure>
+
+<p>Chuỗi logic phụ thuộc (logic chain of dependency) liên kết ba công thức này với nhau giờ đây đã rõ ràng như pha lê: chúng ta bắt đầu bằng một giá trị sụt áp đo được là \(V\) để suy ra giá trị của \(R_{\text{total}}\), giá trị này sau đó được thế vào công thức tổng trở để suy ra giá trị \(R_{\text{pot}}\) của biến trở, và giá trị này tiếp tục được thế vào công thức biến trở để suy ra vị trí ty van (\(x\)) dưới dạng giá trị trên đơn vị (per unit value). Các phép thế đại số được trình bày ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2812_f02"><img src="../assets/images/ch34/p2812_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2785" /><figcaption>Hình minh họa — Trang sách 2785</figcaption></figure>
+
+\[x = \frac{\frac{2200 V_{\text{source}}}{V} - 2200}{10000}\]
+
+<p>Công thức cuối cùng này giờ đây có thể được lập trình vào máy tính, chỉ dẫn cho máy tính cách tính \(x\) như một hàm số của \(V\).</p>
+
+<a class="page-marker" id="p2786" href="../liii.pdf#page=2813" target="_blank" rel="noopener" title="Mở trang gốc PDF 2813 (Trang sách 2786) trong liii.pdf">Trang 2786 ↗ PDF</a>
+
+<p>Để tóm tắt chiến lược giải quyết vấn đề (problem-solving strategy) này:</p>
+
+<ol>
+  <li>Bắt đầu bằng cách viết ra mọi công thức bạn có thể nghĩ đến có liên quan đến bài toán đang xét.</li>
+  <li>Xác định giá trị cuối cùng bạn đang cố gắng giải tìm và khoanh tròn biến đó lại.</li>
+  <li>Xác định tất cả các giá trị đã cho (given values) và đánh dấu chúng bằng cách vẽ hình vuông hoặc hình chữ nhật xung quanh các biến đó.</li>
+  <li>Xác định bất kỳ và tất cả các “mảnh ghép còn thiếu” (missing puzzle pieces) trong công thức chứa biến đã khoanh tròn.</li>
+  <li>Nếu có một công thức khác chứa “mảnh ghép còn thiếu” đó, hãy khoanh tròn biến ấy và vẽ một mũi tên liên kết nó với công thức trước đó, sau đó xác định bất kỳ và tất cả các “mảnh ghép còn thiếu” cần thiết để giải tìm biến đó. Mỗi công thức chỉ nên có duy nhất một biến được khoanh tròn.</li>
+  <li>Lặp lại bước trước đó nhiều lần nếu cần cho đến khi không còn mảnh ghép nào bị thiếu nữa.</li>
+  <li>Biến đổi đại số (algebraically manipulate) tất cả các công thức để giải tìm các biến đã được khoanh tròn của chúng.</li>
+  <li>Thế đại số (algebraically substitute) tất cả các biến theo hướng dẫn của các mũi tên.</li>
+</ol>
+
+<a class="page-marker" id="p2787" href="../liii.pdf#page=2814" target="_blank" rel="noopener" title="Mở trang gốc PDF 2814 (Trang sách 2787) trong liii.pdf">Trang 2787 ↗ PDF</a>
+
+<h3 id="example-gas-pressure-inside-a-cylinder">Ví dụ: Áp suất khí bên trong xi-lanh (gas pressure inside a cylinder)</h3>
+
+<p>Hãy áp dụng kỹ thuật này vào một bài toán thực tế liên quan đến cơ cấu động cơ (engine) và máy nén (compressor) – cách xác định lượng áp suất khí (gas pressure) sinh ra bên trong một xi-lanh (cylinder) khi một pít-tông (piston) dịch chuyển để nén khí, biết trước khoảng dịch chuyển của pít-tông (\(x\)):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2814_f01"><img src="../assets/images/ch34/p2814_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2787" /><figcaption>Hình minh họa — Trang sách 2787</figcaption></figure>
+
+<p>Quá trình nén (compression) thực chất chỉ là sự giảm thể tích cưỡng bức, và do đó một bước khởi đầu tốt cho chúng ta là nhớ lại bất kỳ công thức toán học nào liên hệ giữa áp suất (pressure) và thể tích (volume) đối với một lượng khí bị giam giữ. Trong trường hợp này, Định luật Khí lý tưởng (Ideal Gas Law) là lựa chọn rõ ràng của chúng ta, mô tả mối quan hệ giữa áp suất khí, thể tích, nhiệt độ và lượng mol khí bên trong bất kỳ thể tích kín nào:</p>
+
+\[PV = nRT\]
+
+<p>Trong đó:</p>
+
+<ul>
+  <li>\(P\) = Áp suất tuyệt đối (absolute pressure) (atmospheres)</li>
+  <li>\(V\) = Thể tích (volume) (liters)</li>
+  <li>\(n\) = Lượng khí (gas quantity) (moles)</li>
+  <li>\(R\) = Hằng số khí phổ quát (universal gas constant) (\(0.0821\text{ L}\cdot\text{atm}/\text{mol}\cdot\text{K}\))</li>
+  <li>\(T\) = Nhiệt độ tuyệt đối (absolute temperature) (\(\text{K}\))</li>
+</ul>
+
+<p>Tuy nhiên, công thức Định luật Khí lý tưởng không chứa biến \(x\) để biểu diễn vị trí pít-tông (piston position). Bằng cách nào đó, chúng ta phải tìm ra cách liên hệ \(x\) với công thức Định luật Khí lý tưởng để tiến tới lời giải cho bài toán này.</p>
+
+<a class="page-marker" id="p2788" href="../liii.pdf#page=2815" target="_blank" rel="noopener" title="Mở trang gốc PDF 2815 (Trang sách 2788) trong liii.pdf">Trang 2788 ↗ PDF</a>
+
+<p>Bước đầu tiên khi áp dụng công thức này là xác định những biến nào đã được cho trước trong bài toán và biến nào chúng ta cần giải tìm. Để giải tìm giá trị của bất kỳ một biến nào trong một phương trình, không thể có bất kỳ đại lượng chưa biết (unknown quantities) nào khác – đây là một quy luật cơ bản của đại số (algebra).</p>
+
+<p>Trong trường hợp này, biến cuối cùng mà chúng ta đang cố gắng giải tìm là áp suất (\(P\)). Đại lượng duy nhất khác có mặt trong công thức Định luật Khí lý tưởng mà chúng ta biết giá trị tại thời điểm này là \(R\), vốn là một hằng số tự nhiên (natural constant). Các đại lượng \(V\), \(n\) và \(T\) đều chưa được biết tại thời điểm này. Một khi chúng ta biết giá trị của ba biến này, chúng ta có thể biến đổi đại số công thức Định luật Khí lý tưởng để giải tìm \(P\).</p>
+
+<p>Một lần nữa, chúng ta sẽ bắt đầu bằng việc “đánh dấu” công thức bằng cách vẽ một vòng tròn xung quanh biến mà chúng ta muốn giải tìm, và vẽ các hình vuông xung quanh bất kỳ biến hoặc hằng số nào mà chúng ta đã biết giá trị. Bất kỳ biến nào không được đánh dấu (tức là không nằm trong vòng tròn hay hình vuông) đều là các đại lượng chưa biết mà chúng ta phải xác định trước khi có thể giải tìm biến được khoanh tròn:</p>
+
+<p><em>Giá trị chúng ta đang cần tìm (What we are trying to find): \(P\)</em></p>
+
+\[PV = nRT\]
+
+<p><em>Giá trị chúng ta đã biết (What we already know): \(R\)</em></p>
+
+<p>Bước đầu tiên trong việc xác định các đại lượng đã biết và chưa biết này có tầm quan trọng sống còn đối với quá trình giải quyết vấn đề, bởi vì nó định hướng cho chúng ta biết cần phải làm gì tiếp theo. Một trở ngại mà rất nhiều sinh viên cũng như các kỹ sư chuyên nghiệp thường gặp phải là sự bế tắc trong giải quyết vấn đề: họ đi được nửa đường khi giải một bài toán và gặp phải điểm mà họ không biết phải làm gì hay đi tiếp theo hướng nào. Đây là lý do tại sao việc có một chiến lược để xác định bước tiếp theo lại quan trọng đến vậy.</p>
+
+<p>Sau khi xác định được các biến chưa biết này là \(V\), \(n\) và \(T\), giờ đây chúng ta biết rằng mình cần phải tìm các công thức khác để giải ra các giá trị đó, hoặc khảo sát cơ cấu thực tế xem liệu chúng ta có thể đo trực tiếp giá trị của chúng hay không.</p>
+
+<p>Rõ ràng nhiệt độ (\(T\)) là một trong những biến mà chúng ta có thể đo trực tiếp trên cơ cấu. Chúng ta biết rằng để giải tìm áp suất (\(P\)) khi biết vị trí pít-tông (\(x\)), một trong những thông số thực tế mà chúng ta phải đo trước tiên là nhiệt độ.</p>
+
+<p>Cũng thấy rõ rằng thể tích (\(V\)) là một biến có liên quan đến vị trí pít-tông (\(x\)), và do đó chúng ta có thể xác định một công thức liên hệ giữa hai đại lượng này, sau đó kết hợp với công thức Định luật Khí lý tưởng để tiến gần hơn một bước tới lời giải. Vì thể tích bên trong xi-lanh của máy có dạng hình trụ (cylindrical), nên chúng ta biết rằng công thức tính thể tích hình trụ (volume of a cylinder) chính là thứ chúng ta cần đưa vào tiếp theo:</p>
+
+\[V = \pi r^2 l\]
+
+<p>Trong đó:</p>
+
+<ul>
+  <li>\(V\) = Thể tích của xi-lanh (volume of cylinder)</li>
+  <li>\(\pi \approx 3.1415927\)</li>
+  <li>\(r\) = Bán kính của xi-lanh (radius of cylinder)</li>
+  <li>\(l\) = Chiều dài của xi-lanh (length of cylinder)</li>
+</ul>
+
+<a class="page-marker" id="p2789" href="../liii.pdf#page=2816" target="_blank" rel="noopener" title="Mở trang gốc PDF 2816 (Trang sách 2789) trong liii.pdf">Trang 2789 ↗ PDF</a>
+
+<p>Tương tự như đã làm với công thức Định luật Khí lý tưởng, bước tiếp theo của chúng ta là xác định trong công thức thể tích xi-lanh những đại lượng nào hiện đã biết so với những đại lượng nào chưa biết (và do đó là những đại lượng cần tìm). Việc đánh dấu công thức bằng các hình tròn và hình vuông là rất hữu ích, cũng như việc vẽ một mũi tên nối giữa biến chúng ta đang giải bằng công thức xi-lanh với vị trí của nó trong công thức Định luật Khí lý tưởng. Mũi tên này liên kết trực quan hai công thức lại với nhau, cho chúng ta thấy vị trí mà cuối cùng ta sẽ cần thực hiện phép thế đại số (algebraic substitution):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2816_f01"><img src="../assets/images/ch34/p2816_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2789" /><figcaption>Hình minh họa — Trang sách 2789</figcaption></figure>
+
+<p>Số Pi (\(\pi\)) dĩ nhiên là một hằng số tự nhiên, giống như \(R\), vì vậy chúng ta khoanh nó trong một hình vuông để biểu thị rằng ta đã biết giá trị của nó. \(r\) là bán kính của xi-lanh, và trong trường hợp của cơ cấu này, nó chính bằng bán kính của pít-tông. Cũng giống như nhiệt độ, đây là một đại lượng mà chúng ta sẽ cần phải xác định để giải bài toán này. Chiều dài (\(l\)) hoàn toàn giống với vị trí pít-tông đã cho trong bài toán là \(x\), có nghĩa là chúng ta có thể viết lại công thức thể tích xi-lanh thành \(V = \pi r^2 x\). Biểu diễn tất cả các mối quan hệ này một cách trực quan:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2816_f02"><img src="../assets/images/ch34/p2816_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2789" /><figcaption>Hình minh họa — Trang sách 2789</figcaption></figure>
+
+<p>Ẩn số duy nhất còn lại lúc này là \(n\), số mol khí (number of moles of gas) chứa bên trong xi-lanh. Đây không phải là thứ người ta có thể đo trực tiếp được như nhiệt độ, bán kính pít-tông hay vị trí pít-tông. Đại lượng này hoặc phải được cung cấp cho chúng ta như một điều kiện cho sẵn trong bài toán, hoặc chúng ta phải biết thêm một thông tin nào đó khác về bài toán để tìm ra giá trị của \(n\).</p>
+
+<a class="page-marker" id="p2790" href="../liii.pdf#page=2817" target="_blank" rel="noopener" title="Mở trang gốc PDF 2817 (Trang sách 2790) trong liii.pdf">Trang 2790 ↗ PDF</a>
+
+<p>Tạm thời chúng ta sẽ gác lại vấn đề này và trước mắt tập trung vào cách kết hợp công thức xi-lanh với công thức Định luật Khí lý tưởng.</p>
+
+<p>Như sơ đồ đánh dấu trực quan của hai công thức đã chỉ ra, thể tích (\(V\)) được tính bởi công thức xi-lanh chính là thứ được “lắp vào” công thức Định luật Khí lý tưởng (cũng là \(V\)). Trong đại số, phép toán này được gọi là phép thế (substitution): thay thế một biến đơn lẻ trong một phương trình bằng một phương trình khác.</p>
+
+<p>Thế \(V = \pi r^2 x\) cho \(V\) trong \(PV = nRT\) . . .</p>
+
+\[PV = nRT\]
+
+\[P(\pi r^2 x) = nRT\]
+
+\[P\pi r^2 x = nRT\]
+
+<p>Bây giờ, giải tìm \(P\):</p>
+
+\[P = \frac{nRT}{\pi r^2 x}\]
+
+<p>Giờ đây chúng ta đã có một công thức cho \(P\) được viết dưới dạng một hàm của \(x\). Miễn là chúng ta biết nhiệt độ (\(T\)), các kích thước của pít-tông và lượng phân tử khí bên trong xi-lanh (\(n\)), chúng ta có thể thay bất kỳ giá trị tùy ý nào của vị trí pít-tông (\(x\)) và tính toán áp suất (\(P\)) một cách rất dễ dàng.</p>
+
+<a class="page-marker" id="p2791" href="../liii.pdf#page=2818" target="_blank" rel="noopener" title="Mở trang gốc PDF 2818 (Trang sách 2791) trong liii.pdf">Trang 2791 ↗ PDF</a>
+
+<p>Quay trở lại câu hỏi về việc biết giá trị của lượng phân tử khí (\(n\)), chúng ta có thể tự hỏi: “Điều gì xảy ra nếu không ai cung cấp cho chúng ta giá trị của \(n\)? Khi đó làm thế nào chúng ta có thể giải tìm áp suất được?” Hãy nhớ lại một lần nữa quy luật cơ bản của đại số cho chúng ta biết rằng ta chỉ có thể giải tìm một đại lượng chưa biết trong một phương trình duy nhất tại một thời điểm. Chúng ta sẽ cần biết những gì trong công thức vừa thiết lập để có thể giải tìm \(n\)? Việc đánh dấu trực quan công thức một lần nữa lại rất hữu ích:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2818_f01"><img src="../assets/images/ch34/p2818_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2791" /><figcaption>Hình minh họa — Trang sách 2791</figcaption></figure>
+
+<p>Từ đây chúng ta có thể thấy rằng hoàn toàn có thể tính được \(n\), giá như chúng ta biết \(P\). Rõ ràng đây là một tình thế vòng luẩn quẩn (Catch-22): mục tiêu của chúng ta là tính giá trị của \(P\) từ \(n\), thế nhưng phương pháp đại số duy nhất mà ta có để xác định \(n\) lại đòi hỏi phải biết trước giá trị của \(P\).</p>
+
+<p>Tuy nhiên, vẫn có một lời giải cho bài toán hóc búa này. Hầu hết các cơ cấu động cơ và máy nén hoạt động bằng cách di chuyển pít-tông qua lại phối hợp với các van (valves) để xả thông khí (vent) và điều hướng dòng khí đi vào cũng như đi ra khỏi xi-lanh. Điều này thường có nghĩa là sẽ có những vị trí pít-tông khác mà tại đó các van xả thông khí mở ra để đảm bảo áp suất khí quyển (atmospheric pressure) bên trong xi-lanh. Nói cách khác, sẽ có những giá trị khác của \(x\) mà tại đó áp suất \(P\) đã được biết trước. Trong trường hợp biết cả \(x\) và \(P\) như vậy, chúng ta có thể giải tìm \(n\), và sau đó có thể tin chắc rằng giá trị \(n\) đó sẽ giữ nguyên không đổi đối với các vị trí pít-tông khác vì các van xả đóng kín lại trước khi quá trình nén bắt đầu, giữ toàn bộ các phân tử khí ở lại bên trong xi-lanh.</p>
+
+<a class="page-marker" id="p2792" href="../liii.pdf#page=2819" target="_blank" rel="noopener" title="Mở trang gốc PDF 2819 (Trang sách 2792) trong liii.pdf">Trang 2792 ↗ PDF</a>
+
+<p>Biểu diễn hai điều kiện như vậy bằng cách sử dụng các chỉ số dưới (subscripts) để phân biệt áp suất và vị trí pít-tông trong từng điều kiện trong hai điều kiện đó. Ở đây, để đơn giản hóa bài toán, chúng ta sẽ giả định rằng nhiệt độ khí là như nhau trong cả hai điều kiện:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2819_f01"><img src="../assets/images/ch34/p2819_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2792" /><figcaption>Hình minh họa — Trang sách 2792</figcaption></figure>
+
+<p>Bây giờ, khi đã có phương tiện để giải tìm \(n\), chúng ta có thể sử dụng phép thế một lần nữa để thay thế \(n\) trong công thức “trạng thái nén” (điều kiện 2) bằng \(n\) từ công thức “trạng thái thông khí” (điều kiện 1). Một giả định then chốt khi thực hiện phép thế này là chúng ta biết \(n\) thực sự sẽ có cùng một giá trị đối với hai điều kiện đó, đây là một giả định an toàn vì các máy nén bịt kín xi-lanh (ngăn không cho khí đi vào hoặc thoát ra) trước hành trình nén (compression stroke) của pít-tông.</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2819_f02"><img src="../assets/images/ch34/p2819_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2792" /><figcaption>Hình minh họa — Trang sách 2792</figcaption></figure>
+
+<a class="page-marker" id="p2793" href="../liii.pdf#page=2820" target="_blank" rel="noopener" title="Mở trang gốc PDF 2820 (Trang sách 2793) trong liii.pdf">Trang 2793 ↗ PDF</a>
+
+<p>Để thực hiện phép thế này, trước tiên chúng ta phải biến đổi phương trình thứ nhất để giải tìm \(n\), sau đó thay \(n\) trong phương trình thứ hai bằng phương trình thứ nhất đã biến đổi:</p>
+
+\[P_1 = \frac{nRT}{\pi r^2 x_1}\]
+
+\[n = \frac{\pi r^2 x_1 P_1}{RT}\]
+
+<p>Thực hiện phép thế \(n\) . . .</p>
+
+\[P_2 = \frac{\left(\dfrac{\pi r^2 x_1 P_1}{RT}\right) RT}{\pi r^2 x_2}\]
+
+<p>Tại đây chúng ta thấy một điều rất thú vị: sau khi thế, nhiều biến số và hằng số triệt tiêu lẫn nhau (cancel each other out), để lại cho chúng ta một công thức đơn giản hơn nhiều để giải tìm \(P_2\) theo \(x_1\) và \(x_2\). Trước tiên, chúng ta triệt tiêu \(RT\) ở tử số:</p>
+
+\[P_2 = \frac{\left(\dfrac{\pi r^2 x_1 P_1}{RT}\right) RT}{\pi r^2 x_2}\]
+
+\[P_2 = \frac{\pi r^2 x_1 P_1}{\pi r^2 x_2}\]
+
+<p>Tiếp theo, chúng ta triệt tiêu \(\pi r^2\) ở cả tử số và mẫu số:</p>
+
+\[P_2 = \frac{x_1 P_1}{x_2}\]
+
+\[P_2 = \frac{x_1}{x_2} P_1\]
+
+<p>Như vậy, áp suất khí của máy ở điều kiện bị nén đơn giản bằng tỷ số của hai vị trí pít-tông nhân với áp suất tuyệt đối ở điều kiện thông khí.</p>
+
+<a class="page-marker" id="p2794" href="../liii.pdf#page=2821" target="_blank" rel="noopener" title="Mở trang gốc PDF 2821 (Trang sách 2794) trong liii.pdf">Trang 2794 ↗ PDF</a>
+
+<h3 id="s-34-4-3">34.4.3 Kiểm tra lại kết quả tính toán (Double-checking calculations)</h3>
+
+<p>Khi thực hiện các phép tính để đi đến đáp án cho một bài toán nào đó, việc kiểm tra lại bài làm là rất quan trọng. Ngay cả khi toàn bộ phần biến đổi đại số (algebraic work) bạn làm đều hoàn toàn chính xác, bạn vẫn có thể mắc phải những lỗi "bấm phím" (keystroke errors) đơn giản khi nhập số hoặc thực hiện phép tính trên máy tính cầm tay (calculator), và/hoặc mắc các lỗi tính nhẩm (mental-math calculation errors) đơn giản. Vì lý do này, từ xưa đến nay các giảng viên luôn khuyến khích sinh viên kiểm tra lại bài làm của mình.</p>
+
+<p>Đáng tiếc là điều mà nhiều sinh viên thường làm là kiểm tra bài bằng cách lặp lại y hệt toàn bộ các bước thêm một lần nữa để xem kết quả có giống như trước hay không. Thoạt đầu cách này có vẻ hợp lý, nhưng thực chất nó lại mời gọi chính những sai sót tương tự, bởi trí nhớ ngắn hạn của chúng ta đối với thứ tự bấm phím máy tính và các thao tác tính nhẩm thường khá tốt. Nếu lần đầu chúng ta lỡ bấm nhầm một phím, rất có thể lần thứ hai chúng ta cũng sẽ lặp lại y hệt lỗi bấm phím đó do làm theo trí nhớ cơ bắp (muscle memory).</p>
+
+<p>Một cách hay để tránh lỗi này là kiểm tra bài toán theo chiều ngược lại (working backwards), bắt đầu từ đáp án bạn vừa tính được, đi ngược lại qua các phương trình để xem liệu bạn có thể suy ra được một trong các giá trị đã cho ở đầu bài toán hay không. Kỹ thuật này buộc bạn phải tiếp cận bài toán theo một hướng khác, sử dụng các thao tác bấm phím khác nhau theo một trình tự khác.</p>
+
+<a class="page-marker" id="p2795" href="../liii.pdf#page=2822" target="_blank" rel="noopener" title="Mở trang gốc PDF 2822 (Trang sách 2795) trong liii.pdf">Trang 2795 ↗ PDF</a>
+
+<p>Ví dụ, giả sử bạn được giao nhiệm vụ tính toán áp suất (pressure) tạo ra bởi một cột chất lỏng thẳng đứng bên trong một bồn công nghệ (process vessel), nhằm cài đặt chính xác giá trị dải dưới (lower-range value - LRV) và giá trị dải trên (upper-range value - URV) cho bộ truyền tín hiệu mức thủy tĩnh (hydrostatic level transmitter):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2822_f01"><img src="../assets/images/ch34/p2822_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2795" /><figcaption>Hình minh họa — Trang sách 2795</figcaption></figure>
+
+<p>Áp suất mà bộ truyền tín hiệu (transmitter) đo được tại điều kiện mức \(0\%\) (bồn rỗng) chỉ là áp suất tạo ra bởi cột lưu chất công nghệ (process fluid) có chiều cao \(2.5\text{ ft}\) trong ống dẫn xung (impulse tubing):</p>
+
+\[P = \gamma h\]
+
+\[P = (58.3\text{ lb/ft}^3)(2.5\text{ ft})\]
+
+\[P = 145.75\text{ lb/ft}^2 = 1.012\text{ PSI}\]
+
+<a class="page-marker" id="p2796" href="../liii.pdf#page=2823" target="_blank" rel="noopener" title="Mở trang gốc PDF 2823 (Trang sách 2796) trong liii.pdf">Trang 2796 ↗ PDF</a>
+
+<p>Tương tự, áp suất mà bộ truyền tín hiệu đo được tại điều kiện mức \(100\%\) sẽ là áp suất tạo ra bởi chiều cao ống dẫn xung cộng với chiều cao chất lỏng chứa bên trong bồn là \(8\text{ ft}\):</p>
+
+\[P = \gamma h\]
+
+\[P = (58.3\text{ lb/ft}^3)(2.5\text{ ft} + 8\text{ ft})\]
+
+\[P = (58.3\text{ lb/ft}^3)(10.5\text{ ft})\]
+
+\[P = 612.15\text{ lb/ft}^2 = 4.251\text{ PSI}\]
+
+<p>Nếu muốn kiểm tra đáp án cuối cùng là \(4.25\text{ PSI}\), chúng ta có thể tính ngược từ kết quả này để thử tính tổng chiều cao chất lỏng \(10.5\text{ ft}\), hoặc tính ngược để tìm trọng lượng riêng (fluid density) của chất lỏng là \(58.3\text{ lb/ft}^3\). Hãy thử thực hiện cách thứ hai và xem kết quả thu được:</p>
+
+\[\gamma = \frac{P}{h}\]
+
+\[\gamma = \frac{612.15\text{ lb/ft}^2}{10.5\text{ ft}}\]
+
+\[\gamma = 58.3\text{ lb/ft}^3\]
+
+<p>Mặc dù kỹ thuật này có vẻ hiển nhiên, nhưng dù sao nó vẫn giúp tránh được cái bẫy lặp lại lỗi bấm phím — một lỗi vốn gây rắc rối cho bài làm của rất nhiều sinh viên!</p>
+
+<a class="page-marker" id="p2797" href="../liii.pdf#page=2824" target="_blank" rel="noopener" title="Mở trang gốc PDF 2824 (Trang sách 2797) trong liii.pdf">Trang 2797 ↗ PDF</a>
+
+<p>Một biến thể của phương pháp này là tính toán một đại lượng không được cho trước cũng như chưa từng tính đến trong bất kỳ phần nào của bài toán ban đầu. Chẳng hạn ở đây, chúng ta được giao nhiệm vụ xác định các giá trị dải dưới và dải trên của bộ truyền tín hiệu (áp suất ở mức đầy \(0\%\) và \(100\%\)). Một cách để kiểm tra bài làm là xem thử một điều kiện mức chứa khác, chẳng hạn \(50\%\), có cho ra giá trị áp suất nằm chính xác ở chính giữa khoảng từ LRV là \(1.012\text{ PSI}\) đến URV là \(4.251\text{ PSI}\) hay không.</p>
+
+<p>Nếu hình dung bồn đầy một nửa, tổng chiều cao chất lỏng mà bộ truyền tín hiệu cảm nhận được sẽ là \(4\text{ ft}\) cộng với giá trị triệt tiêu điểm không (suppression value) là \(2.5\text{ ft}\), tức tổng cộng \(6.5\text{ ft}\). Tính áp suất thủy tĩnh (hydrostatic pressure) tại chiều cao chất lỏng này:</p>
+
+\[P = \gamma h\]
+
+\[P = (58.3\text{ lb/ft}^3)(2.5\text{ ft} + 4\text{ ft})\]
+
+\[P = (58.3\text{ lb/ft}^3)(6.5\text{ ft})\]
+
+\[P = 378.95\text{ lb/ft}^2 = 2.632\text{ PSI}\]
+
+<p>Một cách đơn giản để kiểm tra xem \(2.632\) có nằm chính giữa \(1.012\) và \(4.251\) hay không là tính giá trị trung bình cộng của \(1.012\) và \(4.251\):</p>
+
+\[\frac{1.012 + 4.251}{2} = 2.632\]
+
+<p>Quả nhiên, kết quả khớp hoàn toàn. Đây là một sự xác nhận tốt cho phần tính toán ban đầu của chúng ta khi xác định LRV của bộ truyền tín hiệu là \(1.012\text{ PSI}\) và URV là \(4.251\text{ PSI}\).</p>
+
+<p>Một biến thể khác cũng theo hướng kiểm tra bài làm bằng nhiều cách khác nhau này là tiếp cận bài toán theo một phương pháp hoàn toàn khác. Chúng ta biết rằng mình có thể tính các giá trị áp suất LRV và URV cho bồn công nghệ và lưu chất này bằng cách quy đổi khối lượng riêng/trọng lượng riêng của lưu chất sang giá trị tỷ trọng (specific gravity) (\(58.3\text{ lb/ft}^3 = 0.9339\)), rồi tính áp suất thủy tĩnh như thể đang tính với cột nước tính bằng inch (inches water column - inches WC), sau đó hiệu chỉnh theo tỷ trọng của lưu chất công nghệ này.</p>
+
+<p>Chiều cao \(2.5\text{ ft}\) (mức \(0\%\)) tương đương \(30\text{ inch}\), khi nhân với giá trị tỷ trọng \(0.9339\) sẽ cho ra \(28.016\text{ inches WC}\), tương đương với giá trị áp suất đầu tiên mà chúng ta tính được là \(1.012\text{ PSI}\).</p>
+
+<p>Chiều cao \(10.5\text{ ft}\) (mức \(100\%\)) tương đương \(126\text{ inch}\), khi nhân với giá trị tỷ trọng \(0.9339\) sẽ cho ra \(117.67\text{ inches WC}\), tương đương với giá trị áp suất đầu tiên mà chúng ta tính được là \(4.251\text{ PSI}\).</p>
+
+<p>Như bạn có thể thấy, việc giải tìm các áp suất LRV và URV bằng một kỹ thuật hoàn toàn khác vẫn cho ra những đáp án giống như trước, điều này giúp xác thực rất tốt cho bài làm ban đầu của chúng ta.</p>
+
+<a class="page-marker" id="p2798" href="../liii.pdf#page=2825" target="_blank" rel="noopener" title="Mở trang gốc PDF 2825 (Trang sách 2798) trong liii.pdf">Trang 2798 ↗ PDF</a>
+
+<p>Điều quan trọng cần lưu ý là việc kiểm tra lại bài làm theo cách này chỉ giúp củng cố độ tin cậy cho phần tính toán ban đầu chứ không chứng minh được một cách tuyệt đối rằng đáp án ban đầu của bạn là đúng. Ví dụ, một trong những con số mà chúng ta liên tục sử dụng trong các phép tính URV là tổng chiều cao chất lỏng \(10.5\text{ ft}\). Tuy nhiên, hãy giả sử rằng giá trị chiều cao này là do chúng ta đã tính nhẩm sai khi cộng chiều cao triệt tiêu điểm không (suppression height) và chiều cao dải đo (range height). Chẳng hạn, giả sử các chiều cao thực tế được cho trong đề bài là chiều cao triệt tiêu \(2.5\text{ ft}\) và dải đo \(7\text{ ft}\), và chúng ta đã cộng nhẩm nhầm \(2.5\text{ ft}\) với \(7\text{ ft}\) thành \(10.5\text{ ft}\). Nếu trường hợp đó xảy ra, thì cả phép tính áp suất URV ban đầu lẫn các phép kiểm tra lại sau đó vẫn có thể khớp với nhau, nhưng tất cả đều sai vì chúng cùng phụ thuộc vào một giá trị chiều cao \(10.5\text{ ft}\) sai đó.</p>
+
+<p>Thái độ thực tế nhất cần duy trì trong mọi hoạt động giải quyết vấn đề là sự hoài nghi khoa học (scientific skepticism): không tồn tại thứ gọi là bằng chứng tuyệt đối (absolute proof) chừng nào khả năng sai sót vẫn còn hiện hữu. Vì bạn là con người – vốn có thể mắc đủ mọi loại ngụy biện và sai lầm – nên bằng chứng tuyệt đối sẽ mãi nằm ngoài tầm với của bạn. Điều tốt nhất chúng ta có thể làm là giảm thiểu từng bước khả năng xảy ra lỗi và sai sót, đồng thời chấp nhận sự bất định tất yếu đó.</p>
+
+<a class="page-marker" id="p2799" href="../liii.pdf#page=2826" target="_blank" rel="noopener" title="Mở trang gốc PDF 2826 (Trang sách 2799) trong liii.pdf">Trang 2799 ↗ PDF</a>
+
+<h3 id="s-34-4-4">34.4.4 Duy trì ý nghĩa thực tiễn của các phép tính trung gian (Maintaining relevance of intermediate calculations)</h3>
+
+<p>Một thái độ rất phổ biến mà tôi nhận thấy ở sinh viên là điều tôi hay gọi là "quy trình nào cũng được, miễn là ra kết quả đúng" ("any procedure, so long as it works"). Khi học cách giải một số dạng bài toán định lượng cụ thể, xu hướng tự nhiên là tìm ra các kỹ thuật theo quy trình (procedural techniques) để tính được đáp án đúng, rồi luyện tập các quy trình đó cho đến khi có thể thực hiện một cách trôi chảy không sai sót. Đáng tiếc là người học rất dễ đánh mất sự tập trung vào các nguyên lý khi trọng tâm học tập lại đặt vào quy trình. Sức hấp dẫn của một quy trình đảm bảo cho ra đáp án đúng làm lu mờ nhu cầu lớn hơn là nắm vững và vận dụng các nguyên lý nền tảng (fundamental principles), dẫn đến năng lực giải quyết vấn đề kém nhưng lại bị che đậy bởi ảo giác về sự thành thạo (illusion of competence).</p>
+
+<p>Đây là một trở ngại lớn đối với việc học tập sâu sắc và thực chất trong các ngành khoa học, và không có một giải pháp duy nhất nào cho vấn đề này. Tuy nhiên, có một cách để nhận diện và tự điều chỉnh thói quen này trong một số bối cảnh, đó là rèn thói quen xác định ý nghĩa thực tế (real-world relevance) của tất cả các phép tính trung gian (intermediate calculations) trong một bài toán định lượng.</p>
+
+<p>Để minh họa, hãy xét một mạch chia áp (voltage divider circuit) đơn giản gồm hai điện trở (resistors), trong đó một phần điện áp nguồn (supply voltage) được chia thành tỷ lệ nhỏ hơn để tạo thành tín hiệu điện áp đầu ra (output voltage signal). Bài toán đặt ra là tính toán điện áp đầu ra của mạch chia áp này khi đã biết giá trị điện áp nguồn và giá trị điện trở của các điện trở:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2826_f01"><img src="../assets/images/ch34/p2826_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2799" /><figcaption>Hình minh họa — Trang sách 2799</figcaption></figure>
+
+<p>Một trong những công thức cơ bản mà mọi sinh viên mới học điện tử đều được học là công thức mang cái tên rất phù hợp: công thức chia áp (voltage divider formula), như trình bày dưới đây:</p>
+
+\[V_{\text{out}} = V_{\text{supply}}\left(\frac{R_2}{R_1 + R_2}\right)\]
+
+<p>Việc tính \(V_{\text{out}}\) chỉ đơn giản là thay các giá trị điện áp và điện trở đã biết vào công thức này, sau đó thực hiện các phép tính số học cần thiết. Tuy nhiên, quy trình mà sinh viên dùng để tính giá trị của công thức này – đặc biệt là xét về mức độ thấu hiểu các khái niệm nền tảng – lại có ý nghĩa rất lớn đối với khả năng làm chủ phân tích mạch (circuit analysis) của sinh viên đó.</p>
+
+<a class="page-marker" id="p2800" href="../liii.pdf#page=2827" target="_blank" rel="noopener" title="Mở trang gốc PDF 2827 (Trang sách 2800) trong liii.pdf">Trang 2800 ↗ PDF</a>
+
+<p>Giả sử một sinh viên tính giá trị công thức chia áp theo đúng thứ tự thực hiện phép tính được quy định bởi dấu ngoặc đơn. Hãy chú ý đến trình tự các bước trong quy trình này và cách mỗi bước đều cho ra một giá trị có ý nghĩa thực tế đối với mạch chia áp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2827_f01"><img src="../assets/images/ch34/p2827_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2800" /><figcaption>Hình minh họa — Trang sách 2800</figcaption></figure>
+
+<p>Bây giờ hãy giả sử một sinh viên tính chính xác cùng giá trị điện áp đầu ra đó cho mạch chia áp này bằng một phiên bản biến đổi của công thức chia áp. Công thức này có thể được suy ra từ phiên bản gốc bằng cách áp dụng tính chất giao hoán của phép nhân (commutative property of multiplication), chỉ đơn giản là hoán đổi vị trí của \(R_2\) và \(V_{\text{supply}}\):</p>
+
+\[V_{\text{out}} = R_2\left(\frac{V_{\text{supply}}}{R_1 + R_2}\right)\]
+
+<p>Thứ tự thực hiện phép tính đúng cho công thức biến đổi này sẽ khác với phiên bản gốc, nhưng kết quả cuối cùng (\(V_{\text{out}}\)) vẫn hoàn toàn giống nhau. Mỗi bước tính toán vẫn cho ra một giá trị có ý nghĩa và áp dụng được cho mạch chia áp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2827_f02"><img src="../assets/images/ch34/p2827_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2800" /><figcaption>Hình minh họa — Trang sách 2800</figcaption></figure>
+
+<p>Cuối cùng, hãy giả sử một sinh viên tính chính xác cùng giá trị điện áp đầu ra đó cho mạch chia áp này bằng một phiên bản biến đổi khác của công thức chia áp. Công thức này có thể được suy ra từ phiên bản gốc bằng cách áp dụng tính chất kết hợp của phép nhân (associative property of multiplication), gộp \(R_2\) và \(V_{\text{supply}}\) lại với nhau vào mẫu số của phân số:</p>
+
+\[V_{\text{out}} = \frac{R_2 V_{\text{supply}}}{R_1 + R_2}\]
+
+<p>Thứ tự thực hiện phép tính đúng cho công thức biến đổi này sẽ khác với phiên bản gốc, nhưng kết quả cuối cùng (\(V_{\text{out}}\)) vẫn hoàn toàn giống nhau. Tuy nhiên, hãy chú ý đến sự vô nghĩa của kết quả ở bước #2:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2827_f03"><img src="../assets/images/ch34/p2827_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 2800" /><figcaption>Hình minh họa — Trang sách 2800</figcaption></figure>
+
+<p>Mặc dù công thức cuối cùng này tương đương về mặt toán học với hai công thức trước đó, nhưng bước #2 hoàn toàn không có bất kỳ ý nghĩa khái niệm nào cả. Tích của điện trở và điện áp, tuy hữu ích về mặt toán học để giải tìm \(V_{\text{out}}\), nhưng lại không mang ý nghĩa thực tiễn nào trong mạch này hay bất kỳ mạch điện nào khác.</p>
+
+<a class="page-marker" id="p2801" href="../liii.pdf#page=2828" target="_blank" rel="noopener" title="Mở trang gốc PDF 2828 (Trang sách 2801) trong liii.pdf">Trang 2801 ↗ PDF</a>
+
+<p>Giải quyết vấn đề dựa trên khái niệm (conceptual problem-solving) là một kỹ năng quan trọng, bởi vì chỉ khi làm chủ được các khái niệm nền tảng thì người ta mới có thể thành thạo trong việc giải quyết bất kỳ bài toán tùy ý nào liên quan đến các khái niệm đó. Giải quyết vấn đề theo quy trình (procedural problem-solving) chỉ hữu ích khi áp dụng cho đúng dạng bài toán cụ thể mà quy trình đó được xây dựng, và sẽ trở nên vô dụng khi đối mặt với bất kỳ dạng bài toán nào khác. Một sinh viên hiểu rõ ý nghĩa của từng bước khi tính toán mạch chia áp sẽ ít gặp khó khăn khi giải tìm các đại lượng trong những mạch điện khác. Ngược lại, một sinh viên chỉ học thuộc lòng quy trình từng bước để tính mạch chia áp sẽ lúng túng khi cố gắng giải tìm các đại lượng trong những mạch điện khác, trừ phi họ tình cờ cũng đã học thuộc lòng quy trình từng bước cho tất cả những mạch điện khác đó.</p>
+
+<p>Công tác chẩn đoán và xử lý sự cố (troubleshooting) cũng gắn bó mật thiết với sự thấu hiểu khái niệm. Trong những năm làm giảng viên về điện tử và đo lường điều khiển, tôi đã chứng kiến một mối tương quan gần như tuyệt đối giữa mức độ thấu hiểu khái niệm và năng lực chẩn đoán sự cố (diagnostic proficiency): những người tư duy theo quy trình (procedural thinkers) hầu như luôn xử lý sự cố kém, và những người xử lý sự cố kém hầu như luôn là những người tư duy theo quy trình.</p>
+
+<p>Bài học thực tiễn mà chúng ta có thể rút ra từ ví dụ tính toán mạch chia áp này là tầm quan trọng của việc nhận biết ý nghĩa của mọi kết quả trung gian. Nếu bạn từng thấy mình đang thực hiện các phép tính mà không thể giải thích được ý nghĩa thực tiễn của từng bước mình làm, điều đó có nghĩa là bạn đang tư duy theo quy trình thay vì tư duy theo khái niệm. Các giảng viên có thể áp dụng tiêu chuẩn này cho bài làm của sinh viên bằng cách yêu cầu sinh viên giải thích ý nghĩa của từng phép tính một mà các em thực hiện.</p>
+
+<h2 id="s-34-5">34.5 Giải quyết vấn đề bằng phương pháp đơn giản hóa (Problem-solving by simplification)</h2>
+
+<p>Cả một nhóm các kỹ thuật giải quyết vấn đề (problem-solving techniques) tập trung vào việc biến đổi bài toán đã cho sang một dạng đơn giản hơn để dễ phân tích hơn. Một khi đã tìm ra lời giải cho bài toán được đơn giản hóa, những ý tưởng mới mẻ để tiếp cận bài toán gốc thường sẽ trở nên rõ ràng. Mục này sẽ làm nổi bật nhiều kỹ thuật đơn giản hóa vấn đề, cũng như các kỹ thuật hữu ích khác trong việc giải quyết vấn đề.</p>
+
+<p>Tuy nhiên, bước đầu tiên để đơn giản hóa vấn đề là “tự cho phép mình” biến đổi bài toán sang một dạng khác! Nhiều sinh viên thường né tránh điều này vì sợ “đi chệch hướng” và mất dấu bài toán ban đầu. Điều cần thiết là một tinh thần phiêu lưu: sự sẵn sàng và tự tin để khám phá các khả năng. Đừng nghĩ rằng bạn phải giải chính xác bài toán được giao ngay từ đầu. Hãy điều chỉnh bài toán, giải phiên bản đơn giản hơn của bài toán đó, rồi áp dụng các bài học và quy luật thu được từ lời giải đó vào bài toán gốc (phức tạp hơn)!</p>
+
+<a class="page-marker" id="p2802" href="../liii.pdf#page=2829" target="_blank" rel="noopener" title="Mở trang gốc PDF 2829 (Trang sách 2802) trong liii.pdf">Trang 2802 ↗ PDF</a>
+
+<h3 id="s-34-5-1">34.5.1 Các trường hợp giới hạn (Limiting cases)</h3>
+
+<p>Một phương pháp mạnh mẽ để phân tích tác động của một sự thay đổi trong một hệ thống nào đó là xem xét tác động của các thay đổi “cực đoan”, vốn thường dễ hình dung hơn các thay đổi tinh tế. Những thay đổi “cực đoan” như vậy là ví dụ về điều thường được gọi trong khoa học là trường hợp giới hạn (limiting case): một trường hợp đặc biệt của một quy luật hoặc xu hướng tổng quát hơn, sở hữu ít khả năng xảy ra hơn. Nhờ thực tế rằng các trường hợp giới hạn có ít khả năng hơn, việc áp dụng một trường hợp giới hạn vào một bài toán cho trước nhìn chung sẽ đơn giản hóa bài toán đó.</p>
+
+<p>Ví dụ, hãy xem xét mạch cầu Wheatstone (Wheatstone bridge circuit) này, trong đó những thay đổi về điện trở của nhiệt điện trở (thermistor) (theo nhiệt độ) ảnh hưởng đến điện áp ngõ ra của mạch cầu:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2829_f01"><img src="../assets/images/ch34/p2829_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2802" /><figcaption>Hình minh họa — Trang sách 2802</figcaption></figure>
+
+<p>Một câu hỏi thực tế cần đặt ra cho mạch này là: “Điều gì sẽ xảy ra với \(V_{\text{out}}\) khi điện trở của nhiệt điện trở tăng lên?” Nếu mục tiêu duy nhất của chúng ta là đi đến một câu trả lời định tính (ví dụ: tăng/giảm, dương/âm), chúng ta có thể đơn giản hóa bài toán bằng cách xem xét tác động của việc nhiệt điện trở bị lỗi hở mạch (open) hoàn toàn, bởi vì lỗi “hở mạch” không gì khác hơn là một ví dụ cực đoan (một trường hợp giới hạn) của sự gia tăng điện trở.</p>
+
+<a class="page-marker" id="p2803" href="../liii.pdf#page=2830" target="_blank" rel="noopener" title="Mở trang gốc PDF 2830 (Trang sách 2803) trong liii.pdf">Trang 2803 ↗ PDF</a>
+
+<p>Nếu chúng ta thực hiện “thí nghiệm tư duy” (thought experiment) này trên mạch cầu, mạch trở nên đơn giản hơn vì chúng ta đã loại bỏ được một điện trở (nhiệt điện trở):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2830_f01"><img src="../assets/images/ch34/p2830_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2803" /><figcaption>Hình minh họa — Trang sách 2803</figcaption></figure>
+
+<p>Khi nhiệt điện trở đã bị loại bỏ khỏi mạch, ta thấy điểm đo B đã mất kết nối với cực âm của nguồn áp. Điều này chỉ có thể mang lại một hệ quả duy nhất đối với điện thế tại điểm đo B: nó sẽ trở nên dương hơn (ít âm hơn). Nếu mạch cầu vốn đang ở trạng thái cân bằng trước khi nhiệt điện trở bị lỗi, \(V_{\text{out}}\) bây giờ sẽ có cực tính sao cho B dương hơn và A âm hơn khi so sánh với nhau.</p>
+
+<p>Phân tích sâu hơn các kết quả của trường hợp giới hạn này, chúng ta có thể thấy rằng điện trở \(R_2\) lúc này mang dòng điện bằng không (nhờ nhiệt điện trở hiện đã bị lỗi hở mạch), điều đó có nghĩa là \(R_2\) bây giờ sẽ có sụt áp (voltage drop) bằng không. Nếu \(R_2\) không có sụt áp chút nào, điểm đo B lúc này phải có điện thế hoàn toàn bằng với cực dương của nguồn áp. Trong trường hợp này, việc đo \(V_{\text{out}}\) giữa các điểm đo A và B sẽ tương đương<sup>1</sup> với việc đo điện áp trên \(R_1\). Do đó, trường hợp giới hạn của \(V_{\text{out}}\) khi điện trở nhiệt điện trở tăng là \(V_{R1}\), với B dương và A âm.</p>
+
+<aside class="footnote">
+<p><sup>1</sup> Khi \(R_2\) có sụt áp bằng không, điểm đo B lúc này về cơ bản là chung nút với nút ở phía trên của mạch cầu. Với việc điểm đo A vốn đã nối chung với đầu dưới của \(R_1\) và nay điểm đo B nối chung với đầu trên của \(R_1\), \(V_{\text{out}}\) hoàn toàn giống với \(V_{R1}\).</p>
+</aside>
+
+<a class="page-marker" id="p2804" href="../liii.pdf#page=2831" target="_blank" rel="noopener" title="Mở trang gốc PDF 2831 (Trang sách 2804) trong liii.pdf">Trang 2804 ↗ PDF</a>
+
+<p>Một câu hỏi thực tế khác cần đặt ra cho mạch này là: “Điều gì sẽ xảy ra với \(V_{\text{out}}\) khi điện trở của nhiệt điện trở giảm xuống?” Một lần nữa, kỹ thuật giải quyết vấn đề bằng các trường hợp giới hạn lại giúp chúng ta bằng cách biến đổi mạch cầu bốn điện trở thành mạch cầu ba điện trở. Trường hợp giới hạn của sự giảm điện trở sẽ là trạng thái không có điện trở: một nhiệt điện trở bị ngắn mạch (shorted):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2831_f01"><img src="../assets/images/ch34/p2831_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2804" /><figcaption>Hình minh họa — Trang sách 2804</figcaption></figure>
+
+<p>Với nhiệt điện trở bị ngắn mạch trong “thí nghiệm tư duy” này, chúng ta thấy điểm đo B lúc này trở nên nối chung về mặt điện với cực âm của nguồn áp. Tất nhiên, điều này có tác dụng làm cho điểm đo B trở nên âm nhất có thể. Cụ thể hơn, bằng cách làm cho điểm đo B nối chung về mặt điện với nút dưới cùng của mạch cầu, nó làm cho \(V_{\text{out}}\) bằng<sup>2</sup> với sụt áp trên \(R_3\). Do đó, trường hợp giới hạn của \(V_{\text{out}}\) khi điện trở nhiệt điện trở giảm là \(V_{R3}\), với A dương và B âm.</p>
+
+<aside class="footnote">
+<p><sup>2</sup> Tương tự như trước, trường hợp giới hạn của lỗi nhiệt điện trở làm cho các điểm đo A và B trở nên đồng nhất với hai đầu của một trong các điện trở còn lại, trong trường hợp này là \(R_3\). Vì điểm A vốn đã nối chung với đầu trên của \(R_3\) và lỗi ngắn mạch lúc này đã làm điểm B nối chung với đầu dưới của \(R_3\), nên \(V_{\text{out}}\) phải hoàn toàn bằng với \(V_{R3}\).</p>
+</aside>
+
+<a class="page-marker" id="p2805" href="../liii.pdf#page=2832" target="_blank" rel="noopener" title="Mở trang gốc PDF 2832 (Trang sách 2805) trong liii.pdf">Trang 2805 ↗ PDF</a>
+
+<p>Hãy xem xét một ứng dụng khác của kỹ thuật giải quyết vấn đề này, lần này áp dụng vào việc phân tích một mạch lọc thụ động (passive filter circuit):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2832_f01"><img src="../assets/images/ch34/p2832_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2805" /><figcaption>Hình minh họa — Trang sách 2805</figcaption></figure>
+
+<p>Nếu loại mạch lọc được thể hiện ở đây chưa được biết trước (tức là sinh viên không thể nhận diện ngay từ cái nhìn đầu tiên xem đó là mạch lọc thông thấp (low-pass), thông cao (high-pass), thông dải (band-pass), hay chắn dải (band-stop)), kỹ thuật các trường hợp giới hạn có thể được áp dụng để xác định đặc tính của nó. Trong trường hợp này, giới hạn cần áp dụng là giới hạn về tần số (frequency): chúng ta có thể thực hiện các “thí nghiệm tư duy” trong đó ta hình dung tần số ngõ vào cực kỳ thấp, đối lập với cực kỳ cao.</p>
+
+<p>Chúng ta biết rằng cảm kháng (reactance of an inductor) tỷ lệ thuận với tần số (\(X_L = 2\pi f L\)) và dung kháng (reactance of a capacitor) tỷ lệ nghịch với tần số (\(X_C = \frac{1}{2\pi f C}\)). Do đó, ở tần số cực kỳ thấp (\(f = 0\text{ Hz}\)), cuộn cảm (inductor) sẽ tác động như một đoạn ngắn mạch (short) trong khi tụ điện (capacitor) tác động như một mạch hở (open):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2832_f02"><img src="../assets/images/ch34/p2832_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2805" /><figcaption>Hình minh họa — Trang sách 2805</figcaption></figure>
+
+<a class="page-marker" id="p2806" href="../liii.pdf#page=2833" target="_blank" rel="noopener" title="Mở trang gốc PDF 2833 (Trang sách 2806) trong liii.pdf">Trang 2806 ↗ PDF</a>
+
+<p>Tương tự như vậy, ở các tần số cực kỳ cao (\(f = \infty\)), tụ điện sẽ tác động như một đoạn ngắn mạch trong khi cuộn cảm tác động như một mạch hở:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2833_f01"><img src="../assets/images/ch34/p2833_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2806" /><figcaption>Hình minh họa — Trang sách 2806</figcaption></figure>
+
+<p>Từ hai “thí nghiệm tư duy” theo trường hợp giới hạn này, chúng ta có thể kết luận rằng mạch lọc không phải là mạch thông thấp cũng không phải là mạch thông cao, bởi vì nó không cho tín hiệu tần số thấp đi qua cũng không cho tín hiệu tần số cao đi qua. Chúng ta cũng có thể kết luận rằng nó không phải là mạch chắn dải, bởi vì mạch chắn dải sẽ cho cả tín hiệu tần số thấp và tín hiệu tần số cao đi qua. Điều này có nghĩa nó hẳn phải là một mạch lọc thông dải (band-pass filter), bằng cách loại trừ ba phương án còn lại.</p>
+
+<a class="page-marker" id="p2807" href="../liii.pdf#page=2834" target="_blank" rel="noopener" title="Mở trang gốc PDF 2834 (Trang sách 2807) trong liii.pdf">Trang 2807 ↗ PDF</a>
+
+<p>Nếu chúng ta muốn khẳng định bản chất thông dải của bộ lọc này bằng một kết quả thực nghiệm khẳng định thay vì chỉ bằng cách loại trừ những gì nó không phải, chúng ta có thể thực hiện thêm một “thí nghiệm tư duy” theo trường hợp giới hạn nữa: một điều kiện trong đó tần số tín hiệu bằng chính xác tần số cộng hưởng (resonant frequency) của mạng \(LC\) (\(f = \frac{1}{2\pi\sqrt{LC}}\)). Tại đây, chúng ta phải nhớ lại nguyên lý rằng một mạng \(LC\) song song (parallel LC network) có tổng trở (impedance) vô hạn tại tần số cộng hưởng của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2834_f01"><img src="../assets/images/ch34/p2834_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2807" /><figcaption>Hình minh họa — Trang sách 2807</figcaption></figure>
+
+<p>Trong “thí nghiệm tư duy” này, ta thấy rằng mạng \(LC\) sẽ hoàn toàn “hở mạch” và cho phép 100% tín hiệu ngõ vào xuất hiện tại các cực ngõ ra. Như vậy, trở nên rõ ràng là mạch thụ động này hoạt động như một mạch lọc thông dải.</p>
+
+<p>Cũng giống như với mạch cầu Wheatstone, giá trị của phân tích trường hợp giới hạn (limiting-case analysis) nằm ở chỗ nó giúp đơn giản hóa hệ thống bằng cách loại bỏ một cách hiệu quả các linh kiện (thay thế chúng bằng các trạng thái “ngắn mạch” hoặc “hở mạch”). Ngay cả trong các bài toán phi điện (non-electrical problems), các trường hợp giới hạn cũng hoạt động tương tự bằng cách đơn giản hóa hành vi của một hệ thống để nó trở nên dễ nắm bắt hơn, và từ các trường hợp được đơn giản hóa này, chúng ta thường có thể xác định được xu hướng hành vi của hệ thống (ví dụ: nó có xu hướng đáp ứng theo chiều nào khi một biến số nào đó tăng hoặc giảm).</p>
+
+<h2 id="s-34-6">34.6 Chẩn đoán hệ thống theo phương pháp khoa học (Scientific system diagnosis)</h2>
+
+<p>Cốt lõi của việc chẩn đoán hệ thống (system diagnosis) thành công là sự tuân thủ nghiêm ngặt tư duy khoa học (scientific reasoning). Không tồn tại một phương pháp thuật toán đơn lẻ nào để giải quyết vấn đề, mà đúng hơn là một tư duy đặc thù được đặc trưng bởi các phẩm chất sau:</p>
+
+<ul>
+<li>Tính tò mò (Curiosity)</li>
+<li>Sự kiên trì (Persistence)</li>
+<li>Sự chú ý đến chi tiết (Attention to detail)</li>
+<li>Sự cẩn trọng khi kiểm tra kết luận (Diligence in checking conclusions)</li>
+<li>Thường xuyên kiểm tra lại các giả định (Regular checking of assumptions)</li>
+<li>Sự sẵn sàng từ bỏ các ý tưởng dựa trên bằng chứng trái ngược (A willingness to abandon ideas based on contrary evidence)</li>
+</ul>
+
+<p>Khoa học, về bản chất, là một phương pháp luận hữu ích để xác định nguyên nhân (causes) và kết quả (effects). Do đó, nó rất phù hợp cho bài toán chẩn đoán hệ thống, nơi mục tiêu của chúng ta là nhanh chóng và chính xác xác định (các) nguyên nhân đằng sau hoạt động không đúng (kết quả).</p>
+
+<a class="page-marker" id="p2808" href="../liii.pdf#page=2835" target="_blank" rel="noopener" title="Mở trang gốc PDF 2835 (Trang sách 2808) trong liii.pdf">Trang 2808 ↗ PDF</a>
+
+<h3 id="s-34-6-1">34.6.1 Phương pháp khoa học (Scientific method)</h3>
+
+<p>Mặc dù dường như không có kỹ thuật đơn lẻ nào được công nhận rộng rãi là “phương pháp khoa học”, các bước sau đây thường được áp dụng trong khoa học để xác định nguyên nhân và kết quả:</p>
+
+<ul>
+<li>Quan sát các kết quả (Observe effects), rồi đưa ra các giả thuyết (hypotheses) (những lời giải thích lý giải cho các quan sát đó)</li>
+<li>Thiết kế một phép thử (test) cho một hoặc nhiều giả thuyết đó</li>
+<li>Thực hiện phép thử (thí nghiệm - experiment) và thu thập dữ liệu từ đó</li>
+<li>Xác nhận (validate) hoặc bác bỏ (invalidate) các giả thuyết dựa trên dữ liệu</li>
+<li>Lặp lại (Repeat)</li>
+</ul>
+
+<p>Có lẽ bước thách thức nhất trong phương pháp này là thiết kế một phép thử tốt cho các giả thuyết. Bằng từ “phép thử”, tôi muốn nói đến một phép thử nghiệm thực sự thách thức từng giả thuyết, chứ không chỉ đơn thuần thu thập thêm dữ liệu để ủng hộ nó. Một cách hay giúp bạn tự nghĩ ra một phép thử chặt chẽ cho bất kỳ giả thuyết nào là ghi nhớ hai câu hỏi sau:</p>
+
+<p>“Nếu giả thuyết này đúng, chúng ta sẽ thấy những hệ quả nào khác nếu tìm kiếm chúng?”</p>
+
+<p>. . . và . . .</p>
+
+<p>“Nếu giả thuyết này sai, chúng ta sẽ không thấy những hệ quả nào khác nếu tìm kiếm chúng?”</p>
+
+<p>Một phép thử (thí nghiệm) lý tưởng là phép thử trả lời được cả hai câu hỏi này cùng một lúc, cung cấp cả bằng chứng khẳng định lẫn bằng chứng phủ định.</p>
+
+<p>Trái ngược với chẩn đoán khoa học là một kỹ thuật mà một đồng nghiệp của tôi gọi là “tìm trứng Phục Sinh” (“Easter-egging”), trong đó người xử lý sự cố (troubleshooter) cố gắng tìm ra vấn đề bằng cách lần lượt kiểm tra từng linh kiện hoặc từng lỗi có thể nghĩ ra theo trình tự nối tiếp. Thuật ngữ “Easter-egging” gợi lên hình ảnh những đứa trẻ đi săn những quả trứng được giấu vào sáng lễ Phục Sinh, tìm kiếm một cách ngẫu nhiên ở mọi nơi chúng có thể nghĩ ra rằng có thể giấu trứng. Không có lập luận logic nào trong kiểu “Easter-egging” và vì vậy đó là một phương pháp rất kém hiệu quả để giải quyết các sự cố hệ thống.</p>
+
+<h3 id="s-34-6-2">34.6.2 Dao cạo Occam (Occam’s Razor)</h3>
+<p>Một nguyên lý rất hữu ích trong thử nghiệm khoa học là quy tắc mang tên Dao cạo Occam (Occam’s Razor), phát biểu rằng lời giải thích đơn giản nhất cho bất kỳ hiện tượng quan sát được nào thường là lời giải thích chính xác nhất. Dù không phải lúc nào cũng đúng tuyệt đối, Dao cạo Occam vẫn là một “chiến lược đánh cược” (gambling strategy) có cơ sở dựa trên xác suất đơn giản. Trong việc xử lý sự cố (troubleshooting) hệ thống, nguyên lý này có nghĩa là một lỗi đơn lẻ (single fault) có khả năng cao hơn nhiều sẽ là nguyên nhân gây ra các triệu chứng so với một tập hợp các lỗi xảy ra trùng hợp ngẫu nhiên (coincidental faults). Vì lý do đó, thông thường một thói quen tốt là bước vào tình huống xử lý sự cố với giả định rằng chỉ có một bộ phận bị hỏng, trừ khi dữ liệu chỉ ra một cách thuyết phục điều ngược lại.</p>
+
+<a class="page-marker" id="p2809" href="../liii.pdf#page=2836" target="_blank" rel="noopener" title="Mở trang gốc PDF 2836 (Trang sách 2809) trong liii.pdf">Trang 2809 ↗ PDF</a>
+
+<h3 id="s-34-6-3">34.6.3 Chẩn đoán các sự cố gián đoạn (Diagnosing intermittent problems)</h3>
+<p>Các lỗi gián đoạn (intermittent faults) là một trong những dạng lỗi khó chẩn đoán nhất, vì một lý do đơn giản là các triệu chứng liên quan cứ xuất hiện rồi lại biến mất. Một lỗi dai dẳng/liên tục (persistent fault) dễ giải quyết hơn vì dữ liệu luôn có mặt liên tục để kiểm tra.</p>
+<p>Chìa khóa để xử lý sự cố đối với các lỗi gián đoạn là thiết lập thiết bị kiểm tra để ghi nhận các sự kiện xảy ra vào lúc bạn không trực tiếp quan sát chúng. Một số phương pháp được gợi ý bao gồm:</p>
+<ul>
+<li>Sử dụng chế độ ghi nhận “Nhỏ nhất/Lớn nhất” (“Min/Max” capture mode) trên đồng hồ vạn năng số (digital multimeter - DMM)</li>
+<li>Sử dụng bộ ghi dữ liệu (data recorder) hoặc bộ ghi sự kiện (event logger) để lưu lại lịch sử tín hiệu</li>
+<li>Tìm kiếm dấu vết để lại bởi một số lỗi gián đoạn nhất định (ví dụ: nếu lỗi nghi ngờ là nhiệt độ cao tại một vị trí nào đó, hãy tìm các bằng chứng như vết cháy xém hoặc đổi màu vốn do nhiệt độ cao gây ra tại một thời điểm trước đó)</li>
+<li>Sử dụng thiết bị ghi hình để ghi lại các sự kiện</li>
+</ul>
+<p>Có lẽ một trong những tính năng hữu ích nhất của đồng hồ vạn năng số hiện đại là khả năng ghi nhận các mức tín hiệu cực tiểu và cực đại (minimum and maximum signal levels). Đã rất nhiều lần tôi sử dụng tính năng này trên chính chiếc đồng hồ của mình để theo dõi các mức cao và thấp của một tín hiệu nhằm thu thập bằng chứng về một lỗi gián đoạn. Tính năng này cũng hữu ích để giám sát những thay đổi tín hiệu diễn ra quá nhanh không thể nhìn kịp trên màn hình đồng hồ (ví dụ: phát hiện biên độ xung đỉnh (peak pulse amplitude) của một tín hiệu nhanh). Dù bị giới hạn bởi tốc độ lấy mẫu (sample rate) của đồng hồ số, đây vẫn là một công cụ mạnh mẽ trong tay một kỹ thuật viên am hiểu.</p>
+<p>Một đồng nghiệp của tôi từng chẩn đoán một sự cố phức tạp, xảy ra gián đoạn trên một tổ máy nén khí tự nhiên (natural gas compressor unit) bằng cách đặt một máy quay phim ghi hình các đồng hồ đo trên bảng điều khiển của máy nén, sau đó xem lại đoạn phim theo từng khung hình (frame-by-frame) sau khi máy quay đã ghi nhận được một sự kiện “ngắt máy” (“trip” event). Kiểu sáng tạo như vậy thường là chìa khóa để chẩn đoán các sự cố gián đoạn.</p>
+
+<a class="page-marker" id="p2810" href="../liii.pdf#page=2837" target="_blank" rel="noopener" title="Mở trang gốc PDF 2837 (Trang sách 2810) trong liii.pdf">Trang 2810 ↗ PDF</a>
+
+<h3 id="s-34-6-4">34.6.4 Chiến lược: truy vết đường truyền dữ liệu (Strategy: tracing data paths)</h3>
+<p>Một phương pháp thường hữu ích để truy tìm vị trí lỗi trong các hệ thống phức tạp là xác định nơi dữ liệu xuất phát (nguồn - source), nơi dữ liệu đi đến (đích - destination), và toàn bộ các đường truyền mà dữ liệu đi qua ở giữa. Nếu sau đó chúng ta vẽ các đường truyền đó lên một sơ đồ đơn tuyến (one-line diagram) của hệ thống, điểm giao nhau giữa các đường truyền thường cho chúng ta biết sự cố nằm ở đâu.</p>
+<p>Ví dụ, hãy xem xét hệ thống các thiết bị nối mạng sau đây trong một hệ thống thu thập dữ liệu (data acquisition system):</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2837_f01"><img src="../assets/images/ch34/p2837_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2810" /><figcaption>Hình minh họa — Trang sách 2810</figcaption></figure>
+
+<p>Giả sử nhân viên vận hành nhận thấy họ không còn truy cập được bất kỳ dữ liệu rơ-le bảo vệ (protective relay data) nào từ trạm hiển thị (display station) ngoài cùng bên trái được kết nối với mạng toàn cầu (world-wide web - Internet), nhưng họ vẫn có thể truy cập dữ liệu trạm thời tiết trực tiếp (live weather station data) từ chính trạm hiển thị đó. Việc áp dụng kỹ thuật truy vết đường truyền dữ liệu (tracing data paths) có thể hữu ích cho chúng ta trong việc khoanh vùng lỗi trong hệ thống phức tạp này, đồng thời đề ra một phép thử tốt để xác định chính xác vị trí lỗi.</p>
+
+<a class="page-marker" id="p2811" href="../liii.pdf#page=2838" target="_blank" rel="noopener" title="Mở trang gốc PDF 2838 (Trang sách 2811) trong liii.pdf">Trang 2811 ↗ PDF</a>
+
+<p>Ở đây chúng ta thấy vẫn hệ thống đó nhưng được chồng thêm các đường màu xanh lá cây và màu đỏ để thể hiện các đường truyền dữ liệu tốt và các đường truyền dữ liệu bị lỗi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2838_f01"><img src="../assets/images/ch34/p2838_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2811" /><figcaption>Hình minh họa — Trang sách 2811</figcaption></figure>
+
+<p>Lưu ý cách hai đường truyền này chồng lấn lên nhau tại trạm hiển thị, mạng toàn cầu (world-wide-web), và bộ định tuyến ISDN (ISDN router). Vì dữ liệu từ trạm thời tiết vẫn đi qua đoạn đường truyền này một cách bình thường, trong khi dữ liệu rơ-le bảo vệ thì không, nên vị trí khả dĩ nhất của lỗi nằm ở một phần của hệ thống nơi hai đường truyền dữ liệu này không dùng chung với nhau. Nói cách khác, ít có khả năng sự cố nằm bên trong trạm hiển thị, Internet, hoặc bộ định tuyến ISDN, bởi vì tất cả các thành phần đó đã được chứng minh là hoạt động hoàn toàn bình thường đối với dữ liệu trạm thời tiết. Một vị trí có xác suất lỗi cao hơn là trong khu vực của đường truyền dữ liệu “lỗi” mà không dùng chung với đường truyền dữ liệu “tốt”. Trong trường hợp cụ thể này, điều đó chỉ ra sự cố nằm ở đoạn từ bộ định tuyến ISDN đến mạng DeviceNet (DeviceNet network).</p>
+<p>Một phép thử tốt nên thực hiện tại thời điểm này là thử “ping” máy tính cá nhân (personal computer - PC) ngoài cùng bên phải từ một trong hai máy tính cá nhân còn lại được kết nối trực tiếp với bộ định tuyến ISDN. Thao tác này sẽ kiểm tra một đường truyền dữ liệu từ PC này sang PC kia, qua đó kiểm tra tính toàn vẹn của PC ngoài cùng bên phải và sợi cáp nối nó với bộ định tuyến ISDN. Nếu phép thử này thành công, sự cố nhiều khả năng nằm xa hơn phía sau PC đó (ví dụ: trong mạng DeviceNet); nếu phép thử này thất bại, sự cố nhiều khả năng nằm bên trong PC đó hoặc trong hệ thống cáp nối nó với bộ định tuyến.</p>
+
+<a class="page-marker" id="p2812" href="../liii.pdf#page=2839" target="_blank" rel="noopener" title="Mở trang gốc PDF 2839 (Trang sách 2812) trong liii.pdf">Trang 2812 ↗ PDF</a>
+
+<p>Lưu ý việc sử dụng thận trọng các từ “nhiều khả năng” (“likely”) và “có xác suất” (“probable”) trong các giả thuyết (hypotheses). Bản chất của giả thuyết luôn mang tính không chắc chắn, và không bao giờ được “chứng minh” theo một nghĩa tuyệt đối cuối cùng. Mặc dù cách tiếp cận ban đầu của chúng ta là phác thảo và so sánh các đường truyền dữ liệu gợi ý một sự cố giữa bộ định tuyến ISDN và mạng DeviceNet kết nối các rơ-le bảo vệ với nhau, vẫn có khả năng sự cố nằm ở đâu đó gần trạm hiển thị hơn. Chẳng hạn, nếu trạm hiển thị dựa vào các “trình điều khiển” phần mềm chuyên dụng (dedicated software “drivers”) để thăm dò (poll) và thông dịch đúng dữ liệu từ mạng rơ-le bảo vệ mà không dùng đến các trình điều khiển này cho dữ liệu trạm thời tiết, thì sự cố thực chất có thể nằm ngay bên trong trạm hiển thị! Một trình điều khiển rơ-le bị hỏng (corrupted relay driver) sẽ ngăn trạm đó hiển thị đúng dữ liệu rơ-le bảo vệ nhưng vẫn cho phép hiển thị dữ liệu trạm thời tiết. Để quy trình truy vết đường truyền dữ liệu của chúng ta bao quát được khả năng này, chúng ta cần thể hiện các đường truyền tách nhánh ngay bên trong trạm hiển thị, sao cho chúng không còn dùng chung với nhau nữa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2839_f01"><img src="../assets/images/ch34/p2839_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2812" /><figcaption>Hình minh họa — Trang sách 2812</figcaption></figure>
+
+<p>Như thường lệ, các giả định mà chúng ta đưa vào giả thuyết có thể làm sai lệch tính hợp lệ của chúng. Nếu chúng ta giả định đường truyền dữ liệu của rơ-le bảo vệ và dữ liệu thời tiết hoàn toàn trùng khớp nhau bên trong trạm hiển thị, chúng ta sẽ không nhận ra khả năng xảy ra lỗi trình điều khiển (driver problem).</p>
+
+<h2 id="s-34-7">34.7 Các sai lầm phổ biến trong chẩn đoán (Common diagnostic mistakes)</h2>
+<p>Có thể viết thành nhiều tập sách về các kỹ thuật chẩn đoán kém. Những sai lầm sau đây không nhằm mục đích lập thành một danh sách toàn diện, mà chỉ là những cảnh báo đối với các lỗi quá đỗi phổ biến ở sinh viên cũng như trong ngành nghề thực tế.</p>
+
+<a class="page-marker" id="p2813" href="../liii.pdf#page=2840" target="_blank" rel="noopener" title="Mở trang gốc PDF 2840 (Trang sách 2813) trong liii.pdf">Trang 2813 ↗ PDF</a>
+
+<h3 id="s-34-7-1">34.7.1 Không thu thập dữ liệu (Failing to gather data)</h3>
+<p>Có lẽ sai lầm phổ biến nhất mà các kỹ thuật viên mắc phải khi cố gắng chẩn đoán một sự cố hệ thống là không thu thập dữ liệu (tức là thực hiện các phép đo và tiến hành các phép thử hệ thống đơn giản) trong quá trình xử lý sự cố. Ngay cả một lượng nhỏ dữ liệu thu thập được từ hệ thống cũng có thể đẩy nhanh quá trình chẩn đoán một cách sâu sắc.</p>
+<p>Một đồng nghiệp của tôi có một thuật ngữ rất giàu tính mô tả cho thói quen xấu là đi tìm lỗi trước khi thu thập dữ liệu: “Tìm trứng Phục Sinh” (Easter-Egging). Ý tưởng ở đây là một kỹ thuật viên đi tìm sự cố trong hệ thống theo đúng cách họ đi tìm những quả trứng được giấu vào sáng lễ Phục Sinh: một cách ngẫu nhiên. Với trò tìm trứng Phục Sinh, những quả trứng theo nghĩa đen có thể được giấu ở bất cứ đâu, và vì vậy không có cách hợp lý nào để tiến hành tìm kiếm. Tương tự như vậy, một kỹ thuật viên thiếu thông tin về bản chất hoặc nguồn gốc của sự cố hệ thống rất dễ săn tìm nguồn lỗi theo kiểu ngẫu nhiên. Điều này không chỉ đòi hỏi nhiều thời gian và công sức, mà còn rất có thể thất bại hoàn toàn.</p>
+<p>Một cách làm hiệu quả hơn nhiều là thu thập dữ liệu mới ở từng bước một trong suốt quá trình xử lý sự cố. Khi nói “thu thập dữ liệu” (“gathering data”), tôi muốn nói đến những việc sau:</p>
+<ul>
+<li>Thực hiện các phép đo bằng thiết bị kiểm tra (đồng hồ vạn năng, đồng hồ đo áp suất, v.v.)</li>
+<li>Quan sát các đèn báo (indicator lights) của thiết bị</li>
+<li>Kích thích hệ thống và quan sát (các) đáp ứng (response(s)) của nó</li>
+<li>Sử dụng các giác quan khác của bạn (khứu giác, thính giác, xúc giác) để thu thập manh mối</li>
+<li>Ghi chép dữ liệu mới vào sổ tay để giúp theo dõi và phân tích kết quả các phép đo và phép thử của bạn</li>
+</ul>
+
+<a class="page-marker" id="p2814" href="../liii.pdf#page=2841" target="_blank" rel="noopener" title="Mở trang gốc PDF 2841 (Trang sách 2814) trong liii.pdf">Trang 2814 ↗ PDF</a>
+
+<h3 id="s-34-7-2">34.7.2 Không sử dụng tài liệu kỹ thuật liên quan (Failing to use relevant documentation)</h3>
+<p>Các sơ đồ (diagrams) là những “tấm bản đồ” không thể thiếu để giải quyết các vấn đề trong những hệ thống phức tạp. Một bước đầu tiên tối quan trọng trong việc chẩn đoán bất kỳ sự cố hệ thống nào là phải có được các sơ đồ chính xác của hệ thống, để bạn có thể nhìn thấy các đường đi của nguồn điện và tín hiệu trong hệ thống. Cố gắng chẩn đoán một sự cố hệ thống mà không tham khảo các sơ đồ liên quan cũng giống như cố gắng tìm đường trong một thành phố mà không có bản đồ.</p>
+<p>Một hệ quả tất yếu của quy tắc tìm kiếm các sơ đồ liên quan là phải sử dụng chúng khi suy luận qua các kịch bản lỗi (fault scenarios). Quá thường xuyên tôi thấy sinh viên tìm ra sơ đồ của một hệ thống, liếc qua nó, rồi đặt nó sang một bên và tiếp tục loay hoay suốt phần còn lại của quá trình chẩn đoán vì họ cố gắng lần theo toàn bộ các đường truyền tín hiệu ngoài thực tế trong khi đánh giá các khả năng lỗi và nghĩ ra các phép thử. Các sơ đồ được trình bày theo một định dạng rõ ràng và hợp lý là có lý do: việc lần theo dòng tín hiệu và nguồn điện trên sơ đồ dễ hơn nhiều so với việc lần theo chính dòng đó qua những đường đi rối rắm của dây dẫn và cáp ngoài thực tế. Nếu bạn gạt bỏ sơ đồ để chuyển sang lần theo mọi đường truyền bằng cách nhìn vào hệ thống thực tế, bạn đang tự làm tăng thêm độ phức tạp không cần thiết cho bài toán: bạn không chỉ phải suy luận qua các giả thuyết lỗi và các phép thử chẩn đoán, mà còn phải “gỡ rối” trong đầu các đường truyền tín hiệu theo cách chúng được bố trí ngoài thực tế (bản thân việc này đã là một nhiệm vụ vô cùng nan giải!). Hãy thực hiện toàn bộ tư duy chẩn đoán của bạn trong khi nhìn vào sơ đồ, và chỉ đối chiếu sang hệ thống ngoài thực tế khi đến lúc cần thực thi một phép thử chẩn đoán. Kết quả sẽ là một trải nghiệm nhanh hơn nhiều và ít gây bực bội hơn so với việc bạn cố gắng lần theo mọi thứ ngoài thực tế.</p>
+<p>Khi chẩn đoán một sự cố trong hệ thống nơi có một hoặc nhiều thành phần chủ chốt mà bạn chưa quen thuộc, điều quan trọng là phải tham khảo tài liệu kỹ thuật (technical literature) liên quan về các thành phần đó. Điều này đặc biệt đúng nếu thành phần đang xét đã được các phép thử chẩn đoán của bạn xác định là đối tượng nghi vấn và nó khá phức tạp (ví dụ: bộ điều khiển mạch vòng (loop controller), bộ điều khiển logic khả trình (PLC), bộ truyền động động cơ (motor drive), mô-đun thu thập dữ liệu (data acquisition module), v.v.). Chỉ vài phút đọc sổ tay hướng dẫn (manual) có thể giúp bạn tiết kiệm hàng giờ chẩn đoán vô ích.</p>
+<p>Điểm này cũng nhấn mạnh sự cần thiết của kỹ năng đọc tài liệu kỹ thuật (technical reading) như một kỹ năng cần được rèn luyện và trau dồi ở mọi cơ hội. Khả năng nhanh chóng định vị thông tin thích hợp trong một tài liệu kỹ thuật dày đặc là chìa khóa để xử lý sự cố nhanh chóng và hiệu quả!</p>
+
+<a class="page-marker" id="p2815" href="../liii.pdf#page=2842" target="_blank" rel="noopener" title="Mở trang gốc PDF 2842 (Trang sách 2815) trong liii.pdf">Trang 2815 ↗ PDF</a>
+
+<h3 id="s-34-7-3">34.7.3 Cố chấp vào giả thuyết đầu tiên (Fixating on the first hypothesis)</h3>
+<p>Khi chẩn đoán một hệ thống bị sự cố (faulted system), một chiến lược hiệu quả là động não đưa ra nhiều giả thuyết (hypotheses) giải thích cho các triệu chứng (symptoms), sau đó thiết kế các phép thử (tests) để chứng minh hoặc loại trừ các giả thuyết đó trong ít bước nhất.</p>
+<p>Hãy để tôi minh họa bằng một ví dụ. Giả sử một động cơ bơm (pump motor) được điều khiển bởi Bộ điều khiển logic khả trình (Programmable Logic Controller - PLC), trong đó PLC gửi tín hiệu lệnh đến bộ biến tần điều khiển động cơ (variable-frequency motor drive - VFD) để ra lệnh khởi động và dừng động cơ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2842_f01"><img src="../assets/images/ch34/p2842_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2815" /><figcaption>Hình minh họa — Trang sách 2815</figcaption></figure>
+
+<p>Nếu động cơ không chịu khởi động khi nhấn biểu tượng “Pump start” (Khởi động bơm) trên màn hình Giao diện người-máy (Human-Machine Interface - HMI), một người xử lý sự cố (troubleshooter) có năng lực sẽ bắt đầu nhẩm liệt kê một loạt các vấn đề có thể ngăn cản động cơ khởi động:</p>
+<ul>
+<li>Động cơ bị lỗi (Motor faulted)</li>
+<li>VFD bị mất nguồn (lacking power)</li>
+<li>VFD không được cấu hình đúng để nhận tín hiệu từ PLC</li>
+<li>Ngõ ra (output) của PLC bị hỏng, không gửi tín hiệu đến VFD</li>
+<li>Chương trình PLC bị dừng hoặc bị lỗi</li>
+<li>HMI không gửi tín hiệu đến PLC</li>
+<li>... v.v.</li>
+</ul>
+
+<a class="page-marker" id="p2816" href="../liii.pdf#page=2843" target="_blank" rel="noopener" title="Mở trang gốc PDF 2843 (Trang sách 2816) trong liii.pdf">Trang 2816 ↗ PDF</a>
+
+<p>Sau khi liệt kê được danh sách như vậy, người xử lý sự cố giỏi sẽ thiết kế một phép thử đơn giản để “chia đôi không gian vấn đề”. Một phép thử như thế<sup>3</sup> trong hệ thống này là dùng đồng hồ vạn năng (multimeter) để đo tín hiệu điện từ thẻ ngõ ra (output card) của PLC đến các đầu nối ngõ vào (input terminals) của VFD. Nếu tín hiệu xuất hiện khi nhấn biểu tượng “Pump start” trên HMI, điều đó có nghĩa là mọi thứ trong HMI và PLC đều đang hoạt động bình thường, và sự cố chắc chắn nằm ở VFD hoặc các phần phía sau nó. Nếu không thấy tín hiệu nào xuất hiện, điều đó có nghĩa là vấn đề nằm ở VFD, HMI hoặc hệ thống dây cáp liên quan. Một lần nữa, chiến lược khôn ngoan là đưa ra nhiều giả thuyết giải thích lý do động cơ không khởi động, sau đó thực hiện các phép thử đơn giản để loại bỏ phần lớn các giả thuyết đó nhằm tập trung vào những nguyên nhân có khả năng xảy ra cao nhất.</p>
+<p>Ngược lại, một người mới vào nghề có thể chỉ nghĩ đến một khả năng duy nhất – chẳng hạn như VFD bị cấu hình sai – và ngay lập tức cố chấp vào giả thuyết đó bằng cách kiểm tra các thông số của bộ biến tần (drive parameters) để tìm thông số bị cài đặt sai. Nếu lỗi nằm ở chỗ khác, người mới này có thể mất cả ngày rà soát các thông số của VFD mà vẫn không bao giờ tìm ra vấn đề. Với phạm vi rộng lớn các lỗi có thể xảy ra, việc cố chấp vào bất kỳ một lỗi đơn lẻ nào ngay từ đầu rất dễ gây lãng phí thời gian. Tôi đã chứng kiến cả kỹ thuật viên lẫn sinh viên lãng phí hàng giờ đồng hồ cố gắng tìm một lỗi không hề nằm ở nơi họ đang tìm kiếm, đơn giản chỉ vì đó là khu vực đầu tiên họ nghĩ đến. Chỉ sau khi phung phí khoảng thời gian quý báu cho một giả thuyết thất bại, người mới vào nghề mới chịu xem xét đến các khả năng khác và các phép thử khác.</p>
+<aside class="footnote"><p><sup>3</sup> Các phép thử khả dĩ khác bao gồm kiểm tra đèn LED báo trạng thái trên kênh thẻ ngõ ra (output card channel) của PLC (đèn sáng cho thấy HMI và chương trình PLC đang hoạt động đúng, và sự cố có thể nằm bên trong thẻ ngõ ra hoặc các phần phía sau đến động cơ) hoặc đo điện áp tại ngõ ra của bộ biến tần (drive output) (có điện áp tại đó cho thấy vấn đề chắc chắn nằm ở động cơ hoặc cáp dẫn đến động cơ chứ không phải ở các phần phía trước).</p></aside>
+
+<a class="page-marker" id="p2817" href="../liii.pdf#page=2844" target="_blank" rel="noopener" title="Mở trang gốc PDF 2844 (Trang sách 2817) trong liii.pdf">Trang 2817 ↗ PDF</a>
+
+<h3 id="s-34-7-4">34.7.4 Không xây dựng và kiểm thử hệ thống mới theo từng giai đoạn (Failing to build and test a new system in stages)</h3>
+<p>Kỹ thuật viên đôi khi phải lắp ráp các hệ thống mới từ những linh kiện rời rạc. Một sai lầm rất phổ biến là lắp ráp hoàn chỉnh toàn bộ hệ thống trước khi tiến hành kiểm thử (test) xem nó có hoạt động đúng hay không. Đây hầu như luôn là một sai lầm nghiêm trọng.</p>
+<p>Số lượng các sai sót tiềm ẩn mà một người có thể mắc phải khi lắp ráp một hệ thống hoàn toàn mới là khá lớn. Với tập hợp lớn các sai sót tiềm ẩn này, xác suất mắc nhiều lỗi cùng lúc khi lắp ráp hệ thống là rất cao. Vì việc chẩn đoán một hệ thống có nhiều lỗi (multiple faults) luôn phức tạp hơn so với việc chẩn đoán một hệ thống chỉ có một lỗi, nên việc chờ đến khi lắp ráp xong toàn bộ hệ thống mới kiểm tra sẽ dễ dẫn đến các kịch bản đa lỗi (multi-fault scenarios).</p>
+<p>Để minh họa, hãy xem xét hệ thống điều khiển áp suất (pressure-control system) sau đây, trong đó một bộ truyền tín hiệu áp suất điện tử (electronic pressure transmitter) gửi tín hiệu 4-20 mA đến bộ điều khiển vòng kín (loop controller), và bộ điều khiển này lần lượt điều khiển một van điều khiển (control valve) bằng một tín hiệu 4-20 mA khác:</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2844_f01"><img src="../assets/images/ch34/p2844_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2817" /><figcaption>Hình minh họa — Trang sách 2817</figcaption></figure>
+
+<p>Hãy tưởng tượng việc xây dựng hệ thống này, đặt từng thiết bị vào đúng vị trí, đấu nối tất cả các dây dẫn lại với nhau, rồi mới kiểm thử hoạt động của nó. Nếu đợi đến khi toàn bộ hệ thống được lắp ráp hoàn chỉnh rồi mới kiểm tra, xác suất phải chẩn đoán nhiều lỗi cùng lúc sẽ rất lớn.</p>
+
+<a class="page-marker" id="p2818" href="../liii.pdf#page=2845" target="_blank" rel="noopener" title="Mở trang gốc PDF 2845 (Trang sách 2818) trong liii.pdf">Trang 2818 ↗ PDF</a>
+
+<p>Một chiến lược tốt hơn là lắp ráp và kiểm thử hệ thống theo từng giai đoạn (in stages). Hãy xem xét trình tự các bước sau đây như một phương án thay thế thiết thực hơn:</p>
+<ol>
+<li>Lắp đặt bộ chuyển đổi dòng điện sang khí nén (I/P transducer), nối các ống khí đến nguồn cấp khí và màng ngăn của van (valve diaphragm).</li>
+<li>Kiểm thử hoạt động của bộ I/P và van điều khiển bằng máy hiệu chuẩn vòng dòng (loop calibrator) ở chế độ phát nguồn (“source” mode) để cấp tín hiệu 4-20 mA cho bộ I/P.</li>
+<li>Lắp đặt và đấu dây nguồn cho bộ điều khiển vòng kín (loop controller), đảm bảo thiết bị lên nguồn bình thường.</li>
+<li>Đấu nối dây cáp giữa bộ I/P và ngõ ra (output) của bộ điều khiển vòng kín.</li>
+<li>Kiểm thử khả năng của bộ điều khiển ở chế độ bằng tay (manual mode) để đóng mở hành trình (“stroke”) van điều khiển trên toàn bộ dải hoạt động của nó.</li>
+<li>Đấu nối dây giữa ngõ vào (input) của bộ điều khiển vòng kín và điện trở 250 ohm trên cầu đấu dây (terminal block).</li>
+<li>Kiểm thử khả năng đọc đúng tín hiệu ngõ vào của bộ điều khiển bằng cách dùng máy hiệu chuẩn vòng dòng để phát dòng 4-20 mA qua điện trở 250 ohm.</li>
+<li>Lắp đặt bộ truyền tín hiệu áp suất (pressure transmitter), nối ống dẫn xung áp suất (impulse line) giữa bộ truyền và đường ống quy trình (process line).</li>
+<li>Cấp nguồn cho bộ truyền tín hiệu bằng bộ nguồn một chiều (DC power supply) di động (hoặc máy hiệu chuẩn vòng dòng được đặt ở chế độ phù hợp) và kiểm tra hiệu chuẩn (calibration) của nó bằng cách đặt các mức áp suất đã biết vào ống ngõ vào.</li>
+<li>Đấu nối dây giữa bộ nguồn DC cố định, bộ truyền tín hiệu và ngõ vào của bộ điều khiển.</li>
+<li>Đặt áp suất vào ngõ vào của bộ truyền tín hiệu và kiểm tra xem giá trị có hiển thị chính xác trên màn hình số (digital display) của bộ điều khiển hay không.</li>
+<li>Kiểm thử khả năng giám sát và điều khiển áp suất quy trình (process pressure) của bộ điều khiển ở chế độ bằng tay.</li>
+<li>Thực hiện các phép thử ở chế độ bằng tay (vòng hở - open-loop) để kiểm chứng đặc tính quy trình (process characteristics) và thu thập dữ liệu cần thiết cho việc chỉnh định vòng điều khiển (loop tuning) (ví dụ: thời gian trễ bậc nhất (lag time), thời gian chết (dead time), v.v.).</li>
+<li>Nhập các giá trị thông số chỉnh định PID (PID tuning parameter values) sơ bộ.</li>
+<li>Kiểm thử khả năng giám sát và điều khiển áp suất quy trình của bộ điều khiển ở chế độ tự động (automatic mode).</li>
+<li>Điều chỉnh các giá trị thông số chỉnh định PID và kiểm thử lại ở chế độ tự động cho đến khi đạt được khả năng điều khiển ổn định, bền vững (robust control).</li>
+</ol>
+<p>Lưu ý cách hệ thống thiết bị đo lường và điều khiển áp suất được lắp dựng rồi kiểm thử ngay lập tức như một chuỗi các hệ thống con (sub-systems), thay vì lắp ráp toàn bộ mọi thứ và chỉ kiểm thử ở bước cuối cùng. Mặc dù trình tự lắp-thử-lắp (built-test-build) được trình bày ở đây thoạt nhìn có vẻ tốn thời gian hơn, nhưng thực tế nó sẽ tiết kiệm được rất nhiều thời gian và tránh được sự rối rắm so với phương pháp lắp-tất-cả-rồi-mới-thử thường được những người mới vào nghề ưa chuộng.</p>
+
+<a class="page-marker" id="p2819" href="../liii.pdf#page=2846" target="_blank" rel="noopener" title="Mở trang gốc PDF 2846 (Trang sách 2819) trong liii.pdf">Trang 2819 ↗ PDF</a>
+
+<h2 id="s-34-8">34.8 Các “mẹo” hữu ích khi sử dụng đồng hồ vạn năng số (Helpful “tricks” using a digital multimeter (DMM))</h2>
+<p>Đồng hồ vạn năng số (digital multimeter - DMM) rất có thể là công cụ hữu ích nhất trong bộ đồ nghề của người kỹ thuật viên thiết bị đo lường<sup>4</sup>. Chỉ riêng thiết bị kiểm tra này, khi được sử dụng thành thạo, sẽ mang lại những thông tin giá trị về trạng thái và hoạt động của nhiều hệ thống điện và điện tử. Một chiếc đồng hồ vạn năng chất lượng tốt không chỉ có khả năng chỉ thị chính xác điện áp (voltage), dòng điện (current) và điện trở (resistance), mà còn hữu ích cho nhiều phép thử nâng cao hơn. Chủ đề của mục này là cách sử dụng đồng hồ vạn năng số cho một số phép thử nâng cao đó<sup>5</sup>.</p>
+<p>Đối với tất cả các phép thử này, tôi khuyên bạn nên sử dụng một chiếc đồng hồ vạn năng hiện trường (field multimeter) chất lượng hàng đầu. Cá nhân tôi rất hâm mộ các dòng đồng hồ mang thương hiệu Fluke, vì tôi đã sử dụng thương hiệu này trong hầu hết sự nghiệp chuyên môn của mình. Khả năng đo chính xác biên độ hiệu dụng thực (true RMS amplitude), phân biệt giữa tín hiệu xoay chiều (AC) và một chiều (DC), đo tín hiệu AC trên một dải tần số rộng, cũng như khả năng chịu đựng va đập cơ học lẫn quá tải điện của những chiếc đồng hồ này là thực sự vượt trội.</p>
+
+<h3 id="s-34-8-1">34.8.1 Ghi nhận các phép đo không cần giám sát (Recording unattended measurements)</h3>
+<p>Nhiều đồng hồ vạn năng hiện đại có tính năng ghi lại các giá trị đo cao nhất và thấp nhất cảm nhận được trong suốt thời gian thực hiện phép thử. Trên các đồng hồ thương hiệu Fluke, tính năng này được gọi là chức năng Min/Max (Min/Max function). Tính năng này cực kỳ hữu ích khi chẩn đoán các sự cố chập chờn (intermittent problems), trong đó các điện áp hoặc dòng điện liên quan báo hiệu hoặc gây ra sự cố không xuất hiện liên tục, mà lúc có lúc không. Đã nhiều lần tôi sử dụng tính năng này để theo dõi một tín hiệu có nhiễu đột biến chập chờn (intermittent “glitch”) trong khi tôi đi làm các công việc khác.</p>
+<p>Chức năng bắt giá trị cao-thấp (high-low capture) cơ bản nhất trên đồng hồ vạn năng chỉ cho bạn biết các giá trị đo cao nhất và thấp nhất là bao nhiêu trong khoảng thời gian kiểm thử (và điều đó cũng chỉ nằm trong giới hạn thời gian quét (scan time) của đồng hồ – một tín hiệu quá độ (transient signal) cực ngắn có thể không bị đồng hồ phát hiện nếu khoảng thời gian tồn tại của nó nhỏ hơn thời gian quét của đồng hồ). Các đồng hồ vạn năng cao cấp hơn thực sự ghi nhật ký (log) thời điểm một sự kiện xảy ra, đây rõ ràng là một tính năng hữu ích hơn nhiều. Nếu ngân sách mua sắm công cụ của bạn cho phép trang bị một chiếc đồng hồ vạn năng số có khả năng “ghi nhật ký dữ liệu” (logging), hãy chi thêm tiền và dành thời gian tìm hiểu cách tính năng này hoạt động!</p>
+<aside class="footnote"><p><sup>4</sup> Khi còn nhỏ, tôi thường xem các tập phim truyền hình khoa học viễn tưởng Mỹ <em>Star Trek</em>, trong đó các nhân vật thường xuyên sử dụng một công cụ chẩn đoán gọi là tricorder. Tuần này qua tuần khác, các nhân vật chính của bộ phim này tránh được rắc rối và giải quyết các vấn đề bằng thiết bị tiện dụng đó. Chiếc tua-vít sóng âm (sonic screwdriver) cũng là một công cụ tương tự trong bộ phim truyền hình khoa học viễn tưởng Anh <em>Doctor Who</em>. Khi lớn lên, tôi không ngờ rằng sự nghiệp của mình lại sử dụng thường xuyên không kém một công cụ chẩn đoán khác: chiếc đồng hồ vạn năng điện tử.</p></aside>
+<aside class="footnote"><p><sup>5</sup> Thành thật mà nói, tôi từng cân nhắc đặt tên mục này là “Những mẹo vặt ngớ ngẩn với đồng hồ vạn năng” (“Stupid Multimeter Tricks”), nhưng đã đổi ý khi nhận ra điều này có thể gây khó hiểu cho một số độc giả không quen thuộc với tiếng lóng Anh-Mỹ.</p></aside>
+
+<a class="page-marker" id="p2820" href="../liii.pdf#page=2847" target="_blank" rel="noopener" title="Mở trang gốc PDF 2847 (Trang sách 2820) trong liii.pdf">Trang 2820 ↗ PDF</a>
+
+<h3 id="s-34-8-2">34.8.2 Tránh các giá trị đọc điện áp “ảo” (Avoiding “phantom” voltage readings)</h3>
+<p>“Mẹo” đầu tiên của tôi không hẳn là một tính năng của đồng hồ vạn năng số (digital multimeter - DMM) chất lượng cao, mà đúng hơn là một giải pháp cho vấn đề phổ biến phát sinh khi sử dụng chính những chiếc DMM chất lượng cao đó. Hầu hết các đồng hồ vạn năng số đều có trở kháng đầu vào (input impedance) rất cao ở các chế độ đo điện áp. Điều này là đáng khen ngợi, vì một vôn kế lý tưởng (ideal voltmeter) cần có trở kháng đầu vào vô cùng lớn (để không “tải” lên tín hiệu điện áp mà nó đang đo). Tuy nhiên, trong các ứng dụng công nghiệp, trở kháng đầu vào cao này có thể khiến đồng hồ hiển thị sự hiện diện của điện áp ở những nơi lẽ ra không được phép có điện áp.</p>
+<p>Hãy xem xét trường hợp kiểm tra sự vắng mặt của điện áp AC trên một dây dẫn nguồn đã được cách ly, nhưng dây này lại vô tình nằm gần các dây dẫn nguồn AC khác (đang mang điện) bên trong một đoạn ống luồn dây (conduit) dài:</p>
+<figure class="ebook-figure" data-fig-id="ch34_p2847_f01"><img src="../assets/images/ch34/p2847_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2820" /><figcaption>Hình minh họa — Trang sách 2820</figcaption></figure>
+<p>Khi công tắc nguồn cấp cho dây 5 đang ở trạng thái hở, lẽ ra không được có điện áp AC nào đo được giữa dây 5 và dây trung tính (L2), thế nhưng vôn kế lại hiển thị nhỉnh hơn 10 vôn AC. “Điện áp ảo” (phantom voltage) này xuất hiện là do hiện tượng ghép điện dung (capacitive coupling) giữa dây 5 và dây 8 (vẫn đang mang điện) dọc theo chiều dài đoạn đi chung của chúng bên trong ống luồn dây.</p>
+<p>Những điện áp ảo như vậy có thể gây hiểu nhầm rất nghiêm trọng nếu kỹ thuật viên gặp phải chúng trong lúc xử lý sự cố (troubleshooting) một hệ thống điện bị lỗi. Điện áp ảo tạo ra cảm giác như có sự thông mạch (hoặc ít nhất là một kết nối có điện trở cao) ở nơi thực tế hoàn toàn không có sự liên thông nào. Ví dụ minh họa trên đây, với điện áp ảo là 10,3 vôn so với giá trị điện áp nguồn là 120 vôn, thực chất vẫn còn là mức khá nhỏ. Khi điện dung ký sinh (stray capacitance) giữa các dây dẫn tăng lên (các đoạn dây đi sát nhau dài hơn, và/hoặc có nhiều hơn một dây “lân cận” đang mang điện), biên độ của điện áp ảo sẽ bắt đầu</p>
+<a class="page-marker" id="p2821" href="../liii.pdf#page=2848" target="_blank" rel="noopener" title="Mở trang gốc PDF 2848 (Trang sách 2821) trong liii.pdf">Trang 2821 ↗ PDF</a>
+<p>tiến gần tới giá trị của điện áp nguồn<sup>6</sup>.</p>
+<p>Mạch tương đương (equivalent circuit) được minh họa dưới đây, trong đó đồng hồ DMM được mô hình hóa như một điện trở \(10\text{ M}\Omega\):</p>
+<figure class="ebook-figure" data-fig-id="ch34_p2848_f01"><img src="../assets/images/ch34/p2848_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2821" /><figcaption>Hình minh họa — Trang sách 2821</figcaption></figure>
+<p>Một vôn kế tương tự (analog voltmeter) sẽ không bao giờ ghi nhận được mức 10,3 vôn trong cùng điều kiện đó, do nó có trở kháng đầu vào thấp hơn đáng kể. Do đó, các giá trị đọc “điện áp ảo” thực chất là hệ quả phát sinh từ thiết bị đo kiểm hiện đại nhiều hơn bất kỳ nguyên nhân nào khác.</p>
+<aside class="footnote"><sup>6</sup> Cá nhân tôi đã từng đo được các điện áp “ảo” vượt quá 100 vôn AC trong những hệ thống có điện áp nguồn là 120 vôn AC.</aside>
+<a class="page-marker" id="p2822" href="../liii.pdf#page=2849" target="_blank" rel="noopener" title="Mở trang gốc PDF 2849 (Trang sách 2822) trong liii.pdf">Trang 2822 ↗ PDF</a>
+<p>Giải pháp hiển nhiên cho vấn đề này là sử dụng một chiếc vôn kế khác — loại có trở kháng đầu vào nhỏ hơn nhiều. Nhưng kỹ thuật viên phải làm gì nếu thiết bị đo duy nhất họ có trong tay là một chiếc DMM trở kháng cao? Tất nhiên là mắc song song một điện trở có giá trị vừa phải với các đầu cực đầu vào của đồng hồ! Hãng Fluke tình cờ có bán trên thị trường đúng loại phụ kiện này<sup>7</sup>, đó là bộ chuyển đổi khử điện áp rò SV225 (“Stray Voltage Adapter”) nhằm mục đích loại bỏ các giá trị đọc điện áp rò/ảo trên một chiếc DMM trở kháng cao:</p>
+<figure class="ebook-figure" data-fig-id="ch34_p2849_f01"><img src="../assets/images/ch34/p2849_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2822" /><figcaption>Hình minh họa — Trang sách 2822</figcaption></figure>
+<p>Khi trở kháng đầu vào của vôn kế được giảm xuống một cách có chủ đích bằng phụ kiện này, hiện tượng ghép điện dung sẽ không đủ để tạo ra bất kỳ sụt áp đáng kể nào trên hai đầu cực đầu vào của vôn kế, qua đó loại bỏ hoàn toàn điện áp ảo. Lúc này, kỹ thuật viên có thể yên tâm tiến hành kiểm tra sự hiện diện của các điện áp tín hiệu điều khiển AC (AC control signal) hoặc điện áp nguồn.</p>
+<aside class="footnote"><sup>7</sup> Trước khi có loại phụ kiện như vậy trên thị trường, tôi đã sử dụng một mạch điện trở công suất cao \(20\text{ k}\Omega\) mắc song song với các đầu cực đầu vào của chiếc DMM do chính mình tự chế tạo. Nó trông thô kệch và cồng kềnh, nhưng hoạt động rất hiệu quả. Khi chế tạo bộ này, tôi đã hết sức cẩn thận lựa chọn các điện trở có công suất định mức (power rating) đủ lớn để việc vô tình chạm vào một nguồn điện AC thực sự “đang mang điện” (lên tới 600 vôn) cũng không gây hư hại cho chúng. Tuy nhiên, một thiết bị được sản xuất sẵn như Fluke SV225 vẫn là lựa chọn tốt hơn nhiều.</aside>
+<a class="page-marker" id="p2823" href="../liii.pdf#page=2850" target="_blank" rel="noopener" title="Mở trang gốc PDF 2850 (Trang sách 2823) trong liii.pdf">Trang 2823 ↗ PDF</a>
+<h3 id="s-34-8-3">34.8.3 Phát hiện điện áp AC không tiếp xúc (Non-contact AC voltage detection)</h3>
+<p>Trong khi “mẹo” dùng đồng hồ vạn năng vừa rồi là để triệt tiêu một hiệu ứng ký sinh (parasitic effect), thì mẹo này lại tận dụng chính hiệu ứng đó: thu các giá trị đọc “điện áp ảo” thông qua hiện tượng ghép điện dung giữa một vôn kế trở kháng cao với một dây dẫn đang mang điện áp AC (so với đất). Bạn có thể sử dụng một vôn kế AC trở kháng cao để thực hiện các phép đo định tính (qualitative measurement) đối với điện áp nguồn AC tham chiếu đất bằng cách đặt đồng hồ ở thang đo AC nhạy nhất có thể, nối đất một que đo, rồi đơn giản chạm đầu que đo còn lại vào lớp vỏ cách điện (insulation) của dây dẫn cần kiểm tra. Sự xuất hiện của điện áp (thường nằm trong dải milivôn AC) khi đưa lại gần dây dẫn đang mang điện sẽ cho biết dây dẫn đó đang có điện.</p>
+<p>Mẹo này rất hữu ích để xác định xem các dây nguồn hoặc dây điều khiển AC cụ thể có đang mang điện hay không tại những vị trí mà bạn chỉ có thể tiếp cận được lớp vỏ bọc cách điện (insulating sheath) của dây. Một ví dụ về tình huống bạn có thể gặp là khi tháo nắp của một cút nối ống luồn dây (conduit elbow) hoặc phụ kiện nối ống khác để tiếp cận một bó dây, và thấy các dây đó đã được dán nhãn để dễ nhận dạng, nhưng chúng lại không đấu nối vào bất kỳ đầu cực kim loại hở nào để bạn có thể chạm đầu que đo của đồng hồ vạn năng vào. Trong trường hợp này, bạn có thể kẹp chặt một que đo vào phần thân kim loại của phụ kiện ống luồn dây, đồng thời chạm đầu que đo còn lại lần lượt vào từng dây dẫn mong muốn (mỗi lần một dây), rồi quan sát chỉ thị của đồng hồ ở đơn vị milivôn AC.</p>
+<p>Một số lưu ý quan trọng sau đây giới hạn phạm vi áp dụng của “mẹo” này:</p>
+<ul>
+<li>Không thể đo lường định lượng (quantitative measurement)</li>
+<li>Nguy cơ xảy ra giá trị đọc “âm tính giả” (false negative - không phát hiện được điện áp thực tế đang tồn tại)</li>
+<li>Nguy cơ xảy ra giá trị đọc “dương tính giả” (false positive - phát hiện nhầm “điện áp ảo” từ một dây dẫn liền kề)</li>
+<li>Chỉ áp dụng riêng cho các điện áp AC có biên độ đáng kể (\(\ge 100\text{ VAC}\))</li>
+</ul>
+<p>Vì chỉ là một phép thử định tính (qualitative test), giá trị milivôn hiển thị trên vôn kế trở kháng cao không cho bạn biết bất cứ điều gì về độ lớn thực tế của điện áp AC giữa dây dẫn và đất. Mặc dù trở kháng đầu vào của đồng hồ khá ổn định, nhưng điện dung ký sinh (parasitic capacitance) hình thành bởi diện tích bề mặt của đầu que đo với độ dày (cũng như hằng số điện môi - dielectric constant) của lớp cách điện dây dẫn lại thay đổi rất thất thường. Tuy nhiên, trong những điều kiện có thể xác lập được tính hợp lệ của phép đo (ví dụ: các trường hợp bạn có thể chạm đầu que đo vào một dây dẫn đã biết chắc là đang mang điện để thiết lập tín hiệu milivôn “nền” tham chiếu), kỹ thuật này rất hữu ích để kiểm tra nhanh trạng thái mang điện của các dây dẫn ở những nơi không thể thực hiện tiếp xúc thuần trở (ohmic contact - tiếp xúc kim loại với kim loại).</p>
+<p>Cũng chính vì điện dung ký sinh biến thiên quá lớn như vậy, kỹ thuật này tuyệt đối không bao giờ được dùng để xác nhận trạng thái đã ngắt điện (de-energization) của một dây dẫn vì mục đích an toàn. Thời điểm duy nhất bạn nên tin tưởng vào việc vôn kế không báo điện áp đường dây là khi chính chiếc đồng hồ đó đã được kiểm chứng lại trên một nguồn điện tương tự đã biết ở gần đó, và khi phép thử được thực hiện bằng tiếp xúc trực tiếp kim loại với kim loại (từ đầu que đo chạm thẳng vào lõi dây). Một chiếc vôn kế không hiển thị số đọc có thể có nghĩa là không có điện áp nguy hiểm, nhưng cũng có thể chỉ là do đồng hồ bị kém nhạy.</p>
+<a class="page-marker" id="p2824" href="../liii.pdf#page=2851" target="_blank" rel="noopener" title="Mở trang gốc PDF 2851 (Trang sách 2824) trong liii.pdf">Trang 2824 ↗ PDF</a>
+<h3 id="s-34-8-4">34.8.4 Phát hiện sóng hài nguồn điện AC (Detecting AC power harmonics)</h3>
+<p>Sự hiện diện của các điện áp sóng hài (harmonic voltages)<sup>8</sup> trong hệ thống điện AC có thể gây ra nhiều sự cố khó nắm bắt. Hiện có các thiết bị đo chất lượng điện năng (power-quality instruments) chuyên dùng để đo thành phần sóng hài trong hệ thống điện, nhưng bạn vẫn có thể thực hiện một phép kiểm tra định tính đối với sóng hài khá hiệu quả một cách đáng ngạc nhiên bằng một chiếc đồng hồ vạn năng có chức năng đo tần số (frequency-measuring function).</p>
+<p>Khi cài đặt đồng hồ vạn năng để đọc điện áp AC (hoặc dòng điện AC, nếu đó là đại lượng cần quan tâm) rồi kích hoạt chức năng đo “tần số” (frequency), đồng hồ sẽ phải cho kết quả chính xác là \(60{,}0\text{ Hz}\) (60.0 Hz) trong một hệ thống điện vận hành bình thường (\(50{,}0\text{ Hz}\) tại châu Âu và một số khu vực khác trên thế giới). Cách duy nhất khiến đồng hồ hiển thị một giá trị sai khác đáng kể so với tần số cơ bản (base frequency) là khi trong mạch có thành phần sóng hài (harmonic content) đáng kể. Ví dụ, nếu bạn đặt đồng hồ vạn năng ở chế độ đo tần số của điện áp AC, sau đó thu được kết quả \(60\text{ Hz}\) nhưng thỉnh thoảng lại nhảy vọt lên một giá trị cao hơn (chẳng hạn \(78\text{ Hz}\)) rồi tụt trở lại \(60\text{ Hz}\), điều đó cho thấy đồng hồ đang phát hiện các điện áp sóng hài có biên độ đủ lớn khiến đồng hồ gặp khó khăn trong việc “bám/khóa” (lock on) vào tần số cơ bản (fundamental frequency).</p>
+<p>Cần đặc biệt lưu ý rằng đây chỉ là một phép thử thô (crude test) đối với sóng hài trong hệ thống điện, và việc đo được tần số cơ bản “đứng yên” hoàn toàn không đảm bảo rằng mạch không có sóng hài. Chắc chắn rằng nếu đồng hồ vạn năng cho ra các giá trị đọc mất ổn định khi đặt ở chế độ đo tần số, điều đó gợi ý sự tồn tại của sóng hài mạnh trong mạch. Tuy nhiên, việc không thấy sự mất ổn định như vậy không nhất thiết đồng nghĩa với việc mạch sạch sóng hài. Nói cách khác, một giá trị đọc tần số ổn định vẫn chưa đủ để kết luận dứt khoát: mạch có thể thực sự không có sóng hài, hoặc các sóng hài đủ yếu để đồng hồ vạn năng của bạn bỏ qua chúng và chỉ hiển thị tần số cơ bản của mạch.</p>
+<aside class="footnote"><sup>8</sup> Đây là các điện áp AC có tần số là bội số nguyên của tần số đường dây nguồn cơ bản (fundamental powerline frequency). Tại Hoa Kỳ, nơi tần số tiêu chuẩn là \(60\text{ Hz}\), các tần số sóng hài sẽ là các bội số nguyên của \(60\): \(120\text{ Hz}\), \(180\text{ Hz}\), \(240\text{ Hz}\), \(300\text{ Hz}\), v.v.</aside>
+<a class="page-marker" id="p2825" href="../liii.pdf#page=2852" target="_blank" rel="noopener" title="Mở trang gốc PDF 2852 (Trang sách 2825) trong liii.pdf">Trang 2825 ↗ PDF</a>
+
+<h3 id="s-34-8-5">34.8.5 Nhận diện nhiễu trên đường truyền tín hiệu một chiều (Identifying noise in DC signal paths)</h3>
+
+<p>Một nguồn gây sự cố rất khó chịu trong các mạch điện tử tương tự (analog electronic circuits) là sự xuất hiện của điện áp “nhiễu” xoay chiều (AC “noise” voltage) chồng lên các tín hiệu một chiều (DC signals). “Nhiễu” này có thể thấy ngay lập tức khi tín hiệu được hiển thị trên màn hình máy hiện sóng (oscilloscope), nhưng có bao nhiêu kỹ thuật viên mang theo máy hiện sóng cầm tay bên mình để khắc phục sự cố (troubleshooting)?</p>
+
+<p>Một đồng hồ vạn năng (multimeter) chất lượng cao có khả năng phân biệt tốt giữa phép đo điện áp xoay chiều (AC voltage) và điện áp một chiều (DC voltage) là một thiết bị phát hiện nhiễu định tính (qualitative noise-detection instrument) rất hữu ích. Khi đặt đồng hồ vạn năng ở chế độ đo điện áp AC và kết nối vào một nguồn tín hiệu nơi kỳ vọng có điện áp DC thuần túy (không đổi), số đo thu được phải xấp xỉ không milivôn (millivolts). Nếu có nhiễu chồng lên tín hiệu DC này, nó sẽ biểu hiện dưới dạng điện áp AC và đồng hồ của bạn sẽ hiển thị giá trị đó.</p>
+
+<p>Khả năng đo điện áp AC của một đồng hồ vạn năng chất lượng cao (có độ phân biệt tốt) không chỉ hữu ích trong việc phát hiện sự hiện diện của điện áp “nhiễu” chồng lên các tín hiệu DC tương tự, mà còn có thể cung cấp manh mối về nguồn gốc của nhiễu. Bằng cách kích hoạt chức năng đo tần số (frequency-measuring function) của đồng hồ vạn năng trong lúc đo điện áp AC (hoặc milivôn AC), bạn sẽ có thể theo dõi tần số của nhiễu để xem giá trị và độ ổn định của nó.</p>
+
+<p>Có lần trong một công việc, tôi đang chẩn đoán sự cố trong một hệ thống điều khiển công suất tương tự (analog power control system), nơi thiết bị điều khiển hoạt động bất thường. Nghi ngờ rằng nhiễu trên đường dây tín hiệu đo lường có thể là nguyên nhân gây ra vấn đề, tôi đặt đồng hồ vạn năng Fluke của mình sang chế độ đo vôn AC và đọc được điện áp nhiễu vài phần mười vôn (chồng lên một tín hiệu DC có biên độ vài vôn). Điều này cho tôi biết nhiễu thực sự là một vấn đề nghiêm trọng. Nhấn nút “Hz” trên đồng hồ vạn năng, tôi đo được tần số nhiễu là 360 Hz — trùng khớp với tần số “gợn sóng” (ripple frequency) của bộ chỉnh lưu (rectifier) AC sang DC sáu xung (six-pulse, ba pha) hoạt động ở tần số cơ bản 60 Hz. Điều này cho tôi biết nguồn gốc khả dĩ của nhiễu nằm ở đâu, từ đó dẫn tôi tới đúng vị trí vật lý xảy ra sự cố (lớp bọc chống nhiễu kém trên một tuyến cáp chạy gần dây dẫn ngõ ra công suất đã chỉnh lưu).</p>
+
+<a class="page-marker" id="p2826" href="../liii.pdf#page=2853" target="_blank" rel="noopener" title="Mở trang gốc PDF 2853 (Trang sách 2826) trong liii.pdf">Trang 2826 ↗ PDF</a>
+
+<h3 id="s-34-8-6">34.8.6 Tạo điện áp thử nghiệm (Generating test voltages)</h3>
+
+<p>Đồng hồ vạn năng kỹ thuật số (digital multimeters) hiện đại là những công cụ đo lường có năng lực tuyệt vời, nhưng bạn có biết chúng cũng có khả năng tạo ra các tín hiệu thử nghiệm (test signals) đơn giản không? Mặc dù đây không phải là mục đích thiết kế của chức năng đo điện trở (resistance) và kiểm tra điốt (diode-check) trên đồng hồ vạn năng, nhưng thiết bị thực tế có xuất ra một điện áp DC thấp ở mỗi chế độ cài đặt này.</p>
+
+<p>Điều này rất hữu ích khi kiểm tra định tính một số thiết bị đo và điều khiển như bộ hiển thị điện tử (electronic indicators), bộ ghi dữ liệu (recorders), bộ điều khiển (controllers), mô-đun thu thập dữ liệu (data acquisition modules) và rơ-le báo động (alarm relays) — tất cả đều được thiết kế để nhận tín hiệu điện áp DC từ một điện trở 250 ohm dẫn dòng tín hiệu 4-20 mA của bộ truyền tín hiệu điện tử (electronic transmitter). Bằng cách đặt đồng hồ vạn năng ở chức năng đo điện trở (\(\Omega\)) hoặc kiểm tra điốt, sau đó nối hai que đo (test leads) vào các đầu cực ngõ vào của thiết bị, ta có thể quan sát được đáp ứng (response) của thiết bị.</p>
+
+<p>Tất nhiên, đây chỉ là phép kiểm tra định tính, vì đồng hồ vạn năng không được thiết kế để xuất ra một mức điện áp chính xác nào ở chế độ đo điện trở hay kiểm tra điốt. Tuy nhiên, để kiểm tra đáp ứng cơ bản của bộ hiển thị quá trình (process indicator), bộ ghi, bộ điều khiển, kênh thu thập dữ liệu, ngõ vào Hệ thống điều khiển phân tán (Distributed Control System - DCS) hoặc bất kỳ thiết bị nhận tín hiệu DC nào khác, cách này rất tiện lợi và hữu ích. Ở mọi đồng hồ vạn năng mà tôi từng thử nghiệm cách này, chức năng kiểm tra điốt luôn xuất ra điện áp lớn hơn chức năng đo điện trở<sup>9</sup>. Điều này mang lại cho bạn hai mức tạo “tín hiệu thử nghiệm”: mức thấp (đo điện trở) và mức cao (kiểm tra điốt). Nếu bạn quan tâm đến việc sử dụng đồng hồ vạn năng để tạo điện áp thử nghiệm, tôi khuyên bạn nên dành thời gian nối đồng hồ của mình với một vôn kế trở kháng cao (high-impedance voltmeter, chẳng hạn một đồng hồ vạn năng kỹ thuật số khác đặt ở chế độ đo vôn DC) và ghi nhận chính xác mức điện áp đồng hồ xuất ra ở từng chế độ. Việc biết rõ thông số này sẽ cho phép bạn thực hiện các phép thử mang tính định lượng (quantitative) nhiều hơn là định tính.</p>
+
+<aside class="footnote">
+<p><sup>9</sup> Có một lý do thiết kế cho điều này. Hầu hết đồng hồ vạn năng kỹ thuật số được thiết kế để sử dụng trên các mạch bán dẫn (semiconductor circuits), nơi điện áp “mở” (turn-on voltage) tối thiểu của một tiếp giáp PN silicon (silicon PN junction) xấp xỉ 500 đến 700 milivôn. Chức năng kiểm tra điốt phải xuất ra điện áp lớn hơn mức đó để ép tiếp giáp PN vào trạng thái dẫn thuận (forward conduction). Tuy nhiên, việc có thể kiểm tra điện trở thuần (ohmic resistance) trong mạch mà không kích hoạt bất kỳ tiếp giáp PN nào là rất hữu ích, do đó chức năng đo điện trở thường sử dụng điện áp thử nghiệm nhỏ hơn 500 milivôn.</p>
+</aside>
+
+<a class="page-marker" id="p2827" href="../liii.pdf#page=2854" target="_blank" rel="noopener" title="Mở trang gốc PDF 2854 (Trang sách 2827) trong liii.pdf">Trang 2827 ↗ PDF</a>
+
+<h3 id="s-34-8-7">34.8.7 Sử dụng đồng hồ làm dây nối tắt tạm thời (Using the meter as a temporary jumper)</h3>
+
+<p>Thông thường trong quá trình chẩn đoán sự cố của các hệ thống điện và điện tử, ta cần nối tạm thời hai hay nhiều điểm trong mạch lại với nhau để cưỡng bức tạo ra một đáp ứng. Thao tác này được gọi là “nối tắt tạm thời” (jumpering), và các sợi dây dùng để thực hiện những kết nối tạm thời này được gọi là dây nối tắt (jumper wires).</p>
+
+<p>Đã hơn một lần tôi rơi vào tình huống cần tạo một kết nối “nối tắt tạm thời” giữa hai điểm trong mạch, nhưng lại không mang theo bất kỳ sợi dây nào bên mình để thực hiện kết nối đó. Trong những trường hợp như vậy, tôi học được rằng mình có thể sử dụng hai que đo của đồng hồ vạn năng khi cắm chúng vào các giắc đo dòng điện (current-sensing jacks) của đồng hồ. Hầu hết các đồng hồ vạn năng kỹ thuật số đều có một giắc cắm riêng cho que đo màu đỏ, được nối bên trong tới một điện trở sun (shunt) có trị số thấp dẫn về giắc chung (common, màu đen) của que đo. Khi cắm que đo đỏ vào giắc này, hai que đo thực chất được nối thông với nhau và hoạt động giống như một đoạn dây dẫn đơn.</p>
+
+<figure class="ebook-figure" data-fig-id="ch34_p2854_f01"><img src="../assets/images/ch34/p2854_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2827" /><figcaption>Hình minh họa — Trang sách 2827</figcaption></figure>
+
+<p>Khi chạm hai que đo của đồng hồ vào hai điểm trên mạch, hai điểm đó giờ đây sẽ được “nối tắt” với nhau, mọi dòng điện sẽ chạy qua điện trở sun (shunt resistance) của đồng hồ vạn năng. Nếu muốn, bạn có thể bật đồng hồ để theo dõi lượng dòng điện đi qua “dây nối tắt” nếu thông số này liên quan đến việc chẩn đoán.</p>
+
+<p>Một lợi ích bổ sung khi sử dụng đồng hồ vạn năng ở chế độ đo dòng điện làm dây nối tắt thử nghiệm là chế độ cài đặt này thường được bảo vệ quá dòng bằng cầu chì (fuse) bên trong đồng hồ. Việc đấu dây nối tắt vào một mạch đang có điện (live circuit) có thể tiềm ẩn nguy hiểm nếu tồn tại hiệu điện thế đáng kể và khả năng cấp dòng lớn giữa hai điểm đó: ngay khoảnh khắc dây nối tắt bắc cầu qua hai điểm này, một dòng điện nguy hiểm có thể hình thành bên trong dây dẫn. Sử dụng đồng hồ vạn năng theo cách này mang lại cho bạn một dây nối tắt có cầu chì bảo vệ (fused jumper wire): một mức độ an toàn gia tăng trong quy trình chẩn đoán của bạn.</p>
+
+<a class="page-marker" id="p2828" href="../liii.pdf#page=2855" target="_blank" rel="noopener" title="Mở trang gốc PDF 2855 (Trang sách 2828) trong liii.pdf">Trang 2828 ↗ PDF</a>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>Adler, Mortimer, “How to Mark a Book”, <em>The McGraw-Hill Reader</em>, McGraw-Hill Book Company, New York, NY, 1982.</p></div><div class="chapter-nav"><a class="btn" href="ch33.html">← Chương 33: An ninh mạng trong Hệ thống Đo lường</a><a class="btn" href="appA.html">Phụ lục A: Hoạt hình lật trang (Flip-book) →</a></div></article>
+  </main>
+</body>
+</html>

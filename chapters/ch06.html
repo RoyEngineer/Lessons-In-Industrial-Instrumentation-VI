@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch06" data-unit-file="ch06.html" data-unit-title="Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-6">Chương 6: Giới thiệu về thiết bị đo lường và điều khiển công nghiệp (Introduction to industrial instrumentation)</a></li>
+<li class="lvl-3"><a href="#s-6-1">6.1 Ví dụ: hệ thống điều khiển mức nước lò hơi (Example: boiler water level control system)</a></li>
+<li class="lvl-2"><a href="#s-6-2">6.2 Ví dụ: Khử trùng nước thải (wastewater disinfection)</a></li>
+<li class="lvl-2"><a href="#s-6-3">6.3 Ví dụ: Điều khiển nhiệt độ bình phản ứng hóa học (chemical reactor temperature control)</a></li>
+<li class="lvl-2"><a href="#s-6-4">6.4 Các loại thiết bị đo lường khác (Other types of instruments)</a></li>
+<li class="lvl-3"><a href="#s-6-4-1">6.4.1 Bộ chỉ thị (Indicators)</a></li>
+<li class="lvl-3"><a href="#s-6-4-2">6.4.2 Bộ ghi (Recorders)</a></li>
+<li class="lvl-3"><a href="#s-6-4-3">6.4.3 Công tắc quá trình và bộ báo động (Process switches and alarms)</a></li>
+<li class="lvl-2"><a href="#s-6-5">6.5 Tóm tắt (Summary)</a></li>
+<li class="lvl-2"><a href="#s-6-6">6.6 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 497–530 (PDF 524–557)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=524" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.524)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</h1>  <p class="chapter-subtitle">Introduction to industrial instrumentation</p></div><div class="reader-content"><a class="page-marker" id="p497" href="../liii.pdf#page=524" target="_blank" rel="noopener" title="Mở trang gốc PDF 524 (Trang sách 497) trong liii.pdf">Trang 497 ↗ PDF</a>
+
+<h2 id="ch-6">Chương 6: Giới thiệu về thiết bị đo lường và điều khiển công nghiệp (Introduction to industrial instrumentation)</h2>
+
+<p>Kỹ thuật đo lường và điều khiển (instrumentation) là ngành khoa học về đo lường và điều khiển tự động (automated measurement and control). Các ứng dụng của ngành khoa học này hiện diện khắp nơi trong nghiên cứu hiện đại, công nghiệp và đời sống hằng ngày. Từ hệ thống điều khiển động cơ ô tô, bộ ổn nhiệt (thermostat) gia dụng, hệ thống lái tự động (autopilot) trên máy bay cho đến quy trình sản xuất dược phẩm, tự động hóa luôn bao quanh chúng ta. Chương này sẽ giải thích một số nguyên lý nền tảng của kỹ thuật đo lường và điều khiển công nghiệp.</p>
+
+<p>Tất nhiên, bước đầu tiên là đo lường (measurement). Nếu chúng ta không thể đo lường một đại lượng nào đó, thì việc cố gắng điều khiển nó thực sự là vô nghĩa. “Đại lượng” này trong công nghiệp thường tồn tại dưới một trong các dạng sau:</p>
+
+<ul>
+  <li>Áp suất chất lưu (fluid pressure)</li>
+  <li>Lưu lượng chất lưu (fluid flow rate)</li>
+  <li>Nhiệt độ của một vật thể (temperature)</li>
+  <li>Thể tích chất lưu chứa trong bồn/bình (fluid volume)</li>
+  <li>Nồng độ hóa chất (chemical concentration)</li>
+  <li>Vị trí, chuyển động hoặc gia tốc của máy móc (machine position, motion, or acceleration)</li>
+  <li>Kích thước vật lý (physical dimensions) của một vật thể</li>
+  <li>Số lượng (kiểm kê) vật thể (count / inventory)</li>
+  <li>Điện áp, dòng điện hoặc điện trở (electrical voltage, current, or resistance)</li>
+</ul>
+
+<p>Một khi đã đo được đại lượng cần quan tâm, chúng ta thường truyền một tín hiệu (signal) biểu diễn đại lượng đó tới thiết bị chỉ thị (indicating device) hoặc thiết bị tính toán (computing device), nơi diễn ra tác động điều chỉnh của con người hoặc tác động tự động. Nếu tác động điều khiển là tự động, máy tính sẽ gửi tín hiệu tới một thiết bị điều khiển cuối cùng (final controlling device), thiết bị này sau đó sẽ tác động lên chính đại lượng đang được đo.</p>
+
+<a class="page-marker" id="p498" href="../liii.pdf#page=525" target="_blank" rel="noopener" title="Mở trang gốc PDF 525 (Trang sách 498) trong liii.pdf">Trang 498 ↗ PDF</a>
+
+<p>Thiết bị điều khiển cuối cùng này thường ở một trong các dạng sau:</p>
+
+<ul>
+  <li>Van điều khiển (control valve) — dùng để tiết lưu (throttling) lưu lượng của chất lưu</li>
+  <li>Động cơ điện (electric motor)</li>
+  <li>Bộ gia nhiệt điện (electric heater)</li>
+</ul>
+
+<p>Cả thiết bị đo lường và thiết bị điều khiển cuối cùng đều kết nối với một hệ thống vật lý mà ta gọi là quá trình (process). Để minh họa điều này dưới dạng sơ đồ khối tổng quát (general block diagram):</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0525_f01"><img src="../assets/images/ch06/p0525_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 498" /><figcaption>Hình minh họa — Trang sách 498</figcaption></figure>
+
+<p>Bộ ổn nhiệt gia dụng thông thường (home thermostat) là một ví dụ về hệ thống đo lường và điều khiển, trong đó nhiệt độ không khí bên trong ngôi nhà là “quá trình” (process) đang được điều khiển. Trong ví dụ này, bộ ổn nhiệt thường đảm nhiệm hai chức năng: cảm biến (sensing) và điều khiển (control), trong khi máy sưởi của ngôi nhà cung cấp thêm nhiệt để tăng nhiệt độ, và/hoặc máy điều hòa không khí lấy bớt nhiệt ra khỏi ngôi nhà để giảm nhiệt độ. Nhiệm vụ của hệ thống điều khiển này là duy trì nhiệt độ không khí ở một mức dễ chịu nào đó, với việc máy sưởi hoặc máy điều hòa thực hiện tác động hiệu chỉnh nhiệt độ nếu nó lệch quá xa so với giá trị mong muốn — được gọi là điểm đặt (setpoint).</p>
+
+<p>Các hệ thống đo lường và điều khiển công nghiệp có hệ thống thuật ngữ và tiêu chuẩn riêng biệt, và đó là trọng tâm chính của bài học này. Dưới đây là một số thuật ngữ đo lường – điều khiển phổ biến cùng định nghĩa của chúng:</p>
+
+<p><strong>Quá trình (Process):</strong> Hệ thống vật lý mà chúng ta đang cố gắng điều khiển hoặc đo lường. Ví dụ: hệ thống lọc nước, hệ thống đúc kim loại nóng chảy, lò hơi (steam boiler), phân xưởng lọc dầu, tổ máy phát điện.</p>
+
+<p><strong>Biến quá trình (Process Variable, viết tắt là PV):</strong> Đại lượng cụ thể mà chúng ta đang đo lường trong một quá trình. Ví dụ: áp suất (pressure), mức (level), nhiệt độ (temperature), lưu lượng (flow), độ dẫn điện (electrical conductivity), độ pH, vị trí (position), tốc độ (speed), độ rung (vibration).</p>
+
+<a class="page-marker" id="p499" href="../liii.pdf#page=526" target="_blank" rel="noopener" title="Mở trang gốc PDF 526 (Trang sách 499) trong liii.pdf">Trang 499 ↗ PDF</a>
+
+<p><strong>Điểm đặt (Setpoint, viết tắt là SP):</strong> Giá trị mà tại đó chúng ta mong muốn duy trì biến quá trình. Nói cách khác, đây là giá trị “mục tiêu” (target value) đối với biến quá trình.</p>
+
+<p><strong>Phần tử cảm biến sơ cấp (Primary Sensing Element, viết tắt là PSE):</strong> Thiết bị trực tiếp cảm nhận biến quá trình và chuyển đổi đại lượng cảm nhận được đó thành một dạng biểu diễn tương tự (analog representation) như điện áp, dòng điện, điện trở; lực cơ học, chuyển động, v.v. Ví dụ: cặp nhiệt điện (thermocouple), nhiệt điện trở (thermistor), ống Bourdon (bourdon tube), micro, chiết áp (potentiometer), tế bào điện hóa (electrochemical cell), cảm biến gia tốc (accelerometer).</p>
+
+<p><strong>Bộ chuyển đổi tín hiệu (Transducer):</strong> Thiết bị chuyển đổi một tín hiệu đo lường – điều khiển chuẩn hóa (standardized instrumentation signal) này sang một tín hiệu đo lường – điều khiển chuẩn hóa khác, và/hoặc thực hiện một dạng xử lý nào đó trên tín hiệu đó. Thiết bị này thường được gọi là bộ chuyển đổi (converter) và đôi khi được gọi là “rơ-le” (relay). Ví dụ: bộ chuyển đổi dòng-áp (I/P converter — chuyển đổi tín hiệu điện 4–20 mA sang tín hiệu khí nén 3–15 PSI), bộ chuyển đổi áp-dòng (P/I converter — chuyển đổi tín hiệu khí nén 3–15 PSI sang tín hiệu điện 4–20 mA), bộ khai căn (square-root extractor — tính căn bậc hai của tín hiệu đầu vào).</p>
+
+<p><em>Lưu ý:</em> Trong ngôn ngữ khoa học thông thường, “transducer” là bất kỳ thiết bị nào chuyển đổi một dạng năng lượng này sang dạng năng lượng khác, chẳng hạn như micro hoặc cặp nhiệt điện. Tuy nhiên, trong lĩnh vực đo lường và điều khiển công nghiệp, chúng ta thường dùng thuật ngữ “phần tử cảm biến sơ cấp” (primary sensing element) để mô tả khái niệm đó và dành riêng từ “transducer” để chỉ thiết bị chuyển đổi đối với các tín hiệu đo lường – điều khiển chuẩn hóa.</p>
+
+<p><strong>Bộ truyền tín hiệu (Transmitter):</strong> Thiết bị chuyển đổi tín hiệu do phần tử cảm biến sơ cấp (PSE) tạo ra thành một tín hiệu đo lường – điều khiển chuẩn hóa, chẳng hạn như áp suất khí nén 3–15 PSI, dòng điện một chiều 4–20 mA DC, gói tín hiệu số Fieldbus (Fieldbus digital signal packet), v.v., sau đó tín hiệu này có thể được truyền tới thiết bị chỉ thị, thiết bị điều khiển hoặc cả hai.</p>
+
+<p><strong>Giá trị giới hạn dưới và giới hạn trên (Lower- and Upper-range values, viết tắt lần lượt là LRV và URV):</strong> Các giá trị của phép đo quá trình được quy ước tương ứng với 0% và 100% dải đo đã hiệu chuẩn (calibrated range) của bộ truyền tín hiệu. Ví dụ, nếu một bộ truyền nhiệt độ (temperature transmitter) được hiệu chuẩn để đo dải nhiệt độ bắt đầu từ 300 °C và kết thúc ở 500 °C, thì LRV của nó sẽ là 300 °C và URV của nó sẽ là 500 °C.</p>
+
+<p><strong>Điểm không và Dải đo (Zero và Span):</strong> Các cách mô tả thay thế cho LRV và URV đối với hai điểm 0% và 100% trong dải đo đã hiệu chuẩn của thiết bị. “Zero” chỉ điểm bắt đầu của dải đo thiết bị (tương đương với LRV), trong khi “span” chỉ độ rộng của dải đo đó (\(\text{URV} - \text{LRV}\)). Ví dụ, nếu một bộ truyền nhiệt độ được hiệu chuẩn để đo dải nhiệt độ bắt đầu từ 300 °C và kết thúc ở 500 °C, thì zero của nó sẽ là 300 °C và span của nó sẽ là 200 °C.</p>
+
+<p><strong>Bộ điều khiển (Controller):</strong> Thiết bị nhận tín hiệu biến quá trình (PV) từ phần tử cảm biến sơ cấp (PSE) hoặc bộ truyền tín hiệu (transmitter), so sánh tín hiệu đó với giá trị mong muốn (gọi là điểm đặt — setpoint) của biến quá trình đó, và tính toán một giá trị tín hiệu đầu ra (output signal) phù hợp để gửi tới phần tử điều khiển cuối cùng (FCE) như động cơ điện hoặc van điều khiển.</p>
+
+<p><strong>Phần tử điều khiển cuối cùng (Final Control Element, viết tắt là FCE):</strong> Thiết bị nhận tín hiệu đầu ra từ bộ điều khiển để trực tiếp tác động lên quá trình. Ví dụ: động cơ điện biến tốc (variable-speed electric motor), van điều khiển (control valve), bộ gia nhiệt điện (electric heater).</p>
+
+<p><strong>Biến điều khiển / Biến thao tác (Manipulated Variable, viết tắt là MV):</strong> Đại lượng trong một quá trình mà chúng ta điều chỉnh hoặc tác động nhằm làm thay đổi biến quá trình (PV). Thuật ngữ này cũng được dùng để mô tả tín hiệu đầu ra do bộ điều khiển tạo ra; tức là tín hiệu ra lệnh (“thao tác”) cho phần tử điều khiển cuối cùng để tác động lên quá trình.</p>
+
+<a class="page-marker" id="p500" href="../liii.pdf#page=527" target="_blank" rel="noopener" title="Mở trang gốc PDF 527 (Trang sách 500) trong liii.pdf">Trang 500 ↗ PDF</a>
+
+<p><strong>Chế độ tự động (Automatic mode):</strong> Trạng thái khi bộ điều khiển tạo ra tín hiệu đầu ra dựa trên mối quan hệ giữa biến quá trình (PV) và điểm đặt (SP).</p>
+
+<p><strong>Chế độ bằng tay (Manual mode):</strong> Trạng thái khi khả năng ra quyết định của bộ điều khiển được bỏ qua (bypassed) để cho phép người vận hành trực tiếp xác định tín hiệu đầu ra gửi tới phần tử điều khiển cuối cùng.</p>
+
+<p>Bây giờ chúng ta sẽ tìm hiểu một số ví dụ thực tế về các hệ thống đo lường và điều khiển để bạn nắm rõ hơn những khái niệm nền tảng này.</p>
+
+<h3 id="s-6-1">6.1 Ví dụ: hệ thống điều khiển mức nước lò hơi (Example: boiler water level control system)</h3>
+
+<p>Lò hơi (steam boilers) rất phổ biến trong công nghiệp, chủ yếu vì năng lượng hơi nước cực kỳ hữu ích. Các ứng dụng phổ biến của hơi nước trong công nghiệp bao gồm thực hiện công cơ học (ví dụ: động cơ hơi nước làm chuyển động một loại máy móc nào đó), gia nhiệt (heating), tạo chân không (thông qua việc sử dụng “bộ phun hơi” — steam ejectors), và hỗ trợ các quá trình hóa học (ví dụ: quá trình reforming khí tự nhiên thành hydro và cacbon điôxit).</p>
+
+<p>Quá trình chuyển hóa nước thành hơi nước khá đơn giản: đun nóng nước cho đến khi sôi. Bất kỳ ai từng đun sôi một nồi nước để nấu ăn đều biết quá trình này diễn ra như thế nào. Tuy nhiên, việc tạo ra hơi nước liên tục lại phức tạp hơn một chút. Một biến quan trọng cần đo và điều khiển trong lò hơi liên tục là mức nước bên trong “bao hơi” (steam drum — bình chứa phía trên trong lò hơi ống nước (water-tube boiler)). Để tạo ra dòng hơi nước liên tục một cách an toàn và hiệu quả, chúng ta phải đảm bảo mức nước trong bao hơi không bao giờ xuống quá thấp hoặc dâng quá cao. Nếu không đủ nước trong bao hơi, các ống nước (water tubes) có thể bị cạn khô và bị cháy thủng do sức nóng của ngọn lửa. Nếu có quá nhiều nước trong bao hơi, nước lỏng có thể bị cuốn theo dòng hơi nước, gây ra sự cố ở phía hạ lưu (downstream).</p>
+
+<a class="page-marker" id="p501" href="../liii.pdf#page=528" target="_blank" rel="noopener" title="Mở trang gốc PDF 528 (Trang sách 501) trong liii.pdf">Trang 501 ↗ PDF</a>
+
+<p>Trong hình minh họa tiếp theo, bạn có thể thấy các thành phần thiết yếu của một hệ thống điều khiển mức nước (water level control system), gồm bộ truyền tín hiệu, bộ điều khiển và van điều khiển:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0528_f01"><img src="../assets/images/ch06/p0528_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 501" /><figcaption>Hình minh họa — Trang sách 501</figcaption></figure>
+
+<p>Thiết bị đầu tiên trong hệ thống điều khiển này là bộ truyền mức (level transmitter), hay “LT”. Mục đích của thiết bị này là cảm nhận mức nước trong bao hơi và báo cáo (“truyền”) phép đo đó tới bộ điều khiển dưới dạng một tín hiệu. Trong trường hợp này, loại tín hiệu là khí nén (pneumatic): một áp suất không khí biến thiên được truyền qua các ống kim loại hoặc ống nhựa. Mức nước trong bao hơi càng cao thì áp suất khí do bộ truyền mức xuất ra càng lớn. Vì bộ truyền tín hiệu là loại khí nén nên nó phải được cấp một nguồn khí nén sạch (clean, compressed air) để hoạt động. Đây chính là ý nghĩa của đường ống “A.S.” (Air Supply — nguồn cấp khí) đi vào phía trên bộ truyền tín hiệu.</p>
+
+<p>Tín hiệu khí nén này được gửi tới thiết bị tiếp theo trong hệ thống điều khiển là bộ điều khiển chỉ thị mức (level indicating controller), hay “LIC”. Mục đích của thiết bị này là so sánh tín hiệu của bộ truyền mức với giá trị điểm đặt (setpoint) do người vận hành nhập vào, đại diện cho mức nước mong muốn trong bao hơi. Sau đó, bộ điều khiển tạo ra một tín hiệu đầu ra yêu cầu van điều khiển đưa thêm hoặc bớt nước vào lò hơi để duy trì mức nước bao hơi tại điểm đặt. Giống như bộ truyền tín hiệu, bộ điều khiển trong hệ thống này cũng là loại khí nén, hoạt động hoàn toàn bằng khí
+<a class="page-marker" id="p502" href="../liii.pdf#page=529" target="_blank" rel="noopener" title="Mở trang gốc PDF 529 (Trang sách 502) trong liii.pdf">Trang 502 ↗ PDF</a>
+nén. Điều này có nghĩa là đầu ra của bộ điều khiển cũng là một tín hiệu áp suất khí biến thiên, tương tự như tín hiệu đầu ra của bộ truyền mức. Tất nhiên, bộ điều khiển đòi hỏi một nguồn cấp khí nén sạch liên tục để vận hành, điều này giải thích cho đường ống “A.S.” (Air Supply) kết nối vào nó.</p>
+
+<p>Thiết bị cuối cùng trong hệ thống điều khiển này là van điều khiển (control valve), được vận hành trực tiếp bởi tín hiệu áp suất khí do bộ điều khiển xuất ra. Mục đích của nó là tác động lên lưu lượng nước cấp vào lò hơi, “tiết lưu” (throttling) dòng nước nhiều hơn hoặc ít hơn theo quyết định của bộ điều khiển. Loại van điều khiển cụ thể này sử dụng một màng ngăn (diaphragm) lớn và một lò xo (spring) lớn để mở van rộng hơn khi áp suất tín hiệu tăng và đóng van lại nhiều hơn khi áp suất tín hiệu giảm.</p>
+
+<p>Khi bộ điều khiển được đặt ở chế độ “tự động” (automatic mode), nó sẽ dịch chuyển van điều khiển tới bất kỳ vị trí nào cần thiết để duy trì mức nước bao hơi không đổi. Cụm từ “bất kỳ vị trí nào cần thiết” cho thấy mối quan hệ giữa tín hiệu đầu ra bộ điều khiển, tín hiệu biến quá trình (PV) và điểm đặt (SP) là khá phức tạp. Nếu bộ điều khiển cảm nhận được mức nước cao hơn điểm đặt, nó sẽ đóng bớt van lại nhiều đến mức cần thiết để hạ mức nước xuống bằng điểm đặt. Ngược lại, nếu bộ điều khiển cảm nhận được mức nước thấp hơn điểm đặt, nó sẽ mở van ra rộng đến mức cần thiết để nâng mức nước lên bằng điểm đặt.</p>
+
+<p>Theo nghĩa thực tế, điều này có nghĩa là tín hiệu đầu ra của bộ điều khiển (tương ứng với độ mở van) ở chế độ tự động phụ thuộc vào tải quá trình (process load — tức là lượng hơi nước đang được sử dụng từ lò hơi) nhiều tương đương với sự phụ thuộc vào điểm đặt (tức là nơi ta muốn duy trì mức nước). Hãy xem xét tình huống khi nhu cầu hơi nước từ lò hơi rất thấp. Nếu không có nhiều hơi nước được rút ra khỏi lò hơi, điều đó có nghĩa là có ít nước được đun sôi thành hơi và do đó ít nhu cầu bơm thêm nước cấp (feedwater) vào lò hơi. Vì vậy, trong tình huống này, ta có thể dự đoán van điều khiển sẽ lơ lửng gần vị trí đóng hoàn toàn (fully-closed), chỉ cho vừa đủ lượng nước vào lò hơi để giữ mức nước bao hơi tại điểm đặt. Tuy nhiên, nếu nhu cầu hơi nước từ lò hơi này cao, tốc độ bay hơi sẽ lớn hơn nhiều. Điều này có nghĩa là hệ thống điều khiển phải bổ sung nước cấp vào lò hơi với lưu lượng lớn hơn nhiều để duy trì mức nước bao hơi tại điểm đặt. Trong tình huống này, ta sẽ thấy van điều khiển tiến gần hơn nhiều tới vị trí mở hoàn toàn (fully-open) khi hệ thống điều khiển “làm việc vất vả hơn” để giữ mức nước không đổi trong bao hơi. Như vậy, ta thấy bộ điều khiển tự động định vị van điều khiển để phản ứng với các điều kiện vận hành khác nhau của lò hơi ngay cả khi điểm đặt không đổi.</p>
+
+<p>Người vận hành giám sát lò hơi này có tùy chọn chuyển bộ điều khiển sang chế độ “bằng tay” (manual mode). Ở chế độ này, vị trí van điều khiển nằm dưới sự điều khiển trực tiếp của người vận hành, và bộ điều khiển về cơ bản bỏ qua tín hiệu gửi về từ bộ truyền mức nước. Vì là một bộ điều khiển có chỉ thị (indicating controller), mặt hiển thị (faceplate) của bộ điều khiển vẫn sẽ cho biết lượng nước đang có trong bao hơi, nhưng giờ đây trách nhiệm duy nhất thuộc về người vận hành trong việc điều chỉnh van điều khiển tới vị trí thích hợp để giữ mức nước tại điểm đặt — ở chế độ bằng tay, bộ điều khiển không tự thực hiện bất kỳ tác động hiệu chỉnh nào. Chế độ bằng tay rất hữu ích cho người vận hành trong các điều kiện khởi động (start-up) và ngừng máy (shut-down). Nó cũng hữu ích cho kỹ thuật viên thiết bị đo (instrument technicians) khi xử lý sự cố (troubleshooting) các hệ thống điều khiển hoạt động bất thường. Việc chuyển bộ điều khiển sang chế độ bằng tay cũng giống như việc tắt hệ thống kiểm soát hành trình (cruise control) trên ô tô, chuyển quyền điều khiển công suất động cơ từ máy tính của xe trở lại cho người lái. Ta có thể dễ dàng hình dung một thợ máy ô tô cần điều chỉnh bướm ga động cơ xe “bằng tay” (tức là tắt cruise control) để chẩn đoán chính xác sự cố của động cơ hoặc hệ thống truyền động. Điều này cũng đúng đối với các quá trình công nghiệp, nơi kỹ thuật viên thiết bị đo có thể cần đưa bộ điều khiển sang chế độ bằng tay để chẩn đoán chính xác các sự cố của bộ truyền tín hiệu hoặc van điều khiển.</p>
+
+<a class="page-marker" id="p503" href="../liii.pdf#page=530" target="_blank" rel="noopener" title="Mở trang gốc PDF 530 (Trang sách 503) trong liii.pdf">Trang 503 ↗ PDF</a>
+
+<p>Như đã đề cập trước đó, đây là một ví dụ về hệ thống điều khiển khí nén (pneumatic control system), trong đó tất cả các thiết bị đều vận hành bằng khí nén và sử dụng khí nén làm môi chất truyền tín hiệu. Thiết bị đo lường và điều khiển khí nén là một công nghệ lâu đời, có từ đầu thế kỷ XX. Mặc dù hầu hết các thiết bị hiện đại đều mang bản chất điện tử, thiết bị khí nén vẫn có chỗ đứng ứng dụng trong công nghiệp. Tiêu chuẩn công nghiệp phổ biến nhất cho tín hiệu áp suất khí nén là 3 đến 15 PSI, với 3 PSI biểu diễn điểm cuối thấp của thang đo (low end-of-scale) và 15 PSI biểu diễn điểm cuối cao của thang đo (high end-of-scale). Các dải áp suất thay thế cho tín hiệu khí nén đôi khi bắt gặp trong công nghiệp bao gồm 3 đến 27 PSI và 6 đến 30 PSI. Bảng dưới đây thể hiện mối quan hệ giữa áp suất tín hiệu khí và mức nước trong bao hơi đối với bộ truyền mức 3–15 PSI của lò hơi này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0530_f01"><img src="../assets/images/ch06/p0530_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 503" /><figcaption>Hình minh họa — Trang sách 503</figcaption></figure>
+
+<p>Cần lưu ý rằng bảng này giả định bộ truyền tín hiệu đo toàn bộ dải mức nước có thể có trong bao hơi. Thông thường thì không phải như vậy. Thay vào đó, bộ truyền tín hiệu sẽ được hiệu chuẩn (calibrated) sao cho nó chỉ cảm nhận một dải mức nước hẹp gần phần giữa của bao hơi. Do đó, 3 PSI (0%) sẽ không tương ứng với một bao hơi cạn rỗng, và 15 PSI (100%) cũng sẽ không tương ứng với một bao hơi đầy tràn hoàn toàn. Việc hiệu chuẩn bộ truyền tín hiệu như vậy giúp tránh nguy cơ thực sự làm bao hơi cạn kiệt hoàn toàn hoặc đầy tràn hoàn toàn trong trường hợp người vận hành đặt nhầm giá trị điểm đặt gần một trong hai đầu cực của thang đo.</p>
+
+<p>Một bảng ví dụ minh họa kiểu hiệu chuẩn bộ truyền tín hiệu thực tế này được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0530_f02"><img src="../assets/images/ch06/p0530_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 503" /><figcaption>Hình minh họa — Trang sách 503</figcaption></figure>
+
+<a class="page-marker" id="p504" href="../liii.pdf#page=531" target="_blank" rel="noopener" title="Mở trang gốc PDF 531 (Trang sách 504) trong liii.pdf">Trang 504 ↗ PDF</a>
+
+<p>Bộ điều khiển mức bao hơi (steam drum level controller) của lò hơi xuất ra một tín hiệu ngõ ra khí nén (pneumatic output signal) đến van điều khiển (control valve), sử dụng cùng chuẩn 3 đến 15 PSI để ra lệnh các vị trí van khác nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0531_f01"><img src="../assets/images/ch06/p0531_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 504" /><figcaption>Hình minh họa — Trang sách 504</figcaption></figure>
+
+<p>Mặc dù cùng một dải áp suất khí nén (3 đến 15 PSI) được dùng để biểu diễn mức nước trong bao hơi và vị trí của van điều khiển, không hề có sự tương ứng đơn giản nào giữa hai tín hiệu này. Một hiểu lầm phổ biến đối với sinh viên mới tiếp cận chủ đề này là cho rằng tín hiệu của bộ truyền (transmitter) — tức biến quá trình (Process Variable - PV) — và tín hiệu ngõ ra của bộ điều khiển (controller output signal) phải giống hệt nhau. Điều này không đúng. Thông thường, tín hiệu 3-15 PSI biểu diễn mức sẽ có giá trị khác với tín hiệu 3-15 PSI điều khiển van, bởi vì hai tín hiệu đó đại diện cho hai biến hoàn toàn khác nhau trong hệ thống lò hơi. Như chúng ta đã thấy trước đó, tín hiệu ngõ ra từ một bộ điều khiển ở chế độ tự động (automatic mode) phụ thuộc vào các điều kiện quá trình nhiều tương đương với việc nó phụ thuộc vào biến đo được (measured variable). Sai lầm này giống như việc nghĩ rằng tín hiệu tốc độ đường bộ trong hệ thống kiểm soát hành trình ô tô (automobile cruise control system) (“biến quá trình” hay PV) phải có cùng giá trị với tín hiệu do máy tính kiểm soát hành trình gửi đến bộ điều khiển chân ga của động cơ (tín hiệu “ngõ ra” của bộ điều khiển). Đúng là hai tín hiệu này có liên quan đến nhau, nhưng vì chúng đại diện cho hai thông số khác nhau trong hệ thống được điều khiển, ta không có lý do gì để kỳ vọng giá trị của chúng sẽ bằng nhau ngoại trừ sự trùng hợp ngẫu nhiên.</p>
+
+<a class="page-marker" id="p505" href="../liii.pdf#page=532" target="_blank" rel="noopener" title="Mở trang gốc PDF 532 (Trang sách 505) trong liii.pdf">Trang 505 ↗ PDF</a>
+
+<h2 id="s-6-2">6.2 Ví dụ: Khử trùng nước thải (wastewater disinfection)</h2>
+
+<p>Bước cuối cùng trong xử lý nước thải trước khi xả ra môi trường tự nhiên là tiêu diệt mọi vi sinh vật có hại (ví dụ: virus, vi khuẩn) bên trong nó. Quá trình này được gọi là khử trùng (disinfection), và khí clo là một tác nhân khử trùng rất hiệu quả. Tuy nhiên, cũng giống như việc pha quá ít clo vào dòng nước đầu ra (nước thải sau xử lý - effluent) là không tốt vì có thể không khử trùng nước đủ triệt để, việc bơm quá nhiều clo vào dòng nước đầu ra cũng tiềm ẩn nguy hiểm vì khi đó ta có thể bắt đầu gây ngộ độc cho động vật và các vi sinh vật có lợi trong môi trường tự nhiên.</p>
+
+<p>Để đảm bảo lượng clo châm vào phù hợp, ta phải sử dụng một thiết bị phân tích clo hòa tan (dissolved chlorine analyzer) để đo nồng độ clo trong nước đầu ra, và sử dụng một bộ điều khiển (controller) để tự động điều chỉnh van điều khiển clo nhằm châm đúng lượng clo tại mọi thời điểm. Lưu đồ đường ống và thiết bị đo lường điều khiển P&amp;ID (Process and Instrument Diagram) sau đây minh họa cấu trúc của một hệ thống điều khiển như vậy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0532_f01"><img src="../assets/images/ch06/p0532_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 505" /><figcaption>Hình minh họa — Trang sách 505</figcaption></figure>
+
+<p>Khí clo đi qua van điều khiển sẽ hòa trộn với dòng nước đầu vào (influent), sau đó có thời gian khử trùng trong bể tiếp xúc (contact chamber) trước khi thoát ra môi trường.</p>
+
+<p>Bộ truyền được ký hiệu là “AT” (Analytical Transmitter - Bộ truyền phân tích) vì chức năng của nó là phân tích nồng độ clo hòa tan trong nước và truyền thông tin này đến hệ thống điều khiển. Ký hiệu “Cl2” (ký hiệu hóa học của phân tử clo) viết gần vòng tròn ký hiệu bộ truyền cho biết đây là thiết bị phân tích clo. Đường nét đứt đi ra từ bộ truyền cho ta biết tín hiệu mang bản chất điện, chứ không phải khí nén như trong ví dụ trước đó (hệ thống điều khiển lò hơi). Tiêu chuẩn phổ biến và khả dĩ nhất cho tín hiệu điện tử trong công nghiệp là dòng một chiều 4 đến 20 miliampe (4 to 20 milliamps DC), biểu diễn nồng độ clo theo cách rất giống với cách tiêu chuẩn tín hiệu khí nén 3 đến 15 PSI biểu diễn mức nước bao hơi trong lò hơi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0532_f02"><img src="../assets/images/ch06/p0532_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 505" /><figcaption>Hình minh họa — Trang sách 505</figcaption></figure>
+
+<a class="page-marker" id="p506" href="../liii.pdf#page=533" target="_blank" rel="noopener" title="Mở trang gốc PDF 533 (Trang sách 506) trong liii.pdf">Trang 506 ↗ PDF</a>
+
+<p>Bộ điều khiển được ký hiệu là “AIC” vì nó là Bộ điều khiển chỉ thị phân tích (Analytical Indicating Controller). Các bộ điều khiển luôn được đặt tên theo biến quá trình mà chúng chịu trách nhiệm điều khiển, trong trường hợp này là phép phân tích clo của dòng nước đầu ra. “Indicating” (chỉ thị) có nghĩa là có một dạng màn hình hiển thị nào đó mà người vận hành hoặc kỹ thuật viên có thể đọc được để xem nồng độ clo. “SP” đề cập đến giá trị đặt (setpoint) do người vận hành nhập vào, giá trị mà bộ điều khiển cố gắng duy trì bằng cách điều chỉnh vị trí của van châm clo.</p>
+
+<p>Đường nét đứt đi từ bộ điều khiển đến van cho thấy một tín hiệu điện tử khác: một lần nữa là tín hiệu dòng điện một chiều 4 đến 20 mA. Cũng giống như tiêu chuẩn tín hiệu khí nén 3 đến 15 PSI trong hệ thống điều khiển lò hơi bằng khí nén, cường độ dòng điện trên đường tín hiệu này liên hệ trực tiếp đến một vị trí van xác định:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0533_f01"><img src="../assets/images/ch06/p0533_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 506" /><figcaption>Hình minh họa — Trang sách 506</figcaption></figure>
+
+<p>Lưu ý: hoàn toàn có thể, và trong một số trường hợp thậm chí còn được ưu tiên hơn, có một bộ truyền hoặc một van điều khiển đáp ứng theo chiều nghịch (reverse fashion) đối với tín hiệu thiết bị đo chẳng hạn như 3 đến 15 PSI hoặc 4 đến 20 miliampe. Ví dụ, van này có thể được thiết lập để mở hoàn toàn ở 4 mA và đóng hoàn toàn ở 20 mA. Điểm chính cần nhận thức ở đây là cả biến quá trình do bộ truyền cảm nhận lẫn vị trí của van điều khiển đều được biểu diễn theo tỷ lệ thuận (hoặc tỷ lệ tương ứng) bởi các tín hiệu tương tự (analog signals).</p>
+
+<p>Cũng giống như các tín hiệu khí nén 3 đến 15 PSI dùng để biểu diễn mức nước và vị trí van điều khiển trong lò hơi đã xem trước đó, hai tín hiệu dòng điện 4 đến 20 miliampe trong hệ thống này đại diện cho hai biến khác nhau trong hệ thống và do đó sẽ không bằng nhau ngoại trừ sự trùng hợp ngẫu nhiên. Một hiểu lầm phổ biến đối với những người mới học về tín hiệu thiết bị đo tương tự là cho rằng tín hiệu của bộ truyền (“Biến quá trình” - Process Variable) phải có giá trị giống hệt tín hiệu của van điều khiển (“Biến thao tác” - Manipulated Variable hay “Ngõ ra” - Output), nhưng điều này không đúng.</p>
+
+<p>Chữ cái “M” bên trong vòng tròn ký hiệu van điều khiển cho chúng ta biết đây là van truyền động bằng động cơ (motor-actuated valve). Thay vì sử dụng khí nén đẩy lên màng ngăn có lò xo nén (spring-loaded diaphragm) như trong hệ thống điều khiển lò hơi, van này được truyền động bởi một động cơ điện quay một cơ cấu giảm tốc bằng bánh răng (gear-reduction mechanism). Cơ cấu giảm tốc cho phép ty van điều khiển (control valve stem) chuyển động chậm ngay cả khi động cơ quay với tốc độ nhanh. Một mạch điều khiển điện tử chuyên dụng bên trong bộ truyền động van (valve actuator) sẽ điều biến công suất điện cấp cho động cơ điện nhằm đảm bảo vị trí van khớp chính xác với tín hiệu do bộ điều khiển gửi tới. Thực chất, bản thân bộ phận này cũng là một hệ thống điều khiển khác, điều khiển vị trí van theo một tín hiệu “giá trị đặt” được gửi bởi một thiết bị khác (trong trường hợp này là bộ điều khiển AIT đang ra lệnh cho van phải đi đến vị trí nào).</p>
+
+<a class="page-marker" id="p507" href="../liii.pdf#page=534" target="_blank" rel="noopener" title="Mở trang gốc PDF 534 (Trang sách 507) trong liii.pdf">Trang 507 ↗ PDF</a>
+
+<h2 id="s-6-3">6.3 Ví dụ: Điều khiển nhiệt độ bình phản ứng hóa học (chemical reactor temperature control)</h2>
+
+<p>Đôi khi ta bắt gặp sự đa dạng của các chuẩn tín hiệu thiết bị đo trong cùng một hệ thống điều khiển. Trường hợp này xảy ra ở hệ thống điều khiển nhiệt độ bình phản ứng hóa học sau đây, nơi ba chuẩn tín hiệu khác nhau truyền tải thông tin giữa các thiết bị đo lường. Một lưu đồ P&amp;ID (Process and Instrument Diagram) thể hiện mối quan hệ tương hỗ giữa đường ống công nghệ, bình chứa và các thiết bị đo:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0534_f01"><img src="../assets/images/ch06/p0534_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 507" /><figcaption>Hình minh họa — Trang sách 507</figcaption></figure>
+
+<p>Mục đích của hệ thống điều khiển này là đảm bảo dung dịch hóa chất bên trong bình phản ứng (reactor vessel) được duy trì ở một nhiệt độ không đổi. Một “lớp vỏ áo” gia nhiệt bằng hơi nước (steam-heated “jacket”) bao bọc quanh bình phản ứng, truyền nhiệt từ hơi nước vào dung dịch hóa chất bên trong. Hệ thống điều khiển duy trì nhiệt độ không đổi bằng cách đo nhiệt độ của bình phản ứng, và điều tiết (throttling) lượng hơi nước từ lò hơi cấp vào vỏ áo gia nhiệt để bổ sung thêm hoặc giảm bớt nhiệt khi cần thiết.</p>
+
+<p>Như thường lệ, ta bắt đầu với bộ truyền nhiệt độ (temperature transmitter), đặt gần đáy bình. Lưu ý kiểu đường nét khác biệt được dùng để nối bộ truyền nhiệt độ (TT) với bộ điều khiển chỉ thị nhiệt độ (temperature-indicating controller - TIC): các hình thoi rỗng có đoạn thẳng nối ở giữa. Ký hiệu này biểu thị một tín hiệu thiết bị đo điện tử số (digital electronic instrument signal) – đôi khi được gọi là bus trường (fieldbus) – thay vì kiểu tương tự (như 4 đến 20 mA hay 3 đến 15 PSI). Bộ truyền trong hệ thống này thực chất là một máy tính số, và bộ điều khiển cũng vậy. Bộ truyền báo cáo biến quá trình (nhiệt độ bình phản ứng) cho bộ điều khiển bằng các bit thông tin số. Ở đây không có thang đo tương tự từ 4 đến 20 miliampe, mà thay vào đó là các xung điện áp/dòng điện biểu diễn các trạng thái 0 và 1 của dữ liệu nhị phân (binary data).</p>
+
+<a class="page-marker" id="p508" href="../liii.pdf#page=535" target="_blank" rel="noopener" title="Mở trang gốc PDF 535 (Trang sách 508) trong liii.pdf">Trang 508 ↗ PDF</a>
+
+<p>Các tín hiệu thiết bị đo số có khả năng truyền tải nhiều điểm dữ liệu thay vì chỉ một điểm dữ liệu đơn lẻ như trường hợp tín hiệu thiết bị đo tương tự. Điều này có nghĩa là tín hiệu số có thể truyền tải thông tin trạng thái thiết bị (chẳng hạn như kết quả kiểm tra tự chẩn đoán - self-diagnostic test results) bên cạnh giá trị đo cơ bản. Nói cách khác, tín hiệu số đi ra từ bộ truyền này không chỉ cho bộ điều khiển biết bình phản ứng đang nóng đến mức nào, mà còn có thể thông báo cho bộ điều khiển biết bộ truyền đang hoạt động tốt ra sao.</p>
+
+<p>Đường nét đứt đi ra khỏi bộ điều khiển cho thấy nó là tín hiệu điện tử tương tự: rất có thể là dòng một chiều 4 đến 20 miliampe. Tuy nhiên, tín hiệu điện tử này không đi thẳng đến van điều khiển. Nó đi qua một thiết bị ký hiệu là “TY”, vốn là một bộ chuyển đổi tín hiệu (transducer) để chuyển đổi tín hiệu điện tử 4 đến 20 mA thành tín hiệu khí nén 3 đến 15 PSI, sau đó tín hiệu khí nén này mới tác động lên van. Về bản chất, bộ chuyển đổi tín hiệu này hoạt động như một bộ điều áp khí nén điều khiển bằng điện, lấy áp suất khí nén nguồn (thường từ 20 đến 25 PSI) và điều chỉnh giảm xuống mức được ra lệnh bởi tín hiệu ngõ ra điện tử của bộ điều khiển. Tại van điều khiển nhiệt độ (temperature control valve - TV), tín hiệu áp suất khí nén 3 đến 15 PSI tác dụng một lực lên màng ngăn (diaphragm) để dịch chuyển cơ cấu van chống lại lực hãm của một lò xo lớn. Kết cấu và nguyên lý hoạt động của van này giống với van nước cấp trong hệ thống điều khiển mức nước lò hơi bằng khí nén. Các chữ cái “ATO” ngay bên dưới ký hiệu van có nghĩa là “Air-To-Open” (cấp khí để mở), chỉ chiều chuyển động của cơ cấu van này (mở rộng hơn) khi áp suất tín hiệu khí nén cấp vào bộ truyền động của nó tăng lên.</p>
+
+<p>Một chi tiết không thể hiện trên sơ đồ này, nhưng lại cực kỳ quan trọng đối với sự vận hành của hệ thống điều khiển nhiệt độ, là chiều tác động (direction of action) của bộ điều khiển khi ở chế độ tự động. Người ta có thể cấu hình các bộ điều khiển đa dụng (general-purpose controllers) để hoạt động theo kiểu tác động thuận (direct action), trong đó tín hiệu biến quá trình tăng tự động dẫn đến tín hiệu ngõ ra tăng, hoặc theo kiểu tác động nghịch (reverse action), trong đó tín hiệu biến quá trình tăng tự động dẫn đến tín hiệu ngõ ra giảm. Một cách hiệu quả để xác định đúng chiều tác động cho bất kỳ bộ điều khiển quá trình nào là thực hiện một “thí nghiệm tư duy” (thought experiment)<sup>1</sup>, trong đó ta hình dung biến quá trình đang tăng dần theo thời gian, rồi xác định tín hiệu ngõ ra của bộ điều khiển cần thay đổi theo hướng nào để đưa giá trị biến quá trình trở về giá trị đặt dựa trên tác động của phần tử điều khiển cuối (final control element) trong quá trình.</p>
+
+<p>Trong quá trình này, hãy giả sử nhiệt độ bình phản ứng đang tăng lên vì một lý do nào đó, chẳng hạn như nhiệt độ dòng nguyên liệu đi vào bình phản ứng tăng lên. Khi nhiệt độ tăng, bộ điều khiển phải giảm lượng hơi nước cấp vào lớp vỏ gia nhiệt bao quanh bình phản ứng để hiệu chỉnh sự thay đổi nhiệt độ này. Với một van hơi kiểu cấp khí để mở (air-to-open - ATO), điều này đòi hỏi phải giảm tín hiệu áp suất khí nén đến van nhằm đóng van lại bớt và giảm lượng nhiệt cấp vào bình phản ứng. Do đó, nếu một tín hiệu biến quá trình tăng đòi hỏi một tín hiệu ngõ ra bộ điều khiển giảm, thì trong trường hợp này bộ điều khiển cần được cấu hình ở chế độ tác động nghịch (reverse action).</p>
+
+<p>Ta có thể dễ dàng hình dung những lý do khiến bộ điều khiển nhiệt độ trong quá trình này phải được cấu hình sang tác động thuận (direct action) thay vì tác động nghịch. Nếu hệ thống đường ống được sửa đổi sao cho van điều khiển điều tiết lưu lượng chất làm mát (coolant) vào bình phản ứng thay vì hơi nước, thì nhiệt độ tăng sẽ đòi hỏi van phải mở rộng hơn, điều này chỉ xảy ra nếu bộ điều khiển được cấu hình theo tác động thuận. Một khả năng khác, nếu van hơi là loại cấp khí để đóng (air-to-close - ATC) thay vì cấp khí để mở (ATO), thì nhiệt độ bình phản ứng tăng (đòi hỏi cấp ít hơi nước vào bình hơn) sẽ buộc bộ điều khiển phải xuất ra tín hiệu tăng dần đến van, sao cho áp suất khí nén lớn hơn đẩy van đóng chặt hơn.</p>
+
+<aside class="footnote"><p><sup>1</sup>Để biết thêm thông tin về cách thực hiện “thí nghiệm tư duy” (“thought experiments”), hãy tham khảo tiểu mục của cuốn sách này có tiêu đề “Sử dụng thí nghiệm tư duy” (“Using Thought Experiments”) (34.3.4) bắt đầu từ trang 2771.</p></aside>
+
+<a class="page-marker" id="p509" href="../liii.pdf#page=536" target="_blank" rel="noopener" title="Mở trang gốc PDF 536 (Trang sách 509) trong liii.pdf">Trang 509 ↗ PDF</a>
+
+<p>Một ví dụ về hệ thống điều khiển nhiệt độ phản ứng hóa học đòi hỏi bộ điều khiển tác động thuận được minh họa trong bức ảnh sau. Ở đây, ta thấy một bồn thép không gỉ có vỏ áo (jacketed stainless-steel vessel) được dùng để lên men bia ở nhiệt độ lạnh. Lớp vỏ áo bao quanh bồn này được bơm đầy dung dịch glycol làm lạnh (chilled glycol solution, tương tự chất chống đông ô tô) để rút nhiệt ra khỏi mẻ bia đang lên men và duy trì nhiệt độ của nó thấp hơn nhiều so với nhiệt độ môi trường xung quanh:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0536_f01"><img src="../assets/images/ch06/p0536_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 509" /><figcaption>Hình minh họa — Trang sách 509</figcaption></figure>
+
+<p>Nếu bia trở nên quá ấm, bộ điều khiển sẽ gửi một tín hiệu tăng lên đến van glycol để đưa nhiều glycol lạnh hơn chảy qua lớp vỏ áo của bồn nhằm lấy bớt nhiệt từ bia. Vì mối quan hệ giữa biến quá trình và ngõ ra của bộ điều khiển là thuận chiều (tức là PV tăng dẫn đến Output tăng), nên bộ điều khiển cần được cấu hình cho tác động thuận (direct action).</p>
+
+<p>Đây là lý do tại sao các bộ điều khiển quá trình đa dụng luôn cung cấp tùy chọn do người dùng lựa chọn cho tác động thuận hoặc tác động nghịch: điều đó giúp chúng thích nghi với nhu cầu của bất kỳ quá trình nào, bất kể tính chất vật lý của quá trình hay đặc tính của các thiết bị khác trong vòng điều khiển (ví dụ: bộ truyền và phần tử điều khiển cuối).</p>
+
+<a class="page-marker" id="p510" href="../liii.pdf#page=537" target="_blank" rel="noopener" title="Mở trang gốc PDF 537 (Trang sách 510) trong liii.pdf">Trang 510 ↗ PDF</a>
+
+<p>Một thiết bị đo bổ sung được nối với bình phản ứng hóa học giả định của chúng ta là một bộ truyền áp suất (pressure transmitter - PT) trên đường ống cấp liệu. Tuy không thuộc vòng điều khiển nhiệt độ, thiết bị này được đưa vào đây để minh họa cho một loại tín hiệu thiết bị đo khác nữa: tín hiệu không dây số (digital wireless). Ở đây, bộ truyền báo cáo dữ liệu đo của nó đến một bộ chỉ thị tại phòng điều khiển qua sóng vô tuyến (radio signals), sử dụng các mã số rất giống với bus trường (fieldbus) để truyền tải không chỉ dữ liệu quá trình cơ bản mà còn cả dữ liệu chẩn đoán của bộ truyền và dữ liệu quản lý mạng vô tuyến.</p>
+
+<p>Tại thời điểm viết tài liệu này (năm 2011), thiết bị đo lường không dây (wireless instrumentation) không được khuyến nghị cho các ứng dụng điều khiển tối quan trọng (mission-critical control applications), và được ứng dụng nhiều nhất trong các phép đo giám sát mức độ ưu tiên thấp. Ưu điểm rõ ràng nhất của các thiết bị không dây là chúng không cần bất kỳ loại dây dẫn nào. Vì chi phí đi dây (wiring) là một khoản chi phí đầu tư lớn khi lắp đặt thiết bị đo, đặc điểm này giúp thiết bị đo không dây có chi phí lắp đặt tương đối rẻ. Sự tự do khỏi dây dẫn cũng cho phép các thiết bị này được sử dụng trong những ứng dụng bất khả thi đối với thiết bị có dây, chẳng hạn như truyền dữ liệu từ các cảm biến lắp trên phương tiện đang chuyển động đến thiết bị giám sát hoặc điều khiển cố định. Tuy nhiên, việc loại bỏ dây dẫn đồng nghĩa với việc thiết bị không dây phải tự đảm bảo nguồn năng lượng cho riêng mình, thường bằng pin tuổi thọ cao. Việc chỉ phụ thuộc vào nguồn pin đặt ra những hạn chế về tần suất thực hiện chức năng của các thiết bị này: truyền dữ liệu ít thường xuyên hơn giúp kéo dài tuổi thọ pin, nhưng đồng thời làm giảm tính thực tiễn của thiết bị đối với điều khiển thời gian thực (real-time control). Khả năng tín hiệu vô tuyến bị che chắn bởi các vật thể chuyển động như các phương tiện cỡ lớn (cần cẩu, xe nâng, v.v.) cũng đặt ra những thách thức đối với độ tin cậy của tín hiệu. Bất chấp những hạn chế này, việc hoàn toàn không có dây tín hiệu hay dây nguồn ở một thiết bị không dây vẫn là một tính năng thiết yếu đối với một số ứng dụng nhất định. Công nghệ không dây chỉ đơn thuần là một công cụ nữa giúp chúng ta tự động hóa các quá trình, và giống như bất kỳ công cụ nào khác, nó cũng có những ưu điểm và nhược điểm riêng.</p>
+
+<h2 id="s-6-4">6.4 Các loại thiết bị đo lường khác (Other types of instruments)</h2>
+
+<p>Cho đến nay, chúng ta mới chỉ xem xét các thiết bị đo lường có chức năng cảm nhận, điều khiển và tác động lên các biến quá trình (process variables). Bộ truyền (transmitters), bộ điều khiển (controllers) và van điều khiển (control valves) lần lượt là các ví dụ tiêu biểu cho từng loại thiết bị đó. Tuy nhiên, vẫn tồn tại các thiết bị khác để thực hiện những chức năng hữu ích cho chúng ta.</p>
+
+<a class="page-marker" id="p511" href="../liii.pdf#page=538" target="_blank" rel="noopener" title="Mở trang gốc PDF 538 (Trang sách 511) trong liii.pdf">Trang 511 ↗ PDF</a>
+
+<h3 id="s-6-4-1">6.4.1 Bộ chỉ thị (Indicators)</h3>
+
+<p>Một loại thiết bị “phụ trợ” phổ biến là bộ chỉ thị (indicator), có mục đích cung cấp chỉ thị mà con người có thể đọc được cho một tín hiệu thiết bị đo. Khá thường xuyên các bộ truyền quá trình (process transmitters) không được trang bị màn hình đọc cho bất kỳ biến nào mà chúng đo lường: chúng chỉ truyền một tín hiệu thiết bị đo tiêu chuẩn (standard instrument signal) (3 đến 15 PSI, 4 đến 20 mA, v.v.) đến một thiết bị khác. Bộ chỉ thị cung cấp cho người vận hành một cách thuận tiện để quan sát ngõ ra của bộ truyền là bao nhiêu mà không cần phải kết nối thiết bị kiểm tra (như đồng hồ đo áp suất (pressure gauge) cho tín hiệu 3-15 PSI, ampe kế (ammeter) cho tín hiệu 4-20 mA) và thực hiện các phép tính quy đổi. Hơn nữa, các bộ chỉ thị có thể được đặt ở xa bộ truyền tương ứng của chúng, cung cấp kết quả đọc tại những vị trí thuận tiện hơn so với vị trí của chính bộ truyền đó. Một ví dụ cho thấy việc chỉ thị từ xa mang lại tính thực tiễn cao được minh họa ở đây, trong một hệ thống đo nhiệt độ lò phản ứng hạt nhân:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0538_f01"><img src="../assets/images/ch06/p0538_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 511" /><figcaption>Hình minh họa — Trang sách 511</figcaption></figure>
+
+<p>Con người sẽ không an toàn khi tiếp cận lò phản ứng hạt nhân trong lúc lò đang vận hành ở công suất tối đa, do thông lượng bức xạ (radiation flux) mạnh mà nó phát ra. Tuy nhiên, bộ truyền nhiệt độ (temperature transmitter) được chế tạo để chịu được bức xạ này và truyền tín hiệu điện tử 4 đến 20 miliampe tới một bộ ghi có chỉ thị (indicating recorder) đặt ở phía bên kia của bức tường bê tông dày chắn bức xạ của lò phản ứng, nơi an toàn cho con người làm việc. Không có gì ngăn cản chúng ta kết nối nhiều bộ chỉ thị tại nhiều vị trí khác nhau vào cùng các dây tín hiệu 4 đến 20 miliampe đi ra từ bộ truyền nhiệt độ
+<a class="page-marker" id="p512" href="../liii.pdf#page=539" target="_blank" rel="noopener" title="Mở trang gốc PDF 539 (Trang sách 512) trong liii.pdf">Trang 512 ↗ PDF</a>
+này. Điều này cho phép chúng ta hiển thị nhiệt độ lò phản ứng tại bao nhiêu vị trí tùy muốn, vì không có giới hạn tuyệt đối nào về khoảng cách mà chúng ta có thể dẫn một tín hiệu dòng điện một chiều miliampe (DC milliamp signal) dọc theo dây đồng.</p>
+
+<p>Một bộ chỉ thị dạng số kết hợp biểu đồ thanh (numerical-plus-bargraph indicator) xuất hiện trong bức ảnh tiếp theo này, được gắn trên mặt của một bảng kim loại bên trong phòng điều khiển:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0539_f01"><img src="../assets/images/ch06/p0539_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 512" /><figcaption>Hình minh họa — Trang sách 512</figcaption></figure>
+
+<p>Bộ chỉ thị cụ thể này hiển thị vị trí của một cửa van điều khiển lưu lượng (flow-control gate) tại một nhà máy xử lý nước thải, thông qua cả giá trị số (98.06%) và chiều cao của biểu đồ thanh (bargraph) (rất gần mức mở hoàn toàn – 100%). Nó được đấu nối tiếp trực tiếp với chính tín hiệu dòng điện 4-20 miliampe được gửi đến cơ cấu chấp hành (actuator) của cửa van.</p>
+
+<a class="page-marker" id="p513" href="../liii.pdf#page=540" target="_blank" rel="noopener" title="Mở trang gốc PDF 540 (Trang sách 513) trong liii.pdf">Trang 513 ↗ PDF</a>
+
+<p>Một kiểu bộ chỉ thị gắn trên bảng điều khiển (panel-mounted indicator) đơn giản hơn chỉ hiển thị màn hình số, chẳng hạn như thiết bị được minh họa ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0540_f01"><img src="../assets/images/ch06/p0540_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 513" /><figcaption>Hình minh họa — Trang sách 513</figcaption></figure>
+
+<p>Các bộ chỉ thị cũng có thể được sử dụng trong khu vực “hiện trường” (field) (khu vực quá trình) để cung cấp chỉ thị trực tiếp cho các biến đo được nếu bản thân thiết bị truyền không có sẵn bộ chỉ thị cho con người đọc. Bức ảnh sau đây cho thấy một bộ chỉ thị lắp đặt tại hiện trường (field-mounted indicator), hoạt động trực tiếp bằng nguồn điện sẵn có trong vòng dòng điện 4-20 mA (4-20 mA loop). Màn hình số của bộ chỉ thị này sử dụng công nghệ màn hình tinh thể lỏng (LCD) thay vì đèn LED phát sáng đỏ, nhằm tiêu thụ ít điện năng hơn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0540_f02"><img src="../assets/images/ch06/p0540_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 513" /><figcaption>Hình minh họa — Trang sách 513</figcaption></figure>
+
+<a class="page-marker" id="p514" href="../liii.pdf#page=541" target="_blank" rel="noopener" title="Mở trang gốc PDF 541 (Trang sách 514) trong liii.pdf">Trang 514 ↗ PDF</a>
+
+<h3 id="s-6-4-2">6.4.2 Bộ ghi (Recorders)</h3>
+
+<p>Một loại thiết bị “phụ trợ” phổ biến khác là bộ ghi (recorder) (đôi khi được gọi cụ thể là bộ ghi biểu đồ (chart recorder) hoặc bộ ghi xu hướng (trend recorder)), có mục đích vẽ đồ thị biểu diễn một hoặc nhiều biến quá trình theo thời gian. Các bộ ghi thường tích hợp sẵn bộ phận chỉ thị để hiển thị giá trị tức thời (instantaneous value) của tín hiệu thiết bị đo đồng thời với các giá trị lịch sử (historical values), và vì lý do này chúng thường được gọi là bộ ghi có chỉ thị (indicating recorders). Theo đó, một bộ ghi chỉ thị nhiệt độ cho hệ thống lò phản ứng hạt nhân minh họa trước đó sẽ được ký hiệu là “TIR” (Temperature Indicating Recorder).</p>
+
+<p>Bộ ghi biểu đồ giấy (paper chart recorders) là một dạng thiết bị đo lường có lịch sử lâu đời. Hình ảnh sau đây cho thấy hình minh họa một áp kế tự ghi (recording pressure gauge) nhãn hiệu Bristol được tìm thấy ở trang 562 của tạp chí Cassier’s Magazine tập 8, xuất bản năm 1895. Hãy lưu ý hình dạng tròn của biểu đồ giấy (circular chart), cho phép bút vẽ vạch ra một đường ghi khi biểu đồ tròn quay chậm. Một ổ khóa trên nắp kính phía trước giúp ngăn chặn việc can thiệp trái phép vào bản ghi biểu đồ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0541_f01"><img src="../assets/images/ch06/p0541_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 514" /><figcaption>Hình minh họa — Trang sách 514</figcaption></figure>
+
+<a class="page-marker" id="p515" href="../liii.pdf#page=542" target="_blank" rel="noopener" title="Mở trang gốc PDF 542 (Trang sách 515) trong liii.pdf">Trang 515 ↗ PDF</a>
+
+<p>Một biểu đồ điển hình từ một trong các thiết bị ghi này được thể hiện trong hình minh họa dưới đây, lấy từ trang 563 của cùng tạp chí kỹ thuật đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0542_f01"><img src="../assets/images/ch06/p0542_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 515" /><figcaption>Hình minh họa — Trang sách 515</figcaption></figure>
+
+<p>Bản ghi cụ thể này ghi lại áp suất của một nồi hơi (steam boiler) trong khoảng thời gian 24 giờ, cho thấy áp suất bắt đầu tăng từ 4:00 AM và nồi hơi ngừng hoạt động lúc 9:30 PM. Áp suất của nồi hơi này dường như đã được vận hành ở mức xấp xỉ 70 PSI. Các điểm trũng và đỉnh trên đường ghi phản ánh những thay đổi về nhu cầu hơi nước cũng như sự không đồng đều trong quá trình đốt lò than của nồi hơi.</p>
+
+<a class="page-marker" id="p516" href="../liii.pdf#page=543" target="_blank" rel="noopener" title="Mở trang gốc PDF 543 (Trang sách 516) trong liii.pdf">Trang 516 ↗ PDF</a>
+
+<p>Một thiết kế khác của bộ ghi biểu đồ giấy là kiểu băng giấy, sử dụng một dải giấy dài nằm giữa hai cuộn (một cuộn để nhả giấy ra và một cuộn khác để thu giấy vào). Tương tự thiết kế bộ ghi biểu đồ tròn, bộ ghi biểu đồ băng (strip chart recorder) cũng có lịch sử lâu đời. Dưới đây là hình minh họa từ trang 560 của cùng tập tạp chí Cassier’s Magazine đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0543_f01"><img src="../assets/images/ch06/p0543_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 516" /><figcaption>Hình minh họa — Trang sách 516</figcaption></figure>
+
+<p>Hình ảnh tiếp theo cho thấy một ví dụ thực tế về bản ghi biểu đồ băng của một công ty cấp nước thành phố, lấy từ trang 566 của cùng tạp chí đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0543_f02"><img src="../assets/images/ch06/p0543_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 516" /><figcaption>Hình minh họa — Trang sách 516</figcaption></figure>
+
+<p>Có thể thấy nhiều chi tiết thú vị<sup>2</sup> trên bản ghi cụ thể này, bao gồm các dao động áp suất gây ra bởi việc lấy nước định kỳ từ trụ cứu hỏa để bơm đầy các xe bồn đường phố dùng để phun nước lên
+<a class="page-marker" id="p517" href="../liii.pdf#page=544" target="_blank" rel="noopener" title="Mở trang gốc PDF 544 (Trang sách 517) trong liii.pdf">Trang 517 ↗ PDF</a>
+các con đường đất của thành phố nhằm giảm thiểu bụi. Sự sụt áp do vỡ đường ống nước 4-inch cũng được nhìn thấy trên bản ghi này, trong khoảng từ 5:00 PM đến 6:15 PM.</p>
+
+<aside class="footnote">
+<p><sup>2</sup> Có thể rút ra nhiều điểm thú vị từ hai hình minh họa này. Về bản thân thiết bị ghi biểu đồ băng, đáng chú ý là thiết kế hoa văn cầu kỳ của khung kim loại (khá điển hình cho thiết kế máy móc thời kỳ đó), vòm kính đẹp mắt dùng để che chắn biểu đồ và cơ cấu khỏi môi trường bên ngoài, cùng cơ cấu tinh xảo dùng để dẫn động biểu đồ băng và di chuyển bút vẽ. Không giống như biểu đồ tròn, chiều dài của biểu đồ băng chỉ bị giới hạn bởi đường kính cuộn giấy, và có thể được làm đủ dài để ghi lại các phép đo áp suất trong nhiều ngày. Nhãn dán ở mặt trước của thiết bị này (“Edson’s Recording and Alarm Gauge” – Áp kế Tự ghi và Báo động của Edson) cho chúng ta biết thiết bị này có khả năng cảnh báo cho người vận hành về các điều kiện bất thường, và khi quan sát kỹ cơ cấu sẽ thấy một chiếc chuông ở phía trên có lẽ sẽ reo khi ở trạng thái báo động. Về bản ghi biểu đồ băng, hãy chú ý đến “thang đo nén” (compressed scale), theo đó các vạch chia kế tiếp nhau của thang đo thẳng đứng trở nên sát nhau hơn, phản ánh một phần tính phi tuyến (nonlinearity) vốn có của cơ cấu cảm biến áp suất.</p>
+</aside>
+
+<p>Cả hai thiết kế bộ ghi biểu đồ tròn và biểu đồ băng vẫn tồn tại đến ngày nay. Hai bộ ghi biểu đồ tròn được thể hiện trong bức ảnh sau đây, được sử dụng để ghi nhiệt độ tại một cơ sở chế biến sữa bột:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0544_f01"><img src="../assets/images/ch06/p0544_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 517" /><figcaption>Hình minh họa — Trang sách 517</figcaption></figure>
+
+<p>Hai bộ ghi biểu đồ nữa xuất hiện trong bức ảnh tiếp theo, một bộ ghi biểu đồ băng ở bên phải và một bộ ghi biểu đồ không giấy (paperless chart recorder) ở bên trái. Bộ ghi biểu đồ băng sử dụng một cuộn giấy được kéo chậm qua một hoặc nhiều ngòi bút chuyển động ngang, trong khi bộ ghi không giấy loại bỏ hoàn toàn giấy bằng cách vẽ các đường xu hướng đồ họa trên màn hình máy tính:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0544_f02"><img src="../assets/images/ch06/p0544_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 517" /><figcaption>Hình minh họa — Trang sách 517</figcaption></figure>
+
+<a class="page-marker" id="p518" href="../liii.pdf#page=545" target="_blank" rel="noopener" title="Mở trang gốc PDF 545 (Trang sách 518) trong liii.pdf">Trang 518 ↗ PDF</a>
+
+<p>Các bộ ghi cực kỳ hữu ích cho việc chẩn đoán sự cố điều khiển quá trình. Điều này đặc biệt đúng khi bộ ghi được cấu hình để ghi lại không chỉ biến quá trình (process variable - PV), mà còn cả giá trị đặt (setpoint - SP) và các biến ngõ ra của bộ điều khiển (controller output). Dưới đây là ví dụ về một “đường xu hướng” (trend) điển hình thể hiện mối quan hệ giữa biến quá trình, giá trị đặt và ngõ ra bộ điều khiển ở chế độ tự động (automatic mode), được vẽ đồ thị bởi một bộ ghi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0545_f01"><img src="../assets/images/ch06/p0545_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 518" /><figcaption>Hình minh họa — Trang sách 518</figcaption></figure>
+
+<p>Ở đây, giá trị đặt (SP) xuất hiện dưới dạng một đường thẳng tắp màu đỏ, biến quá trình (PV) là một đường màu xanh lam hơi dao động thất thường, và ngõ ra bộ điều khiển là một đường màu tím dao động thất thường ở mức độ vừa phải. Từ đường xu hướng này, chúng ta có thể thấy bộ điều khiển đang làm chính xác những gì nó cần làm: giữ giá trị biến quá trình bám sát giá trị đặt, điều khiển phần tử điều khiển cuối (final control element) ở mức cần thiết để đạt được điều đó. Dạng biểu hiện hỗn loạn của tín hiệu ngõ ra thực chất không phải là một vấn đề, trái ngược với ấn tượng ban đầu của hầu hết mọi người. Thực tế là biến quá trình không bao giờ lệch đáng kể khỏi giá trị đặt cho chúng ta biết hệ thống điều khiển đang vận hành rất tốt. Vậy điều gì gây ra tín hiệu ngõ ra bộ điều khiển dao động thất thường như vậy? Câu trả lời cho câu hỏi này là bất kỳ yếu tố nào đòi hỏi bộ điều khiển phải thay đổi ngõ ra của nó nhằm duy trì biến quá trình tại giá trị đặt. Các biến thiên của tải quá trình (process load) là nguyên nhân giải thích cho điều này: khi các biến khác trong quá trình thay đổi theo thời gian, bộ điều khiển buộc phải bù trừ cho những biến thiên này để đảm bảo biến quá trình không bị trôi lệch khỏi giá trị đặt. Tham chiếu lại ví dụ trước đó về hệ thống điều khiển mức nước nồi hơi, một trong những biến gây ảnh hưởng này là nhu cầu hơi nước. Nếu đường xu hướng này biểu diễn mức nước bao hơi (steam drum water level - PV) và vị trí van nước cấp (feedwater valve - Output), thì các biến thiên trong tín hiệu ngõ ra của bộ điều khiển có thể là dấu hiệu cho thấy nhu cầu hơi nước đang tăng và giảm, còn bộ điều khiển thì điều tiết lưu lượng nước vào nồi hơi để bù trừ phù hợp cho tải này và duy trì mức nước bao hơi tương đối ổn định. Một tín hiệu ngõ ra dao động dữ dội có thể báo hiệu một vấn đề ở đâu đó khác trong quá trình (đặt ra các yêu cầu quá mức lên hệ thống điều khiển), nhưng chắc chắn không có vấn đề gì với chính bản thân hệ thống điều khiển: nó đang thực hiện hoàn hảo nhiệm vụ của mình.</p>
+
+<p>Các bộ ghi trở thành công cụ chẩn đoán mạnh mẽ khi được kết hợp với chế độ điều khiển bằng tay (manual control mode) của bộ điều khiển. Bằng cách đặt bộ điều khiển sang chế độ “bằng tay” (manual mode) và cho phép con người điều khiển trực tiếp phần tử điều khiển cuối (van, động cơ, bộ gia nhiệt), chúng ta có thể biết được rất nhiều điều về một quá trình. Dưới đây là ví dụ về một
+<a class="page-marker" id="p519" href="../liii.pdf#page=546" target="_blank" rel="noopener" title="Mở trang gốc PDF 546 (Trang sách 519) trong liii.pdf">Trang 519 ↗ PDF</a>
+bản ghi xu hướng cho một quá trình ở chế độ bằng tay, trong đó đáp ứng của biến quá trình được vẽ đồ thị tương ứng với ngõ ra bộ điều khiển khi ngõ ra đó được tăng và giảm theo từng bậc (steps):</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0546_f01"><img src="../assets/images/ch06/p0546_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 519" /><figcaption>Hình minh họa — Trang sách 519</figcaption></figure>
+
+<p>Hãy chú ý khoảng thời gian trễ giữa thời điểm tín hiệu ngõ ra được “nhảy bậc” tới một giá trị mới và thời điểm biến quá trình đáp ứng với sự thay đổi đó. Khoảng trễ này được gọi là thời gian trễ chết (dead time), và nó thường gây bất lợi cho hiệu năng của hệ thống điều khiển. Hãy tưởng tượng việc cố gắng lái một chiếc ô tô mà bánh trước của nó chỉ phản ứng với thao tác đánh lái của bạn trên vô lăng sau một khoảng trễ 5 giây! Đó sẽ là một chiếc xe rất khó lái. Vấn đề tương tự cũng gây khó khăn cho bất kỳ hệ thống điều khiển công nghiệp nào có độ trễ thời gian (time lag) giữa phần tử điều khiển cuối và bộ truyền. Các nguyên nhân điển hình của vấn đề này bao gồm trễ vận chuyển (transport delay) (nơi tồn tại độ trễ vật lý do thời gian di chuyển của môi chất quá trình từ điểm điều khiển đến điểm đo) và các sự cố cơ khí trong phần tử điều khiển cuối.</p>
+
+<a class="page-marker" id="p520" href="../liii.pdf#page=547" target="_blank" rel="noopener" title="Mở trang gốc PDF 547 (Trang sách 520) trong liii.pdf">Trang 520 ↗ PDF</a>
+
+<p>Ví dụ tiếp theo đây cho thấy một dạng sự cố khác được phát hiện thông qua bản ghi xu hướng trong quá trình thử nghiệm ở chế độ bằng tay:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0547_f01"><img src="../assets/images/ch06/p0547_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 520" /><figcaption>Hình minh họa — Trang sách 520</figcaption></figure>
+
+<p>Ở đây, chúng ta thấy quá trình đáp ứng nhanh chóng với tất cả các thay đổi dạng bậc (step-changes) ở ngõ ra bộ điều khiển ngoại trừ những thay đổi liên quan đến sự đảo chiều. Vấn đề này thường do ma sát cơ học (mechanical friction) trong phần tử điều khiển cuối gây ra (ví dụ: đệm làm kín trục van (valve stem packing) bị “kẹt dính” trong một van điều khiển tác động bằng khí nén (pneumatically-actuated control valve)), và tương tự như hiện tượng vô lăng bị “rơ” trên ô tô, khi người lái phải xoay vô lăng thêm một chút sau khi đảo chiều đánh lái. Bất kỳ ai từng lái một chiếc máy kéo nông trại cũ đều biết hiện tượng này giống như thế nào, và nó ảnh hưởng bất lợi ra sao đến khả năng lái chiếc máy kéo đi theo một đường thẳng.</p>
+
+<p>Đôi khi việc đặt tạm thời một bộ ghi vào trong hệ thống thiết bị đo lường phục vụ mục đích chẩn đoán trở nên hữu ích. Ở mức độ đơn giản nhất, điều này có thể bao gồm một đồng hồ vạn năng kỹ thuật số (digital multimeter - DMM) được kết nối để đo điện áp hoặc dòng điện tín hiệu, với chế độ ghi nhận giá trị cực tiểu/cực đại (minimum/maximum capture mode) được kích hoạt. Ở mức độ phức tạp hơn, điều này có thể là một máy tính cá nhân chạy phần mềm vẽ đồ thị dữ liệu, được kết nối vào mạch thiết bị đo thông qua một mô-đun thu thập dữ liệu (data acquisition - DAQ) để chuyển đổi các tín hiệu điện áp hoặc dòng điện tương tự (analog) của mạch thành các giá trị kỹ thuật số (digital) mà máy tính có thể đọc được.</p>
+
+<h3 id="s-6-4-3">6.4.3 Công tắc quá trình và bộ báo động (Process switches and alarms)</h3>
+
+<p>Một loại thiết bị đo lường khác thường thấy trong các hệ thống đo lường và điều khiển là công tắc quá trình (process switch). Mục đích của công tắc là đóng và ngắt theo sự thay đổi của các điều kiện quá trình (process conditions). Thông thường, công tắc được dùng để kích hoạt các bộ báo động (alarms) nhằm cảnh báo người vận hành thực hiện hành động đặc biệt. Trong các tình huống khác, công tắc được sử dụng trực tiếp như các thiết bị điều khiển (control devices).</p>
+
+<a class="page-marker" id="p521" href="../liii.pdf#page=548" target="_blank" rel="noopener" title="Mở trang gốc PDF 548 (Trang sách 521) trong liii.pdf">Trang 521 ↗ PDF</a>
+
+<p>Lưu đồ công nghệ và thiết bị (Piping and Instrumentation Diagram - P&amp;ID) dưới đây của một hệ thống điều khiển khí nén (compressed air control system) minh họa cả hai cách sử dụng công tắc quá trình:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0548_f01"><img src="../assets/images/ch06/p0548_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 521" /><figcaption>Hình minh họa — Trang sách 521</figcaption></figure>
+
+<p>Công tắc “PSH” (công tắc áp suất cao - pressure switch, high) kích hoạt khi áp suất không khí bên trong bình chứa đạt đến điểm đặt điều khiển cao (high control point). Công tắc “PSL” (công tắc áp suất thấp - pressure switch, low) kích hoạt khi áp suất không khí bên trong bình chứa giảm xuống đến điểm đặt điều khiển thấp (low control point). Cả hai công tắc đều đưa các tín hiệu điện rời rạc (discrete (on/off) electrical signals) đến một thiết bị điều khiển logic (logic control device, được ký hiệu bằng hình thoi), thiết bị này sau đó điều khiển việc khởi động và dừng máy nén khí dẫn động bằng động cơ điện (electric motor-driven air compressor).</p>
+
+<p>Một công tắc khác trong hệ thống này có nhãn “PSHH” (công tắc áp suất rất cao - pressure switch, high-high) chỉ kích hoạt nếu áp suất không khí bên trong bình chứa vượt quá một mức cao hơn cả điểm ngắt cao (high shut-off point) của công tắc điều khiển áp suất cao (PSH). Nếu công tắc này kích hoạt, điều đó có nghĩa là hệ thống điều khiển máy nén đã gặp sự cố, và bộ báo động áp suất cao (PAH, hay pressure alarm, high) sẽ kích hoạt để thông báo cho người vận hành.</p>
+
+<p>Cả ba công tắc trong hệ thống điều khiển máy nén khí này đều được tác động trực tiếp bởi áp suất không khí trong bình chứa: nói cách khác, đây là các công tắc cảm biến quá trình trực tiếp (direct process-sensing switches). Tuy nhiên, hoàn toàn có thể chế tạo các thiết bị công tắc diễn giải được các tín hiệu đo lường chuẩn hóa (standardized instrumentation signals) như 3 đến 15 PSI (khí nén - pneumatic) hoặc 4 đến 20 miliampe (điện tử tương tự - analog electronic), cho phép chúng ta xây dựng các hệ thống điều khiển đóng/ngắt (on/off control systems) và báo động cho bất kỳ loại biến quá trình (process variable) nào có thể đo được bằng bộ truyền tín hiệu (transmitter).</p>
+
+<a class="page-marker" id="p522" href="../liii.pdf#page=549" target="_blank" rel="noopener" title="Mở trang gốc PDF 549 (Trang sách 522) trong liii.pdf">Trang 522 ↗ PDF</a>
+
+<p>Ví dụ, hệ thống khử trùng nước thải bằng clo được trình bày trước đó có thể được trang bị một cặp công tắc báo động điện tử (electronic alarm switches) để cảnh báo người vận hành nếu nồng độ clo vượt quá các giới hạn cao hoặc thấp đã định trước:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0549_f01"><img src="../assets/images/ch06/p0549_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 522" /><figcaption>Hình minh họa — Trang sách 522</figcaption></figure>
+
+<p>Các nhãn “AAL” và “AAH” lần lượt chỉ bộ báo động phân tích thấp (analytical alarm low) và bộ báo động phân tích cao (analytical alarm high). Lưu ý cách sơ đồ thể hiện hai khối báo động này được kết nối với tín hiệu điện tử (4-20 mA) do bộ phân tích clo (chlorine analyzer - AT) xuất ra. Điều này cho chúng ta biết rằng các khối báo động AAL và AAH thực chất chỉ là các mạch điện tử, phát báo động nếu tín hiệu tương tự 4-20 mA của bộ truyền tín hiệu phân tích (analytical transmitter) giảm xuống dưới (AAL) hoặc vượt quá (AAH) các giới hạn đã cài đặt trước. Do đó, các bộ báo động AAL và AAH không trực tiếp cảm nhận nồng độ clo trong nước, mà cảm nhận gián tiếp bằng cách giám sát tín hiệu đầu ra 4-20 miliampe của bộ phân tích clo.</p>
+
+<p>Vì cả hai bộ báo động đều hoạt động dựa trên tín hiệu điện tử 4 đến 20 miliampe từ đầu ra của bộ truyền tín hiệu phân tích clo (AT) thay vì cảm biến trực tiếp quá trình, nên cấu tạo của chúng được đơn giản hóa đáng kể. Nếu đây là các công tắc cảm biến quá trình trực tiếp, mỗi công tắc sẽ phải được trang bị khả năng phân tích để cảm nhận trực tiếp nồng độ clo trong nước. Nói cách khác, bản thân mỗi công tắc sẽ phải là một bộ phân tích nồng độ clo độc lập hoàn chỉnh, kéo theo toàn bộ sự phức tạp đi kèm.</p>
+
+<a class="page-marker" id="p523" href="../liii.pdf#page=550" target="_blank" rel="noopener" title="Mở trang gốc PDF 550 (Trang sách 523) trong liii.pdf">Trang 523 ↗ PDF</a>
+
+<p>Một ví dụ về mô-đun báo động điện tử (electronic alarm module, được kích hoạt bởi tín hiệu dòng 4-20 mA từ một bộ truyền tín hiệu) là mẫu SPA (“Site Programmable Alarm” - Bộ báo động lập trình tại chỗ) của hãng Moore Industries, được minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0550_f01"><img src="../assets/images/ch06/p0550_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 523" /><figcaption>Hình minh họa — Trang sách 523</figcaption></figure>
+
+<p>Ngoài việc cung cấp chức năng báo động, mô-đun SPA này còn có một màn hình hiển thị số (một màn hình LCD nhỏ) để hiển thị giá trị tín hiệu tương tự nhằm phục vụ mục đích vận hành hoặc chẩn đoán.</p>
+
+<p>Giống như tất cả các mô-đun báo động hoạt động theo dòng điện (current-operated alarm modules), thiết bị Moore Industries SPA có thể được cấu hình để “ngắt/đóng” (“trip”) các tiếp điểm điện khi tín hiệu dòng điện đạt đến nhiều ngưỡng lập trình khác nhau. Một số loại báo động do thiết bị này cung cấp bao gồm báo động quá trình cao (high process), quá trình thấp (low process), ngoài dải đo (out-of-range), và tốc độ thay đổi cao (high rate-of-change).</p>
+
+<a class="page-marker" id="p524" href="../liii.pdf#page=551" target="_blank" rel="noopener" title="Mở trang gốc PDF 551 (Trang sách 524) trong liii.pdf">Trang 524 ↗ PDF</a>
+
+<p>Tương tự như vậy, chúng ta có thể lắp thêm các công tắc báo động quá trình tác động bằng áp suất (pressure-actuated process alarm switches) vào các đường tín hiệu khí nén (3-15 PSI) xuất phát từ các bộ truyền tín hiệu khí nén (pneumatic transmitters) để bổ sung khả năng báo động cho một hệ thống vốn được thiết kế cho phép đo liên tục (continuous measurement). Ví dụ, nếu cần chức năng báo động mức cao và mức thấp cho quá trình mực nước bao hơi (steam drum water level) đã mô tả trước đó trong chương này, người ta có thể lắp thêm một cặp công tắc tác động bằng áp suất vào đường tín hiệu đầu ra 3-15 PSI của bộ truyền tín hiệu mức khí nén (pneumatic level transmitter):</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0551_f01"><img src="../assets/images/ch06/p0551_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 524" /><figcaption>Hình minh họa — Trang sách 524</figcaption></figure>
+
+<p>Hai công tắc tác động bằng áp suất này đóng vai trò là các bộ báo động mực nước, bởi vì tín hiệu áp suất không khí tác động lên chúng xuất phát từ bộ truyền tín hiệu mức khí nén, vốn xuất ra tín hiệu áp suất không khí tỷ lệ thuận trực tiếp với mực nước trong bao hơi của lò hơi (boiler’s steam drum). Mặc dù đại lượng vật lý tác động lên mỗi công tắc là áp suất không khí, các công tắc vẫn thực hiện đúng chức năng phát tín hiệu báo động mức chất lỏng (liquid level alarm signaling) vì áp suất không khí đó là một đại lượng tương tự (analogue - biểu diễn) của mực nước trong bao hơi. Nói cách khác, hai công tắc báo động này (LSL và LSH) cảm nhận gián tiếp mực nước bằng cách giám sát áp suất tín hiệu khí nén đầu ra của bộ truyền tín hiệu mức (LT).</p>
+
+<a class="page-marker" id="p525" href="../liii.pdf#page=552" target="_blank" rel="noopener" title="Mở trang gốc PDF 552 (Trang sách 525) trong liii.pdf">Trang 525 ↗ PDF</a>
+
+<p>Giải pháp thay thế cho các công tắc báo động mực nước tác động bằng áp suất là sử dụng các công tắc cảm biến mức độc lập (independent level-sensing switches) gắn trực tiếp lên bao hơi, mỗi công tắc được trang bị phương tiện riêng<sup>3</sup> để cảm nhận trực tiếp mực nước:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0552_f01"><img src="../assets/images/ch06/p0552_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 525" /><figcaption>Hình minh họa — Trang sách 525</figcaption></figure>
+
+<p>Cần lưu ý rằng việc lựa chọn giữa việc sử dụng công tắc báo động quá trình tác động trực tiếp bởi quá trình so với công tắc báo động tác động bởi tín hiệu tương tự của bộ truyền tín hiệu không phải là sự lựa chọn tùy tiện. Trong hệ thống mà hai công tắc báo động tác động từ tín hiệu đầu ra 3-15 PSI của bộ truyền tín hiệu, tính toàn vẹn của việc điều khiển mực nước cũng như của các báo động mức cao và mức thấp đều phụ thuộc vào sự hoạt động đúng đắn của một bộ truyền tín hiệu duy nhất. Nếu bộ truyền tín hiệu duy nhất đó bị hỏng, cả ba chức năng của hệ thống đều sẽ bị ảnh hưởng. Điều này làm tăng mức độ quan trọng của một thiết bị đơn lẻ, vốn thường không được mong muốn xét từ góc độ độ tin cậy (reliability) và an toàn quá trình (process safety). Trong hệ thống mà mỗi công tắc báo động mức tự cảm nhận độc lập mực nước bao hơi, một thiết bị có thể bị hỏng mà không làm ảnh hưởng đến hai chức năng còn lại. Tính độc lập này là điều đáng mong muốn vì nó làm giảm đáng kể xác suất xảy ra các lỗi “nguyên nhân chung” (“common-cause” failures), khi một sự cố đơn lẻ làm mất nhiều chức năng của hệ thống. Quyết định cuối cùng cần phải dựa trên một phân tích chặt chẽ về độ tin cậy của thiết bị so với độ tin cậy của hệ thống, đây thường là nhiệm vụ của kỹ sư công nghệ (process engineer).</p>
+
+<aside class="footnote">
+<p><sup>3</sup> Đây có thể là các công tắc dẫn động bằng phao (float-driven switches), trong đó mỗi công tắc được tác động cơ học bởi lực nổi của một phao kim loại rỗng nằm trên bề mặt nước. Một công nghệ khác sử dụng các điện cực kim loại (metal electrodes) đưa từ phía trên xuống nước, cảm nhận mực nước bằng độ dẫn điện (electrical conductivity): khi mực nước chạm đến đầu dò, một mạch điện sẽ được đóng kín. Để biết thêm thông tin về công tắc mức chất lỏng, hãy tham khảo mục 9.6 bắt đầu từ trang 675.</p>
+</aside>
+
+<a class="page-marker" id="p526" href="../liii.pdf#page=553" target="_blank" rel="noopener" title="Mở trang gốc PDF 553 (Trang sách 526) trong liii.pdf">Trang 526 ↗ PDF</a>
+
+<p>Các công tắc báo động quá trình có thể được dùng để kích hoạt một loại thiết bị chỉ thị đặc biệt gọi là bảng hiển thị báo động (annunciator). Bảng hiển thị báo động là một mảng các đèn chỉ thị cùng mạch điện đi kèm được thiết kế để thu hút sự chú ý của người vận hành<sup>4</sup> bằng cách nhấp nháy và phát ra còi báo (audible buzzer) khi một công tắc quá trình chuyển sang trạng thái bất thường. Trạng thái báo động sau đó có thể được người vận hành “xác nhận” (“acknowledged”) bằng cách nhấn một nút, làm cho đèn báo động sáng liên tục (solid) thay vì nhấp nháy, đồng thời tắt tiếng còi. Đèn chỉ thị sẽ không tắt cho đến khi điều kiện báo động thực tế (công tắc quá trình) trở về trạng thái bình thường.</p>
+
+<p>Bức ảnh này cho thấy một bảng hiển thị báo động đặt trên bảng điều khiển (control panel) của một máy bơm lớn dẫn động bằng động cơ. Mỗi ô vuông nhựa màu trắng có ghi chữ là một tấm nhựa bán trong suốt che phủ một bóng đèn nhỏ. Khi xảy ra điều kiện báo động, bóng đèn tương ứng sẽ nhấp nháy, làm cho tấm nhựa trắng bán trong suốt phát sáng, giúp người vận hành dễ dàng nhận biết báo động nào đang hoạt động:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0553_f01"><img src="../assets/images/ch06/p0553_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 526" /><figcaption>Hình minh họa — Trang sách 526</figcaption></figure>
+
+<p>Lưu ý hai công tắc nút nhấn bên dưới có nhãn “Test” (Kiểm tra) và “Acknowledge” (Xác nhận). Nhấn nút “Acknowledge” sẽ tắt tiếng còi báo và chuyển bất kỳ đèn báo động nào đang nhấp nháy thành đèn sáng liên tục cho đến khi điều kiện báo động được khắc phục, lúc đó đèn sẽ tắt hoàn toàn. Nhấn nút “Test” sẽ bật sáng tất cả các đèn báo động, nhằm đảm bảo mọi bóng đèn vẫn hoạt động bình thường.</p>
+
+<aside class="footnote">
+<p><sup>4</sup> D.A. Strobhar, khi viết trong cuốn <em>The Instrument Engineers’ Handbook</em> về chủ đề quản lý báo động (alarm management), đã nhận xét sắc sảo rằng báo động là dạng thiết bị đo lường duy nhất “có mục đích duy nhất là thay đổi hành vi của người vận hành”. Các thiết bị đo lường khác làm nhiệm vụ điều khiển quá trình, nhưng chỉ có báo động là làm nhiệm vụ điều khiển con người vận hành.</p>
+</aside>
+
+<a class="page-marker" id="p527" href="../liii.pdf#page=554" target="_blank" rel="noopener" title="Mở trang gốc PDF 554 (Trang sách 527) trong liii.pdf">Trang 527 ↗ PDF</a>
+
+<p>Khi mở mặt trước của bảng hiển thị báo động này sẽ thấy các khối rơ-le dạng mô-đun (modular relay units) điều khiển chức năng nhấp nháy và chốt xác nhận (acknowledgment latch), mỗi khối tương ứng với một đèn báo động:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0554_f01"><img src="../assets/images/ch06/p0554_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 527" /><figcaption>Hình minh họa — Trang sách 527</figcaption></figure>
+
+<p>Thiết kế dạng mô-đun này cho phép bảo trì từng kênh báo động mà không nhất thiết phải làm gián đoạn hoạt động của các kênh khác trong bảng hiển thị báo động.</p>
+
+<a class="page-marker" id="p528" href="../liii.pdf#page=555" target="_blank" rel="noopener" title="Mở trang gốc PDF 555 (Trang sách 528) trong liii.pdf">Trang 528 ↗ PDF</a>
+
+<p>Một mạch cổng logic (logic gate circuit) đơn giản minh họa tính năng chốt xác nhận (ở đây được thực hiện bằng một mạch chốt S-R - S-R latch circuit) phổ biến trong tất cả các bảng hiển thị báo động quá trình:</p>
+
+<figure class="ebook-figure" data-fig-id="ch06_p0555_f01"><img src="../assets/images/ch06/p0555_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 528" /><figcaption>Hình minh họa — Trang sách 528</figcaption></figure>
+
+<p>Các bảng hiển thị báo động gắn trên tủ bảng (panel-mounted annunciators) đang dần trở thành dĩ vãng, khi các màn hình báo động trên máy tính (computer-based alarm displays) thay thế chúng với những khả năng tiên tiến như ghi nhật ký thời gian (time logging), ghi nhận sự kiện đầu tiên (first-event<sup>5</sup> recording), và nhiều lớp xác nhận/truy cập. Việc ghi nhật ký thời gian có tầm quan trọng đặc biệt trong các ngành công nghiệp quá trình, vì trình tự các sự kiện (sequence of events) thường cực kỳ quan trọng trong các cuộc điều tra sau một điều kiện vận hành bất thường. Biết được điều gì đã xảy ra và xảy ra chính xác vào lúc nào mang lại nhiều thông tin hơn hẳn so với việc chỉ biết những báo động nào đã kích hoạt.</p>
+
+<aside class="footnote">
+<p><sup>5</sup> Khi một máy móc hoặc quá trình phức tạp có nhiều cảm biến dừng máy (shutdown sensors) tự động dừng hoạt động, sau đó rất khó để phân biệt thiết bị dừng nào là nguyên nhân gây ra. Chẳng hạn, hãy tưởng tượng một máy phát điện chạy động cơ tự động dừng vì một trong các cảm biến “ngắt” (“trip” sensors) của máy phát phát hiện tình trạng thấp áp (under-voltage). Tuy nhiên, một khi động cơ đã dừng, nhiều cảm biến ngắt sẽ đồng loạt báo trạng thái bất thường đơn giản vì động cơ không còn chạy nữa. Cảm biến áp suất dầu (oil pressure sensor) là một ví dụ cho điều này: khi động cơ đã dừng, sẽ không còn áp suất dầu nữa, do đó làm cho báo động đó kích hoạt. Báo động thấp áp cũng rơi vào trường hợp này: khi động cơ đã dừng, máy phát sẽ không còn quay và do đó điện áp đầu ra của nó tất yếu bằng không. Vấn đề đối với bất kỳ người vận hành nào khi tiếp cận động cơ đã dừng là họ không thể phân biệt được báo động nào là nguyên nhân khởi phát gây dừng máy so với những báo động chỉ kích hoạt sau đó khi động cơ đã tắt. Một bảng hiển thị báo động sáng cả hai đèn thấp áp và áp suất dầu thấp không cho chúng ta biết sự kiện nào đã xảy ra trước để làm dừng máy phát. Tuy nhiên, một bảng hiển thị “sự kiện đầu tiên” (“first-event”, đôi khi gọi là “first-out”) sẽ chỉ ra cảm biến ngắt nào đã kích hoạt đầu tiên, qua đó hé lộ nguyên nhân khởi phát của sự kiện.</p>
+</aside>
+
+<a class="page-marker" id="p529" href="../liii.pdf#page=556" target="_blank" rel="noopener" title="Mở trang gốc PDF 556 (Trang sách 529) trong liii.pdf">Trang 529 ↗ PDF</a>
+
+<h2 id="s-6-5">6.5 Tóm tắt (Summary)</h2>
+<p>Kỹ thuật viên thiết bị đo (instrument technician) đảm bảo sự vận hành an toàn và hiệu quả của các hệ thống đo lường và điều khiển công nghiệp (industrial measurement and control systems). Nghề nghiệp này đòi hỏi khả năng làm chủ kiến thức kỹ thuật trên diện rộng. Ngành kỹ thuật thiết bị đo (instrumentation) không chỉ đơn thuần là vật lý, hóa học, toán học, điện tử, cơ khí, lý thuyết điều khiển (control theory), phân tích rủi ro (risk analysis) hay xử lý sự cố (troubleshooting) riêng lẻ. Một kỹ thuật viên thiết bị đo phải nắm vững tất cả những lĩnh vực này ở một mức độ nhất định, và quan trọng hơn là biết cách tổng hợp và áp dụng kiến thức đó vào các ứng dụng thực tế.</p>
+<p>Sự đa dạng về mặt kỹ thuật của nghề nghiệp này thực sự rất đáng nể. Góp phần thêm vào thách thức đó là việc liên tục áp dụng các công nghệ mới. Tuy nhiên, sự ra đời của các công nghệ mới không nhất thiết đẩy các công nghệ truyền thống (legacy technologies) vào bãi phế liệu. Việc bắt gặp các thiết bị đo tối tân nằm ngay trong cùng một nhà máy với những thiết bị có tuổi đời hàng thập kỷ là điều rất phổ biến; các mạng bus trường kỹ thuật số (digital fieldbus networks) được lắp đặt song song với các ống tín hiệu khí nén 3 đến 15 PSI (pneumatic signal tubes); các cảm biến dùng vi xử lý (microprocessor-based sensors) được gắn ngay cạnh các công tắc thủy ngân dạng nghiêng (mercury tilt-switches) cũ kỹ. Do đó, một kỹ thuật viên thiết bị đo có năng lực phải thành thạo khi làm việc với cả công nghệ cũ lẫn công nghệ mới, hiểu rõ ưu điểm, nhược điểm và đặc biệt là sự tương tác giữa chúng.</p>
+<p>Đó là lý do vì sao kỹ năng quan trọng nhất đối với một kỹ thuật viên thiết bị đo là khả năng tự học. Không một chương trình đào tạo chính quy nào có thể chuẩn bị đầy đủ hoàn toàn cho một sự nghiệp như thế này. Nghề này quá rộng, trách nhiệm quá lớn và bối cảnh công nghệ liên tục thay đổi, đến mức việc học tập suốt đời (life-long learning) đối với kỹ thuật viên thiết bị đo là vấn đề sống còn trong nghề nghiệp.</p>
+<p>Có lẽ yếu tố đơn lẻ lớn nhất quyết định khả năng tự học độc lập của một người chính là kỹ năng đọc. Khả năng “tiêu hóa” được chữ viết là chìa khóa để tiếp thu những điều khó hoặc không thể trải nghiệm trực tiếp. Trong thời đại mà thông tin luôn sẵn có, người đọc thành thạo có lợi thế kế thừa tri thức từ nhiều thế hệ chuyên gia ở hầu như mọi lĩnh vực. Tuyệt vời hơn cả, đọc là kỹ năng mà bất kỳ ai cũng có thể rèn luyện thành thạo, và mọi người đều nên làm như vậy.</p>
+<p>Lời khuyên của tôi dành cho tất cả những ai mong muốn trở thành người tự học chủ động (self-directed learners) là hãy xây dựng một thư viện tài liệu đọc về các chủ đề mà bạn quan tâm (hy vọng rằng kỹ thuật thiết bị đo là một trong những chủ đề đó!), rồi đắm mình vào những trang viết ấy. Đừng ngần ngại “đánh dấu<sup>6</sup>” vào sách của bạn, hoặc ghi chép ra một nơi riêng, để tương tác một cách chủ động trong quá trình đọc. Hãy cố gắng hết sức tiếp cận việc đọc như thể bạn đang trò chuyện với tác giả: đặt câu hỏi, chất vấn các khái niệm và ý tưởng, và đừng dừng lại cho đến khi bạn thấy rõ điều tác giả đang cố gắng truyền đạt.</p>
+<p>Tôi cũng khuyên bạn nên viết về những gì mình học được, bởi vì việc diễn giải các ý tưởng mới bằng chính ngôn từ của bạn giúp củng cố kiến thức, và “biến nó thành của riêng bạn” theo cách mà ít hoạt động nào khác làm được. Bạn không nhất thiết phải tự viết một cuốn sách, nhưng hành động diễn đạt lại những gì đã học là một công cụ mạnh mẽ không chỉ để xây dựng sự thấu hiểu, mà còn để bộc lộ những điều bạn (chưa) biết. Một phương pháp tôi từng áp dụng rất thành công là tự hình dung mình phải giải thích một khái niệm mới cho một đứa trẻ thông minh sớm (precocious child): một người có đủ năng lực tư duy để nắm bắt khái niệm nhưng lại thiếu vốn từ vựng và kinh nghiệm cần thiết để tiếp nhận cách trình bày phức tạp. Bài tập tư duy này buộc bạn phải giải thích mọi thứ đơn giản nhất có thể mà không mắc sai sót (bởi bất kỳ ai cũng có thể nghĩ ra một lời giải thích vừa đơn giản vừa sai!). Mọi người thầy đều biết sức mạnh của kỹ thuật này: bạn không bao giờ học một môn học sâu sắc bằng khi phải giảng dạy lại nó cho người khác.</p>
+<aside class="footnote"><p><sup>6</sup> Một bài tiểu luận thú vị và bổ ích đáng đọc về chủ đề này là <em>How to Mark a Book</em> (Cách đánh dấu một cuốn sách) của Mortimer Adler, được phổ biến rộng rãi trên Internet. Trong bài viết đó, Adler lập luận rất thuyết phục về thói quen chú thích vào những cuốn sách bạn đọc, đồng thời đưa ra một số mẹo thực tế để thực hiện điều này. Ông cho rằng việc đọc sách nên giống như một cuộc trò chuyện với tác giả, trong đó dòng thông tin không chỉ đi từ tác giả đến bạn, mà còn đi từ bạn đến chính bản thân bạn khi bạn đặt câu hỏi, suy ngẫm, và thậm chí tranh luận với các luận điểm của tác giả.</p></aside>
+
+<a class="page-marker" id="p530" href="../liii.pdf#page=557" target="_blank" rel="noopener" title="Mở trang gốc PDF 557 (Trang sách 530) trong liii.pdf">Trang 530 ↗ PDF</a>
+
+<h2 id="s-6-6">6.6 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+<p>Dưới đây là danh sách trích lược các nguyên lý được áp dụng trong nội dung của chương này, nhằm mục đích mở rộng góc nhìn của người đọc về các khái niệm trong chương và mối liên hệ tổng quát của chúng với các khái niệm ở những phần khác trong sách. Năng lực giải quyết vấn đề và khả năng tự học suốt đời của bạn sẽ được nâng cao đáng kể bằng cách làm chủ việc ứng dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng đa dạng càng tốt.</p>
+<ul>
+<li><strong>Tín hiệu đại diện (Representative signal):</strong> sử dụng một môi chất truyền tín hiệu như khí nén, dòng điện hoặc xung điện áp để biểu diễn một dải giá trị nào đó của biến đo (measured variable).</li>
+<li><strong>Hỏng hóc cùng nguyên nhân chung (Common-cause failures):</strong> khi nhiều chức năng trong một hệ thống cùng phụ thuộc vào một phần tử duy nhất, sự cố của phần tử đó sẽ làm toàn bộ các chức năng phụ thuộc bị hỏng theo. Có liên quan đến việc thiết kế các công tắc báo động quá trình (process alarm switches).</li>
+<li><strong>Hồi tiếp âm (Negative feedback):</strong> khi đầu ra của một hệ thống được đưa phản hồi ngược pha (triệt tiêu) trở về đầu vào của chính hệ thống đó, kết quả là độ lợi (gain) tổng thể giảm xuống và độ ổn định tăng lên. Có liên quan đến tác động của bộ điều khiển vòng kín (loop controller action): để một hệ thống điều khiển ổn định, hồi tiếp phải là hồi tiếp âm.</li>
+</ul>
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+<ul>
+<li>Adler, Mortimer, “How to Mark a Book”, <em>The McGraw-Hill Reader</em>, McGraw-Hill Book Company, New York, NY, 1982.</li>
+<li>Hague, Charles A. “The Recording Gauge Applied to Water Pressure and Other Uses”, <em>Cassier’s Magazine</em> Volume 8, 1895.</li>
+<li>Lipták, Béla G. et al., <em>Instrument Engineers’ Handbook – Process Software and Digital Networks</em>, Third Edition, CRC Press, New York, NY, 2002.</li>
+</ul></div><div class="chapter-nav"><a class="btn" href="ch05.html">← Chương 5: Điện xoay chiều (AC)</a><a class="btn" href="ch07.html">Chương 7: Tài liệu Kỹ thuật Đo lường →</a></div></article>
+  </main>
+</body>
+</html>

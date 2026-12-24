@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 3: Hóa học — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch03" data-unit-file="ch03.html" data-unit-title="Chương 3: Hóa học">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-3">Chương 3: Hóa học (Chemistry)</a></li>
+<li class="lvl-3"><a href="#s-3-1">3.1 Thuật ngữ và Định nghĩa (Terms and Definitions)</a></li>
+<li class="lvl-2"><a href="#s-3-2">3.2 Lý thuyết nguyên tử và ký hiệu hóa học (Atomic theory and chemical symbols)</a></li>
+<li class="lvl-2"><a href="#s-3-3">3.3 Bảng tuần hoàn các nguyên tố (Periodic table of the elements)</a></li>
+<li class="lvl-2"><a href="#s-3-4">3.4 Cấu trúc điện tử (Electronic structure)</a></li>
+<li class="lvl-2"><a href="#s-3-5">3.5 Quang phổ học (Spectroscopy)</a></li>
+<li class="lvl-3"><a href="#s-3-5-1">3.5.1 Quang phổ phát xạ (Emission spectroscopy)</a></li>
+<li class="lvl-3"><a href="#s-3-5-2">3.5.2 Quang phổ hấp thụ (Absorption spectroscopy)</a></li>
+<li class="lvl-2"><a href="#s-3-6">3.6 Công thức của các hợp chất hóa học thông dụng (Formulae for common chemical compounds)</a></li>
+<li class="lvl-2"><a href="#s-3-7">3.7 Lượng phân tử (Molecular quantities)</a></li>
+<li class="lvl-2"><a href="#s-3-8">3.8 Tỷ lượng hóa học (Stoichiometry)</a></li>
+<li class="lvl-3"><a href="#s-3-8-1">3.8.1 Cân bằng phương trình hóa học bằng phương pháp thử và sai (Balancing chemical equations by trial-and-error)</a></li>
+<li class="lvl-3"><a href="#s-3-8-2">3.8.2 Cân bằng phương trình hóa học bằng đại số (Balancing chemical equations using algebra)</a></li>
+<li class="lvl-3"><a href="#s-3-8-3">3.8.3 Tỉ lệ hợp thức (Stoichiometric ratios)</a></li>
+<li class="lvl-2"><a href="#s-3-9">3.9 Năng lượng trong các phản ứng hóa học (Energy in chemical reactions)</a></li>
+<li class="lvl-3"><a href="#s-3-9-1">3.9.1 Nhiệt phản ứng (Heats of reaction) và năng lượng hoạt hóa (activation energy)</a></li>
+<li class="lvl-3"><a href="#s-3-9-2">3.9.2 Nhiệt tạo thành (Heats of formation) và Định luật Hess (Hess’s Law)</a></li>
+<li class="lvl-2"><a href="#s-3-10">3.10 Bảng tuần hoàn các ion (Periodic table of the ions)</a></li>
+<li class="lvl-2"><a href="#s-3-11">3.11 Các ion trong dung dịch lỏng (Ions in liquid solutions)</a></li>
+<li class="lvl-2"><a href="#s-3-12">3.12 Độ pH (pH)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 225–290 (PDF 252–317)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=252" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.252)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 3: Hóa học</h1>  <p class="chapter-subtitle">Chemistry</p></div><div class="reader-content"><a class="page-marker" id="p225" href="../liii.pdf#page=252" target="_blank" rel="noopener" title="Mở trang gốc PDF 252 (Trang sách 225) trong liii.pdf">Trang 225 ↗ PDF</a>
+<h2 id="ch-3">Chương 3: Hóa học (Chemistry)</h2>
+
+<p>Tất cả những gì cần biết về hóa học – trích từ bài “Everything you need to know about school” (Mọi điều bạn cần biết về trường học) trên ấn phẩm ngày 16 tháng 9 năm 2008 của tờ tạp chí <em>The Stranger</em> tại Seattle:</p>
+
+<blockquote>
+<p>Vật chất (stuff) được tạo thành từ các cách sắp xếp khác nhau của nguyên tử (atoms); nguyên tử được cấu tạo từ hạt nhân (nucleus) được bao quanh bởi các electron (electrons) chuyển động không ngừng. Lớp vỏ ngoài cùng luôn muốn được lấp đầy bởi tám electron. Vì vậy, bất kỳ cách sắp xếp nào giúp đạt được điều đó – natri với clorua, oxy với hai hydro, cacbon với bốn clorua – đều sẽ hiệu quả. Đây là lý do tại sao bảng tuần hoàn có tám cột và khí heli (vốn tự thân đã có tám electron lớp ngoài cùng) không phát nổ. Một số cách sắp xếp cộng lại thành tám electron dùng chung sẽ “hài lòng” (bền vững) hơn những cách khác. Các phản ứng hóa học tự sắp xếp lại từ trạng thái kém ổn định hơn sang trạng thái ổn định hơn, giải phóng năng lượng trong quá trình đó. Để tạo ra một cách sắp xếp kém ổn định hơn, bạn phải nạp năng lượng vào như một khoản chi trả. Hóa học đơn giản chỉ là công việc kế toán: Bạn không được phép thu thêm hay làm mất đi bất kỳ nguyên tử nào tại bất kỳ thời điểm nào. Hãy tạm thời bỏ qua các nhà vật lý hạt nhân ở điểm này.</p>
+</blockquote>
+
+<p>Như trích dẫn trên đã gợi ý, hóa học (chemistry) là môn khoa học nghiên cứu về vật chất (matter) ở quy mô nguyên tử. Hóa học có liên quan mật thiết đến lĩnh vực đo lường công nghiệp (industrial instrumentation) bởi vì rất nhiều quy trình công nghiệp dựa vào các phản ứng hóa học (chemical reactions) cụ thể để đạt được các kết quả mong muốn, và chúng ta phải sử dụng các thiết bị đo để giám sát và điều chỉnh những phản ứng hóa học này. Hóa học có thể là một môn học gây bối rối, chủ yếu vì nó dường như thách thức mọi quy tắc đơn giản. Nhiều “quy tắc” mà sinh viên hóa học được học, chẳng hạn như quy tắc tám electron (bát tử) được nhắc đến trong trích dẫn hài hước trên, thực chất không mang tính tổng quát mà chỉ áp dụng cho một số nguyên tố nhất định trong Bảng tuần hoàn (Periodic Table). Cần lưu ý rằng heli thực ra là một ngoại lệ của quy tắc này (một nguyên tử heli chỉ có hai electron chứ không phải tám – nhưng ít nhất trích dẫn đó cũng đúng khi nói rằng heli không phát nổ!). Cũng cần lưu ý rằng chỉ một phần nhỏ của Bảng tuần hoàn có tám cột – thực tế phần lớn bảng có mười tám cột.</p>
+
+<p>Có lẽ phần chính xác nhất của trích dẫn là khi nó cho chúng ta biết các nguyên tử không bao giờ bị mất đi hoặc sinh thêm trong một phản ứng hóa học: mọi nguyên tử đi vào một phản ứng đều phải đi ra khỏi phản ứng đó ở một dạng nào đó. Quy tắc đơn giản này mang một cái tên khá rắc rối là phép tính tỷ lượng hóa học (stoichiometry) và nó là bất khả xâm phạm cho mọi mục đích thực tiễn. Do đó, hóa học chính là sự hoán đổi vị trí các nguyên tử giữa các cách sắp xếp khác nhau mà chúng ta gọi là phân tử (molecules).</p>
+
+<a class="page-marker" id="p226" href="../liii.pdf#page=253" target="_blank" rel="noopener" title="Mở trang gốc PDF 253 (Trang sách 226) trong liii.pdf">Trang 226 ↗ PDF</a>
+<p>Hóa học là ngành nghiên cứu về vật chất: cụ thể là cách thức và lý do các nguyên tử liên kết với nhau để tạo thành phân tử, cũng như các quá trình mà qua đó phân tử được hình thành và tái cấu trúc. Bất kỳ quá trình nào trong đó các nguyên tử liên kết với nhau tạo thành phân tử, hoặc tách rời ra thành các nguyên tử riêng lẻ, đều được gọi là phản ứng hóa học (chemical reaction). Các ứng dụng của hóa học vô cùng phong phú, từ sự hình thành đất đá và khoáng vật trong Trái Đất cho đến các quy trình công nghiệp và chính các quá trình của sự sống hữu cơ. Hóa học đóng một vai trò đặc biệt quan trọng trong đo lường công nghiệp dưới hình thức các thiết bị được gọi là thiết bị phân tích (analyzers) dùng để đo nồng độ (concentrations) của một số hóa chất nhất định. Thiết bị đo phân tích (analytical instrumentation) là yếu tố thiết yếu giúp các quy trình công nghiệp như xử lý nước thải (wastewater treatment), quá trình đốt cháy (combustion) và quá trình lên men (fermentation) diễn ra an toàn và hiệu quả. Các thiết bị phân tích cũng đóng vai trò thiết yếu để theo dõi định lượng các chất ô nhiễm phát thải từ các quy trình công nghiệp.</p>
+
+<p>Giống như nhiều lĩnh vực khác của khoa học vật lý, các quy luật và giới hạn mà chúng ta thấy trong các phản ứng hóa học bị chi phối bởi hai định luật cơ bản của vật lý: Định luật Bảo toàn Khối lượng (Conservation of Mass) và Định luật Bảo toàn Năng lượng (Conservation of Energy). Các hạt vật chất cấu tạo nên nguyên tử có khả năng lưu trữ năng lượng dưới dạng thế năng (potential form), và xu hướng tự nhiên của chúng là “tìm kiếm” các trạng thái có mức năng lượng khả dụng thấp nhất<sup>1</sup>. Sự sắp xếp của các electron xung quanh hạt nhân của một nguyên tử phần lớn được quyết định bởi xu hướng “ưa thích” các trạng thái năng lượng ổn định của electron, và sự hình thành các phân tử (các nguyên tử liên kết với nhau) cũng vậy: các electron tìm kiếm những trạng thái năng lượng ít có khả năng bị xáo trộn nhất. Phần còn lại, như người ta vẫn nói, chỉ là chi tiết phụ.</p>
+
+<p>Chúng ta khai thác tính chất lưu trữ năng lượng này trong các loại nhiên liệu mà ta sử dụng. Các nguyên tử liên kết với nhau để tạo thành phân tử ở trạng thái năng lượng thấp hơn so với khi chúng tồn tại dưới dạng các nguyên tử riêng lẻ. Do đó, cần phải đầu tư năng lượng để tách rời các phân tử (thành các nguyên tử riêng biệt), và năng lượng sẽ được hoàn trả (giải phóng) khi các nguyên tử kết hợp lại với nhau để tạo thành phân tử. Chẳng hạn, quá trình đốt cháy nhiên liệu không gì khác hơn là quá trình các nguyên tử trong những phân tử nhiên liệu tương đối kém ổn định (năng lượng cao) kết hợp với các nguyên tử oxy trong không khí để tạo thành các phân tử ổn định (năng lượng thấp) như nước (H<sub>2</sub>O) và cacbon dioxit (CO<sub>2</sub>).</p>
+
+<p>Ví dụ, khí tự nhiên (natural gas) là một tổ hợp tương đối ổn định của các nguyên tử hydro (H) và cacbon (C), chủ yếu ở dạng các phân tử có tỷ lệ hydro trên cacbon là 4:1 (CH<sub>4</sub>). Tuy nhiên, khi được đặt gần các nguyên tử oxy (O) tự do và được cung cấp đủ năng lượng (một tia lửa điện) để làm cho các nguyên tử hydro và cacbon tách rời khỏi nhau, các nguyên tử hydro sẽ liên kết mạnh mẽ với các nguyên tử oxy tạo thành phân tử nước (H<sub>2</sub>O), trong khi các nguyên tử cacbon cũng liên kết mạnh mẽ với các nguyên tử oxy tạo thành phân tử cacbon dioxit (CO<sub>2</sub>). Những liên kết bền chặt được hình thành giữa hydro, cacbon và oxy trong các phân tử nước và cacbon dioxit này là kết quả của việc các electron bên trong các nguyên tử đó tìm kiếm trạng thái năng lượng thấp hơn so với trạng thái mà chúng sở hữu khi tạo thành phân tử khí tự nhiên (CH<sub>4</sub>). Nói cách khác, các electron liên kết nguyên tử hydro và cacbon với nhau để tạo thành khí tự nhiên đang ở mức năng lượng cao hơn so với các electron liên kết nguyên tử hydro và cacbon với nguyên tử oxy để tạo thành nước và cacbon dioxit tương ứng. Khi các electron đó đạt đến trạng thái năng lượng thấp hơn, phần năng lượng chênh lệch bắt buộc phải đi về đâu đó (vì năng lượng không tự sinh ra và không tự mất đi), và do đó phản ứng hóa học giải phóng năng lượng đó dưới dạng nhiệt và ánh sáng. Đây chính là điều bạn nhìn thấy và cảm nhận được khi đứng gần ngọn lửa khí tự nhiên: nhiệt lượng và ánh sáng phát ra bởi các nguyên tử hydro và cacbon kết hợp với các nguyên tử oxy.</p>
+
+<aside class="footnote">
+<p><sup>1</sup> Điều này nhìn chung có nghĩa là tìm kiếm mức thế năng tổng thể thấp nhất, nhưng có những ngoại lệ quan trọng trong đó các phản ứng hóa học thực sự diễn ra theo chiều ngược lại (với các nguyên tử tìm kiếm trạng thái năng lượng cao hơn và hấp thụ năng lượng từ môi trường xung quanh để đạt được các trạng thái cao hơn đó). Một cách hiểu tổng quát và nhất quán hơn về tương tác giữa vật chất và năng lượng liên quan đến một khái niệm phức tạp hơn gọi là entropy (entropy), và một khái niệm liên quan gọi là Năng lượng tự do Gibbs (Gibbs Free Energy).</p>
+</aside>
+
+<a class="page-marker" id="p227" href="../liii.pdf#page=254" target="_blank" rel="noopener" title="Mở trang gốc PDF 254 (Trang sách 227) trong liii.pdf">Trang 227 ↗ PDF</a>
+<p>Định luật Bảo toàn Khối lượng (Law of Mass Conservation) cũng đóng một vai trò quan trọng trong hóa học. Khi các nguyên tử kết hợp để tạo thành phân tử, khối lượng của chúng được cộng gộp lại. Tức là khối lượng của một phân tử bằng chính xác<sup>2</sup> khối lượng của các nguyên tử cấu thành nên nó. Hơn nữa, tổng khối lượng hoàn toàn không bị ảnh hưởng khi các nguyên tử tách rời và sau đó tái kết hợp để tạo thành các phân tử khác nhau. Trong ví dụ đốt cháy khí tự nhiên của chúng ta, khối lượng của các phân tử CH<sub>4</sub> cộng với khối lượng của các nguyên tử oxy mà chúng tham gia phản ứng cháy bằng chính xác tổng khối lượng của các phân tử nước và cacbon dioxit sinh ra từ quá trình đốt cháy đó. Một cách nói khác là toàn bộ khối lượng đi vào một phản ứng hóa học phải bằng khối lượng đi ra khỏi chính phản ứng đó. Các kỹ sư hóa học (chemical engineers) áp dụng nguyên lý này khi tính toán cân bằng khối lượng (mass balance) trong một quy trình hóa học: hạch toán toàn bộ khối lượng đi vào và đi ra khỏi quy trình dựa trên giả định an toàn rằng sẽ không có khối lượng nào được sinh thêm hoặc mất đi.</p>
+
+<p>Còn rất nhiều ứng dụng thực tiễn khác của hóa học không thể tóm tắt hết trong những trang sách này, nhưng chương này nhằm mục đích cung cấp cho bạn nền tảng để hiểu các khái niệm hóa học cơ bản cần thiết nhằm nắm bắt nguyên lý hoạt động của một số thiết bị đo (đáng chú ý là các thiết bị phân tích) và các quy trình công nghiệp.</p>
+
+<aside class="footnote">
+<p><sup>2</sup> Phát biểu này không hoàn toàn chính xác tuyệt đối. Khi các nguyên tử kết hợp với nhau để tạo thành phân tử, sự giải phóng năng lượng kéo theo đó được chuyển hóa thành một sự hao hụt khối lượng cực kỳ nhỏ của phân tử, như được mô tả bởi phương trình khối lượng-năng lượng nổi tiếng của Albert Einstein \(E = mc^2\). Tuy nhiên, sự sai lệch khối lượng này nhỏ đến mức (thường nhỏ hơn một phần tỷ khối lượng ban đầu!) nên chúng ta có thể bỏ qua một cách an toàn cho mục đích tìm hiểu các phản ứng hóa học trong các quy trình công nghiệp. Đây chính là ý nghĩa của câu nói trong trích dẫn hài hước ở đầu chương: “hãy tạm thời bỏ qua các nhà vật lý hạt nhân ở điểm này”.</p>
+</aside>
+
+<a class="page-marker" id="p228" href="../liii.pdf#page=255" target="_blank" rel="noopener" title="Mở trang gốc PDF 255 (Trang sách 228) trong liii.pdf">Trang 228 ↗ PDF</a>
+<h3 id="s-3-1">3.1 Thuật ngữ và Định nghĩa (Terms and Definitions)</h3>
+
+<ul>
+  <li><strong>Nguyên tử (Atom):</strong> đơn vị vật chất nhỏ nhất có thể được cô lập bằng các phương pháp hóa học.</li>
+  <li><strong>Hạt (Particle):</strong> một bộ phận của nguyên tử, chỉ có thể tách rời khỏi các phần khác bằng các mức năng lượng vượt xa mức năng lượng của các phản ứng hóa học.</li>
+  <li><strong>Proton (Proton):</strong> một loại hạt “cơ bản”, nằm trong hạt nhân của nguyên tử, mang điện tích dương.</li>
+  <li><strong>Neutron (Neutron):</strong> một loại hạt “cơ bản”, nằm trong hạt nhân của nguyên tử, không mang điện tích, và có khối lượng gần bằng khối lượng của một proton.</li>
+  <li><strong>Electron (Electron):</strong> một loại hạt “cơ bản”, nằm trong các vùng bao quanh hạt nhân của nguyên tử, mang điện tích âm, và chỉ có khối lượng bằng một phần rất nhỏ so với khối lượng của proton hoặc neutron.</li>
+  <li><strong>Nguyên tố (Element):</strong> một chất được cấu tạo từ các nguyên tử đều có cùng số lượng proton trong hạt nhân của chúng (ví dụ: hydro, heli, nitơ, sắt, xesi, flo).</li>
+  <li><strong>Số hiệu nguyên tử (Atomic number):</strong> số lượng proton trong hạt nhân của một nguyên tử – đại lượng này xác định bản chất hóa học của một nguyên tử.</li>
+  <li><strong>Khối lượng nguyên tử (Atomic mass) hay Nguyên tử lượng (Atomic weight):</strong> tổng số hạt cơ bản trong hạt nhân của một nguyên tử (proton + neutron) – đại lượng này quyết định phần lớn khối lượng của nguyên tử, vì loại hạt cơ bản duy nhất còn lại (electron) quá nhẹ khi so sánh với proton và neutron.</li>
+  <li><strong>Ion (Ion):</strong> một nguyên tử hoặc phân tử không ở trạng thái cân bằng về điện (tức là không có số lượng proton và electron bằng nhau).
+    <ul>
+      <li><strong>Cation (Cation):</strong> ion mang điện tích dương, được gọi là “cation” vì nó bị hút về phía điện cực âm (cathode) nhúng trong dung dịch chất lỏng.</li>
+      <li><strong>Anion (Anion):</strong> ion mang điện tích âm, được gọi là “anion” vì nó bị hút về phía điện cực dương (anode) nhúng trong dung dịch chất lỏng.</li>
+    </ul>
+  </li>
+  <li><strong>Đồng vị (Isotope):</strong> một biến thể của cùng một nguyên tố – các nguyên tử có cùng số lượng proton trong hạt nhân nhưng có số lượng neutron khác nhau được gọi là “đồng vị” (ví dụ: urani-235 so với urani-238).</li>
+  <li><strong>Phân tử (Molecule):</strong> đơn vị vật chất nhỏ nhất được cấu tạo từ hai hay nhiều nguyên tử liên kết với nhau thông qua tương tác electron theo một tỷ lệ cố định (ví dụ: nước: H<sub>2</sub>O). Là đơn vị nhỏ nhất của một hợp chất.</li>
+  <li><strong>Hợp chất (Compound):</strong> một chất được cấu tạo từ các phân tử giống hệt nhau (ví dụ: nước tinh khiết).</li>
+  <li><strong>Đồng phân (Isomer):</strong> một biến thể của cùng một hợp chất – các phân tử có cùng số lượng và cùng loại nguyên tử, nhưng có hình thái cấu trúc khác nhau, được gọi là “đồng phân”. Ví dụ, hai loại đường glucose và fructose là đồng phân của nhau, cả hai đều có cùng công thức C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> nhưng có cấu trúc phân tử khác nhau. Đồng phân đối với phân tử cũng tương tự như đồng vị đối với hạt nhân nguyên tử.</li>
+</ul>
+
+<a class="page-marker" id="p229" href="../liii.pdf#page=256" target="_blank" rel="noopener" title="Mở trang gốc PDF 256 (Trang sách 229) trong liii.pdf">Trang 229 ↗ PDF</a>
+<ul>
+  <li><strong>Hỗn hợp (Mixture):</strong> một chất được cấu tạo từ các nguyên tử hoặc phân tử khác nhau không liên kết điện tử với nhau.</li>
+  <li><strong>Dung dịch (Solution):</strong> một hỗn hợp đồng nhất (homogeneous mixture) ở cấp độ phân tử (các nguyên tử/phân tử khác nhau trộn lẫn hoàn toàn với nhau). Dung dịch có thể là chất khí, chất lỏng hoặc chất rắn (ví dụ: không khí, nước muối, thép).
+    <ul>
+      <li><strong>Dung môi (Solvent):</strong> nguyên tố hoặc hợp chất chiếm tỷ lệ đa số trong dung dịch. Các nhà hóa học thường coi nước là dung môi vạn năng (universal solvent).</li>
+      <li><strong>Chất tan (Solute):</strong> nguyên tố hoặc hợp chất chiếm tỷ lệ thiểu số trong dung dịch (có thể có nhiều hơn một chất tan).</li>
+      <li><strong>Kết tủa (Precipitate):</strong> (danh từ) chất tan bị “tách ra khỏi dung dịch” do dung dịch đã bão hòa với nguyên tố hoặc hợp chất đó; (động từ) quá trình chất tan tách ra khỏi phần còn lại của dung dịch. (Ví dụ: Nếu bạn pha quá nhiều muối vào nước, một phần muối sẽ kết tủa khỏi nước để tạo thành một lớp chất rắn lắng ở đáy.)</li>
+      <li><strong>Dịch nổi / Phần dung dịch phía trên (Supernatant):</strong> phần dung dịch còn lại nằm phía trên lớp kết tủa.</li>
+    </ul>
+  </li>
+  <li><strong>Huyền phù (Suspension):</strong> một hỗn hợp không đồng nhất (heterogeneous mixture) trong đó sự tách pha xảy ra dưới tác dụng của trọng lực (ví dụ: nước bùn).</li>
+  <li><strong>Hệ keo (Colloid) hay Huyền phù keo (Colloidal suspension):</strong> một hỗn hợp không đồng nhất trong đó sự tách pha không xảy ra hoặc xảy ra với tốc độ không đáng kể dưới tác dụng của trọng lực (ví dụ: sữa).
+    <ul>
+      <li><strong>Sol khí (Aerosol):</strong> Một hệ keo được tạo thành từ chất rắn hoặc chất lỏng phân tán trong môi trường chất khí.</li>
+      <li><strong>Bọt (Foam):</strong> Một hệ keo được tạo thành từ chất khí phân tán trong môi trường chất lỏng hoặc chất rắn.</li>
+      <li><strong>Nhũ tương (Emulsion):</strong> Một hệ keo được tạo thành từ chất lỏng phân tán trong môi trường chất lỏng hoặc chất rắn.</li>
+      <li><strong>Sol (Sol):</strong> Một hệ keo được tạo thành từ chất rắn phân tán trong môi trường chất lỏng hoặc chất rắn.</li>
+    </ul>
+  </li>
+</ul>
+
+<a class="page-marker" id="p230" href="../liii.pdf#page=257" target="_blank" rel="noopener" title="Mở trang gốc PDF 257 (Trang sách 230) trong liii.pdf">Trang 230 ↗ PDF</a>
+
+<h2 id="s-3-2">3.2 Lý thuyết nguyên tử và ký hiệu hóa học (Atomic theory and chemical symbols)</h2>
+
+<p>Ba loại hạt “cơ bản” (elementary particles) của vật chất cấu tạo nên mọi nguyên tử là electron, proton và neutron. Sự kết hợp của ba loại hạt này theo các số lượng nguyên khác nhau tạo nên mọi loại nguyên tử. Những hạt cơ bản này vô cùng nhỏ bé so với thế giới vĩ mô của con người. Để dễ hình dung, khối lượng của một proton đơn lẻ xấp xỉ \(1.67 \times 10^{-27}\text{ kg}\): nếu viết không dùng ký hiệu khoa học (scientific notation), giá trị này sẽ là \(0.00000000000000000000000000167\text{ kg}\). Một electron còn nhỏ hơn nữa, với khối lượng chỉ \(9.11 \times 10^{-31}\text{ kg}\) (nhẹ hơn proton khoảng 1800 lần!). Do kích thước nhỏ hơn rất nhiều so với bước sóng của ánh sáng khả kiến<sup>3</sup> (visible light), chúng ta không thể nhìn thấy các hạt này ngay cả bằng kính hiển vi quang học mạnh nhất.</p>
+
+<p>Các proton và neutron liên kết cực kỳ chặt chẽ với nhau trong hạt nhân (nucleus — phần tâm) của nguyên tử. Liên kết này bền vững đến mức chỉ những lực phi thường mới có thể tách rời hạt nhân nguyên tử. Nói một cách đơn giản, không thể làm xáo trộn tính ổn định của hạt nhân nguyên tử bằng cách chà xát, cắt, nghiền, gia nhiệt, đập vỡ hay bất kỳ quá trình vật lý vĩ mô nào khác. Lực liên kết các proton và neutron lại với nhau trong hạt nhân được gọi là lực hạt nhân mạnh (strong nuclear force).</p>
+
+<p>Các electron “chuyển động trên quỹ đạo” quanh hạt nhân nguyên tử và được giữ gần hạt nhân nhờ lực hút tĩnh điện (electrostatic attraction — còn gọi là lực điện từ (electromagnetic force)), vốn yếu hơn nhiều bậc độ lớn so với lực hạt nhân mạnh. Do đó, các electron có thể bị tách ra khỏi nguyên tử hoặc được thêm vào nguyên tử thông qua tác động của các lực vĩ mô như chà xát, cắt, nghiền, gia nhiệt, v.v. Chính cấu hình có thể thay đổi của các electron giải thích cho việc các nguyên tử khác nhau liên kết lại với nhau để tạo thành phân tử (molecules).</p>
+
+<p>Bản chất hóa học (chemical identity) của bất kỳ nguyên tử nào là một hàm đơn giản và trực tiếp của số lượng proton mà nguyên tử đó có trong hạt nhân. Chẳng hạn, mỗi nguyên tử nitơ (nitrogen) có bảy (7) proton trong hạt nhân. Đại lượng này được gọi là số hiệu nguyên tử (atomic number) của một nguyên tử. Để một nguyên tử có tổng điện tích trung hòa (net neutral electric charge), số electron quay quanh hạt nhân phải bằng đúng số proton trong hạt nhân, vì proton mang điện tích dương còn electron mang điện tích âm (mỗi hạt có điện tích bằng nhau về độ lớn và trái dấu). Vì vậy, một nguyên tử nitơ trung hòa về điện sẽ có bảy electron quay quanh hạt nhân, cân bằng về mặt điện tích với bảy proton bên trong hạt nhân.</p>
+
+<p>Số lượng neutron bên trong hạt nhân của một nguyên tử không ảnh hưởng đến bản chất hóa học của nguyên tử đó, nhưng có thể ảnh hưởng đến các tính chất hạt nhân của nó (ví dụ: nguyên tử đó có tính phóng xạ hay không; mức độ bắt giữ một số dạng bức xạ nhất định, v.v.). Ví dụ, hầu hết các nguyên tử nitơ có bảy neutron cùng với bảy proton trong hạt nhân, cho tổng số hạt nhân là mười bốn — đó là số khối nguyên tử (atomic mass) của nguyên tử, đôi khi còn gọi là nguyên tử lượng (atomic weight). Tuy nhiên, một nguyên tử nitơ vẫn có thể có tám neutron (với số khối nguyên tử là mười lăm) và vẫn là “nitơ”, mang đầy đủ các tính chất hóa học hoàn toàn giống nhau.</p>
+
+<aside class="footnote">
+<p><sup>3</sup> Để một sóng ánh sáng có thể bị ảnh hưởng dù chỉ đôi chút bởi một vật thể, vật thể đó phải có kích thước ít nhất bằng bước sóng của ánh sáng. Nếu ví von với sóng nước, điều này giống như so sánh sự tương tác của một con sóng biển xô vào bờ với một tảng đá lớn (gây nhiễu loạn dạng sóng) so với việc con sóng đó gần như không bị nhiễu loạn khi đi qua một chiếc phao nhỏ.</p>
+</aside>
+
+<a class="page-marker" id="p231" href="../liii.pdf#page=258" target="_blank" rel="noopener" title="Mở trang gốc PDF 258 (Trang sách 231) trong liii.pdf">Trang 231 ↗ PDF</a>
+
+<p>Một mô hình được đơn giản hóa rất nhiều của một nguyên tử nitơ phổ biến được minh họa dưới đây, với 7 proton và 7 neutron trong hạt nhân, cùng 7 electron chuyển động trên “quỹ đạo” quanh hạt nhân:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0258_f01"><img src="../assets/images/ch03/p0258_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 231" /><figcaption>Hình minh họa — Trang sách 231</figcaption></figure>
+
+<p>Số hiệu nguyên tử (atomic number — số proton trong hạt nhân) của nguyên tử này là bảy, yếu tố xác định nó là nitơ. Số khối nguyên tử (atomic mass — tổng số proton và neutron trong hạt nhân) của nguyên tử này là mười bốn. Ký hiệu hóa học (chemical symbol) của nguyên tử này được biểu diễn như sau:</p>
+
+\[ {}^{14}_{7}\text{N} \]
+
+<ul>
+<li><strong>14</strong> (chỉ số trên bên trái): Số khối nguyên tử (atomic mass) hay nguyên tử lượng (atomic weight) (số proton + neutron)</li>
+<li><strong>7</strong> (chỉ số dưới bên trái): Số hiệu nguyên tử (atomic number) (số proton)</li>
+</ul>
+
+<p>Số hiệu nguyên tử thực chất là dư thừa đối với chữ cái “N” của nitơ, vì chỉ nguyên tố nitơ mới có thể có số hiệu nguyên tử bằng bảy. Số khối nguyên tử chỉ thực sự cần thiết khi chúng ta cần phân biệt đồng vị (isotope) này của nitơ với đồng vị khác (các biến thể của cùng một nguyên tố có cùng số proton nhưng khác nhau về số neutron), và trường hợp này ít gặp vì tính chất hóa học của các đồng vị là hoàn toàn giống nhau — chúng chỉ khác nhau về khối lượng. Vì những lý do đó, trong các biểu thức hóa học thông thường, bạn sẽ hiếm khi thấy chỉ số dưới hoặc chỉ số trên đặt ở bên trái ký hiệu hóa học của các nguyên tố.</p>
+
+<a class="page-marker" id="p232" href="../liii.pdf#page=259" target="_blank" rel="noopener" title="Mở trang gốc PDF 259 (Trang sách 232) trong liii.pdf">Trang 232 ↗ PDF</a>
+
+<p>Ngược lại, các chỉ số dưới (subscripts) và chỉ số trên (superscripts) đặt ở bên phải ký hiệu hóa học lại mang những ý nghĩa rất quan trọng trong hóa học. Chỉ số dưới bên phải biểu thị số lượng nguyên tử liên kết với nhau để tạo thành một phân tử. Chỉ số trên bên phải biểu thị điện tích (electrical charge) mà một nguyên tử (hoặc một phân tử) mang trên mình do số lượng electron không khớp với số lượng proton:</p>
+
+<p>Một phân tử \(\text{N}_2\) có thể được biểu diễn một cách đơn giản như sau, trong đó hai nguyên tử nitơ liên kết với nhau bằng việc dùng chung ba electron có mức năng lượng cao nhất (electron hóa trị — valence electrons), được thể hiện trong hình minh họa này là những electron nằm trên các “quỹ đạo” có đường kính lớn nhất. Nhân tiện, “liên kết ba” (triple bond) đặc trưng cho phân tử nitơ này rất bền vững (càng nhiều electron tham gia liên kết hai nguyên tử thì liên kết càng bền, nếu các yếu tố khác như nhau):</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0259_f01"><img src="../assets/images/ch03/p0259_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 232" /><figcaption>Hình minh họa — Trang sách 232</figcaption></figure>
+
+<p>Một ion \(\text{N}^{3-}\) là một nguyên tử nitơ có nhiều hơn ba electron so với trạng thái cân bằng điện tích bình thường của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0259_f02"><img src="../assets/images/ch03/p0259_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 232" /><figcaption>Hình minh họa — Trang sách 232</figcaption></figure>
+
+<a class="page-marker" id="p233" href="../liii.pdf#page=260" target="_blank" rel="noopener" title="Mở trang gốc PDF 260 (Trang sách 233) trong liii.pdf">Trang 233 ↗ PDF</a>
+
+<p>Công thức hóa học (chemical formula) là cách biểu diễn bằng chữ viết các nguyên tử cấu thành nên một phân tử. Ví dụ, etanol (ethanol — cồn etylic) là tập hợp gồm hai nguyên tử cacbon, sáu nguyên tử hydro và một nguyên tử oxy. Một cách để biểu diễn cấu trúc này là viết công thức sau cho etanol, trong đó các chỉ số dưới bên phải thể hiện số lượng tương đối của từng loại nguyên tử trong mỗi phân tử etanol:</p>
+
+\[ \text{C}_2\text{H}_6\text{O} \]
+
+<p>Đây được gọi là công thức phân tử (molecular formula), vì nó cho thấy tỷ lệ các loại nguyên tử cấu thành nên mỗi phân tử.</p>
+
+<p>Tuy nhiên, một cách viết công thức phổ biến hơn cho etanol là:</p>
+
+\[ \text{C}_2\text{H}_5\text{OH} \]
+
+<p>Ở đây, công thức cố gắng thể hiện cấu trúc vật lý của phân tử etanol, trong đó một nguyên tử hydro nằm tách xa hơn so với các nguyên tử hydro còn lại. Đây được gọi là công thức cấu tạo (structural formula). Nếu cần thể hiện chi tiết hơn về các liên kết giữa các nguyên tử trong phân tử, có thể sử dụng dạng biểu diễn bán đồ họa gọi là công thức khai triển (displayed formula — còn gọi là công thức cấu tạo mở rộng (expanded structural formula)) thay cho công thức cấu tạo thu gọn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0260_f01"><img src="../assets/images/ch03/p0260_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 233" /><figcaption>Hình minh họa — Trang sách 233</figcaption></figure>
+
+<p>Mỗi chữ cái trong công thức khai triển đại diện cho một nguyên tử đơn lẻ trong phân tử đó, và mỗi đoạn thẳng đại diện cho một liên kết giữa hai nguyên tử.</p>
+
+<a class="page-marker" id="p234" href="../liii.pdf#page=261" target="_blank" rel="noopener" title="Mở trang gốc PDF 261 (Trang sách 234) trong liii.pdf">Trang 234 ↗ PDF</a>
+
+<p>Trong hóa học hữu cơ (organic chemistry) — ngành nghiên cứu các phân tử có cấu trúc chủ yếu xoay quanh nguyên tử cacbon — một dạng ký hiệu đặc biệt được sử dụng để biểu diễn chi tiết cấu trúc của phân tử với ít nét vẽ và chữ cái hơn so với công thức khai triển. Ký hiệu này được gọi là công thức khung xương hay hình vẽ nét (line drawing), trong đó mỗi đoạn thẳng biểu thị một liên kết electron đơn<sup>4</sup> tới một nguyên tử cacbon, mỗi đỉnh gấp khúc và đầu mút đoạn thẳng biểu thị vị trí của một nguyên tử cacbon, còn mọi nguyên tử hydro liên kết trực tiếp với nguyên tử cacbon đơn giản được lược bỏ cho gọn. Hãy so sánh và đối chiếu các công thức khai triển và các hình vẽ nét tương ứng của một vài hợp chất hữu cơ khác nhau dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0261_f01"><img src="../assets/images/ch03/p0261_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 234" /><figcaption>Hình minh họa — Trang sách 234</figcaption></figure>
+
+<p>Một nguyên lý quan trọng trong hóa học hữu cơ là các nguyên tử cacbon ưu tiên tạo thành chính xác bốn liên kết với các nguyên tử xung quanh<sup>5</sup>. Đặc điểm này được tận dụng trong ký hiệu hình vẽ nét: bất kỳ liên kết nào không được thể hiện tường minh tại một đỉnh đều được ngầm hiểu là liên kết đơn với các nguyên tử hydro, với số lượng vừa đủ để đưa tổng số liên kết của nguyên tử cacbon đó lên bốn. Vì rất nhiều hợp chất hữu cơ chủ yếu được cấu thành từ cacbon và hydro, ký hiệu hình vẽ nét của các phân tử này thường chứa nhiều nét vẽ hơn là chữ cái.</p>
+
+<aside class="footnote">
+<p><sup>4</sup> Một đoạn thẳng biểu thị liên kết đơn (single bond), tức là mỗi nguyên tử tham gia liên kết góp chung một electron. Hai đoạn thẳng song song biểu thị liên kết đôi (double bond), trong đó mỗi nguyên tử cacbon góp chung hai electron hóa trị với nguyên tử lân cận. Ba đoạn thẳng song song biểu thị liên kết ba (triple bond), trong đó mỗi nguyên tử góp chung ba electron lớp ngoài cùng với nguyên tử lân cận.</p>
+<p><sup>5</sup> Nhân tiện, các nguyên tử nitơ ưu tiên tạo thành chính xác ba liên kết, và các nguyên tử oxy ưu tiên tạo thành chính xác hai liên kết. Nguyên nhân của quy luật này nằm ở sự phân bố đặc thù của các electron quay quanh mỗi nguyên tử đó cùng các mức năng lượng tương ứng của chúng. Để biết thêm thông tin về vấn đề này, xem mục 3.4 bắt đầu từ trang 241.</p>
+</aside>
+
+<a class="page-marker" id="p235" href="../liii.pdf#page=262" target="_blank" rel="noopener" title="Mở trang gốc PDF 262 (Trang sách 235) trong liii.pdf">Trang 235 ↗ PDF</a>
+
+<p>Các kỹ sư hóa học thường xuyên thực hiện các phép tính cân bằng khối lượng và năng lượng (mass and energy balance calculations) cho những quá trình có sự hiện diện của hỗn hợp nhiều hợp chất tương tự nhau. Xử lý nước thải (wastewater treatment) là một ví dụ điển hình, trong đó hàng loạt hợp chất hữu cơ đều phải được xử lý thông qua quá trình oxy hóa (oxidation — phản ứng hóa học với oxy). Trong những trường hợp như vậy, các kỹ sư hóa học thường viết các công thức biểu thị tỷ lệ trung bình của các nguyên tố, để từ đó có thể tính toán lượng chất phản ứng (reactant(s)) cần thiết nhằm hoàn tất phản ứng hóa học mong muốn với các hợp chất trong hỗn hợp. Ví dụ, bùn sơ cấp (primary sludge) tách từ nước thải đô thị có thể được biểu diễn bằng công thức thành phần (compositional formula) \(\text{C}_{22}\text{H}_{39}\text{O}_{10}\text{N}\). Điều này không hàm ý sự tồn tại của một phân tử khổng lồ kỳ dị nào đó gồm hai mươi hai nguyên tử cacbon, ba mươi chín nguyên tử hydro, mười nguyên tử oxy và một nguyên tử nitơ đơn độc đâu đó trong mẫu bùn, mà đúng hơn là tổng lượng trung bình của cacbon, hydro, oxy và nitơ trong bùn tồn tại dưới nhiều dạng phân tử khác nhau với các tỷ lệ xấp xỉ như vậy. Biểu thức công thức gộp này giúp kỹ sư định lượng các đặc tính hóa học tổng thể của bùn, và từ đó xác định lượng oxy cần thiết để oxy hóa hoàn toàn lượng bùn đó.</p>
+
+<p>Đôi khi, các công thức thành phần được viết với các chỉ số dưới không nguyên. Một ví dụ cho trường hợp này là công thức thành phần \(\text{C}_{4.8}\text{H}_{8.4}\text{O}_{2.2}\), vốn cũng là thành phần trung bình của bùn nước thải đô thị (khi bỏ qua hàm lượng nitơ). Công thức này hoàn toàn có thể được viết thành \(\text{C}_{48}\text{H}_{84}\text{O}_{22}\), hoặc thậm chí \(\text{C}_{24}\text{H}_{42}\text{O}_{11}\), bởi vì tất cả các giá trị chỉ số dưới này đều biểu thị cùng một tỷ lệ chính xác như nhau.</p>
+
+<a class="page-marker" id="p236" href="../liii.pdf#page=263" target="_blank" rel="noopener" title="Mở trang gốc PDF 263 (Trang sách 236) trong liii.pdf">Trang 236 ↗ PDF</a>
+
+<h2 id="s-3-3">3.3 Bảng tuần hoàn các nguyên tố (Periodic table of the elements)</h2>
+
+<p>Mọi chất đều được cấu thành từ nhiều nguyên tố (elements) khác nhau theo những tổ hợp và tỷ lệ khác nhau. Do đó, các nguyên tố có thể được xem là những đơn vị cấu tạo cơ bản của vật chất. Bảng tuần hoàn các nguyên tố (Periodic Table of the Elements) là bảng liệt kê các nguyên tố đã biết theo thứ tự số hiệu nguyên tử (atomic numbers) của chúng.</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0263_f01"><img src="../assets/images/ch03/p0263_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 236" /><figcaption>Hình minh họa — Trang sách 236</figcaption></figure>
+
+<p>Nhiều thuộc tính xuất hiện đối với từng nguyên tố trong bảng. Hai trong số các thuộc tính này – số hiệu nguyên tử (atomic number) và khối lượng nguyên tử (atomic mass) – liên quan trực tiếp đến số lượng hạt trong hạt nhân (nucleus) của mỗi nguyên tử (atom). Chúng ta sẽ xem xét mục dành cho nguyên tố kali (potassium - K) trong bảng để tìm hiểu các khái niệm này.</p>
+
+<p>Kali có số hiệu nguyên tử (số lượng proton trong hạt nhân của mỗi nguyên tử kali) là 19. Con số này xác định bản chất của nguyên tố. Nếu bằng cách nào đó chúng ta thêm hoặc bớt proton khỏi hạt nhân của một nguyên tử kali<sup>6</sup>, nó sẽ không còn là kali nữa mà biến đổi (transmutate) thành một nguyên tố khác. Lưu ý rằng mỗi nguyên tố trong bảng đều có một số hiệu nguyên tử duy nhất, và mỗi con số này đều là số nguyên (không có phân số hay số thập phân).</p>
+
+<p>Khối lượng nguyên tử hay nguyên tử lượng (atomic weight) hiển thị cho kali là 39,0983. Đại lượng này là tổng số proton và neutron có trong hạt nhân của mỗi nguyên tử kali. Giống như số hiệu nguyên tử (19), một cách hợp lý ta cũng sẽ kỳ vọng khối lượng nguyên tử phải là một số nguyên, bởi vì proton và neutron</p>
+
+<aside class="footnote">
+<p><sup>6</sup> Lượng năng lượng cần thiết để sắp xếp lại các hạt trong hạt nhân dù chỉ cho một nguyên tử duy nhất là cực kỳ lớn, nằm hoàn toàn ngoài phạm vi năng lượng của các phản ứng hóa học (chemical reactions). Các mức năng lượng như vậy thuộc phạm vi riêng của các phản ứng hạt nhân (nuclear reactions) và bức xạ năng lượng cao (high-energy radiation - các hạt hạ nguyên tử chuyển động với vận tốc cao). “Khoản đầu tư” năng lượng cực lớn cần thiết để làm biến đổi hạt nhân của một nguyên tử là lý do vì sao danh tính nguyên tử lại bền vững đến vậy. Đây chính xác là lý do tại sao các nhà giả kim thuật thời cổ đại hoàn toàn thất bại trong việc biến chì thành vàng: không có vật liệu, quy trình hay kỹ thuật nào trong tầm tay họ có khả năng cung cấp mức năng lượng định hướng cần thiết để tách ba proton ra khỏi hạt nhân chì (\(_{82}\text{Pb}\)) nhằm biến nó thành hạt nhân vàng (\(_{79}\text{Au}\)). Điều đó, cộng với việc các nhà giả kim thuật ngay từ đầu đã không hề biết gì về cấu trúc nguyên tử, đã khiến nỗ lực của họ trở nên vô ích.</p>
+</aside>
+
+<a class="page-marker" id="p237" href="../liii.pdf#page=264" target="_blank" rel="noopener" title="Mở trang gốc PDF 264 (Trang sách 237) trong liii.pdf">Trang 237 ↗ PDF</a>
+
+<p>chỉ tồn tại với số lượng nguyên. Lý do chính khiến chúng ta thấy một con số không nguyên đối với khối lượng nguyên tử của kali là do bảng này phản ánh khối lượng nguyên tử trung bình của các nguyên tử kali tìm thấy trong tự nhiên. Một số nguyên tử kali có khối lượng nguyên tử lớn hơn 39, và một số có khối lượng nguyên tử nhỏ hơn 39. Chúng ta biết rằng số proton trong mọi nguyên tử kali là cố định (điều tạo nên bản sắc nguyên tố của kali), nghĩa là đại lượng duy nhất có thể làm khối lượng nguyên tử thay đổi là số neutron trong hạt nhân. Dạng phổ biến nhất của nguyên tử kali (\(^{39}\text{K}\)) sở hữu 19 proton và 20 neutron trong hạt nhân, cho nó khối lượng nguyên tử là 39 (\(19 + 20\)). Dạng phổ biến thứ hai của kali tìm thấy trên Trái Đất là (\(^{41}\text{K}\)), sở hữu 19 proton và 22 neutron.</p>
+
+<p>Chúng ta gọi các nguyên tử của cùng một nguyên tố nhưng có khối lượng nguyên tử khác nhau là các đồng vị (isotopes). Xét trên phương diện hóa học, các đồng vị là giống hệt nhau. Nghĩa là chúng tham gia vào chính xác cùng các phản ứng hóa học theo chính xác cùng một cách. Lấy kali làm ví dụ, một nguyên tử \(^{39}\text{K}\) sẽ kết hợp với một nguyên tử clo (chlorine - Cl) để tạo thành hợp chất kali clorua (potassium chloride - \(\text{KCl}\)) dễ dàng y như một nguyên tử \(^{41}\text{K}\) kết hợp với một nguyên tử clo để tạo thành cùng hợp chất đó. Ba đồng vị của hydro (\(^{1}\text{H}\), \(^{2}\text{H}\), và \(^{3}\text{H}\): lần lượt là hydro, deuterium, và tritium) đều giống hệt nhau về mặt hóa học: tất cả đều rất dễ cháy, kết hợp với oxy để tạo ra nước (\(\text{H}_2\text{O}\)). Tuy nhiên, deuterium (\(^{2}\text{H}\)) có khối lượng riêng gấp đôi hydro thường (\(^{1}\text{H}\)), trong khi tritium (\(^{3}\text{H}\)) có khối lượng riêng gấp ba lần hydro thường và có tính phóng xạ (radioactive) cao! Các đồng vị chỉ khác nhau về khối lượng và các tính chất hạt nhân của chúng (chẳng hạn như tính phóng xạ (radioactivity): xu hướng một hạt nhân tự phát phân rã (spontaneously decay), thường dẫn đến sự mất đi hoặc thu thêm proton làm thay đổi bản chất của nguyên tử bị phân rã sau đó).</p>
+
+<p>Bảng tuần hoàn được gọi là “tuần hoàn” (periodic) vì cấu hình của nó cho thấy một quy luật lặp lại của các tính chất hóa học tuân theo gần đúng số hiệu nguyên tử. Các hàng ngang trong bảng được gọi là chu kỳ (periods), trong khi các cột dọc được gọi là nhóm (groups). Các nguyên tố trong cùng một nhóm (cột dọc) có khả năng phản ứng hóa học (chemical reactivities) tương tự nhau – tức là chúng có xu hướng tham gia vào cùng các loại phản ứng hóa học – mặc dù có khối lượng và các tính chất vật lý khác nhau như điểm nóng chảy (melting point), điểm sôi (boiling point), v.v. Tính tuần hoàn (periodicity) này là một hàm phụ thuộc vào cách các electron được sắp xếp xung quanh hạt nhân của mỗi nguyên tử, một chủ đề chúng ta sẽ tìm hiểu chi tiết hơn ở phần sau của chương này. Như đã đề cập trước đó, hóa học là ngành nghiên cứu cách các nguyên tử liên kết (bond) với nhau để tạo thành phân tử (molecules), và sự liên kết này diễn ra thông qua tương tác của các electron bao quanh hạt nhân nguyên tử. Do đó, hoàn toàn hợp lý khi cấu hình của các electron đó quyết định các tính chất hóa học (liên kết) của nguyên tử.</p>
+
+<a class="page-marker" id="p238" href="../liii.pdf#page=265" target="_blank" rel="noopener" title="Mở trang gốc PDF 265 (Trang sách 238) trong liii.pdf">Trang 238 ↗ PDF</a>
+
+<p>Một số bảng tuần hoàn hiển thị giá trị năng lượng ion hóa thứ nhất (first ionization energy) cho từng nguyên tố – lượng năng lượng cần thiết để buộc electron đầu tiên của một nguyên tử trung hòa điện tách khỏi nguyên tử đó – bên cạnh các thuộc tính khác như số hiệu nguyên tử và khối lượng nguyên tử. Nếu chúng ta ghi nhận năng lượng ion hóa của các nguyên tố, đọc lần lượt từng nguyên tố từ trái sang phải, bắt đầu từ chu kỳ 1 (hydro và heli) và tiến tới các chu kỳ tiếp theo, chúng ta sẽ thấy một quy luật thú vị:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0265_f01"><img src="../assets/images/ch03/p0265_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 238" /><figcaption>Hình minh họa — Trang sách 238</figcaption></figure>
+
+<p>Năng lượng ion hóa thứ nhất biểu thị độ bền vững tương đối của electron cuối cùng cân bằng điện tích của một nguyên tử. Từ bảng này, chúng ta thấy cần 24,5874 electron-volt năng lượng để tách một electron khỏi một nguyên tử heli trung hòa điện (biến \(\text{He}\) thành \(\text{He}^{1+}\)), trong khi chỉ cần 13,5984 electron-volt năng lượng để làm điều tương tự với một nguyên tử hydro. Điều này cho chúng ta biết cấu hình electron (electron configuration) của heli ở mức năng lượng thấp hơn (và do đó bền vững hơn) so với của hydro.</p>
+
+<a class="page-marker" id="p239" href="../liii.pdf#page=266" target="_blank" rel="noopener" title="Mở trang gốc PDF 266 (Trang sách 239) trong liii.pdf">Trang 239 ↗ PDF</a>
+
+<p>Các mức năng lượng ion hóa tăng lên khi số hiệu nguyên tử tăng (kèm theo một vài bước giảm nhỏ không thường xuyên) cho đến khi đạt tới cột cuối cùng của chu kỳ, và sau đó có một bước sụt giảm năng lượng tương đối lớn tại cột đầu tiên của chu kỳ mới. Quy luật này thể hiện rõ ràng khi vẽ đồ thị năng lượng ion hóa thứ nhất theo số hiệu nguyên tử:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0266_f01"><img src="../assets/images/ch03/p0266_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 239" /><figcaption>Hình minh họa — Trang sách 239</figcaption></figure>
+
+<p>Tính tuần hoàn này gợi ý rằng khi các nguyên tử tăng lên về số hiệu nguyên tử, các electron bổ sung không chỉ đơn giản xếp chồng lên nhau một cách ngẫu nhiên hay theo một tiến trình đơn giản từ các quỹ đạo bên trong ra các quỹ đạo bên ngoài. Thay vào đó, chúng “điền vào” một mô hình năng lượng có cấu trúc, với những thay đổi lớn về cấu trúc tại điểm bắt đầu của mỗi chu kỳ mới. Nhiều chi tiết hơn về mô hình có cấu trúc này sẽ được tìm hiểu ở phần sau của chương này.</p>
+
+<p>Các giá trị năng lượng ion hóa thấp đối với tất cả các nguyên tố “Nhóm 1” (cột ngoài cùng bên trái) cho thấy chúng tương đối dễ bị ion hóa dương (positively ionize), và quả thực chúng ta thấy điều này đúng qua thực nghiệm. Hydro, liti, natri, kali và các nguyên tố còn lại đều dễ dàng trở thành các ion mang điện tích dương khi tương tác với các nguyên tử khác, vì giá trị năng lượng ion hóa thấp của chúng đồng nghĩa với việc chúng có thể dễ dàng mất đi một electron.</p>
+
+<p>Các giá trị năng lượng ion hóa cao đối với tất cả các nguyên tố “Nhóm 18” (cột ngoài cùng bên phải) cho thấy chúng sở hữu một cấu trúc electron rất bền vững, điều này cũng được kiểm chứng bằng thực nghiệm. Đây là các nguyên tố khí hiếm (noble elements), có khả năng phản ứng rất thấp<sup>7</sup>.</p>
+
+<p>Nhìn vào cột “Nhóm 17”, ngay bên trái các nguyên tố khí hiếm, chúng ta nhận thấy tất cả chúng đều chỉ thiếu đúng một electron so với cấu trúc electron bền vững mà các nguyên tử khí hiếm có được ở trạng thái trung hòa điện. Điều này gợi ý rằng có thể rất dễ để thêm một electron nữa vào nguyên tử của các nguyên tố này, và (một lần nữa!) đây là nguyên lý được kiểm chứng bởi thực nghiệm. Flo (fluorine), clo (chlorine), brom (bromine), iot (iodine), và thậm chí cả astatin (astatine)<sup>8</sup> đều dễ dàng ion hóa âm (ionize negatively), dễ dàng nhận thêm một electron từ các nguyên tử xung quanh. Như người ta có thể dự đoán từ xu hướng này, các nguyên tố này dễ dàng liên kết thông qua lực hút tĩnh điện (electrostatic attraction) với các nguyên tố “Nhóm 1” (hydro, liti, natri, kali, v.v.), mỗi nguyên tử “Nhóm 17” nhận thêm một electron từ mỗi nguyên tử “Nhóm 1” vốn luôn sẵn sàng nhường nó. Muối ăn thông thường (natri clorua - sodium chloride, hay \(\text{NaCl}\)) là một ví dụ về hợp chất được tạo thành bởi loại liên kết này.</p>
+
+<aside class="footnote">
+<p><sup>7</sup> Trước đây người ta từng tin rằng các nguyên tố này hoàn toàn trơ (inert): không có khả năng hình thành liên kết phân tử với các nguyên tử khác. Tuy nhiên, điều này không hoàn toàn chính xác, vì hiện nay đã biết một số hợp chất có kết hợp các nguyên tố khí hiếm.</p>
+<p><sup>8</sup> Tất cả các đồng vị của astatin (\(\text{At}\)) đều có tính phóng xạ với chu kỳ bán rã (half-lives) rất ngắn, khiến nguyên tố này khó cô lập và nghiên cứu.</p>
+</aside>
+
+<a class="page-marker" id="p240" href="../liii.pdf#page=267" target="_blank" rel="noopener" title="Mở trang gốc PDF 267 (Trang sách 240) trong liii.pdf">Trang 240 ↗ PDF</a>
+
+<p>Như vậy, các nguyên tố Nhóm 1 và Nhóm 17 đều có hoạt tính hóa học cao, nhưng theo những cách khác nhau. Các nguyên tố Nhóm 1 dễ dàng tạo liên kết với các nguyên tố Nhóm 17, nhưng các nguyên tố Nhóm 1 nhìn chung không liên kết (riêng lẻ) với các nguyên tố Nhóm 1 khác, và tương tự các nguyên tố Nhóm 17 nhìn chung không liên kết (riêng lẻ) với các nguyên tố Nhóm 17 khác. Chính cấu trúc của các electron bao quanh hạt nhân của mỗi nguyên tử quyết định cách các nguyên tử đó sẽ liên kết với các nguyên tử khác.</p>
+
+<a class="page-marker" id="p241" href="../liii.pdf#page=268" target="_blank" rel="noopener" title="Mở trang gốc PDF 268 (Trang sách 241) trong liii.pdf">Trang 241 ↗ PDF</a>
+
+<h2 id="s-3-4">3.4 Cấu trúc điện tử (Electronic structure)</h2>
+<p>Ở phần đầu của chương này, bạn đã được giới thiệu một mô hình nguyên tử nitơ (nitrogen atom) với hạt nhân đặc (gồm các proton và neutron) được bao quanh bởi các electron quay xung quanh như các vệ tinh quanh một hành tinh. Mặc dù mô hình này có một số điểm hữu ích, phần lớn nó là sai lệch. Một góc nhìn thực tế hơn về cấu trúc nguyên tử bắt đầu từ việc nhận thức rằng các electron không tồn tại dưới dạng các hạt rời rạc, mà dưới dạng các gói sóng (wave packets). Theo một nghĩa nào đó, chúng quay quanh hạt nhân trong những vùng xác suất (areas of probability) nhất định, như được mô tả bởi các nguyên lý của cơ học lượng tử (quantum mechanics). Một cách để hình dung điều này là nghĩ về vị trí của một electron quanh hạt nhân giống như cách bạn tưởng tượng một thành phố bị bao phủ bởi một lớp sương mù. Electron không có một vị trí rời rạc cụ thể (mặc dù có một số lượng rời rạc các electron trong mỗi nguyên tử), mà đúng hơn là có thể được tìm thấy ở bất kỳ đâu trong một vùng nhất định với các mức độ xác suất khác nhau.</p>
+<p>Mọi thứ trở nên kỳ lạ hơn nữa khi số lượng electron trong một nguyên tử càng nhiều. Không có hai electron nào có thể có cùng các trạng thái lượng tử (quantum states) trong cùng một nguyên tử – một nguyên lý được gọi là Nguyên lý loại trừ Pauli (Pauli Exclusion Principle). Điều này có nghĩa là các electron bao quanh một hạt nhân phải tồn tại theo những kiểu mẫu riêng biệt. Chỉ một vài trong số các kiểu mẫu này được minh họa ở đây dưới dạng các obitan (orbitals) (những vùng có xác suất cao nơi có thể tìm thấy tối đa hai electron bao quanh một hạt nhân):<sup>9</sup></p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0268_f01"><img src="../assets/images/ch03/p0268_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 241" /><figcaption>Hình minh họa — Trang sách 241</figcaption></figure>
+
+<p>Các electron tự sắp xếp quanh hạt nhân của bất kỳ nguyên tử nào theo một quy tắc cơ bản: cực tiểu hóa thế năng (minimization of potential energy). Tức là, các electron tìm kiếm các vị trí có mức năng lượng thấp nhất hiện có xung quanh hạt nhân. Do lực hút tĩnh điện (electrostatic attraction) giữa các electron mang điện tích âm và hạt nhân mang điện tích dương của nguyên tử, có một thế năng được tích trữ trong “độ cao” giữa một electron đang quay và hạt nhân, tương tự như thế năng hấp dẫn (gravitational potential energy) ở bất kỳ vật thể nào quay quanh một hành tinh. Các electron mất đi năng lượng khi chúng tiến lại gần hạt nhân hơn, và cần phải cung cấp năng lượng từ bên ngoài để di chuyển một electron ra xa hạt nhân mẹ của nó hơn.</p>
+<p>Theo một nghĩa nào đó, phần lớn hóa học có thể được giải thích bằng nguyên lý cực tiểu hóa thế năng này. Các electron “muốn” “rơi” lại càng gần hạt nhân mang điện tích dương càng tốt. Tuy nhiên, “chỗ ngồi” xung quanh hạt nhân có giới hạn. Như được mô tả bởi Nguyên lý loại trừ Pauli, các electron không thể đơn giản xếp chồng lên nhau trong hành trình tìm kiếm mức năng lượng tối thiểu, mà phải chiếm giữ những vùng không gian nhất định được cho phép bởi các trạng thái lượng tử độc nhất của chúng.</p>
+<p>Một phép loại suy<sup>10</sup> (analogy) để hình dung điều này là tưởng tượng một nguyên tử giống như một giảng đường hình vòng cung (amphitheater), trong đó sân khấu là hạt nhân và dãy ghế đồng tâm là những nơi các electron có thể cư ngụ. Tất cả khán giả (electron) đều mong muốn ngồi càng gần sân khấu (hạt nhân) trong giảng đường (nguyên tử) càng tốt, nhưng vì không phải ai cũng có thể chiếm được chỗ ngồi tốt nhất, mọi người buộc phải chọn chỗ ngồi ở</p>
+<aside class="footnote">
+<p><sup>9</sup>Các obitan này chính là các obitan \(1s\), \(2p\), \(3d\) và \(4f\), khi nhìn từ trái sang phải. Trong mỗi trường hợp, hạt nhân nằm ở tâm hình học của mỗi hình dạng. Trong một nguyên tử thực, tất cả các obitan đều có chung một tâm, điều đó có nghĩa là bất kỳ nguyên tử nào có nhiều hơn hai electron (tức là tất cả các nguyên tố ngoại trừ hydro và heli!) sẽ có nhiều obitan xung quanh một hạt nhân. Bộ bốn hình ảnh trực quan hóa obitan này cho thấy một số obitan sẽ trông như thế nào nếu được quan sát một cách cô lập.</p>
+<p><sup>10</sup>Xin lưu ý rằng cũng như mọi phép loại suy khác, phép loại suy này chỉ minh họa một khái niệm phức tạp bằng những thuật ngữ dễ nhận biết hơn. Các phép loại suy không giải thích tại sao mọi thứ lại hoạt động như vậy, mà chỉ ví một hiện tượng trừu tượng với một điều gì đó gần gũi hơn với trải nghiệm thông thường.</p>
+</aside>
+
+<a class="page-marker" id="p242" href="../liii.pdf#page=269" target="_blank" rel="noopener" title="Mở trang gốc PDF 269 (Trang sách 242) trong liii.pdf">Trang 242 ↗ PDF</a>
+
+<p>các vị trí khác nhau xung quanh sân khấu. Kết quả là các hàng ghế bên trong được lấp đầy trước, còn phần lớn các ghế trống nằm ở xa sân khấu nhất. Khái niệm năng lượng cũng khớp một cách gọn gàng vào phép loại suy này: giống như các electron giải phóng năng lượng để “rơi vào” các vùng năng lượng thấp hơn quanh hạt nhân, con người phải bỏ tiền ra để mua những chỗ ngồi gần với hoạt động trên sân khấu nhất.</p>
+<p>Các mức năng lượng khả dụng cho các electron đang quay được chia thành các hạng mục là lớp vỏ (shells) và phân lớp (subshells). Một “lớp vỏ” (hay số lượng tử chính (principal quantum number), \(n\)) mô tả mức năng lượng chính của một electron. Trong phép loại suy giảng đường của chúng ta, điều này tương đương với một tầng hoặc cấp độ chỗ ngồi. Một “phân lớp” (hay số lượng tử phụ (subsidiary quantum number), \(l\)) chia nhỏ hơn nữa các mức năng lượng trong mỗi lớp vỏ electron và gán các hình dạng khác nhau cho các “đám mây” xác suất (probability “clouds”) của electron. Trong phép loại suy giảng đường, một phân lớp sẽ là một hàng ghế trong một tầng cụ thể. Để phép loại suy được chính xác, chúng ta sẽ phải tưởng tượng mỗi hàng ghế trong một tầng có một hình dạng khác nhau (không phải tất cả đều là đường cong hay đường thẳng), với mức độ thoải mái khi quan sát khác nhau tùy theo từng hình dạng. Hàng đầu tiên ở mỗi tầng hướng đều về phía sân khấu, cho phép quan sát dễ dàng. Các hàng kế tiếp (phân lớp) ở mỗi tầng (lớp vỏ) chứa nhiều chỗ ngồi hơn, nhưng bị uốn cong theo cách khiến sân khấu không dễ quan sát bằng, làm cho những hàng này kém hấp dẫn hơn để ngồi vào. Các phân lớp electron luôn có sức chứa là một số chẵn electron, tương tự như các hàng ghế trong rạp hát chứa số lượng ghế chẵn, bởi vì các electron nguyên tử có xu hướng tập hợp thành từng cặp gọi là các obitan.</p>
+<p>Các nhà hóa học xác định các lớp vỏ electron vừa bằng số (giá trị của số lượng tử \(n\)) và/hoặc bằng các chữ cái viết hoa: lớp vỏ thứ nhất bằng chữ K, thứ hai bằng L, thứ ba bằng M và thứ tư bằng N. Các lớp vỏ bậc cao hơn tồn tại đối với các nguyên tử cần<sup>11</sup> nhiều electron (số hiệu nguyên tử (atomic number) cao), và quy luật đặt chữ cái theo bảng chữ cái (lớp vỏ thứ năm là O, thứ sáu là P, v.v.). Mỗi lớp vỏ kế tiếp có số lượng phân lớp khả dụng lớn hơn, giống như các tầng giảng đường kế tiếp có nhiều hàng ghế hơn: các tầng thấp gần sân khấu nhất có ít hàng nhất, và các tầng cao xa sân khấu nhất có nhiều hàng nhất.</p>
+<p>Một hệ thống đánh số và chữ cái cũng được các nhà hóa học sử dụng để xác định các phân lớp trong mỗi lớp vỏ (giá trị số lượng tử \(l\) bắt đầu bằng không, và các chữ cái viết thường bắt đầu bằng “s”): phân lớp đầu tiên (\(l = 0\)) trong bất kỳ lớp vỏ nào được biểu thị bằng chữ \(s\), thứ hai (\(l = 1\)) bằng \(p\), thứ ba (\(l = 2\)) bằng \(d\), thứ tư (\(l = 3\)) bằng \(f\), và tất cả các phân lớp khác bằng các chữ cái viết thường kế tiếp trong bảng chữ cái<sup>12</sup>. Mỗi phân lớp của mỗi lớp vỏ có sức chứa chẵn đối với các electron, vì các electron trong mỗi phân lớp được sắp xếp trong các vùng “obitan”, mỗi obitan chứa tối đa hai<sup>13</sup> electron. Số lượng obitan trên mỗi phân lớp bằng hai lần giá trị \(l\) cộng một (\(2l + 1\)). Một phân lớp “s” có một obitan chứa tối đa hai electron. Một phân lớp “p” có ba obitan chứa tổng cộng tối đa sáu electron. Một phân lớp “d” có năm obitan chứa tổng cộng tối đa mười electron. Một phân lớp “f” có bảy obitan chứa tổng cộng tối đa 14 electron. Một phân lớp “g” có chín obitan chứa tổng cộng tối đa 18 electron.</p>
+<p>Số lượng phân lớp trong bất kỳ lớp vỏ nào đều bằng chính giá trị \(n\) của lớp vỏ đó. Do đó, lớp vỏ thứ nhất (K) chỉ có một phân lớp, “s”. Lớp vỏ thứ hai (L) có hai phân lớp, một “s” và một “p”. Lớp vỏ thứ ba (M) có ba phân lớp khả dụng, một “s”, một “p” và một “d”; và cứ thế tiếp tục.</p>
+<aside class="footnote">
+<p><sup>11</sup>Thực tế là các lớp vỏ bậc cao hơn vẫn tồn tại ngay cả trong những nguyên tử đơn giản như hydro, nhưng đơn giản là không bị chiếm giữ bởi (các) electron của nguyên tử đó trừ khi chúng bị “kích thích” (excited) lên trạng thái năng lượng cao hơn bởi một nguồn năng lượng cung cấp từ bên ngoài.</p>
+<p><sup>12</sup>Các chữ cái s, p, d và f ám chỉ các từ sharp (sắc nét), principal (chính), diffuse (khuếch tán) và fundamental (cơ bản), được dùng để mô tả hình dạng của các vạch quang phổ trong những ngày đầu của nghiên cứu quang phổ học nguyên tử (atomic spectroscopy). Các phân lớp bậc cao hơn được ký hiệu theo bảng chữ cái sau chữ f: g, h và i.</p>
+<p><sup>13</sup>Hai electron của bất kỳ obitan nào đều có các giá trị spin (spin) ngược dấu nhau.</p>
+</aside>
+
+<a class="page-marker" id="p243" href="../liii.pdf#page=270" target="_blank" rel="noopener" title="Mở trang gốc PDF 270 (Trang sách 243) trong liii.pdf">Trang 243 ↗ PDF</a>
+
+<p>Bảng này cho thấy một vài lớp vỏ đầu tiên, các phân lớp của chúng và sức chứa electron của mỗi phân lớp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0270_f01"><img src="../assets/images/ch03/p0270_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 243" /><figcaption>Hình minh họa — Trang sách 243</figcaption></figure>
+
+<p>Xem xét lại phép loại suy giảng đường của chúng ta, các lớp vỏ nguyên tử giống như các tầng (cấp độ) chỗ ngồi, các phân lớp giống như các hàng ghế trong mỗi tầng, và sức chứa electron của phân lớp giống như số lượng ghế trong mỗi hàng. Hình minh họa đơn giản này cho thấy một nguyên tử với ba lớp vỏ (K, L và M) cùng các phân lớp tương ứng (s, p và d) được biểu diễn bằng các vòng có sắc độ khác nhau trong mỗi lớp vỏ, có số lượng vị trí khác nhau cho các electron bên trong mỗi vòng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0270_f02"><img src="../assets/images/ch03/p0270_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 243" /><figcaption>Hình minh họa — Trang sách 243</figcaption></figure>
+
+<p>Hình minh họa này đã được đơn giản hóa đi rất nhiều, không thể hiện được các hình dạng đa dạng của mỗi phân lớp, mà chỉ nhằm mục đích cho thấy mỗi lớp vỏ kế tiếp phát triển thêm về các phân lớp và sức chứa electron như thế nào.</p>
+
+<a class="page-marker" id="p244" href="../liii.pdf#page=271" target="_blank" rel="noopener" title="Mở trang gốc PDF 271 (Trang sách 244) trong liii.pdf">Trang 244 ↗ PDF</a>
+
+<p>Cấu hình electron (electron configuration) đầy đủ của một nguyên tử có thể được biểu diễn bằng ký hiệu quang phổ (spectroscopic notation), cho thấy các số thứ tự lớp vỏ, chữ cái phân lớp và số lượng electron cư ngụ trong mỗi phân lớp dưới dạng chỉ số trên. Ví dụ, nguyên tố heli (helium) (với số hiệu nguyên tử là 2) sẽ được biểu diễn là \(1s^2\), chỉ với hai electron trong phân lớp “s” của lớp vỏ thứ nhất. Bảng sau đây trình bày cấu trúc electron của mười chín nguyên tố đầu tiên trong bảng tuần hoàn (periodic table), từ nguyên tố hydro (hydrogen) (số hiệu nguyên tử<sup>14</sup> = 1) đến kali (potassium) (số hiệu nguyên tử = 19):</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0271_f01"><img src="../assets/images/ch03/p0271_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 244" /><figcaption>Hình minh họa — Trang sách 244</figcaption></figure>
+
+<p>Để tránh phải viết các mô tả quang phổ cồng kềnh về cấu trúc electron của từng nguyên tố, người ta thường chỉ viết ký hiệu cho các phân lớp chưa được điền đầy. Ví dụ, thay vì viết cấu trúc electron của nguyên tố nhôm<sup>15</sup> (aluminum) là \(1s^2 2s^2 2p^6 3s^2 3p^1\), chúng ta hoàn toàn có thể viết một phiên bản rút gọn chỉ thể hiện phân lớp cuối cùng (\(3p^1\)), vì tất cả các phân lớp trước đó đều đã được lấp đầy hoàn toàn.</p>
+<p>Một cách khác để viết tắt ký hiệu quang phổ cho các nguyên tố là thu gọn tất cả các lớp vỏ bên dưới lớp vỏ mới nhất (chưa được lấp đầy) thành nguyên tố khí hiếm (noble element) tương ứng, đặt trong dấu ngoặc vuông. Sử dụng lại ví dụ về nhôm, chúng ta có thể viết ký hiệu quang phổ của nó là \(\text{[Ne]}3s^2 3p^1\) vì cấu hình lớp vỏ 1 và lớp vỏ 2 của nó được mô tả hoàn toàn bởi cấu hình electron của Neon.</p>
+<aside class="footnote">
+<p><sup>14</sup>Số hiệu nguyên tử là số lượng proton tìm thấy trong hạt nhân của một nguyên tử, và chỉ có thể là một số nguyên. Vì bất kỳ nguyên tử nào cân bằng về điện đều sẽ có số lượng electron bằng với số lượng proton, chúng ta có thể xem số hiệu nguyên tử của một nguyên tố là số lượng electron trong mỗi nguyên tử của nguyên tố đó.</p>
+<p><sup>15</sup>Phát triển tiếp phép loại suy giảng đường đối với một nguyên tử của nguyên tố nhôm, chúng ta có thể nói rằng có hai electron chiếm giữ hàng ghế “s” ở tầng thứ nhất, cộng với hai electron chiếm giữ hàng ghế “s” ở tầng thứ hai, cộng với sáu electron chiếm giữ hàng ghế “p” ở tầng thứ hai, cộng với hai electron chiếm giữ hàng ghế “s” ở tầng thứ ba, cộng với một electron chiếm giữ hàng ghế “p” ở tầng thứ ba.</p>
+</aside>
+
+<a class="page-marker" id="p245" href="../liii.pdf#page=272" target="_blank" rel="noopener" title="Mở trang gốc PDF 272 (Trang sách 245) trong liii.pdf">Trang 245 ↗ PDF</a>
+
+<p>Viết lại bảng lớp vỏ electron của chúng ta cho mười chín nguyên tố đầu tiên bằng cách sử dụng ký hiệu rút gọn này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0272_f01"><img src="../assets/images/ch03/p0272_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 245" /><figcaption>Hình minh họa — Trang sách 245</figcaption></figure>
+
+<p>Nếu chúng ta đi từ nguyên tố này sang nguyên tố khác theo chiều tăng dần số hiệu nguyên tử, chúng ta thấy rằng không có lớp vỏ mới nào bắt đầu hình thành cho đến khi chúng ta đi qua nguyên tố khí hiếm của chu kỳ<sup>16</sup> (period) đó ở cột ngoài cùng bên phải. Với sự khởi đầu của mỗi chu kỳ mới ở đầu ngoài cùng bên trái của Bảng, chúng ta thấy sự bắt đầu của lớp vỏ electron bậc cao hơn tiếp theo. (Các) lớp vỏ bên dưới được đại diện bởi bất kỳ nguyên tố khí hiếm nào có cùng cấu hình đó<sup>17</sup>, biểu thị một “lõi khí hiếm” (noble core) gồm các electron cư ngụ trong các vùng cực kỳ ổn định (năng lượng thấp) xung quanh hạt nhân.</p>
+<aside class="footnote">
+<p><sup>16</sup>Hãy nhớ lại định nghĩa về một “chu kỳ” (period) trong Bảng tuần hoàn là một hàng ngang, trong khi mỗi cột dọc được gọi là một “nhóm” (group).</p>
+<p><sup>17</sup>Một lần nữa sử dụng phép loại suy giảng đường đối với một nguyên tử của nguyên tố nhôm, chúng ta có thể nói rằng tất cả các chỗ ngồi trong tầng 1 và tầng 2 đều đã có người ngồi (giống hệt như một nguyên tử neon), cộng với hai electron chiếm giữ hàng ghế “s” ở tầng thứ ba, cộng với một electron chiếm giữ hàng ghế “p” ở tầng thứ ba.</p>
+</aside>
+
+<a class="page-marker" id="p246" href="../liii.pdf#page=273" target="_blank" rel="noopener" title="Mở trang gốc PDF 273 (Trang sách 246) trong liii.pdf">Trang 246 ↗ PDF</a>
+
+<p>Sự khởi đầu của lớp vỏ bậc cao hơn tiếp theo chính là nguyên nhân tạo nên chu kỳ tuần hoàn của năng lượng ion hóa (ionization energies) mà chúng ta thấy ở các nguyên tố có số hiệu nguyên tử tăng dần. Electron đầu tiên đến cư ngụ trong một lớp vỏ mới rất dễ bị tách ra, không giống như các electron cư ngụ trong (các) lớp vỏ có cấu hình “khí hiếm” bên dưới:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0273_f01"><img src="../assets/images/ch03/p0273_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 246" /><figcaption>Hình minh họa — Trang sách 246</figcaption></figure>
+
+<p>Ký hiệu “lõi khí hiếm” không chỉ thuận tiện để mô tả súc tích cấu trúc electron của một nguyên tố, mà nó còn tiết lộ một khái niệm quan trọng trong hóa học: ý tưởng về hóa trị (valence). Các electron cư ngụ ở các lớp vỏ bậc thấp hơn, theo định nghĩa, ở các trạng thái năng lượng thấp hơn so với các electron cư ngụ ở các lớp vỏ bậc cao hơn và do đó khó bị bứt ra hơn nhiều. Vì vậy, các electron ở các phân lớp chưa được lấp đầy, do dễ bị bứt ra hơn, đóng vai trò lớn hơn rất nhiều trong các liên kết hóa học (chemical bonds) so với các electron cư ngụ ở các lớp vỏ đã lấp đầy bên dưới. Những electron “bên ngoài” này được gọi là các electron hóa trị (valence electrons), và số lượng của chúng quyết định mức độ sẵn sàng tương tác hóa học của một nguyên tử với một nguyên tử khác. Đây là lý do tại sao các nguyên tố nằm trong cùng một nhóm (có cấu hình electron lớp ngoài tương tự nhau) mang những đặc tính hóa học tương tự nhau: các electron nằm bên dưới trong các cấu hình “lõi khí hiếm” ít ảnh hưởng đến cách nguyên tử đó liên kết với các nguyên tử khác. Một nguyên tử liti (lithium), với cấu hình electron lớp ngoài cùng là \(2s^1\), phản ứng theo cách rất giống với một nguyên tử natri (sodium) có cấu hình lớp ngoài cùng là \(3s^1\), và rất giống với một nguyên tử kali (potassium) có cấu hình lớp ngoài cùng là \(4s^1\), tất cả là bởi vì những electron lớp vỏ ngoài cùng đó sẵn sàng nhất cho việc tương tác với các electron của các nguyên tử khác.</p>
+
+<a class="page-marker" id="p247" href="../liii.pdf#page=274" target="_blank" rel="noopener" title="Mở trang gốc PDF 274 (Trang sách 247) trong liii.pdf">Trang 247 ↗ PDF</a>
+
+<p>Nếu chúng ta khảo sát cấu trúc electron của các nguyên tử có số hiệu nguyên tử lớn hơn liên tiếp (nhiều proton hơn trong hạt nhân, do đó có nhiều electron quay xung quanh hơn để cân bằng điện tích), chúng ta nhận thấy rằng các lớp vỏ và phân lớp được lấp đầy theo một quy luật thú vị. Người ta có thể nghĩ rằng tất cả các lớp vỏ bậc thấp hơn sẽ được lấp đầy hoàn toàn trước khi bất kỳ electron nào đi vào lớp vỏ bậc cao hơn – giống như chúng ta có thể kỳ vọng mọi người lấp đầy mọi chỗ ngồi ở tất cả các tầng thấp hơn của giảng đường trước khi ngồi vào các ghế ở bất kỳ tầng cao hơn nào – nhưng không phải lúc nào cũng như vậy. Thay vào đó, các mức năng lượng của các phân lớp bên trong các lớp vỏ bị phân tách (split), sao cho một số phân lớp nhất định trong một lớp vỏ cao hơn sẽ có giá trị năng lượng thấp hơn so với một số phân lớp nhất định trong một lớp vỏ thấp hơn. Quay trở lại phép loại suy giảng đường của chúng ta, nơi các tầng chỗ ngồi đại diện cho các lớp vỏ và các hàng ghế có hình dạng khác nhau đại diện cho các phân lớp, thì điều này giống như thể mọi người chọn ngồi vào những hàng ghế thoải mái hơn ở các tầng cao hơn trước khi ngồi vào những hàng ghế kém thoải mái hơn ở các tầng thấp nhất hiện có, khi mong muốn về sự thoải mái lấn át mong muốn được ở gần sân khấu.</p>
+<p>Một quy tắc thường được giảng dạy trong các khóa học hóa học nhập môn gọi là quy tắc Madelung (Madelung rule) (còn được gọi là thứ tự Aufbau (Aufbau order), bắt nguồn từ động từ tiếng Đức <em>aufbauen</em> có nghĩa là “xây dựng lên”) là các phân lớp được điền theo chiều tăng dần số hiệu nguyên tử theo thứ tự sao cho phân lớp có giá trị \(n + l\) thấp nhất, ở lớp vỏ thấp nhất, sẽ được điền trước bất kỳ phân lớp nào khác.</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0274_f01"><img src="../assets/images/ch03/p0274_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 247" /><figcaption>Hình minh họa — Trang sách 247</figcaption></figure>
+
+<p>Thứ tự điền mức năng lượng Madelung (Madelung filling order): \(1s \rightarrow 2s \rightarrow 2p \rightarrow 3s \rightarrow 3p \rightarrow 4s \rightarrow 3d \rightarrow 4p \rightarrow 5s \rightarrow 4d \rightarrow 5p \rightarrow 6s \rightarrow 4f \rightarrow 5d \rightarrow 6p \rightarrow 7s \rightarrow 5f \rightarrow 6d \rightarrow 7p \rightarrow 8s \rightarrow \text{(v.v.)}\)</p>
+<p>Cần lưu ý rằng có những ngoại lệ đối với quy tắc này. Chúng ta thấy một trong những ngoại lệ đó ở nguyên tố crom (chromium) (\(_{24}\text{Cr}\)). Nếu tuân thủ nghiêm ngặt quy tắc Madelung khi chuyển từ vanadi (vanadium) (số hiệu nguyên tử = 23, cấu trúc electron hóa trị \(3d^3 4s^2\)) sang crom (số hiệu nguyên tử = 24), chúng ta sẽ kỳ vọng electron tiếp theo vào cư ngụ trong phân lớp “3d” khiến cấu trúc hóa trị của crom là \(3d^4 4s^2\), nhưng thay vào đó chúng ta lại thấy có thêm hai electron cư ngụ trong phân lớp \(3d\) của crom với ít hơn một electron trong phân lớp \(4s\) (\(3d^5 4s^1\)). Trình tự này tiếp tục tiến trình như dự kiến ở nguyên tố tiếp theo là mangan (manganese) (số hiệu nguyên tử = 25, cấu trúc electron hóa trị \(3d^5 4s^2\)). Nguyên lý chung</p>
+
+<a class="page-marker" id="p248" href="../liii.pdf#page=275" target="_blank" rel="noopener" title="Mở trang gốc PDF 275 (Trang sách 248) trong liii.pdf">Trang 248 ↗ PDF</a>
+
+<p>về việc cực tiểu hóa năng lượng (energy minimization) vẫn đúng . . . chỉ là mức năng lượng tương đối của các phân lớp (subshells) kế tiếp nhau không tuân theo một cấu trúc quy tắc đơn giản. Nói cách khác, thứ tự Aufbau (Aufbau order) là một cách nhìn nhận thực tế đã được đơn giản hóa quá mức. Nếu dùng lại phép so sánh với giảng đường hình bán nguyệt, điều này giống như việc ai đó từ bỏ một trong những chiếc ghế đẹp ở tầng 4 để xuống ngồi cạnh một người bạn vừa chiếm được một trong những chiếc ghế kém thoải mái hơn ở tầng 3.</p>
+
+<p>Ý nghĩa thực tiễn của cấu hình electron (electron configurations) trong hóa học nằm ở thế năng (potential energy) mà các electron sở hữu khi chúng cư trú trong các lớp (shells) và phân lớp khác nhau. Điều này cực kỳ quan trọng trong việc hình thành và phá vỡ các liên kết hóa học (chemical bonds), vốn xảy ra do sự tương tác của các electron giữa hai hay nhiều nguyên tử. Một liên kết hóa học xảy ra giữa các nguyên tử khi các electron lớp ngoài cùng – tức electron hóa trị (valence electrons) – của các nguyên tử đó tự sắp xếp lẫn nhau vào các trạng thái năng lượng có tổng mức năng lượng chung thấp hơn so với khi chúng đứng riêng lẻ. Khả năng các nguyên tử khác nhau kết hợp thành liên kết hóa học phụ thuộc hoàn toàn vào trạng thái năng lượng mặc định của các electron trong từng nguyên tử, cũng như các trạng thái năng lượng khả dụng tiếp theo ở các nguyên tử kia. Các nguyên tử sẽ chỉ hình thành liên kết bền vững nếu sự kết hợp đó cho phép các electron đạt được các mức năng lượng ổn định (năng lượng thấp). Đây là lý do tại sao các nguyên tố khác nhau lại rất chọn lọc đối với việc chúng sẽ liên kết hóa học với nguyên tố nào để tạo thành hợp chất: không phải mọi tổ hợp nguyên tử đều tạo ra các mức thế năng thuận lợi.</p>
+
+<p>Lượng năng lượng cần thiết để phá vỡ một liên kết hóa học (tức là tách các nguyên tử ra khỏi nhau) bằng đúng lượng năng lượng cần thiết để đưa các electron của nguyên tử trở về trạng thái (mặc định) trước đó của chúng trước khi liên kết. Đây cũng chính là lượng năng lượng được các nguyên tử giải phóng ra khi chúng tiến lại gần nhau để tạo thành liên kết. Như vậy, ta thấy được nền tảng của nguyên lý chung trong hóa học: việc hình thành liên kết hóa học giải phóng năng lượng, trong khi việc phá vỡ liên kết hóa học đòi hỏi phải cung cấp năng lượng từ một nguồn bên ngoài. Chúng ta cũng thấy trong thực tế này một biểu hiện của định luật Bảo toàn Năng lượng (Conservation of Energy): lượng năng lượng “đầu tư” vào để phá vỡ các liên kết chính xác bằng lượng năng lượng được “hoàn trả” khi chính các liên kết đó tái hình thành.</p>
+
+<p>Tóm lại, toàn bộ ngành hóa học là hệ quả của việc các electron không thể chiếm giữ những vị trí tùy ý xung quanh hạt nhân nguyên tử. Thay vào đó, chúng tìm kiếm các mức năng lượng thấp nhất có thể trong một khuôn khổ cho phép chúng duy trì các trạng thái lượng tử (quantum states) duy nhất. Các nguyên tử có cấu trúc electron tương hợp lẫn nhau dễ dàng liên kết lại để tạo thành phân tử (molecules), và chúng giải phóng năng lượng trong quá trình kết hợp đó. Các phân tử có thể bị tách rời thành các nguyên tử cấu thành nếu cung cấp đủ năng lượng để thắng được liên kết. Các nguyên tử có cấu trúc electron không tương thích sẽ không tạo thành các liên kết bền vững với nhau.</p>
+
+<a class="page-marker" id="p249" href="../liii.pdf#page=276" target="_blank" rel="noopener" title="Mở trang gốc PDF 276 (Trang sách 249) trong liii.pdf">Trang 249 ↗ PDF</a>
+
+<h2 id="s-3-5">3.5 Quang phổ học (Spectroscopy)</h2>
+
+<p>Phần lớn kiến thức của chúng ta về cấu trúc nguyên tử (atomic structure) bắt nguồn từ dữ liệu thực nghiệm liên quan đến sự tương tác giữa ánh sáng và nguyên tử của các nguyên tố khác nhau. Ánh sáng có thể được mô hình hóa như một sóng điện từ (electromagnetic wave), bao gồm một điện trường (electric field) dao động và một từ trường (magnetic field) dao động. Giống như bất kỳ loại sóng nào, mối quan hệ giữa vận tốc truyền sóng, bước sóng và tần số được mô tả bởi phương trình sau:</p>
+
+\[v = \lambda f\]
+
+<p>Trong đó:</p>
+<ul>
+<li>\(v\) = Vận tốc truyền sóng (velocity of propagation) (ví dụ: mét trên giây)</li>
+<li>\(\lambda\) = Bước sóng (wavelength) (ví dụ: mét)</li>
+<li>\(f\) = Tần số sóng (frequency) (ví dụ: Hz, hay \(1/\text{giây}\))</li>
+</ul>
+
+<p>Khi áp dụng cho sóng ánh sáng, phương trình này thường được viết là \(c = \lambda f\), trong đó \(c\) là tốc độ ánh sáng trong chân không (\(\approx 3 \times 10^8\) mét trên giây): một trong những hằng số cơ bản của vật lý học.</p>
+
+<p>Ánh sáng mà mắt người có thể nhìn thấy (visible light) có bước sóng xấp xỉ từ \(400\text{ nm}\) (\(400\) nanomet) ở đầu dải màu tím của quang phổ đến \(700\text{ nm}\) ở đầu dải màu đỏ của quang phổ. Với tốc độ ánh sáng đã biết, điều này tương ứng với dải tần số của ánh sáng khả kiến nằm trong khoảng từ \(7.5 \times 10^{14}\text{ Hz}\) đến \(4.286 \times 10^{14}\text{ Hz}\).</p>
+
+<a class="page-marker" id="p250" href="../liii.pdf#page=277" target="_blank" rel="noopener" title="Mở trang gốc PDF 277 (Trang sách 250) trong liii.pdf">Trang 250 ↗ PDF</a>
+
+<p>Một hình ảnh được tạo bằng máy tính của quang phổ ánh sáng khả kiến (cộng với các vùng tử ngoại (ultraviolet) và hồng ngoại (infrared) nằm ngoài dải nhìn thấy được thể hiện bằng màu xám) được trình bày tại đây. Một quang phổ (spectrum) thực tế có thể được tạo ra bằng cách cho ánh sáng “trắng” đi qua một lăng kính (prism) hoặc một cách tử nhiễu xạ (diffraction grating) để các bước sóng khác nhau tách rời khỏi nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0277_f01"><img src="../assets/images/ch03/p0277_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 250" /><figcaption>Hình minh họa — Trang sách 250</figcaption></figure>
+
+<p>Cũng giống như các vật thể nổi được sóng nước đẩy lên xuống, các vật thể mang điện tích có thể bị dịch chuyển bởi sóng điện trường như ánh sáng. Trong trường hợp của các electron, vị trí của chúng xung quanh hạt nhân nguyên tử có thể bị thay đổi nếu bị chiếu bởi ánh sáng có bước sóng thích hợp.</p>
+
+<p>Một trong những khám phá mang tính đột phá lớn của vật lý học hiện đại là nhận thức rằng một tia sáng có thể được mô hình hóa như một dòng các hạt – mỗi hạt “photon” (photon) này mang một lượng năng lượng xác định – bên cạnh việc được mô hình hóa như một sóng liên tục có tần số xác định. Công trình kết hợp của hai nhà vật lý Max Planck vào năm 1900 và Albert Einstein vào năm 1905 đã cho ra phương trình sau, liên hệ năng lượng của một photon với tần số của nó:</p>
+
+\[E = hf\]
+
+<p>Trong đó:</p>
+<ul>
+<li>\(E\) = Năng lượng mang bởi một “photon” ánh sáng đơn lẻ (joule)</li>
+<li>\(h\) = Hằng số Planck (Planck’s constant) (\(6.626 \times 10^{-34}\text{ joule-giây}\))</li>
+<li>\(f\) = Tần số của sóng ánh sáng (Hz, hay \(1/\text{giây}\))</li>
+</ul>
+
+<p>Chúng ta có thể viết lại phương trình này để biểu diễn năng lượng của một photon theo bước sóng (\(\lambda\)) của nó thay vì tần số (\(f\)), dựa trên phương trình liên hệ giữa hai biến số đó đối với sóng ánh sáng (\(c = \lambda f\)):</p>
+
+\[E = \frac{hc}{\lambda}\]
+
+<p>Các nhà vật lý vốn đã biết ánh sáng mang năng lượng, nhưng giờ đây họ hiểu rằng năng lượng mà một chùm sáng mang theo được chia nhỏ thành các lượng cố định (“lượng tử hóa” - quantized) tương ứng với bước sóng của từng hạt-sóng (photon). Điều đó có nghĩa là một chùm ánh sáng đơn sắc (monochromatic light – đơn màu hoặc đơn bước sóng) bao gồm các photon có mức năng lượng hoàn toàn giống nhau, và tổng công suất chùm sáng đơn giản phụ thuộc vào số lượng các photon đó đi qua trong mỗi giây. Việc thay đổi cường độ của một chùm sáng đơn sắc mà không làm thay đổi bước sóng (màu sắc) của nó chỉ làm thay đổi số lượng photon trên mỗi giây, chứ không làm thay đổi lượng năng lượng do mỗi photon mang theo.</p>
+
+<a class="page-marker" id="p251" href="../liii.pdf#page=278" target="_blank" rel="noopener" title="Mở trang gốc PDF 278 (Trang sách 251) trong liii.pdf">Trang 251 ↗ PDF</a>
+
+<p>Nếu lượng năng lượng do một photon mang theo tình cờ khớp với năng lượng cần thiết để làm cho một electron nguyên tử “nhảy” từ mức năng lượng này sang mức năng lượng khác bên trong nguyên tử, photon đó sẽ bị tiêu thụ cho công việc này khi nó va chạm vào nguyên tử. Ngược lại, khi electron ở trạng thái “kích thích” (excited) đó trở về mức năng lượng ban đầu (thấp hơn) trong nguyên tử, nó sẽ phát ra một photon có cùng tần số với photon ban đầu đã kích thích electron:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0278_f01"><img src="../assets/images/ch03/p0278_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 251" /><figcaption>Hình minh họa — Trang sách 251</figcaption></figure>
+
+<p>Vì các mức năng lượng khả dụng để một electron “nhảy” bên trong nguyên tử bị giới hạn ở những giá trị cố định nhất định do cấu trúc lớp và phân lớp của nguyên tử, điều này có nghĩa là chỉ những tần số hoặc bước sóng ánh sáng cụ thể nhất định mới có thể làm cho electron của một nguyên tử cụ thể chuyển sang các lớp và/hoặc phân lớp mới<sup>18</sup>. Một hệ quả đáng kinh ngạc của thuyết lượng tử ánh sáng (quantum theory of light) này là khả năng một chùm sáng đánh bật các electron ra khỏi nguyên tử phụ thuộc vào màu sắc (bước sóng hoặc tần số) của các photon, chứ không phụ thuộc vào cường độ (tổng công suất) của chùm sáng. Một chùm sáng gồm các photon có năng lượng riêng lẻ không đủ (tức là tần số quá thấp; bước sóng quá dài; màu sắc lệch quá nhiều về phía đỏ nếu nằm trong vùng khả kiến) sẽ không có khả năng đẩy các electron từ mức năng lượng thấp hơn lên mức năng lượng cao hơn, bất kể chùm sáng đó có cường độ mạnh đến đâu. Điều này tương tự như việc bắn vào một mục tiêu bọc giáp bằng những viên đạn di chuyển chậm: miễn là vận tốc (động năng - kinetic energy) của mỗi viên đạn không đủ để xuyên thủng lớp giáp, thì việc bắn bao nhiêu viên đạn năng lượng thấp đó vào mục tiêu, hay bắn với tần suất dày đặc đến đâu cũng không thành vấn đề. Tuy nhiên, chỉ cần một viên đạn duy nhất có đủ động năng là đã đủ để xuyên thủng lớp giáp.</p>
+
+<aside class="footnote">
+<p><sup>18</sup> Đây là lý do tại sao các tế bào quang điện mặt trời (photovoltaic solar cells) dựa trên silicon có hiệu suất rất thấp, chỉ chuyển hóa được một phần nhỏ ánh sáng tới thành điện năng. Các mức năng lượng cần thiết để tạo ra một cặp electron-lỗ trống (electron-hole pair) tại lớp tiếp giáp P-N (P-N junction) chỉ tương ứng với một phần hẹp của quang phổ ánh sáng tự nhiên. Điều này có nghĩa là hầu hết các photon chiếu vào tế bào quang điện không truyền năng lượng của chúng thành công suất điện vì mức năng lượng riêng lẻ của chúng không đủ để tạo ra một cặp electron-lỗ trống trong lớp tiếp giáp P-N của tế bào. Để các tế bào quang điện cải thiện được hiệu suất, cần phải tìm ra cách nào đó để khai thác một dải phổ tần số photon (màu sắc ánh sáng) rộng hơn so với khả năng tự thân của các lớp tiếp giáp P-N silicon.</p>
+</aside>
+
+<a class="page-marker" id="p252" href="../liii.pdf#page=279" target="_blank" rel="noopener" title="Mở trang gốc PDF 279 (Trang sách 252) trong liii.pdf">Trang 252 ↗ PDF</a>
+
+<p>Việc phát hiện ra các photon có giá trị năng lượng rời rạc là một bước chuyển biến lớn trong tư duy khoa học, đưa vật lý học bước sang một con đường mới trong việc hiểu vật chất và năng lượng theo các khái niệm lượng tử. Chính thuyết lượng tử mới về vật chất và năng lượng này đã dẫn đến sự hiểu biết hiện đại về cấu trúc electron của nguyên tử, với đầy đủ các lớp, phân lớp và obitan (orbitals). Các đóng góp toán học sau này cho thuyết lượng tử từ các nhà vật lý như Louis de Broglie, Werner Heisenberg, và đặc biệt là Erwin Schrödinger đã cung cấp các công cụ để tính toán phân bố xác suất (probability distributions) của các electron bên trong nguyên tử. Các “đám mây” electron obitan có hình dạng kỳ lạ được thảo luận ở phần đầu chương này thực chất là các nghiệm của phương trình sóng Schrödinger (Schrödinger’s wave equation) cho các electron ở các mức năng lượng khác nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0279_f01"><img src="../assets/images/ch03/p0279_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 252" /><figcaption>Hình minh họa — Trang sách 252</figcaption></figure>
+
+<p>Đây là lý do tại sao cách ký hiệu được sử dụng trong phần trước để mô tả cấu hình electron (ví dụ: \(1s^2 2s^2 2p^1\)) được gọi là ký hiệu quang phổ (spectroscopic notation): việc phát hiện ra các lớp, phân lớp và obitan bắt nguồn từ việc phân tích các bước sóng ánh sáng gắn liền với các loại nguyên tử khác nhau, được nghiên cứu bằng một thiết bị gọi là kính quang phổ (spectroscope) được chế tạo để phân tích các bước sóng ánh sáng trên khắp dải quang phổ khả kiến. Cũng giống như kính thiên văn (telescope) là công cụ đầu tiên các nhà khoa học sử dụng để khám phá không gian vũ trụ bên ngoài, kính quang phổ là một trong những công cụ đầu tiên được các nhà khoa học sử dụng để khám phá “không gian bên trong” của cấu trúc nguyên tử.</p>
+
+<a class="page-marker" id="p253" href="../liii.pdf#page=280" target="_blank" rel="noopener" title="Mở trang gốc PDF 280 (Trang sách 253) trong liii.pdf">Trang 253 ↗ PDF</a>
+
+<h3 id="s-3-5-1">3.5.1 Quang phổ phát xạ (Emission spectroscopy)</h3>
+
+<p>Nếu ta lấy một mẫu gồm các nguyên tử cùng thuộc một nguyên tố và ở mật độ thấp (low density)<sup>19</sup> (ví dụ như chất khí hoặc hơi), rồi “kích thích” (“excite”) chúng bằng một nguồn năng lượng chẳng hạn như hồ quang điện (electric arc), ta sẽ nhận thấy các nguyên tử đó phát ra những màu ánh sáng đặc trưng riêng biệt cho nguyên tố ấy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0280_f01"><img src="../assets/images/ch03/p0280_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 253" /><figcaption>Hình minh họa — Trang sách 253</figcaption></figure>
+
+<p>Hiện tượng này được ứng dụng để chế tạo đèn phóng điện màu (“đèn neon”) (colored discharge (“neon”) lights). Trong khi khí neon phát sáng với màu hồng cam đặc trưng, các loại khí khác lại phát sáng với màu sắc riêng biệt của chúng. Bằng cách nạp vào ống thủy tinh một hoặc các loại khí phù hợp, ta có thể tạo ra rất nhiều màu sắc khác nhau.</p>
+
+<p>Những màu sắc này là duy nhất đối với từng loại khí tương ứng bởi vì cấu hình electron (electron configurations) riêng biệt của mỗi nguyên tố tạo nên một tập hợp các mức năng lượng (energy values) độc nhất mà giữa các mức đó các electron nguyên tử của nguyên tố ấy có thể “nhảy” qua lại. Vì không có hai nguyên tố nào có cấu hình electron giống hệt nhau, nên không có hai nguyên tố nào có cùng một tập hợp các mức năng lượng khả dụng cho electron chiếm giữ. Khi các electron bị kích thích rơi trở về các mức lớp vỏ (shell levels) thấp hơn, các photon mà chúng phát ra sẽ có những bước sóng (wavelengths) riêng biệt. Kết quả là một quang phổ phát xạ (emission spectrum) gồm các bước sóng ánh sáng, giống như một “dấu vân tay” (“fingerprint”) độc nhất của nguyên tố đó. Thật vậy, giống như dấu vân tay có thể dùng để nhận dạng một người, quang phổ ánh sáng phát ra bởi một mẫu nguyên tố bị “kích thích” có thể được dùng để nhận dạng nguyên tố ấy.</p>
+
+<p>Ví dụ, ở đây ta thấy quang phổ phát xạ của hydro (hydrogen), được hiển thị ngay bên dưới quang phổ liên tục (continuous spectrum) của ánh sáng khả kiến (visible light) để tiện đối chiếu<sup>20</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0280_f02"><img src="../assets/images/ch03/p0280_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 253" /><figcaption>Hình minh họa — Trang sách 253</figcaption></figure>
+
+<p>Mỗi “vạch” màu trong quang phổ phát xạ của hydro biểu diễn bước sóng của photon phát ra khi electron bị kích thích mất năng lượng và rơi trở về vị trí ở mức năng lượng thấp hơn. Hiệu năng lượng giữa các mức năng lượng càng lớn (tức là bước nhảy càng lớn), photon mang đi càng nhiều năng lượng, và hệ quả là bước sóng của photon càng ngắn (tần số càng cao). Do đó, vạch màu tím biểu diễn một trong những “bước nhảy” lớn hơn, trong khi vạch màu đỏ biểu diễn một trong những bước nhảy nhỏ hơn. Hydro tình cờ phát ra bốn bước sóng khác nhau nằm trong vùng khả kiến (656 nm, 486 nm, 434 nm và 410 nm), cùng nhiều bước sóng khác nằm ngoài vùng khả kiến.</p>
+
+<aside class="footnote">
+<p><sup>19</sup> Chất rắn và chất lỏng có xu hướng phát ra một dải bước sóng rộng khi bị nung nóng, trái ngược hoàn toàn với các “vạch” màu rời rạc phát ra từ các nguyên tử cô lập.</p>
+<p><sup>20</sup> Để tạo ra các quang phổ này, tác giả đã sử dụng một chương trình máy tính có tên là Spectrum Explorer, hay SPEX.</p>
+</aside>
+
+<a class="page-marker" id="p254" href="../liii.pdf#page=281" target="_blank" rel="noopener" title="Mở trang gốc PDF 281 (Trang sách 254) trong liii.pdf">Trang 254 ↗ PDF</a>
+
+<p>Hình minh họa tiếp theo đây cho thấy mô hình đơn giản hóa của một nguyên tử hydro, với lớp vỏ thấp nhất (\(n = 1\), K) biểu diễn trạng thái cơ bản (ground state) và các lớp vỏ ở mức cao hơn biểu diễn các trạng thái năng lượng “kích thích” (“excited” energy states) đối với electron duy nhất của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0281_f01"><img src="../assets/images/ch03/p0281_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 254" /><figcaption>Hình minh họa — Trang sách 254</figcaption></figure>
+
+<p>Các bước sóng ánh sáng phát ra khi một electron bị kích thích rơi từ bất kỳ lớp vỏ mức cao nào xuống lớp vỏ thứ hai của hydro (\(n = 2\); L) được gọi là dãy vạch phổ Balmer (Balmer series of spectral lines). Bốn bước sóng vừa đề cập ở trên là các vạch Balmer mà mắt người nhìn thấy được: 410 nm sinh ra từ sự dịch chuyển của electron từ lớp vỏ thứ sáu (\(n = 6\); P) xuống lớp vỏ thứ hai, 434 nm sinh ra từ sự chuyển tiếp giữa lớp vỏ thứ năm và lớp vỏ thứ hai, 486 nm từ sự chuyển tiếp giữa lớp vỏ thứ tư và lớp vỏ thứ hai, và cuối cùng bước sóng 656 nm sinh ra từ sự chuyển tiếp giữa lớp vỏ thứ ba và lớp vỏ thứ hai. Vẫn tồn tại các bước sóng khác thuộc dãy Balmer<sup>21</sup> (khi electron chuyển tiếp từ các lớp vỏ cao hơn cả lớp thứ sáu xuống lớp thứ hai), nhưng các bước sóng này nằm trong vùng tử ngoại (ultraviolet range) và do đó mắt người không thể nhìn thấy được. Hãy lưu ý mối quan hệ tỷ lệ nghịch giữa khoảng cách bước nhảy và bước sóng: “bước nhảy” ngắn nhất (từ lớp 3 xuống lớp 2) tạo ra photon có bước sóng dài nhất (656 nm). Điều này là do bước nhảy ngắn nhất tương ứng với độ biến thiên năng lượng nhỏ nhất, từ đó tạo ra một photon có năng lượng tương đối nhỏ, mang tần số thấp và do đó có bước sóng dài.</p>
+
+<aside class="footnote">
+<p><sup>21</sup> Bao gồm các bước sóng 397 nm, 389 nm và 384 nm.</p>
+</aside>
+
+<a class="page-marker" id="p255" href="../liii.pdf#page=282" target="_blank" rel="noopener" title="Mở trang gốc PDF 282 (Trang sách 255) trong liii.pdf">Trang 255 ↗ PDF</a>
+
+<p>Bạn sẽ nhận thấy rằng dãy bước sóng Balmer không liên quan đến việc electron rơi hoàn toàn trở về “trạng thái cơ bản” (“ground state”) của nguyên tử hydro (trạng thái bình thường, hay chưa bị kích thích ở lớp vỏ \(n = 1\), lớp vỏ “K”). Các electron rơi xuống lớp vỏ thứ nhất (\(n = 1\); K) từ bất kỳ lớp vỏ mức cao nào cũng sẽ phát ra photon, nhưng các photon này sẽ có bước sóng ngắn hơn rất nhiều (tần số cao hơn, năng lượng cao hơn) so với bất kỳ vạch nào trong dãy Balmer, do khoảng chênh lệch năng lượng lớn hơn giữa lớp vỏ thứ nhất và tất cả các lớp còn lại. Dãy bước sóng ánh sáng được gọi là dãy Lyman (Lyman series) này nằm trong vùng bước sóng gọi là “tử ngoại xa” (“far-ultraviolet”), hoàn toàn nằm ngoài phạm vi thị giác của con người.</p>
+
+<p>Đồ họa tiếp theo này cho thấy quang phổ phát xạ của một số nguyên tố được đặt đối chiếu với một quang phổ liên tục bao phủ cả ánh sáng khả kiến lẫn một phần các vùng tử ngoại và hồng ngoại (infrared ranges):</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0282_f01"><img src="../assets/images/ch03/p0282_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 255" /><figcaption>Hình minh họa — Trang sách 255</figcaption></figure>
+
+<p>Hãy chú ý mức độ phức tạp của quang phổ phát xạ ở một số nguyên tố. Vì ta biết mỗi vạch phổ biểu diễn một độ biến thiên năng lượng duy nhất (tức là một “khoảng cách bước nhảy” duy nhất từ mức năng lượng này sang mức năng lượng khác), vô số các vạch mà ta quan sát thấy ở mỗi nguyên tố cho thấy phạm vi các “bước nhảy” có thể xảy ra bên trong những nguyên tử nhất định. Cũng cần lưu ý rằng các vạch phổ của hầu hết các nguyên tố (bao gồm cả hydro) đều trải dài vượt ra ngoài vùng ánh sáng khả kiến. Các vạch trong vùng tử ngoại bắt nguồn từ các chuyển tiếp electron lớn, khi electron rơi từ các lớp vỏ cao xuống các lớp vỏ thấp và mất đi nhiều năng lượng. Các vạch trong vùng hồng ngoại bắt nguồn từ các chuyển tiếp electron nhỏ, khi electron chuyển tiếp giữa các lớp vỏ lân cận nhau và mất đi ít năng lượng.</p>
+
+<p>Bước sóng của các photon phát ra từ những electron bị “kích thích” khi quay trở về trạng thái năng lượng thấp hơn không chỉ có thể dùng để nhận dạng chính xác các nguyên tố khác nhau, mà ta còn có thể sử dụng các bước sóng đó làm các chuẩn vạn năng (universal standards), vì các tính chất cơ bản của nguyên tố không có khả năng thay đổi. Ví dụ, định nghĩa theo hệ SI (Système International) cho đơn vị cơ bản mét (meter) được chuẩn hóa bằng \(1650763{,}73\) bước sóng ánh sáng phát ra bởi một nguyên tử krypton-86 (\(^{86}\text{Kr}\)) khi các electron của nó chuyển tiếp giữa các phân lớp (subshells) \(2p_{10}\) và \(5d_5\)<sup>22</sup>.</p>
+
+<aside class="footnote">
+<p><sup>22</sup> Bước sóng của ánh sáng này tình cờ nằm trong vùng khả kiến, vào khoảng 606 nm. Lưu ý các mức lớp vỏ liên quan đến chuyển tiếp electron cụ thể này: giữa \(2p_{10}\) và \(5d_5\). Krypton ở trạng thái cơ bản (chưa bị kích thích) có cấu hình electron hóa trị (valence electron configuration) là \(4p^6\), điều này cho ta biết sự chuyển tiếp của electron xảy ra giữa một lớp vỏ bên trong của nguyên tử Krypton và một lớp vỏ bị kích thích (cao hơn lớp vỏ ngoài cùng ở trạng thái cơ bản của nguyên tử). Bước sóng của photon này (606 nm) sinh ra từ sự chuyển tiếp từ lớp 5 xuống lớp 2 cũng cho thấy các mức năng lượng khác nhau của những lớp vỏ đó ở nguyên tử Krypton so với lớp 5 và lớp 2 của nguyên tử hydro. Hãy nhớ lại rằng vạch Balmer ứng với sự chuyển tiếp từ \(n = 5\) xuống \(n = 2\) của nguyên tử hydro có giá trị bước sóng là 434 nm, mang năng lượng cao hơn so với 606 nm và do đó ứng với bước nhảy lớn hơn giữa các lớp vỏ tương ứng.</p>
+</aside>
+
+<a class="page-marker" id="p256" href="../liii.pdf#page=283" target="_blank" rel="noopener" title="Mở trang gốc PDF 283 (Trang sách 256) trong liii.pdf">Trang 256 ↗ PDF</a>
+
+<h3 id="s-3-5-2">3.5.2 Quang phổ hấp thụ (Absorption spectroscopy)</h3>
+
+<p>Nếu ta lấy một mẫu các nguyên tử, tất cả đều thuộc cùng một nguyên tố và ở mật độ thấp (ví dụ như chất khí hoặc hơi), rồi chiếu một quang phổ liên tục (“ánh sáng trắng”) (continuous (“white”) spectrum) gồm các bước sóng ánh sáng đi qua mẫu đó, ta sẽ nhận thấy một số màu ánh sáng bị thiếu mất trong luồng ánh sáng đi ra khỏi mẫu:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0283_f01"><img src="../assets/images/ch03/p0283_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 256" /><figcaption>Hình minh họa — Trang sách 256</figcaption></figure>
+
+<p>Những bước sóng bị thiếu này không chỉ đặc trưng duy nhất cho nguyên tố đó, mà chúng còn chính xác là những bước sóng ánh sáng có mặt trong quang phổ phát xạ của chính nguyên tố ấy! Những bước sóng photon do một nguyên tử tạo ra khi bị “kích thích” bởi một nguồn năng lượng bên ngoài sẽ được nguyên tử đó hấp thụ ngay lập tức nếu nó tiếp xúc với chúng. Do đó, quang phổ ánh sáng bị khuyết đi các bước sóng đặc trưng sau khi truyền qua một mẫu khí được gọi là quang phổ hấp thụ (absorption spectrum), và có thể được sử dụng để nhận dạng các nguyên tố dễ dàng<sup>23</sup> không kém gì quang phổ phát xạ.</p>
+
+<p>Quang phổ hấp thụ của khí hydro được trình bày ở phía dưới cùng của hình ảnh đồ họa ba quang phổ này, đặt đối chiếu với quang phổ liên tục của ánh sáng khả kiến (trên cùng) và quang phổ phát xạ của hydro (ở giữa):</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0283_f02"><img src="../assets/images/ch03/p0283_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 256" /><figcaption>Hình minh họa — Trang sách 256</figcaption></figure>
+
+<p>Hãy chú ý cách bốn vạch màu đặc trưng của hydro trong quang phổ phát xạ xuất hiện dưới dạng các màu bị thiếu (các vạch đen) trong quang phổ hấp thụ. Điều này gần như thể một quang phổ hydro là bản “âm bản” (“negative”) chụp ảnh của quang phổ kia: mỗi màu sắc hiện diện trong quang phổ phát xạ đều vắng mặt rõ rệt<sup>24</sup> trong quang phổ hấp thụ. Mặc dù các mẫu màu sắc bị đảo ngược, vị trí của các vạch trong quang phổ vẫn hoàn toàn giống nhau và đại diện duy nhất cho hydro.</p>
+
+<p>Hiệu ứng này tương tự như dấu vân tay được tạo ra theo hai cách khác nhau: một là ấn ngón tay đã bôi sẵn mực lên một tờ giấy sạch; hai là ấn ngón tay sạch lên một tờ giấy đã phủ sẵn mực. Ở phương pháp thứ nhất, kết quả là một tập hợp các vết mực sẫm màu tại nơi các đường vân tay chạm vào giấy để truyền mực và các vùng sáng tại nơi da và giấy không bao giờ chạm nhau. Ở phương pháp thứ hai, kết quả là một tập hợp các vết mực đảo ngược: sáng màu tại nơi các đường vân tay chạm vào giấy để lấy bớt mực và sẫm màu tại nơi da và giấy không bao giờ chạm nhau. Các hoa văn vân tay trong cả hai trường hợp – nếu được tạo bằng cùng một ngón tay – sẽ giống hệt nhau về hình dạng, chỉ đảo ngược về màu sắc. Tương tự như vậy, các mẫu hình của quang phổ phát xạ và quang phổ hấp thụ sẽ giống nhau đối với bất kỳ chất nào, chỉ đảo ngược về màu sắc: quang phổ phát xạ hiển thị các bước sóng chọn lọc trên một nền tối, trong khi quang phổ hấp thụ hiển thị một dải phổ màu gần như đầy đủ nhưng bị thiếu đi (chính các) bước sóng chọn lọc đó.</p>
+
+<aside class="footnote">
+<p><sup>23</sup> Thực tế, việc thu được quang phổ hấp thụ của một mẫu thường dễ hơn so với việc tạo ra quang phổ phát xạ, do cấu tạo tương đối đơn giản của bộ gá thử nghiệm phổ kế hấp thụ (absorption spectrometer). Ta không cần phải cấp năng lượng cho mẫu đến mức nóng sáng để thu được quang phổ hấp thụ – tất cả những gì ta cần làm là chiếu ánh sáng trắng đi qua một lượng mẫu đủ lớn để hấp thụ các màu đặc trưng.</p>
+<p><sup>24</sup> Một sinh viên đã mô tả điều này với tác giả như một hình ảnh “cái bóng” (“shadow”) của khí hydro. Các màu bị thiếu trong quang phổ hấp thụ chính là cái bóng của các phân tử khí hydro chắn một số tần số nhất định của ánh sáng tới (incident light) không cho truyền đến người quan sát.</p>
+</aside>
+
+<a class="page-marker" id="p257" href="../liii.pdf#page=284" target="_blank" rel="noopener" title="Mở trang gốc PDF 284 (Trang sách 257) trong liii.pdf">Trang 257 ↗ PDF</a>
+
+<p>Các nguyên tử đơn lẻ không phải là dạng vật chất duy nhất sở hữu quang phổ nhận dạng đặc trưng – nhiều phân tử cũng có “dấu hiệu” quang phổ (“signatures”) của riêng chúng. Quang phổ hấp thụ của các chất phân tử phức tạp hơn đáng kể so với quang phổ hấp thụ của các nguyên tố tinh khiết, bởi vì có nhiều cơ chế khác nhau hơn để một phân tử hấp thụ năng lượng ánh sáng. Ngoài các “bước nhảy” giữa các lớp vỏ và phân lớp electron có khả năng hấp thụ năng lượng của photon, các nguyên tử bên trong một phân tử còn có thể dao động, quay và xoắn quanh nhau giống như các dao động tử cơ học (mechanical oscillators). Các photon ánh sáng mang đúng tần số thích hợp có khả năng “kích thích” một số phân tử theo cách không khác gì các dạng sóng điện xoay chiều (AC) cộng hưởng với các mạch LC (cuộn cảm – tụ điện) được điều hưởng (tuned LC (inductor-capacitor) circuits). Giống như các mạch LC điều hưởng hấp thụ và tích trữ năng lượng tại những tần số nhất định, các dao động tử phân tử cũng hấp thụ và tích trữ năng lượng từ các photon.</p>
+
+<p>Sự đa dạng của các chế độ hấp thụ năng lượng đối với một số phân tử tạo cho chúng các dải hấp thụ (bands of absorption) rộng trong quang phổ ánh sáng, chứ không chỉ là các “vạch” mảnh như trường hợp của các nguyên tử đơn lẻ. Các dải này vẫn là duy nhất đối với từng loại phân tử, nhưng chúng thường bao phủ một dải bước sóng rộng hơn nhiều so với trường hợp phổ biến của quang phổ hấp thụ nguyên tử.</p>
+
+<p>Sự hấp thụ tia tử ngoại của khí ozone (\(\text{O}_3\)) ở tầng cao trong khí quyển Trái Đất là một ví dụ về quang phổ hấp thụ trên quy mô lớn. Các phân tử này đóng vai trò như một “lớp chăn” bảo vệ chống lại các tia sáng tử ngoại từ Mặt Trời vốn gây ra những tác động có hại cho sự sống (ví dụ như cháy nắng, ung thư da). Ozone không hấp thụ ánh sáng trong vùng phổ khả kiến, do đó tác dụng bảo vệ của nó không thể nhận biết bằng mắt thường, nhưng độ suy giảm (attenuation) của tia tử ngoại chắc chắn có thể đo đạc được. Độ suy giảm này cũng bao phủ nhiều hơn hẳn chỉ một hay hai bước sóng tử ngoại riêng lẻ, điều này rất có lợi cho sự sống trên Trái Đất vì nếu không ozone sẽ không mang lại nhiều sự bảo vệ.</p>
+
+<p>Nhiều chất hóa học được quan tâm trong các ngành công nghiệp quá trình (process industries) có các đặc trưng hấp thụ rất rõ ràng đối với ánh sáng tử ngoại và hồng ngoại. Điều này làm cho quang phổ học (spectroscopy) trở thành một công cụ mạnh mẽ để nhận dạng (và đo lường định lượng (quantitative measurement)) thành phần hóa học (chemical composition) trong các lưu chất quá trình (process fluids), khí thải (exhaust gases), và đôi khi ngay cả trong các vật liệu rắn. Để biết thêm chi tiết về ứng dụng thực tế của quang phổ học trong phép đo phân tích (analytical measurement), hãy tham khảo mục 23.4 bắt đầu từ trang 1809.</p>
+
+<p>Một ứng dụng thú vị của hiện tượng hấp thụ quang học (optical absorption) là phát hiện rò rỉ khí bằng camera hồng ngoại (infrared camera). Nhiều loại khí công nghiệp là chất hấp thụ mạnh ánh sáng hồng ngoại, nghĩa là nếu quan sát một đường ống hoặc bình chứa bị rò rỉ qua một camera nhạy với ánh sáng hồng ngoại và có đủ ánh sáng hồng ngoại môi trường xung quanh để quan sát, khí rò rỉ sẽ hiện lên trên hình ảnh của camera như một đám mây tối màu. Luồng khí rò rỉ hiện lên trên màn hình camera giống như cách hơi nước hoặc khói hiện lên trước mắt thường. Một số hợp chất hydrocarbon mạch thẳng (paraffinic hydrocarbon compounds) như methane, ethane, propane, butane, pentane và hexane có thể được phát hiện bằng các camera hồng ngoại nhạy với bước sóng ánh sáng từ \(3{,}3\) đến \(5\text{ }\mu\text{m}\) (micromet). Các camera hồng ngoại nhạy với bước sóng ánh sáng dài hơn (\(10\text{ }\mu\text{m}\) đến \(11\text{ }\mu\text{m}\)) rất hữu ích để phát hiện rò rỉ các loại khí như sulfur hexafluoride, ammonia, chlorine dioxide, FREON-12 và ethylene, kể ra một vài ví dụ.</p>
+
+<a class="page-marker" id="p258" href="../liii.pdf#page=285" target="_blank" rel="noopener" title="Mở trang gốc PDF 285 (Trang sách 258) trong liii.pdf">Trang 258 ↗ PDF</a>
+
+<h2 id="s-3-6">3.6 Công thức của các hợp chất hóa học thông dụng (Formulae for common chemical compounds)</h2>
+<p>Hầu hết các công thức này được trình bày dưới dạng công thức phân tử (molecular chemical form) thay vì công thức cấu tạo (structural form). Ví dụ, ethanol xuất hiện ở đây dưới dạng C<sub>2</sub>H<sub>6</sub>O thay vì C<sub>2</sub>H<sub>5</sub>OH. Tương tự, mục của fructose và glucose là giống hệt nhau (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) mặc dù hai hợp chất này có cấu trúc khác nhau. Điều này có nghĩa là hầu hết các công thức được trình bày trong phần này chỉ biểu thị tỉ lệ của từng nguyên tố trong một hợp chất, hầu như không hoặc không cố gắng truyền đạt cấu trúc của phân tử.</p>
+<p>Cần lưu ý rằng danh sách này chắc chắn không phải là đầy đủ hoàn toàn, mà chỉ nhằm trình bày công thức cho một số hợp chất thông dụng.</p>
+<ul>
+<li>Acetone: C<sub>3</sub>H<sub>6</sub>O</li>
+<li>Acetylene: C<sub>2</sub>H<sub>2</sub></li>
+<li>Rượu metylic (methyl alcohol / methanol): CH<sub>4</sub>O</li>
+<li>Rượu etylic (ethyl alcohol / ethanol): C<sub>2</sub>H<sub>6</sub>O</li>
+<li>Rượu isopropylic (isopropyl alcohol / isopropanol): C<sub>3</sub>H<sub>8</sub>O</li>
+<li>Rượu butylic (butyl alcohol / butanol): C<sub>4</sub>H<sub>10</sub>O</li>
+<li>Phenol (alcohol, phenol): C<sub>6</sub>H<sub>6</sub>O</li>
+<li>Nhôm oxit (aluminum oxide / alumina): Al<sub>2</sub>O<sub>3</sub></li>
+<li>Amoniac (ammonia): NH<sub>3</sub></li>
+<li>Amoni cacbonat (ammonium carbonate): (NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub></li>
+<li>Amoni clorua (ammonium chloride / sal ammoniac): NH<sub>4</sub>Cl</li>
+<li>Amoni nitrat (ammonium nitrate): N<sub>2</sub>H<sub>4</sub>O<sub>3</sub></li>
+<li>Hydrocacbon thơm (aromatic hydrocarbons):
+<ul>
+<li>Acetylene: C<sub>2</sub>H<sub>2</sub></li>
+<li>Ethylene: C<sub>2</sub>H<sub>4</sub></li>
+<li>Propylene: C<sub>3</sub>H<sub>6</sub></li>
+<li>Butylene: C<sub>4</sub>H<sub>8</sub></li>
+<li>Benzene: C<sub>6</sub>H<sub>6</sub></li>
+<li>Toluene: C<sub>7</sub>H<sub>8</sub></li>
+<li>Styrene: C<sub>8</sub>H<sub>8</sub></li>
+<li>Napthalene: C<sub>10</sub>H<sub>8</sub></li>
+</ul>
+</li>
+<li>Canxi cacbonat (calcium carbonate — đá vôi (limestone), đá hoa cương/cẩm thạch (marble)): CaCO<sub>3</sub></li>
+<li>Canxi clorua (calcium chloride): CaCl<sub>2</sub></li>
+<li>Canxi hydroxit (calcium hydroxide): Ca(OH)<sub>2</sub></li>
+</ul>
+
+<a class="page-marker" id="p259" href="../liii.pdf#page=286" target="_blank" rel="noopener" title="Mở trang gốc PDF 286 (Trang sách 259) trong liii.pdf">Trang 259 ↗ PDF</a>
+
+<ul>
+<li>Canxi oxit (calcium oxide — vôi (lime) hoặc vôi sống (quicklime)): CaO</li>
+<li>Canxi sunfat (calcium sulfate — thạch cao (gypsum)): CaSO<sub>4</sub></li>
+<li>Cacbon monoxit (carbon monoxide): CO</li>
+<li>Cacbon dioxit (carbon dioxide): CO<sub>2</sub></li>
+<li>Cacbon tetraclorua (carbon tetrachloride): CCl<sub>4</sub></li>
+<li>Axit cacbonic (carbonic acid): H<sub>2</sub>CO<sub>3</sub></li>
+<li>Xenlulozo (cellulose): (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub></li>
+<li>Đất sét (clay) hoặc đá phiến sét (shale): H<sub>4</sub>Al<sub>2</sub>Si<sub>2</sub>O<sub>9</sub></li>
+<li>Đồng(I) oxit (copper oxide / cuprite): Cu<sub>2</sub>O</li>
+<li>Đồng(II) oxit (copper oxide / tenorite): CuO</li>
+<li>Axit xianic (cyanic acid): HOCN</li>
+<li>Dextrose (tên đồng nghĩa của glucose sinh học): C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></li>
+<li>Etyl mercaptan (ethyl mercaptan): C<sub>2</sub>H<sub>6</sub>S</li>
+<li>Ethylene glycol: C<sub>2</sub>H<sub>6</sub>O<sub>2</sub></li>
+<li>Ethylene oxide: C<sub>2</sub>H<sub>4</sub>O</li>
+<li>Sắt(II) clorua (ferrous chloride): FeCl<sub>2</sub></li>
+<li>Sắt(III) clorua (ferric chloride): FeCl<sub>3</sub></li>
+<li>Formaldehyde: CH<sub>2</sub>O</li>
+<li>Axit folic (folic acid): C<sub>19</sub>H<sub>19</sub>N<sub>7</sub>O<sub>6</sub></li>
+<li>Formaldehyde: CH<sub>2</sub>O</li>
+<li>Axit fomic (formic acid): CH<sub>2</sub>O<sub>2</sub></li>
+<li>Fructose (cùng công thức phân tử với glucose): C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></li>
+<li>Glycerol: C<sub>3</sub>H<sub>8</sub>O<sub>3</sub></li>
+<li>Hydrazine: N<sub>2</sub>H<sub>4</sub>N</li>
+<li>Axit hydrocyanic (hydrocyanic acid): HCN</li>
+<li>Axit flohydric (hydrofluoric acid): HF</li>
+<li>Axit clohydric (hydrochloric acid): HCl</li>
+<li>Hydro peroxit (hydrogen peroxide): H<sub>2</sub>O<sub>2</sub></li>
+</ul>
+
+<a class="page-marker" id="p260" href="../liii.pdf#page=287" target="_blank" rel="noopener" title="Mở trang gốc PDF 287 (Trang sách 260) trong liii.pdf">Trang 260 ↗ PDF</a>
+
+<ul>
+<li>Hydro sunfua (hydrogen sulfide): H<sub>2</sub>S</li>
+<li>Sắt oxit (iron oxide): Fe<sub>2</sub>O<sub>3</sub></li>
+<li>Magie hydroxit (magnesium hydroxide — sữa magie (milk of magnesia)): Mg(OH)<sub>2</sub></li>
+<li>Axit nitric (nitric acid): HNO<sub>3</sub></li>
+<li>Nitơ oxit (nitric oxide): NO</li>
+<li>Nitơ dioxit (nitrogen dioxide): NO<sub>2</sub></li>
+<li>Nitơ trioxit (nitrogen trioxide): NO<sub>2</sub></li>
+<li>Nitroglycerin (nitroglycerine): C<sub>3</sub>H<sub>5</sub>N<sub>3</sub>O<sub>9</sub></li>
+<li>Nitromethane: CH<sub>3</sub>NO<sub>2</sub></li>
+<li>Đinitơ oxit (nitrous oxide): N<sub>2</sub>O</li>
+<li>Đinitơ đioxit (dinitrogen dioxide): N<sub>2</sub>O<sub>2</sub></li>
+<li>Đinitơ trioxit (dinitrogen trioxide): N<sub>2</sub>O<sub>3</sub></li>
+<li>Ozon (ozone): O<sub>3</sub></li>
+<li>Hydrocacbon parafinic (paraffinic hydrocarbons):
+<ul>
+<li>Methane: CH<sub>4</sub></li>
+<li>Ethane: C<sub>2</sub>H<sub>6</sub></li>
+<li>Propane: C<sub>3</sub>H<sub>8</sub></li>
+<li>Butane: C<sub>4</sub>H<sub>10</sub></li>
+<li>Pentane: C<sub>5</sub>H<sub>12</sub></li>
+<li>Hexane: C<sub>6</sub>H<sub>14</sub></li>
+<li>Heptane: C<sub>7</sub>H<sub>16</sub></li>
+<li>Octane: C<sub>8</sub>H<sub>18</sub></li>
+<li>Nonane: C<sub>9</sub>H<sub>20</sub></li>
+<li>Decane: C<sub>10</sub>H<sub>22</sub></li>
+</ul>
+</li>
+<li>Phosgene: COCl<sub>2</sub></li>
+<li>Axit photphoric (phosphoric acid): H<sub>3</sub>PO<sub>4</sub></li>
+<li>Kali clorua (potassium chloride): KCl</li>
+<li>Kali xyanua (potassium cyanide): KCN</li>
+<li>Kali hydroxit (potassium hydroxide): KOH</li>
+<li>Kali sunfat (potassium sulfate): K<sub>2</sub>SO<sub>4</sub></li>
+</ul>
+
+<a class="page-marker" id="p261" href="../liii.pdf#page=288" target="_blank" rel="noopener" title="Mở trang gốc PDF 288 (Trang sách 261) trong liii.pdf">Trang 261 ↗ PDF</a>
+
+<ul>
+<li>Silane: SiH<sub>4</sub></li>
+<li>Silica: SiO<sub>2</sub></li>
+<li>Silic cacbua (silicon carbide): SiC</li>
+<li>Natri clorua (sodium chloride — muối ăn (table salt)): NaCl</li>
+<li>Natri hydroxit (sodium hydroxide): NaOH</li>
+<li>Natri florua (sodium fluoride): NaF</li>
+<li>Strychnine: C<sub>21</sub>H<sub>22</sub>N<sub>2</sub>O<sub>2</sub></li>
+<li>Sucrose: C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></li>
+<li>Axit sunfuric (sulfuric acid): H<sub>2</sub>SO<sub>4</sub></li>
+<li>Lưu huỳnh dioxit (sulfur dioxide): SO<sub>2</sub></li>
+<li>Lưu huỳnh hexaflorua (sulfur hexafluoride): SF<sub>6</sub></li>
+<li>Testosterone: C<sub>19</sub>H<sub>28</sub>O<sub>2</sub></li>
+<li>Dầu thông (turpentine): C<sub>10</sub>H<sub>16</sub> (xấp xỉ)</li>
+<li>Kẽm sunfat (zinc sulfate): ZnSO<sub>4</sub></li>
+</ul>
+
+<a class="page-marker" id="p262" href="../liii.pdf#page=289" target="_blank" rel="noopener" title="Mở trang gốc PDF 289 (Trang sách 262) trong liii.pdf">Trang 262 ↗ PDF</a>
+
+<h2 id="s-3-7">3.7 Lượng phân tử (Molecular quantities)</h2>
+<p>Kích thước mẫu của các chất hóa học thường được đo bằng đơn vị mol (mole). Một mol của một chất được định nghĩa là một mẫu chứa \(6.022 \times 10^{23}\) (số Avogadro - Avogadro’s number) phân tử<sup>25</sup>. Con số này không phải là tùy ý – nó được chọn<sup>26</sup> sao cho 1 mol cacbon-12 (tổng cộng \(6.022 \times 10^{23}\) nguyên tử <sup>12</sup>C riêng lẻ trong một mẫu) có khối lượng chính xác bằng 12 gam. Nói cách khác, số Avogadro là hệ số tỉ lệ giữa khối lượng nguyên tử (atomic mass) của một nguyên tố (đo bằng amu hoặc Dalton) và khối lượng của một mẫu (đo bằng gam).</p>
+<p>Với số Avogadro được định nghĩa như vậy, chúng ta có thể hiểu giá trị khối lượng nguyên tử của bất kỳ nguyên tố nào như một hệ số quy đổi (conversion factor) liên hệ giữa số mol và số gam. Ví dụ, nếu tra cứu nguyên tố kali (potassium) trong bảng tuần hoàn, ta thấy nó có khối lượng nguyên tử trung bình là 39.0983 amu (39.0983 Dalton) như tìm thấy trong tự nhiên. Điều này có nghĩa là 1 mol nguyên tử kali trong tự nhiên bằng 39.0983 gam khối lượng. Tương tự, 5 mol nguyên tử kali sẽ có khối lượng là 195.4915 gam. Lưu ý việc sử dụng sự tương đương \(1\text{ mol kali} = 39.0983\text{ g}\) như một “phân số đơn vị” (unity fraction) trong phép tính sau, dùng để triệt tiêu đơn vị mol đã cho nhằm thu được kết quả theo đơn vị gam:</p>
+\[ \left( \frac{5\text{ mol kali}}{1} \right) \left( \frac{39.0983\text{ g}}{1\text{ mol kali}} \right) = 195.4915\text{ g} \]
+<p>Các đại lượng mol (molar quantities) giúp liên hệ các mẫu vĩ mô của các nguyên tố và hợp chất với nhau một cách thuận tiện. Chẳng hạn, ta biết rằng một mol nguyên tử sắt (Fe) trong tự nhiên sẽ có khối lượng là 55.8 gam, và một mol nguyên tử oxy (O) trong tự nhiên sẽ có khối lượng là 16.0 gam, bởi vì khối lượng nguyên tử trung bình của sắt trong tự nhiên là 55.8 amu và khối lượng nguyên tử trung bình của oxy trong tự nhiên là 16.0 amu. Một mol phân tử oxy (O<sub>2</sub>) trong tự nhiên sẽ có khối lượng là 32.0 gam, vì mỗi phân tử là một cặp nguyên tử oxy có khối lượng 16 amu mỗi nguyên tử, và “mol” đếm số lượng thực thể rời rạc mà trong trường hợp của oxy phân tử là số lượng phân tử O<sub>2</sub> thay vì số lượng nguyên tử O. Áp dụng cùng lập luận đó, một mol phân tử ozon (O<sub>3</sub>) sẽ có khối lượng là 48.0 gam.</p>
+<p>Các tỉ lệ toán học tương tự cũng áp dụng cho hợp chất giống như đối với nguyên tố, vì hợp chất chẳng qua là các nguyên tố khác nhau liên kết với nhau theo những tỉ lệ số nguyên, và định luật Bảo toàn Khối lượng (Conservation of Mass) cho chúng ta biết một phân tử không thể có khối lượng lớn hơn hay nhỏ hơn tổng khối lượng của các nguyên tố cấu thành nên nó. Để minh họa nguyên lý này, ta có thể tính khối lượng của một mol sắt oxit (Fe<sub>2</sub>O<sub>3</sub>), thành phần chính của gỉ sét: \(55.8 \times 2 + 16.0 \times 3 = 159.6\text{ gam}\). Tương tự, ta có thể tính khối lượng của năm mol glucose tinh khiết (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>): \(5 \times (12.01 \times 6 + 1.01 \times 12 + 16.0 \times 6) = 900.9\text{ gam}\). Tổng khối lượng nguyên tử của các nguyên tử cấu thành nên một phân tử được gọi là khối lượng phân tử (molecular weight) hoặc khối lượng công thức (formula weight) của phân tử đó. Trong trường hợp sắt oxit, khối lượng phân tử</p>
+<aside class="footnote">
+<p><sup>25</sup>Sự thật là một “mol” là 602,200,000,000,000,000,000,000 đơn vị đếm của bất kỳ thực thể rời rạc nào theo đúng nghĩa đen. Mol không biểu thị khối lượng, hay thể tích, hay chiều dài, hay diện tích, mà là số lượng của các đơn vị riêng lẻ. Không có gì sai khi đo số lượng quả trứng trên thế giới bằng đơn vị mol, hay số lượng hạt cát theo mol, hay số lượng bit trong một tập hợp dữ liệu số. Hãy coi “mol” chẳng khác gì một tá (dozen) cực lớn, hay chính xác hơn là một nửa tá cực lớn!</p>
+<p><sup>26</sup>Một cách khác để định nghĩa một mol là số lượng các nucleon riêng lẻ (tức là proton và/hoặc neutron) cần thiết để tạo thành một gam khối lượng. Vì proton và neutron chiếm phần lớn khối lượng của một nguyên tử, về cơ bản chúng ta có thể bỏ qua khối lượng các electron của nguyên tử khi lập bảng khối lượng của nó và chỉ chú ý đến hạt nhân. Đây là lý do tại sao một mol nguyên tử Hydro, mỗi nguyên tử chỉ có một proton duy nhất trong hạt nhân, sẽ có tổng khối lượng là một gam. Mở rộng ra, một mol nguyên tử Cacbon-12, mỗi nguyên tử có 6 proton và 6 neutron, sẽ có tổng khối lượng là mười hai gam.</p>
+</aside>
+
+<a class="page-marker" id="p263" href="../liii.pdf#page=290" target="_blank" rel="noopener" title="Mở trang gốc PDF 290 (Trang sách 263) trong liii.pdf">Trang 263 ↗ PDF</a>
+
+<p>là 159.6 (thường được làm tròn lên thành 160 gam trên mol). Trong trường hợp glucose, khối lượng phân tử là 180.18 (thường được làm tròn xuống thành 180 gam trên mol).</p>
+<p>Khi đề cập đến dung dịch lỏng, nồng độ của một chất tan (solute) thường được biểu thị bằng nồng độ mol (molarity), được định nghĩa là số mol chất tan trên một lít dung dịch. Nồng độ mol thường được ký hiệu bằng chữ cái in hoa in nghiêng <em>M</em>. Điều quan trọng cần ghi nhớ là thể tích dùng để tính nồng độ mol là thể tích của toàn bộ dung dịch (chất tan cộng với dung môi (solvent)) chứ không phải chỉ riêng dung môi.</p>
+<p>Giả sử chúng ta có một dung dịch nước muối, gồm 33.1 gam muối ăn được khuấy trộn kỹ với nước tinh khiết để tạo thành tổng thể tích là 1.39 lít. Để tính nồng độ mol của dung dịch này, trước hết ta cần xác định sự tương đương giữa số mol muối và số gam muối. Vì muối ăn là natri clorua (NaCl), và ta biết khối lượng nguyên tử của cả natri (23.0 amu) và clo (35.5 amu), ta có thể dễ dàng tính được khối lượng của một mol muối ăn:</p>
+\[ 1\text{ mol }\mathrm{NaCl} = 23.0\text{ g} + 35.5\text{ g} = 58.5\text{ g} \]
+<p>Một cách khác để phát biểu điều này là nói rằng muối ăn (natri clorua, hay NaCl) có khối lượng phân tử là 58.5 amu (58.5 gam khối lượng trên mỗi mol).</p>
+<p>Chúng ta có thể sử dụng sự tương đương này như một phân số đơn vị để giúp quy đổi số gam muối ăn trên mỗi đơn vị thể tích dung dịch sang nồng độ mol (số mol phân tử muối ăn trên mỗi lít):</p>
+\[ \left( \frac{33.1\text{ g}}{1.39\text{ l}} \right) \left( \frac{1\text{ mol NaCl}}{58.5\text{ g}} \right) = \frac{0.407\text{ mol NaCl}}{\text{l}} = 0.407\text{ }M\text{ (NaCl)} \]
+<p>Một cách biểu thị phổ biến khác cho nồng độ của chất tan trong dung dịch lỏng hoặc dung dịch khí liên quan đến khái niệm phần trăm (percent), biểu thị sự hiện diện của chất tan dưới dạng tỉ lệ có bao nhiêu “phần” chất tan tồn tại trên “phần” dung dịch. Chẳng hạn, khí quyển Trái Đất chứa xấp xỉ 20.9% khí oxy theo thể tích. Điều này có nghĩa là cứ mỗi 100 phân tử tìm thấy trong một mẫu không khí, có xấp xỉ 21 phân tử trong số đó là phân tử oxy. Tuy nhiên, khi nồng độ của một chất tan rất nhỏ, phần trăm trở thành một đơn vị đo lường bất tiện. Trong những trường hợp như vậy, người ta thường thấy nồng độ chất tan thấp được biểu thị bằng phần triệu (parts per million - ppm) hoặc thậm chí phần tỷ (parts per billion - ppb). Nồng độ thể tích của khí metan trong khí quyển Trái Đất là một ví dụ điển hình nơi phần triệu là cách biểu thị phù hợp hơn phần trăm: cứ mỗi một triệu phân tử tìm thấy trong một mẫu không khí, có xấp xỉ 2 phân tử trong số đó là phân tử metan (tức là metan có nồng độ trong khí quyển là 2 ppm). Theo tỉ lệ phần trăm, con số này chỉ tương đương 0.0002%.</p>
+<p>Chúng ta có thể sử dụng các giá trị nồng độ theo phần trên đơn vị (parts-per-unit) làm phân số đơn vị hệt như khối lượng phân tử và như các giá trị nồng độ mol, để liên hệ tổng lượng dung dịch với lượng chất tan. Ví dụ, nếu ta cần tính tổng khối lượng khí hydro trong một bình khí nén chứa 47000 feet khối tiêu chuẩn (standard cubic feet - SCF) không khí, ta có thể nhân tổng thể tích của mẫu không khí đó (47000 SCF) với nồng độ thể tích của hydro tự nhiên có trong khí quyển Trái Đất là 0.5 ppm:</p>
+\[ \left( \frac{47000\text{ SCF không khí}}{1} \right) \left( \frac{0.5\text{ phần hydro}}{1000000\text{ phần không khí}} \right) = 0.0235\text{ SCF hydro} \]
+<p>Lưu ý cách các đơn vị “phần” và “không khí” triệt tiêu lẫn nhau để lại kết quả “SCF hydro”.</p>
+
+<a class="page-marker" id="p264" href="../liii.pdf#page=291" target="_blank" rel="noopener" title="Mở trang gốc PDF 291 (Trang sách 264) trong liii.pdf">Trang 264 ↗ PDF</a>
+
+<p>Một lưu ý quan trọng khi sử dụng phần trăm, ppm hoặc ppb là chúng ta phải xác định rõ tỉ lệ “phần” là theo thể tích (volume) hay theo khối lượng (mass). Nồng độ khí hydro trong khí quyển (0.5 ppm) được quy định là nồng độ thể tích, và do đó việc sử dụng con số 0.5 ppm này để tính tỉ lệ của tổng thể tích 47000 SCF là phù hợp. Tuy nhiên, nếu chúng ta được cho một nồng độ ppm theo khối lượng của hydro, ta chỉ có thể sử dụng con số đó kết hợp với một đại lượng tổng khối lượng của mẫu không khí.</p>
+<p>Bức ảnh sau đây minh họa khái niệm này, cho thấy nhãn trên một bình khí chuẩn (calibration gas bottle) chứa hỗn hợp khí được chứng nhận dùng để kiểm tra độ chính xác của các thiết bị giám sát an toàn không khí (air-safety monitoring instruments). Lưu ý nồng độ của từng loại khí trong hỗn hợp – một số được biểu thị bằng phần trăm, số khác bằng ppm – và cách nhãn ghi dòng chữ “MOLE %” ở góc trên bên phải bằng chữ in đậm cỡ lớn để cho bạn biết các giá trị nồng độ đề cập đến lượng mol (ví dụ: 18% oxy có nghĩa là 18% số phân tử chứa trong bình này là phân tử oxy), điều mà đối với chất khí tương ứng rất sát với lượng thể tích hơn là khối lượng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0291_f01"><img src="../assets/images/ch03/p0291_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 264" /><figcaption>Hình minh họa — Trang sách 264</figcaption></figure>
+
+<a class="page-marker" id="p265" href="../liii.pdf#page=292" target="_blank" rel="noopener" title="Mở trang gốc PDF 292 (Trang sách 265) trong liii.pdf">Trang 265 ↗ PDF</a>
+
+<h2 id="s-3-8">3.8 Tỷ lượng hóa học (Stoichiometry)</h2>
+
+<p>Tỷ lượng hóa học (stoichiometry) là việc hạch toán các nguyên tử (atoms) trước và sau một phản ứng hóa học (chemical reaction). Đây là một biểu hiện của Định luật Bảo toàn Khối lượng (Law of Mass Conservation), ở chỗ các nguyên tố (elements) không tự nhiên sinh ra cũng không tự nhiên mất đi trong một phản ứng hóa học, và khối lượng (mass) là một thuộc tính nội tại của mọi nguyên tố. Do đó, số lượng, chủng loại nguyên tử và tổng khối lượng đi ra khỏi một phản ứng hóa học (tức là các “sản phẩm” (products) của phản ứng đó) phải giống hệt như số lượng, chủng loại nguyên tử và tổng khối lượng đi vào phản ứng hóa học đó (tức là các “chất tham gia phản ứng” (reactants)). Ví dụ, trong quá trình đốt cháy khí thiên nhiên (natural gas) trong môi trường giàu oxy, nhiên liệu (\(\text{CH}_4\)) và chất oxy hóa (\(\text{O}_2\)) là các chất tham gia phản ứng, trong khi hơi nước (\(\text{H}_2\text{O}\)) và khí carbon dioxide (\(\text{CO}_2\)) là các sản phẩm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0292_f01"><img src="../assets/images/ch03/p0292_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 265" /><figcaption>Hình minh họa — Trang sách 265</figcaption></figure>
+
+<p>Như bạn có thể thấy trong ví dụ này, từng nguyên tử chất tham gia phản ứng (và khối lượng của nó) đi vào phản ứng đều được hạch toán đầy đủ trong các phân tử (molecules) sản phẩm. Ngoại lệ duy nhất cho quy tắc này là trong các phản ứng hạt nhân (nuclear reactions), nơi các nguyên tố biến đổi (transmutate) thành các nguyên tố khác nhau, kèm theo sự tăng hoặc giảm các hạt nhân nguyên tử. Không có sự biến đổi nguyên tố nào như vậy xảy ra trong bất kỳ phản ứng hóa học đơn thuần nào, và vì thế chúng ta có thể yên tâm giả định số lượng và chủng loại nguyên tử trước và sau bất kỳ phản ứng hóa học nào là bằng nhau. Các phản ứng hóa học chỉ thuần túy liên quan đến việc tái tổ chức các liên kết phân tử (molecular bonds), với các electron là những hạt cấu thành nên các liên kết đó. Các phản ứng hạt nhân liên quan đến việc tái tổ chức hạt nhân nguyên tử (atomic nuclei) (proton, neutron, v.v.), gắn liền với các mức năng lượng lớn hơn rất nhiều.</p>
+
+<p>Thông thường trong hóa học, chúng ta biết cả các phân tử chất tham gia phản ứng và sản phẩm, nhưng chúng ta cần xác định số lượng tương đối của chúng trước và sau một phản ứng. Nhiệm vụ viết một phương trình hóa học (chemical equation) tổng quát và sau đó gán các giá trị hệ số nhân (multiplier values) cho từng phân tử được gọi là cân bằng phương trình (balancing the equation).</p>
+
+<a class="page-marker" id="p266" href="../liii.pdf#page=293" target="_blank" rel="noopener" title="Mở trang gốc PDF 293 (Trang sách 266) trong liii.pdf">Trang 266 ↗ PDF</a>
+
+<h3 id="s-3-8-1">3.8.1 Cân bằng phương trình hóa học bằng phương pháp thử và sai (Balancing chemical equations by trial-and-error)</h3>
+
+<p>Cân bằng một phương trình hóa học là một nhiệm vụ có thể thực hiện bằng phương pháp thử và sai (trial-and-error). Ví dụ, hãy xét trường hợp đốt cháy hoàn toàn (complete combustion) nhiên liệu hydrocarbon ethane (\(\text{C}_2\text{H}_6\)) với oxy (\(\text{O}_2\)). Nếu sự cháy là hoàn toàn, các sản phẩm duy nhất sẽ là hơi nước (\(\text{H}_2\text{O}\)) và khí carbon dioxide (\(\text{CO}_2\)). Phương trình chưa cân bằng (unbalanced equation) biểu diễn tất cả các chất tham gia phản ứng và sản phẩm cho phản ứng này được trình bày dưới đây, cùng với một bảng thể hiện số lượng nguyên tử ở mỗi vế của phương trình:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0293_f01"><img src="../assets/images/ch03/p0293_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 266" /><figcaption>Hình minh họa — Trang sách 266</figcaption></figure>
+
+<p>Rõ ràng, đây không phải là một phương trình đã cân bằng, vì số lượng nguyên tử đối với mỗi nguyên tố là không bằng nhau giữa hai vế của phương trình.</p>
+
+<p>Một điểm khởi đầu tốt để cân bằng phương trình này là tìm một nguyên tố chỉ xuất hiện trong một phân tử duy nhất ở mỗi vế của phương trình. Carbon là một ví dụ (có mặt trong phân tử ethane nhưng không có trong phân tử oxy ở vế trái, và có trong carbon dioxide nhưng không có trong nước ở vế phải) và hydrogen là một ví dụ khác.</p>
+
+<p>Bắt đầu với carbon, chúng ta thấy rằng mỗi phân tử ethane chứa hai nguyên tử carbon trong khi mỗi phân tử carbon dioxide chỉ chứa một nguyên tử carbon. Do đó, chúng ta có thể kết luận rằng tỷ lệ giữa carbon dioxide và ethane phải là 2 trên 1, bất kể các tỷ lệ khác là bao nhiêu. Vì vậy, chúng ta nhân đôi số lượng phân tử carbon dioxide ở vế phải và kiểm tra lại số lượng nguyên tử của mình:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0293_f02"><img src="../assets/images/ch03/p0293_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 266" /><figcaption>Hình minh họa — Trang sách 266</figcaption></figure>
+
+<a class="page-marker" id="p267" href="../liii.pdf#page=294" target="_blank" rel="noopener" title="Mở trang gốc PDF 294 (Trang sách 267) trong liii.pdf">Trang 267 ↗ PDF</a>
+
+<p>Tiếp theo, chúng ta sẽ cân bằng số lượng nguyên tử hydrogen, vì chúng ta biết hydrogen là một nguyên tố chỉ có trong một phân tử ở mỗi vế của phương trình. Tỷ lệ hydrogen của chúng ta hiện tại là 6:2 (vế trái:vế phải), do đó chúng ta biết rằng cần số lượng phân tử chứa hydrogen ở vế phải nhiều gấp ba lần. Nhân ba số lượng phân tử nước sẽ cho chúng ta:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0294_f01"><img src="../assets/images/ch03/p0294_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 267" /><figcaption>Hình minh họa — Trang sách 267</figcaption></figure>
+
+<p>Không may thay, số lượng nguyên tử oxy ở mỗi vế của phương trình lại không bằng nhau, và không dễ thấy ngay lập tức cách làm cho chúng bằng nhau. Chúng ta cần thêm năm nguyên tử oxy nữa ở vế trái, nhưng chúng ta không thể thêm đúng năm nguyên tử vì các nguyên tử oxy chỉ đi với chúng ta theo từng cặp (\(\text{O}_2\)), giới hạn chúng ta chỉ có thể tăng theo các bội số chẵn.</p>
+
+<p>Tuy nhiên, nếu chúng ta nhân đôi tất cả các số lượng phân tử khác, điều đó sẽ làm cho sự chênh lệch về số nguyên tử oxy trở thành một số chẵn thay vì một số lẻ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0294_f02"><img src="../assets/images/ch03/p0294_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 267" /><figcaption>Hình minh họa — Trang sách 267</figcaption></figure>
+
+<p>Bây giờ việc cân bằng số lượng nguyên tử oxy trở nên đơn giản, bằng cách thêm sáu phân tử oxy nữa vào vế trái của phương trình:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0294_f03"><img src="../assets/images/ch03/p0294_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 267" /><figcaption>Hình minh họa — Trang sách 267</figcaption></figure>
+
+<p>Bây giờ phương trình đã được cân bằng: số lượng của từng loại nguyên tử ở cả hai vế của phương trình đều bằng nhau.</p>
+
+<a class="page-marker" id="p268" href="../liii.pdf#page=295" target="_blank" rel="noopener" title="Mở trang gốc PDF 295 (Trang sách 268) trong liii.pdf">Trang 268 ↗ PDF</a>
+
+<h3 id="s-3-8-2">3.8.2 Cân bằng phương trình hóa học bằng đại số (Balancing chemical equations using algebra)</h3>
+
+<p>Một cách tiếp cận tinh vi hơn về mặt toán học đối với tỷ lượng hóa học liên quan đến việc sử dụng các hệ phương trình tuyến tính đồng thời (simultaneous systems of linear equations). Bài toán cơ bản mà các nhà hóa học phải giải khi cân bằng phương trình phản ứng là xác định tỷ lệ giữa các phân tử chất tham gia phản ứng và sản phẩm. Nếu chúng ta gán một biến số (variable) cho mỗi số lượng phân tử, sau đó chúng ta có thể viết một phương trình toán học cho từng nguyên tố có mặt trong phản ứng, và sử dụng đại số (algebra) để giải tìm giá trị của các biến số.</p>
+
+<p>Để minh họa, hãy cân bằng phương trình mô tả sự tấn công của mưa axit (acid rain) vào lớp oxit bảo vệ “thụ động hóa” (passivation) của kim loại nhôm (aluminum). Khi kim loại nhôm tiếp xúc với oxy, bề mặt ngoài của kim loại nhanh chóng tạo thành một lớp nhôm oxit (\(\text{Al}_2\text{O}_3\)) đóng vai trò ngăn cản quá trình oxy hóa tiếp theo của kim loại. Tuy nhiên, lớp bảo vệ này có thể bị tấn công bởi sự hiện diện của axit sulfuric (\(\text{H}_2\text{SO}_4\)). Axit này đi vào nước mưa thông qua các hợp chất lưu huỳnh phát thải trong quá trình đốt cháy các nhiên liệu chứa nhiều lưu huỳnh. Các sản phẩm của phản ứng giữa axit sulfuric và nhôm oxit là một phân tử muối sulfate (\(\text{Al}(\text{SO}_4)_3\)) và nước (\(\text{H}_2\text{O}\)), như được minh họa trong phương trình hóa học chưa cân bằng này:</p>
+
+\[\text{H}_2\text{SO}_4 + \text{Al}_2\text{O}_3 \rightarrow \text{Al}_2(\text{SO}_4)_3 + \text{H}_2\text{O}\]
+
+<p>Phương trình này chứa bốn hợp chất (compounds) khác nhau (axit, nhôm oxit, muối sulfate và nước), nghĩa là cuối cùng chúng ta phải giải tìm bốn giá trị hệ số nhân khác nhau. Nó cũng chứa bốn nguyên tố khác nhau (H, S, O và Al). Vì yêu cầu toán học để giải một hệ phương trình tuyến tính là phải có ít nhất một phương trình cho mỗi biến số, thoạt đầu có vẻ như chúng ta có thể lập một ma trận \(4 \times 4\) (bốn phương trình bốn ẩn số). Tuy nhiên, cách này sẽ không hiệu quả. Nếu chúng ta cố gắng giải tìm bốn đại lượng chưa biết, cuối cùng chúng ta sẽ gặp bế tắc bởi vô số nghiệm. Điều này hoàn toàn hợp lý khi xem xét kỹ hơn, vì bất kỳ lời giải tỷ lượng hóa học nào cho phản ứng hóa học này đều sẽ có vô số bộ tỷ lệ đúng để thỏa mãn nó<sup>27</sup>. Điều chúng ta cần làm là gán tùy ý một trong các số lượng phân tử này bằng một giá trị hằng số (chẳng hạn như 1), sau đó giải tìm số lượng của ba chất còn lại. Kết quả thu được sẽ là các tỷ số hay tỷ lệ của tất cả các phân tử khác so với con số cố định mà chúng ta đã gán cho một loại phân tử.</p>
+
+<aside class="footnote"><sup>27</sup>Hãy lấy sự đốt cháy của hydrogen và oxygen để tạo thành nước làm ví dụ. Chúng ta biết rằng chúng ta sẽ cần hai phân tử \(\text{H}_2\) cho mỗi một phân tử \(\text{O}_2\) để tạo ra hai phân tử \(\text{H}_2\text{O}\). Tuy nhiên, bốn phân tử hydrogen kết hợp với hai phân tử oxygen cũng sẽ tạo ra bốn phân tử nước tốt như vậy! Tương tự, sáu phân tử hydrogen kết hợp với ba phân tử oxygen cũng cân bằng hoàn hảo, tạo thành sáu phân tử nước. Chừng nào chúng ta còn coi cả ba số lượng phân tử đều là ẩn số, chúng ta sẽ không bao giờ có thể giải ra chỉ một đáp án đúng duy nhất, bởi vì không tồn tại một tập hợp các số lượng tuyệt đối đúng duy nhất, mà chỉ có một tập hợp các tỷ số hay tỷ lệ đúng duy nhất.</aside>
+
+<a class="page-marker" id="p269" href="../liii.pdf#page=296" target="_blank" rel="noopener" title="Mở trang gốc PDF 296 (Trang sách 269) trong liii.pdf">Trang 269 ↗ PDF</a>
+
+<p>Ví dụ, tôi sẽ chọn gán số lượng phân tử axit bằng 1, và sử dụng các biến số \(x\), \(y\) và \(z\) để giải tìm số lượng của các phân tử khác (lần lượt là oxit, muối sulfate và nước):</p>
+
+\[1\,\text{H}_2\text{SO}_4 + x\,\text{Al}_2\text{O}_3 \rightarrow y\,\text{Al}_2(\text{SO}_4)_3 + z\,\text{H}_2\text{O}\]
+
+<p>Bây giờ, tôi sẽ viết bốn phương trình đại số, mỗi phương trình đại số biểu diễn sự cân bằng tỷ lượng của một nguyên tố duy nhất trong phương trình hóa học. Tập trung vào nguyên tố hydrogen làm ví dụ, sẽ có hai nguyên tử hydrogen cho mỗi một phân tử axit, \(0x\) nguyên tử hydrogen cho mỗi \(x\) phân tử nhôm oxit, \(0y\) nguyên tử hydrogen cho mỗi \(y\) phân tử nhôm sulfate, và \(2z\) nguyên tử hydrogen cho mỗi \(z\) phân tử nước. Bảng sau đây cho thấy từng nguyên tố trong bốn nguyên tố cùng với các phương trình cân bằng tương ứng của chúng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0296_f01"><img src="../assets/images/ch03/p0296_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 269" /><figcaption>Hình minh họa — Trang sách 269</figcaption></figure>
+
+<p>Chúng ta có thể thấy bằng cách quan sát phương trình thứ nhất, thứ hai và thứ tư rằng \(z\) phải bằng 1, \(y\) phải bằng \(\frac{1}{3}\), và \(x\) và \(y\) bằng nhau (do đó, \(x\) cũng phải bằng \(\frac{1}{3}\)). Thay các giá trị này vào các biến của phương trình thứ ba sẽ xác nhận điều này (\(4 + 1 = 4 + 1\)). Do đó, nghiệm của chúng ta cho hệ nhiều biến số này là:</p>
+
+\[x = \frac{1}{3} \qquad y = \frac{1}{3} \qquad z = 1\]
+
+<p>Sẽ không hợp lý lắm khi nói đến các phân số của một phân tử, vốn là điều mà các giá trị của \(x\) và \(y\) dường như gợi ý, nhưng chúng ta phải nhớ rằng các giá trị này chỉ biểu diễn các tỷ lệ. Nói cách khác, chúng ta chỉ cần số phân tử oxit và muối sulfate bằng một phần ba số phân tử axit và nước để cân bằng phương trình này. Nếu chúng ta nhân tất cả các giá trị này với ba (cũng như hằng số ban đầu mà chúng ta đã chọn cho số lượng phân tử axit), các số lượng sẽ trở thành số nguyên và phản ứng hóa học vẫn sẽ cân bằng:</p>
+
+\[x = 1 \qquad y = 1 \qquad z = 3\]
+
+<p>Như vậy, phương trình cuối cùng (đã cân bằng) biểu diễn sự tấn công của mưa axit vào lớp thụ động hóa của kim loại nhôm như sau:</p>
+
+\[3\text{H}_2\text{SO}_4 + \text{Al}_2\text{O}_3 \rightarrow \text{Al}_2(\text{SO}_4)_3 + 3\text{H}_2\text{O}\]
+
+<a class="page-marker" id="p270" href="../liii.pdf#page=297" target="_blank" rel="noopener" title="Mở trang gốc PDF 297 (Trang sách 270) trong liii.pdf">Trang 270 ↗ PDF</a>
+
+<p>Một ví dụ khác để minh họa phương pháp cân bằng phương trình hóa học này là quá trình oxy hóa bùn thải (wastewater/sewage sludge). Ở đây, chất tham gia phản ứng không phải là một loại phân tử đơn lẻ, mà là một hỗn hợp phức tạp gồm carbohydrate, protein, chất béo và các hợp chất hữu cơ khác. Một cách thực tế để xử lý bài toán này là biểu diễn số lượng trung bình của carbon, hydrogen và oxygen dưới dạng một công thức thành phần (compositional formula)<sup>28</sup> dựa trên phân tích tổng quát (gross analysis) của bùn thải:</p>
+
+\[\text{C}_{4.8}\text{H}_{8.4}\text{O}_{2.2}\]
+
+<p>Chúng ta biết rằng các sản phẩm sẽ là carbon dioxide và nước, nhưng câu hỏi đặt ra là sẽ cần bao nhiêu oxy để oxy hóa hoàn toàn hỗn hợp này. Phương trình hóa học (chưa cân bằng) sau đây cho thấy các chất tham gia phản ứng và sản phẩm:</p>
+
+\[\text{C}_{4.8}\text{H}_{8.4}\text{O}_{2.2} + \text{O}_2 \rightarrow \text{CO}_2 + \text{H}_2\text{O}\]
+
+<p>Các chỉ số dưới (subscripts) không nguyên gây khó khăn rất lớn cho phép tính tỷ lượng bằng phương pháp thử và sai, nhưng chúng hoàn toàn không gây ra bất kỳ trở ngại nào đối với hệ phương trình đồng thời. Gán các biến \(x\), \(y\) và \(z\) cho các số lượng phân tử chưa biết:</p>
+
+\[1\,\text{C}_{4.8}\text{H}_{8.4}\text{O}_{2.2} + x\,\text{O}_2 \rightarrow y\,\text{CO}_2 + z\,\text{H}_2\text{O}\]
+
+<p>Bây giờ, chúng ta có thể viết ba phương trình đại số, mỗi phương trình biểu diễn sự cân bằng tỷ lượng của một nguyên tố trong phương trình hóa học. Bảng sau đây cho thấy từng nguyên tố trong ba nguyên tố cùng với các phương trình cân bằng tương ứng của chúng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0297_f01"><img src="../assets/images/ch03/p0297_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 270" /><figcaption>Hình minh họa — Trang sách 270</figcaption></figure>
+
+<p>Chúng ta có thể suy ra từ phương trình thứ nhất và thứ hai rằng \(y = 4.8\) và \(z = 4.2\), từ đó dẫn đến nghiệm \(x = 5.8\) sau khi các giá trị của \(y\) và \(z\) được thế vào phương trình thứ ba. Kết quả cuối cùng là phương trình thành phần đã cân bằng cho quá trình oxy hóa bùn thải này:</p>
+
+\[\text{C}_{4.8}\text{H}_{8.4}\text{O}_{2.2} + 5.8\,\text{O}_2 \rightarrow 4.8\,\text{CO}_2 + 4.2\,\text{H}_2\text{O}\]
+
+<p>Kinh nghiệm cá nhân của riêng tôi khi sử dụng hệ phương trình tuyến tính đồng thời như một công cụ cho tỷ lượng hóa học là nó nhanh hơn nhiều (đặc biệt là khi cân bằng các phương trình phản ứng phức tạp) so với phương pháp thử và sai, và tương đối dễ thiết lập một khi đã nắm vững các nguyên lý chung.</p>
+
+<aside class="footnote"><sup>28</sup>Lưu ý rằng bạn không thể có một phân tử gồm 4.8 nguyên tử carbon, 8.4 nguyên tử hydrogen và 2.2 nguyên tử oxygen, vì nguyên tử chỉ tồn tại ở dạng số nguyên! Công thức thành phần này chỉ đơn thuần cho chúng ta thấy tỷ lệ tương đối của từng nguyên tố trong hỗn hợp phức tạp gồm các phân tử tạo nên bùn thải.</aside>
+
+<a class="page-marker" id="p271" href="../liii.pdf#page=298" target="_blank" rel="noopener" title="Mở trang gốc PDF 298 (Trang sách 271) trong liii.pdf">Trang 271 ↗ PDF</a>
+
+<h3 id="s-3-8-3">3.8.3 Tỉ lệ hợp thức (Stoichiometric ratios)</h3>
+
+<p>Bất kể kỹ thuật nào được sử dụng để cân bằng phương trình cho một phản ứng hóa học (chemical reaction), mục đích thực tiễn nhất của việc cân bằng phương trình là để có thể liên hệ các lượng chất phản ứng (reactant) và sản phẩm (product) với nhau. Ví dụ, chúng ta có thể muốn biết cần bao nhiêu oxy để đốt cháy hoàn toàn với một lượng nhiên liệu cho trước, nhờ đó có thể thiết kế một hệ thống đầu đốt (burner system) có khả năng đáp ứng các lưu lượng (flow rate) nhiên liệu và oxy cần thiết. Cân bằng phản ứng hóa học mới chỉ là phần đầu tiên của bài toán. Khi đã có phương trình cân bằng, chúng ta cần xem xét tỉ lệ của các chất đối với nhau.</p>
+
+<p>Ví dụ, hãy xem xét phương trình hóa học cân bằng (hợp thức - stoichiometric) cho quá trình đốt cháy nhiên liệu etan (ethane) với oxy tinh khiết:</p>
+
+\[2\text{C}_2\text{H}_6 + 7\text{O}_2 \rightarrow 6\text{H}_2\text{O} + 4\text{CO}_2\]
+
+<p>Từ phương trình hóa học cân bằng, chúng ta có thể thấy rằng cứ mỗi 2 phân tử etan, chúng ta sẽ cần 7 phân tử khí oxy để đốt cháy hoàn toàn, tạo ra 6 phân tử hơi nước và 4 phân tử khí cacbon đioxit (carbon dioxide). Các hệ số nhân bằng số đứng trước mỗi phân tử trong phương trình cân bằng cho chúng ta biết tỉ lệ mol (molar ratio) của các chất đó với nhau. Đối với oxy so với etan, tỉ lệ là 7:2; đối với nước so với etan, tỉ lệ là 6:2 (hay 3:1); đối với cacbon đioxit so với nước, tỉ lệ là 4:6 (2:3), v.v. Nếu vì một lý do nào đó chúng ta cần tính số mol \(\text{CO}_2\) sinh ra sau khi đốt cháy 80 mol etan, chúng ta có thể dễ dàng tính được bằng cách nhân 80 mol etan với tỉ lệ etan trên cacbon đioxit là 2:4 (1:2) để thu được con số 160 mol \(\text{CO}_2\). Nếu muốn, chúng ta thậm chí có thể giải bài toán này bằng chính phương pháp phân số đơn vị (unity fraction) mà ta thường áp dụng trong các bài toán chuyển đổi đơn vị, viết tỉ lệ cacbon đioxit trên etan dưới dạng một phân số của hai đại lượng tương đương:</p>
+
+\[\left(\frac{80\text{ mol etan}}{1}\right) \left(\frac{4\text{ phân tử cacbon đioxit}}{2\text{ phân tử etan}}\right) = 160\text{ mol cacbon đioxit}\]
+
+<p>Nếu bất kỳ chất nào tham gia phản ứng tình cờ ở trạng thái khí tại gần cùng một áp suất (pressure) và nhiệt độ (temperature)<sup>29</sup>, thì các tỉ lệ mol được xác định bởi phương trình cân bằng cũng sẽ xác định tương ứng các tỉ lệ thể tích (volumetric ratio) cho những chất đó. Ví dụ, biết được tỉ lệ mol lý tưởng giữa oxy và etan là 7:2 cho chúng ta biết rằng tỉ lệ lưu lượng thể tích (volumetric flow rate) của oxy so với etan cũng phải (xấp xỉ) 7:2, với giả định cả oxy và etan đều là chất khí chảy qua các đường ống tương ứng của chúng ở cùng áp suất và cùng nhiệt độ. Hãy nhớ lại rằng Định luật Khí Lý Tưởng (Ideal Gas Law) (\(PV = nRT\)) đúng một cách gần đúng đối với bất kỳ chất khí nào ở xa các giá trị chuyển pha tới hạn (critical phase-change values) của nó. Miễn là áp suất (\(P\)) và nhiệt độ (\(T\)) giống nhau đối với cả hai chất khí, thể tích (\(V\)) của mỗi chất khí sẽ tỉ lệ thuận với số mol (\(n\)) của nó, vì \(R\) là một hằng số. Điều này có nghĩa là bất kỳ tỉ lệ mol \(\left(\frac{n_1}{n_2}\right)\) nào đối với hai chất khí trong các điều kiện áp suất và nhiệt độ đồng nhất sẽ bằng với tỉ lệ thể tích \(\left(\frac{V_1}{V_2}\right)\) tương ứng của hai chất khí đó.</p>
+
+<aside class="footnote"><sup>29</sup>Những giả định này cực kỳ quan trọng để đánh đồng tỉ lệ thể tích với tỉ lệ mol. Thứ nhất, các chất được so sánh đều phải là chất khí: thể tích của một mol hơi nước (steam) lớn hơn rất nhiều so với thể tích của một mol nước lỏng. Tiếp theo, chúng ta không thể giả định nhiệt độ và áp suất sau phản ứng sẽ giống như trước phản ứng. Điều này đặc biệt đúng đối với ví dụ của chúng ta ở đây, nơi etan và oxy cháy để tạo ra hơi nước và cacbon đioxit: rõ ràng các sản phẩm sẽ có nhiệt độ cao hơn các chất phản ứng!</aside>
+
+<a class="page-marker" id="p272" href="../liii.pdf#page=299" target="_blank" rel="noopener" title="Mở trang gốc PDF 299 (Trang sách 272) trong liii.pdf">Trang 272 ↗ PDF</a>
+
+<p>Điều quan trọng cần hiểu là các tỉ lệ mol này không giống với các tỉ lệ khối lượng (mass ratio) của các chất phản ứng và sản phẩm, đơn giản bởi vì các chất khác nhau không có cùng khối lượng trên mỗi mol (khối lượng mol - mass per mole).</p>
+
+<p>Nếu chúng ta coi mỗi hệ số nhân trong phương trình cân bằng là một lượng mol chính xác (tức là đúng 2 mol etan, 7 mol oxy, v.v.) và tính khối lượng của các chất phản ứng, chúng ta sẽ thấy giá trị này bằng chính xác tổng khối lượng của các sản phẩm vì Định luật Bảo toàn Khối lượng (Law of Mass Conservation) luôn đúng cho phản ứng hóa học này (và mọi phản ứng khác):</p>
+
+\[2\text{C}_2\text{H}_6 = 2[(12)(2) + (1)(6)] = 60\text{ gam}\]
+\[7\text{O}_2 = 7[(16)(2)] = 224\text{ gam}\]
+\[6\text{H}_2\text{O} = 6[(1)(2) + 16] = 108\text{ gam}\]
+\[4\text{CO}_2 = 4[12 + (16)(2)] = 176\text{ gam}\]
+
+<p>Tính khối lượng dựa trên 2 mol etan, chúng ta có tổng khối lượng chất phản ứng là 284 gam (60 gam etan cộng 224 gam oxy), và tổng khối lượng sản phẩm cũng là 284 gam (108 gam nước cộng 176 gam khí cacbon đioxit). Chúng ta có thể viết các tỉ lệ khối lượng cho phản ứng hóa học này như sau:</p>
+
+<p style="text-align: center;">(etan) : (oxy) : (nước) : (cacbon đioxit)<br>
+60 : 224 : 108 : 176</p>
+
+<p>Nếu vì một lý do nào đó chúng ta cần tính khối lượng của một trong các chất này theo chất khác đối với phản ứng này, chúng ta có thể dễ dàng thực hiện bằng cách sử dụng các tỉ lệ khối lượng thích hợp. Ví dụ, giả sử chúng ta đang lắp đặt một cặp lưu lượng kế khối lượng (mass flowmeter) để đo lưu lượng khối lượng (mass flow rate) của khí etan và khí oxy tinh khiết đi vào buồng đốt (combustion chamber) của một quy trình công nghiệp nào đó. Giả sử lưu lượng kế etan có dải đo đã hiệu chuẩn (calibrated range) từ 0 đến 20 kg/min, thì lưu lượng kế khối lượng của oxy phải được hiệu chuẩn đến dải đo nào để khớp theo đúng tỉ lệ hợp thức hoàn hảo (sao cho khi một lưu lượng kế ở mức tối đa của dải đo thì lưu lượng kế kia cũng vậy)?</p>
+
+<p>Câu trả lời cho câu hỏi này rất dễ tính toán khi đã biết tỉ lệ khối lượng cần thiết của oxy so với etan cho phản ứng hóa học này:</p>
+
+\[\left(\frac{20\text{ kg etan}}{1}\right) \left(\frac{224\text{ g oxy}}{60\text{ g etan}}\right) = 74.67\text{ kg oxy}\]
+
+<p>Do đó, lưu lượng kế khối lượng oxy phải có dải đo đã hiệu chuẩn từ 0 đến 74.67 kg/min. Lưu ý rằng đơn vị khối lượng được sử dụng trong đại lượng ban đầu (20 kilôgam etan) không nhất thiết phải khớp với đơn vị khối lượng được sử dụng trong phân số đơn vị của chúng ta (gam). Chúng ta hoàn toàn có thể dễ dàng tính toán số pound trên phút (pounds per minute) của oxy khi biết pound trên phút của etan, vì tỉ lệ khối lượng (giống như mọi tỉ lệ khác) là một đại lượng không thứ nguyên (unitless quantity)<sup>30</sup>.</p>
+
+<aside class="footnote"><sup>30</sup>Nhìn vào bài toán phân số đơn vị, ta thấy “gam” (g) sẽ triệt tiêu ở cả tử số và mẫu số của phân số đơn vị, và “etan” sẽ triệt tiêu giữa đại lượng đã cho và mẫu số của phân số đơn vị. Điều này để lại “kilôgam” (kg) từ đại lượng đã cho và “oxy” từ tử số của phân số đơn vị là các đơn vị duy nhất còn lại sau khi triệt tiêu, cho chúng ta đơn vị chuẩn xác cho đáp án: kilôgam oxy.</aside>
+
+<a class="page-marker" id="p273" href="../liii.pdf#page=300" target="_blank" rel="noopener" title="Mở trang gốc PDF 300 (Trang sách 273) trong liii.pdf">Trang 273 ↗ PDF</a>
+
+<h2 id="s-3-9">3.9 Năng lượng trong các phản ứng hóa học (Energy in chemical reactions)</h2>
+
+<p>Một phản ứng hóa học dẫn đến sự giải phóng năng lượng ròng (net release of energy) được gọi là phản ứng tỏa nhiệt (exothermic). Ngược lại, một phản ứng hóa học đòi hỏi phải cung cấp năng lượng ròng (net input of energy) để xảy ra được gọi là phản ứng thu nhiệt (endothermic). Mối liên hệ giữa các phản ứng hóa học và sự trao đổi năng lượng tương ứng với việc phá vỡ hoặc hình thành các liên kết hóa học (chemical bond). Các nguyên tử liên kết với nhau biểu thị một trạng thái năng lượng tổng thể thấp hơn so với chính các nguyên tử đó tồn tại riêng lẻ, khi mọi yếu tố khác đều như nhau. Do đó, khi các nguyên tử riêng lẻ kết hợp với nhau để tạo thành một phân tử, chúng chuyển từ trạng thái năng lượng cao xuống trạng thái năng lượng thấp, giải phóng phần năng lượng chênh lệch dưới một dạng nào đó (nhiệt, ánh sáng, v.v.). Ngược lại, cần phải cung cấp năng lượng để phá vỡ liên kết hóa học đó và buộc các nguyên tử tách rời nhau ra.</p>
+
+<p>Các liên kết hóa học được coi là “bền” (“strong”) nếu cần cung cấp một lượng năng lượng lớn để phá vỡ chúng. Ngược lại, các liên kết hóa học “yếu” (“weak”) chỉ đòi hỏi lượng năng lượng cung cấp vừa phải để phá vỡ. Do đó, độ bền của một liên kết tỉ lệ nghịch với trạng thái năng lượng của phân tử: các nguyên tử rơi vào trạng thái năng lượng rất thấp khi kết hợp với nhau tạo thành phân tử sẽ có một liên kết bền, bởi vì cần phải đầu tư một lượng năng lượng lớn để nâng trạng thái năng lượng của các nguyên tử đó lên đủ cao nhằm cắt đứt liên kết của chúng.</p>
+
+<p>Một ví dụ về liên kết bền là liên kết tồn tại giữa hai nguyên tử hiđro (\(\text{H}\)) và một nguyên tử oxy (\(\text{O}\)) khi tạo thành nước (\(\text{H}_2\text{O}\)). Khi các nguyên tử hiđro và oxy liên kết với nhau để tạo thành nước, chúng giải phóng năng lượng. Theo định nghĩa, đây là một phản ứng tỏa nhiệt, nhưng chúng ta biết đến nó rõ hơn dưới tên gọi sự cháy (combustion): hiđro rất dễ cháy khi có mặt oxy. Một phản ứng đảo ngược của quá trình này xảy ra khi cho dòng điện đi qua nước, tách các phân tử nước thành các phân tử khí hiđro và khí oxy. Quá trình tách cưỡng bức này đòi hỏi phải cung cấp một lượng năng lượng đáng kể mới thực hiện được, điều này theo định nghĩa khiến nó trở thành một phản ứng thu nhiệt. Cụ thể, việc sử dụng điện năng để gây ra một phản ứng hóa học được gọi là điện phân (electrolysis).</p>
+
+<p>Một liên kết thậm chí còn bền hơn nữa là liên kết được hình thành giữa nhôm (\(\text{Al}\)) và oxy (\(\text{O}\)) để tạo ra oxit nhôm hay alumina (\(\text{Al}_2\text{O}_3\)), một loại bột gốm ở nhiệt độ phòng. Trạng thái năng lượng của phân tử này thấp đến mức các liên kết nhôm-oxy chống lại sự phân ly ngay cả ở nhiệt độ cực cao, điều này giải thích cho điểm nóng chảy cao và tính tương đối trơ về mặt hóa học (non-reactivity) của chất này.</p>
+
+<a class="page-marker" id="p274" href="../liii.pdf#page=301" target="_blank" rel="noopener" title="Mở trang gốc PDF 301 (Trang sách 274) trong liii.pdf">Trang 274 ↗ PDF</a>
+
+<h3 id="s-3-9-1">3.9.1 Nhiệt phản ứng (Heats of reaction) và năng lượng hoạt hóa (activation energy)</h3>
+
+<p>Lượng năng lượng trao đổi (được hấp thụ hoặc giải phóng) trong một phản ứng hóa học thường được biểu diễn dưới dạng một giá trị số nằm ở bên phải phương trình, ký hiệu là \(\Delta H\), và thường được xác định ở nhiệt độ tham chiếu là \(298\text{ Kelvin}\) (\(25^\circ\text{C}\)). Giá trị \(\Delta H\) âm biểu thị một phản ứng tỏa nhiệt (exothermic reaction — giải phóng nhiệt), trong khi giá trị \(\Delta H\) dương biểu thị một phản ứng thu nhiệt (endothermic reaction — hấp thụ nhiệt). Sự cháy của hydro và oxy tạo thành nước lỏng là một ví dụ cho trường hợp đầu tiên, và sự điện phân (electrolysis) nước để tạo ra khí hydro và khí oxy là một ví dụ cho trường hợp sau:</p>
+
+\[\text{H}_2 + \text{O} \rightarrow \text{H}_2\text{O} \qquad \Delta H_{298} = -285.8\text{ kJ mol}^{-1} \quad \text{(tỏa nhiệt)}\]
+
+\[\text{H}_2\text{O} \rightarrow \text{H}_2 + \text{O} \qquad \Delta H_{298} = +285.8\text{ kJ mol}^{-1} \quad \text{(thu nhiệt)}\]
+
+<p>Giá trị năng lượng này, thường được gọi là nhiệt phản ứng (heat of reaction) hoặc entanpi phản ứng (enthalpy of reaction), được tính trên mỗi mol (mole) của các chất phản ứng (reactants) và sản phẩm (products) được thể hiện trong phương trình. Số mũ “\(-1\)” đặt trên “mol” chỉ đơn giản là một cách viết gọn cho “trên mỗi mol”<sup>31</sup>, thay cho việc sử dụng dấu gạch phân số.</p>
+
+<p>Mặc dù dấu toán học của \(\Delta H\) thoạt đầu có vẻ gây bối rối (“Tại sao nó lại âm khi năng lượng được giải phóng?”), nhưng điều này hoàn toàn hợp lý nếu xét theo góc độ trạng thái năng lượng trước và sau phản ứng. Trong một phản ứng tỏa nhiệt (giải phóng nhiệt), các sản phẩm sau phản ứng ở trạng thái năng lượng thấp hơn so với các chất phản ứng ban đầu, và giá trị âm của \(\Delta H\) biểu thị sự sụt giảm đó. Do vậy, dấu của \(\Delta H\) là biểu thức thể hiện sự thay đổi trạng thái năng lượng từ chất phản ứng (đầu vào) sang sản phẩm (đầu ra), chứ không phải là biểu thức của lượng năng lượng được giải phóng ra ngoài từ phản ứng. Mặc dù đại lượng \(\Delta H\) được gọi là “nhiệt phản ứng”, nó thực chất đề cập đến sự thay đổi thế năng (potential energy) của vật chất do hệ quả của phản ứng hóa học.</p>
+
+<aside class="footnote">
+<p><sup>31</sup>Ký hiệu này khá phổ biến trong tài liệu khoa học và kỹ thuật, như một cách để tránh phải trình bày phân số trong văn bản. Thay vì viết \(\frac{\text{kJ}}{\text{mol}}\) vốn cần có dấu gạch phân số, ta có thể viết \(\text{kJ mol}^{-1}\), về mặt toán học là hoàn toàn tương đương. Một ví dụ phổ biến khác của cách ký hiệu này là biểu diễn tần số (frequency) theo đơn vị \(\text{s}^{-1}\) (trên giây) thay vì đơn vị Hertz (\(\text{Hz}\)). Tuy nhiên, lý do thuyết phục nhất để sử dụng số mũ âm trong biểu thức đơn vị lại mang tính xã hội học: các nghiên cứu khoa học đã chỉ ra rằng việc thường xuyên sử dụng cách ký hiệu đơn vị này khiến bạn trông thông minh hơn \(37.5\%\) so với thực tế. Ngược lại, việc đặt nghi vấn về các kết quả thống kê của các nghiên cứu khoa học lại làm giảm trí thông minh bề ngoài của bạn đi hơn \(63\%\)! Nào, chẳng phải bạn rất vui vì đã dành thời gian đọc chú thích này sao?</p>
+</aside>
+
+<a class="page-marker" id="p275" href="../liii.pdf#page=302" target="_blank" rel="noopener" title="Mở trang gốc PDF 302 (Trang sách 275) trong liii.pdf">Trang 275 ↗ PDF</a>
+
+<p>Việc hydro và oxy ở dạng khí riêng biệt có chứa thế năng không có nghĩa là chúng chắc chắn sẽ tự bốc cháy (spontaneously combust) khi được đưa lại gần nhau. Tương tự như vậy, việc những tảng đá nằm trên sườn đồi có thế năng (nhờ nằm ở vị trí cao hơn chân đồi) không có nghĩa là mọi tảng đá trên thế giới đều tự động lăn xuống dốc. Một số tảng đá cần một lực đẩy để bắt đầu vì chúng đang bị kẹt trên một gờ đá hoặc nằm trong một hốc trũng trên sườn đồi. Tương tự, nhiều phản ứng tỏa nhiệt đòi hỏi một mức đầu tư năng lượng ban đầu trước khi chúng có thể diễn ra. Trong trường hợp của hydro và oxy, thứ thường cần đến là một tia lửa (spark) để kích hoạt phản ứng. Yêu cầu năng lượng đầu vào ban đầu này được gọi là năng lượng hoạt hóa (activation energy) của phản ứng.</p>
+
+<p>Năng lượng hoạt hóa có thể được biểu diễn dưới dạng đồ thị. Đối với một phản ứng tỏa nhiệt, nó xuất hiện như một “ngọn đồi” phải vượt qua trước khi tổng năng lượng có thể rơi xuống mức thấp hơn (so với ban đầu):</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0302_f01"><img src="../assets/images/ch03/p0302_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 275" /><figcaption>Hình minh họa — Trang sách 275</figcaption></figure>
+
+<a class="page-marker" id="p276" href="../liii.pdf#page=303" target="_blank" rel="noopener" title="Mở trang gốc PDF 303 (Trang sách 276) trong liii.pdf">Trang 276 ↗ PDF</a>
+
+<p>Đối với một phản ứng thu nhiệt, năng lượng hoạt hóa lớn hơn nhiều, trong đó một phần năng lượng không bao giờ quay trở lại mà được lưu trữ trong các sản phẩm phản ứng dưới dạng thế năng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0303_f01"><img src="../assets/images/ch03/p0303_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 276" /><figcaption>Hình minh họa — Trang sách 276</figcaption></figure>
+
+<p>Chất xúc tác (catalyst) là một chất có tác dụng<sup>32</sup> giảm thiểu năng lượng hoạt hóa trong một phản ứng hóa học mà bản thân nó không bị biến đổi bởi chính phản ứng đó. Các chất xúc tác được sử dụng phổ biến trong công nghiệp để tăng tốc cả phản ứng tỏa nhiệt lẫn phản ứng thu nhiệt, giúp giảm tổng lượng năng lượng phải cấp vào ban đầu cho một quá trình (process) để phản ứng xảy ra. Một ví dụ phổ biến về chất xúc tác là bộ chuyển đổi xúc tác (catalytic converter) được lắp đặt trong ống xả của động cơ ô tô, giúp oxy hóa các phân tử nhiên liệu chưa cháy hết và một số sản phẩm cháy nhất định như cacbon monoxit (\(\text{CO}\)) thành những hợp chất ít gây ô nhiễm hơn. Nếu không có bộ chuyển đổi xúc tác, nhiệt độ khí xả sẽ không đủ nóng để vượt qua năng lượng hoạt hóa của các phản ứng này, và do đó chúng sẽ không xảy ra (ít nhất là không đạt được tốc độ cần thiết để tạo ra sự khác biệt đáng kể). Sự hiện diện của chất xúc tác cho phép các phản ứng tiến triển nhanh chóng ngay ở nhiệt độ khí xả thông thường của động cơ.</p>
+
+<aside class="footnote">
+<p><sup>32</sup>Chính xác bằng cách nào các chất xúc tác thực hiện được thủ thuật này vẫn là một chủ đề đang được tiếp tục nghiên cứu. Các chất xúc tác được sử dụng trong các ngành công nghiệp chế biến thường được lựa chọn dựa trên kết quả của các thử nghiệm thực nghiệm (empirical tests) hơn là dựa trên lý thuyết, bởi vì hiện tại vẫn chưa có một sự hiểu biết lý thuyết tổng quát về xúc tác (catalysis). Quả thực, việc lựa chọn cụ thể các chất xúc tác cho các quá trình hóa học giá trị cao thường là một đặc điểm được cấp bằng sáng chế của các quá trình đó, phản ánh sự đầu tư về thời gian, tài chính và công sức để tìm ra một chất xúc tác phù hợp nhằm tối ưu hóa từng phản ứng hóa học.</p>
+</aside>
+
+<a class="page-marker" id="p277" href="../liii.pdf#page=304" target="_blank" rel="noopener" title="Mở trang gốc PDF 304 (Trang sách 277) trong liii.pdf">Trang 277 ↗ PDF</a>
+
+<p>Ảnh hưởng của chất xúc tác lên năng lượng hoạt hóa có thể được minh họa bằng các đồ thị sau, trong đó đường nét đứt biểu diễn diễn biến năng lượng khi có chất xúc tác và đường nét liền biểu diễn phản ứng diễn ra khi không có sự hỗ trợ của chất xúc tác:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0304_f01"><img src="../assets/images/ch03/p0304_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 277" /><figcaption>Hình minh họa — Trang sách 277</figcaption></figure>
+
+<p>Cần lưu ý rằng sự hiện diện của chất xúc tác hoàn toàn không có bất kỳ ảnh hưởng nào đến lượng năng lượng mất đi hoặc thu vào ròng do phản ứng hóa học tạo ra. Nói cách khác, nhiệt phản ứng (\(\Delta H\)) đứng độc lập với sự hỗ trợ của chất xúc tác: dù có hay không có chất xúc tác, độ chênh lệch thế năng trước và sau phản ứng vẫn sẽ như nhau<sup>33</sup>. Sự khác biệt duy nhất mà chất xúc tác tạo ra đối với một phản ứng hóa học là lượng năng lượng phải đầu tư ban đầu để khơi mào phản ứng. Sử dụng lại ví dụ về khí hydro và oxy một lần nữa, sự có mặt của chất xúc tác không làm cho quá trình đốt cháy hydro và oxy giải phóng nhiều năng lượng hơn. Tất cả những gì chất xúc tác làm là khiến cho sự cháy dễ bắt đầu hơn.</p>
+
+<aside class="footnote">
+<p><sup>33</sup>Nếu điều này không đúng, người ta có thể chế tạo ra một cỗ máy sinh công vượt mức (“chuyển động vĩnh cửu” — perpetual motion machine) bằng cách khởi phát một phản ứng thu nhiệt rồi đảo ngược phản ứng đó (tỏa nhiệt) với việc sử dụng chất xúc tác ở một hoặc cả hai giai đoạn của chu trình để thu về một lượng năng lượng giải phóng ròng từ hệ thống. Định luật Bảo toàn Năng lượng (Law of Energy Conservation) đáng tin cậy đến mức ta có thể tự tin viện dẫn tính bất khả thi của việc tạo ra năng lượng vượt mức (over-unity energy production) như một bằng chứng bác bỏ đối với bất kỳ giả thuyết nào cho phép điều đó. Nói cách khác, nếu bất kỳ giả thuyết nào cho phép một quá trình vượt mức (tức là vi phạm Định luật Bảo toàn Năng lượng), ta có thể hoàn toàn tin tưởng bác bỏ giả thuyết đó! Hình thức bác bỏ này có tên gọi là <em>reductio ad absurdum</em> (tiếng Latin: “quy về điều phi lý”).</p>
+</aside>
+
+<a class="page-marker" id="p278" href="../liii.pdf#page=305" target="_blank" rel="noopener" title="Mở trang gốc PDF 305 (Trang sách 278) trong liii.pdf">Trang 278 ↗ PDF</a>
+
+<h3 id="s-3-9-2">3.9.2 Nhiệt tạo thành (Heats of formation) và Định luật Hess (Hess’s Law)</h3>
+
+<p>Như chúng ta đã thấy, sự hình thành các liên kết hóa học (chemical bonds) mới giữa các nguyên tử là một quá trình giải phóng năng lượng (tức là tỏa nhiệt), trong khi sự phá vỡ các liên kết hóa học là một quá trình hấp thụ năng lượng (tức là thu nhiệt). Với thực tế rằng Định luật Bảo toàn Năng lượng có tính phổ quát, điều hợp lý là ta phải có khả năng cân bằng về mặt toán học giữa thế năng chứa trong các chất phản ứng, thế năng chứa trong các sản phẩm, và lượng năng lượng được giải phóng hoặc hấp thụ bởi phản ứng.</p>
+
+<p>Hãy bắt đầu tìm hiểu khái niệm này với phản ứng tạo thành cacbon dioxit (\(\text{CO}_2\)) từ sự đốt cháy cacbon nguyên tố (\(\text{C}\)) và các phân tử oxy (\(\text{O}_2\)):</p>
+
+\[\text{C} + \text{O}_2 \rightarrow \text{CO}_2 \qquad \Delta H = -393.5\text{ kJ mol}^{-1}\]
+
+<p>Như ta có thể thấy, phản ứng này là phản ứng tỏa nhiệt: các sản phẩm có mức năng lượng thấp hơn so với các chất phản ứng, mất đi \(393.5\text{ kJ}\) năng lượng cho mỗi mol cacbon dioxit được tạo thành từ phản ứng này.</p>
+
+<p>Nếu muốn tính toán toàn bộ năng lượng đi vào và đi ra khỏi một phản ứng hóa học, ta phải có phương tiện để định lượng lượng năng lượng dự trữ bên trong cả chất phản ứng lẫn sản phẩm cũng như lượng năng lượng được giải phóng hoặc hấp thụ bởi chính phản ứng đó. Việc định lượng thế năng hóa học (chemical potential) mà các nguyên tử và phân tử sở hữu theo nghĩa tuyệt đối là rất khó nếu không muốn nói là bất khả thi, vì vậy thông lệ chung là quy ước gán một giá trị năng lượng bằng không cho các nguyên tố hóa học ở trạng thái bình thường của chúng tại nhiệt độ và áp suất tiêu chuẩn (\(293.15\text{ Kelvin}\) và \(1\text{ atmosphere}\), viết tắt là “STP” — Standard Temperature and Pressure). Điểm tham chiếu này sẽ là chuẩn mực cho mọi phép xác định thế năng hóa học về sau. Nhiệt tạo thành tiêu chuẩn (standard heat of formation) hoặc entanpi tạo thành tiêu chuẩn (standard enthalpy of formation) (\(\Delta H^\circ_f\), đôi khi viết là \(\Delta_f H^\circ\)) đối với bất kỳ chất nào do đó được định nghĩa là lượng năng lượng thu vào hoặc mất đi khi một mol chất đó được tạo thành từ các nguyên tố cấu thành của nó tại điều kiện STP. Ký hiệu chỉ số trên “\(\circ\)” biểu thị điều kiện nhiệt độ và áp suất tiêu chuẩn.</p>
+
+<p>Chúng ta biết rằng pha (phase) của một chất (tức là rắn, lỏng, khí) ảnh hưởng đến lượng năng lượng mà nó chứa, và do đó để tính toán chính xác toàn bộ năng lượng, ta phải biểu diễn pha của từng chất khi chỉ định nhiệt tạo thành. Vì trạng thái tự nhiên của cacbon là rắn (\(s\)) ở STP trong khi trạng thái tự nhiên của oxy là khí (\(g\)) ở STP, ta sẽ biểu diễn các trạng thái đó bằng các chữ cái đặt trong ngoặc đơn khi định nghĩa nhiệt tạo thành của chúng:</p>
+
+\[\Delta H^\circ_f(\text{C}, s) = 0\text{ kJ mol}^{-1} \qquad \text{(Nhiệt tạo thành của cacbon rắn ở STP)}\]
+
+\[\Delta H^\circ_f(\text{O}_2, g) = 0\text{ kJ mol}^{-1} \qquad \text{(Nhiệt tạo thành của oxy khí ở STP)}\]
+
+<p>Không cần thu vào hay mất đi bất kỳ năng lượng nào để tạo thành cacbon rắn (\(\text{C}\)) hoặc các phân tử oxy khí (\(\text{O}_2\)) ở STP bởi vì các nguyên tố đó vốn dĩ đã ở những dạng này tại STP. Trường hợp duy nhất mà ta có giá trị \(\Delta H^\circ_f\) khác không là khi chất đang xét là một hợp chất (compound — tức là được cấu thành từ nhiều nguyên tố liên kết với nhau bằng các liên kết hóa học) hoặc khi chất đang xét là một nguyên tố ở một trạng thái năng lượng bất thường nào đó (ví dụ: sự ion hóa — ionization).</p>
+
+<a class="page-marker" id="p279" href="../liii.pdf#page=306" target="_blank" rel="noopener" title="Mở trang gốc PDF 306 (Trang sách 279) trong liii.pdf">Trang 279 ↗ PDF</a>
+
+<p>Vì chúng ta đã biết sự đốt cháy một nguyên tử cacbon với một phân tử oxy giải phóng \(393.5\text{ kJ}\) nhiệt năng, ta có thể kết luận nhiệt tạo thành của khí cacbon dioxit (được làm nguội xuống nhiệt độ tiêu chuẩn \(293.15\text{ Kelvin}\)) phải bằng \(-393.5\text{ kJ mol}^{-1}\), vì đây chính xác là lượng năng lượng được giải phóng khi cacbon dioxit được tạo thành từ các nguyên tố cấu thành của nó. Việc trình bày tất cả các số liệu này vào một bảng giúp ta dễ dàng hình dung toàn bộ vấn đề:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0306_f01"><img src="../assets/images/ch03/p0306_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 279" /><figcaption>Hình minh họa — Trang sách 279</figcaption></figure>
+
+<p>Diễn đạt bằng lời, tổng nhiệt tạo thành của tất cả các chất phản ứng cộng với nhiệt phản ứng sẽ cho ra tổng nhiệt tạo thành của tất cả các sản phẩm. Nói một cách đơn giản hơn, năng lượng chứa trong các chất phản ứng cộng với sự thay đổi năng lượng do phản ứng gây ra sẽ cho ta phần năng lượng còn lại<sup>34</sup> bên trong các sản phẩm. Công thức toán học của nguyên lý này như sau:</p>
+
+\[\sum \Delta H^\circ_f(\text{Chất phản ứng}) + \Delta H^\circ(\text{Phản ứng}) = \sum \Delta H^\circ_f(\text{Sản phẩm})\]
+
+<p>Ứng dụng thực tế của công thức này là ta có thể tính toán<sup>35</sup> chính xác lượng nhiệt được giải phóng hoặc hấp thụ bởi bất kỳ phản ứng hóa học nào, miễn là ta biết trước nhiệt tạo thành của tất cả các chất phản ứng và sản phẩm. May mắn cho việc tra cứu của chúng ta, các nhà hóa học đã lập bảng nhiệt tạo thành tiêu chuẩn cho rất nhiều loại vật chất.</p>
+
+<p>Định luật Hess (Hess’s Law) phát biểu rằng phép cân bằng năng lượng này luôn đúng bất kể lộ trình phản ứng (reaction path) diễn ra như thế nào. Ví dụ, nếu quá trình đốt cháy cacbon với oxy diễn ra trong một bước (\(\text{C} + \text{O}_2 \rightarrow \text{CO}_2\)), tổng nhiệt phản ứng sẽ hoàn toàn giống hệt với bất kỳ chuỗi các bước nào khác tạo ra cùng (các) sản phẩm từ cùng (các) chất phản ứng, chẳng hạn như quá trình đốt cháy không hoàn toàn cacbon để tạo thành cacbon monoxit (\(\text{C} + \text{O} \rightarrow \text{CO}\)) theo sau bởi quá trình đốt cháy tiếp theo của cacbon monoxit (\(\text{CO} + \text{O} \rightarrow \text{CO}_2\)). Cũng giống như những gì ta đã thấy với các phản ứng hóa học có chất xúc tác hỗ trợ, tổng nhiệt phản ứng hoàn toàn chỉ là một hàm phụ thuộc vào các chất phản ứng và các sản phẩm, chứ không phụ thuộc vào bất kỳ quá trình hay con đường nào mà phản ứng diễn ra theo đó. Định luật Bảo toàn Năng lượng thực sự bất khả xâm phạm!</p>
+
+<aside class="footnote">
+<p><sup>34</sup>Thoạt đầu có thể thấy vô lý khi sản phẩm cacbon dioxit của phản ứng này lại có mức năng lượng âm, cho đến khi bạn nhận ra các giá trị bằng không gán cho cả hai chất phản ứng là cacbon và oxy hoàn toàn mang tính quy ước. Nhìn nhận dưới góc độ này, nhiệt tạo thành âm của \(\text{CO}_2\) chẳng qua chỉ là một cách biểu diễn tương đối về thế năng hóa học khi quy chiếu với các nguyên tố tạo nên \(\text{CO}_2\). Do đó, một giá trị \(\Delta H^\circ_f\) âm đối với bất kỳ phân tử nào đơn giản cho ta biết phân tử đó có ít năng lượng hơn (tức là bền vững hơn) so với các nguyên tố cấu thành nên nó.</p>
+<p><sup>35</sup>Ta cũng có thể dễ dàng nhận biết bất kỳ phản ứng nào là tỏa nhiệt hay thu nhiệt dựa trên dấu toán học của giá trị \(\Delta H\) này.</p>
+</aside>
+
+<a class="page-marker" id="p280" href="../liii.pdf#page=307" target="_blank" rel="noopener" title="Mở trang gốc PDF 307 (Trang sách 280) trong liii.pdf">Trang 280 ↗ PDF</a>
+
+<p>Hãy cùng khảo sát một ứng dụng thực tế nơi ta sử dụng nhiệt tạo thành để tính nhiệt của một phản ứng hóa học. Trong trường hợp này, ta sẽ xem xét phản ứng đốt cháy khí nhiên liệu propan (\(\text{C}_3\text{H}_8\)) trong sự hiện diện của khí oxy nguyên chất (\(\text{O}_2\)), tạo ra sản phẩm là nước lỏng (\(\text{H}_2\text{O}\)) và khí cacbon dioxit (\(\text{CO}_2\)):</p>
+
+\[\text{C}_3\text{H}_8(g) + 5\text{O}_2(g) \rightarrow 4\text{H}_2\text{O}(l) + 3\text{CO}_2(g)\]
+
+<p>Để bắt đầu, ta phải xác định nhiệt tạo thành tiêu chuẩn cho từng chất này ở STP từ một tài liệu tham khảo phù hợp<sup>36</sup>:</p>
+
+<ul>
+<li>Khí propan: \(\Delta H^\circ_f = -103.8\text{ kJ mol}^{-1}\)</li>
+<li>Khí oxy: \(\Delta H^\circ_f = 0\text{ kJ mol}^{-1}\)</li>
+<li>Nước: \(\Delta H^\circ_f = -285.8\text{ kJ mol}^{-1}\)</li>
+<li>Khí cacbon dioxit: \(\Delta H^\circ_f = -393.5\text{ kJ mol}^{-1}\)</li>
+</ul>
+
+<p>Đặt các đại lượng này vào một bảng để dễ dàng sắp xếp (tất cả nhiệt tạo thành được cho theo đơn vị kilojoule trên mol):</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0307_f01"><img src="../assets/images/ch03/p0307_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 280" /><figcaption>Hình minh họa — Trang sách 280</figcaption></figure>
+
+<p>Giá trị âm rất lớn của \(\Delta H^\circ\) cho chúng ta biết phản ứng của propan với oxy sẽ tỏa nhiệt rất mạnh.</p>
+
+<aside class="footnote">
+<p><sup>36</sup>Tất nhiên, không cần thiết phải tra cứu \(\Delta H^\circ_f\) cho khí oxy, vì đó là một nguyên tố ở trạng thái tự nhiên tại STP và do đó nhiệt tạo thành tiêu chuẩn của nó được quy ước bằng không. Nhiệt tạo thành của khí cacbon dioxit có thể tìm thấy từ ví dụ trước đó, trong khi nhiệt tạo thành của nước có thể tìm thấy trong tiểu mục “Nhiệt phản ứng và năng lượng hoạt hóa” của cuốn sách này. Chất duy nhất trong danh sách này mà nhiệt tạo thành không được quy ước bằng không hoặc chưa được cho trong cuốn sách này là propan. Lưu ý rằng nhiều sách tra cứu nhiệt hóa học (thermochemical reference books) sẽ đưa ra nhiệt tạo thành theo đơn vị kilocalo trên mol (\(\text{kcal mol}^{-1}\)) thay vì kilojoule trên mol (\(\text{kJ mol}^{-1}\)). Hệ số chuyển đổi giữa hai đơn vị này là \(1\text{ calorie} = 4.184\text{ joules}\).</p>
+</aside>
+
+<a class="page-marker" id="p281" href="../liii.pdf#page=308" target="_blank" rel="noopener" title="Mở trang gốc PDF 308 (Trang sách 281) trong liii.pdf">Trang 281 ↗ PDF</a>
+
+<h2 id="s-3-10">3.10 Bảng tuần hoàn các ion (Periodic table of the ions)</h2>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0308_f01"><img src="../assets/images/ch03/p0308_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 281" /><figcaption>Hình minh họa — Trang sách 281</figcaption></figure>
+
+<a class="page-marker" id="p282" href="../liii.pdf#page=309" target="_blank" rel="noopener" title="Mở trang gốc PDF 309 (Trang sách 282) trong liii.pdf">Trang 282 ↗ PDF</a>
+
+<h2 id="s-3-11">3.11 Các ion trong dung dịch lỏng (Ions in liquid solutions)</h2>
+
+<p>Nhiều chất lỏng trải qua một quá trình mà các phân tử cấu thành của chúng tách thành các cặp ion tích điện dương và tích điện âm, trong đó ion tích điện dương được gọi là cation (cation) và ion tích điện âm được gọi là anion (anion)<sup>37</sup>. Các hợp chất ion lỏng (liquid ionic compounds)<sup>38</sup> tách thành các ion hoàn toàn hoặc gần như hoàn toàn, trong khi chỉ có một tỷ lệ nhỏ các phân tử trong hợp chất cộng hóa trị lỏng (liquid covalent compound)<sup>39</sup> tách thành ion. Quá trình các phân tử trung hòa tách thành các cặp ion được gọi là sự phân ly (dissociation) khi xảy ra đối với hợp chất ion, và gọi là sự ion hóa (ionization) khi xảy ra đối với hợp chất cộng hóa trị.</p>
+
+<p>Muối nóng chảy (\(\text{NaCl}\)) là một ví dụ cho trường hợp đầu, trong khi nước tinh khiết (\(\text{H}_2\text{O}\)) là một ví dụ cho trường hợp sau. Trong muối lỏng, thực tế mọi phân tử \(\text{NaCl}\) đều tách thành một cặp ion \(\text{Na}^+\) và \(\text{Cl}^-\), ngược lại với nước lỏng thì chỉ có một tỷ lệ rất nhỏ các phân tử tách thành các ion tích điện dương và tích điện âm – hầu hết vẫn tồn tại dưới dạng các phân tử \(\text{H}_2\text{O}\) nguyên vẹn. Tất cả các ion có mặt trong muối nóng chảy đóng vai trò là các hạt mang điện (electrical charge carriers), làm cho muối nóng chảy trở thành một chất dẫn điện (conductor of electricity) rất tốt. Sự khan hiếm các ion trong một mẫu nước tinh khiết giải thích tại sao nó thường được coi là một chất cách điện (insulator). Trên thực tế, độ dẫn điện (electrical conductivity) của một chất lỏng là phép thử mang tính quyết định để xác định xem nó là chất ion hay chất cộng hóa trị ("phân tử").</p>
+
+<p>Một số ít phân tử nước bị ion hóa sẽ tách thành các ion hydro dương<sup>40</sup> (\(\text{H}^+\)) và các ion hydroxyl âm (\(\text{OH}^-\)). Ở nhiệt độ phòng, nồng độ của các ion hydro và hydroxyl trong một mẫu nước tinh khiết là khá nhỏ: mỗi loại có nồng độ mol (molarity) là \(10^{-7}\text{ M}\) (số mol ion hydro trên mỗi lít dung dịch).</p>
+
+<p>Biết rằng nước tinh khiết có khối lượng \(1\text{ kilogram}\) (\(1000\text{ gram}\)) trên mỗi lít, và một mol nước tinh khiết có khối lượng \(18\text{ gram}\), chúng ta có thể kết luận rằng có xấp xỉ \(55.56\text{ mol}\) phân tử nước trong một lít (\(55.56\text{ M}\)). Nếu chỉ có \(10^{-7}\text{ mol}\) trong số các phân tử đó bị ion hóa ở nhiệt độ phòng, thì điều đó đại diện cho một tỷ lệ phần trăm cực kỳ nhỏ so với tổng số:</p>
+
+\[\frac{10^{-7}\text{ mol ion hydro}}{55.56\text{ mol dung dịch}} = 0.0000000018 = 0.00000018\% = 0.0018\text{ ppm (phần triệu - parts per million)}\]
+
+<p>Không khó để thấy tại sao nước tinh khiết lại là một chất dẫn điện kém đến vậy. Với quá ít ion sẵn có để đóng vai trò là hạt mang điện, nước tinh khiết thực tế là một chất cách điện. Đại đa số các phân tử nước vẫn ở trạng thái không bị ion hóa và do đó không thể vận chuyển điện tích từ điểm này sang điểm khác.</p>
+
+<p>Nồng độ mol của cả ion hydro và ion hydroxyl trong một mẫu nước tinh khiết tăng lên khi nhiệt độ tăng.</p>
+
+<aside class="footnote">
+<p><sup>37</sup> Những tên gọi này bắt nguồn từ các thuật ngữ dùng để phân loại các điện cực dương và âm được nhúng trong dung dịch lỏng. Điện cực dương được gọi là "cực dương" (anode) trong khi điện cực âm được gọi là "cực âm" (cathode). Anion là ion bị hút về phía anode. Cation là ion bị hút về phía cathode. Vì các điện tích trái dấu có xu hướng hút nhau, điều này có nghĩa là các "anion" mang điện tích âm và các "cation" mang điện tích dương.</p>
+<p><sup>38</sup> Hợp chất ion (ionic compounds) được hình thành khi các ion nguyên tử mang điện tích trái dấu liên kết với nhau bằng lực hút tương hỗ. Đặc điểm phân biệt của một hợp chất ion là nó dẫn điện ở trạng thái lỏng tinh khiết. Nghĩa là, bản thân nó dễ dàng tự tách thành các anion và cation. Ngay cả ở dạng rắn, hợp chất ion vốn đã bị ion hóa sẵn, với các nguyên tử cấu thành được giữ với nhau bởi sự mất cân bằng điện tích. Việc ở trạng thái lỏng đơn giản là cung cấp cho các nguyên tử đó độ linh động vật lý cần thiết để phân ly.</p>
+<p><sup>39</sup> Hợp chất cộng hóa trị (covalent compounds) được hình thành khi các nguyên tử trung hòa về điện liên kết với nhau thông qua việc dùng chung các electron hóa trị (valence electrons). Các hợp chất như vậy không phải là chất dẫn điện tốt ở trạng thái lỏng tinh khiết.</p>
+<p><sup>40</sup> Thực tế, dạng ion dương phổ biến hơn trong nước là hydroni (hydronium): \(\text{H}_3\text{O}^+\), nhưng chúng ta thường gọi đơn giản nửa mang điện dương của một phân tử nước bị ion hóa là hydro (\(\text{H}^+\)).</p>
+</aside>
+
+<a class="page-marker" id="p283" href="../liii.pdf#page=310" target="_blank" rel="noopener" title="Mở trang gốc PDF 310 (Trang sách 283) trong liii.pdf">Trang 283 ↗ PDF</a>
+
+<p>Ví dụ, ở \(60^\circ\text{C}\), nồng độ mol của các ion hydro và hydroxyl tăng lên \(3.1 \times 10^{-7}\text{ M}\), con số này vẫn chỉ là \(0.0056\text{ phần triệu}\) (parts per million), nhưng chắc chắn lớn hơn nồng độ ở nhiệt độ phòng (\(25^\circ\text{C}\)).</p>
+
+<p>Độ dẫn điện của nước có thể được tăng cường đáng kể bằng cách hòa tan một hợp chất ion vào trong đó, chẳng hạn như muối ăn. Khi được hòa tan, các phân tử muối ăn (\(\text{NaCl}\)) ngay lập tức phân ly thành các cation natri (\(\text{Na}^+\)) và các anion clo (\(\text{Cl}^-\)), trở thành các hạt mang điện sẵn sàng cho dòng điện. Trong công nghiệp, chúng ta có thể khai thác mối quan hệ giữa độ dẫn điện và sự phân ly ion này để phát hiện sự hiện diện của các hợp chất ion trong nước vốn tinh khiết.</p>
+
+<a class="page-marker" id="p284" href="../liii.pdf#page=311" target="_blank" rel="noopener" title="Mở trang gốc PDF 311 (Trang sách 284) trong liii.pdf">Trang 284 ↗ PDF</a>
+
+<h2 id="s-3-12">3.12 Độ pH (pH)</h2>
+
+<p>Hoạt độ ion hydro (hydrogen ion activity) trong các dung dịch nước (aqueous solutions - dung môi nước) là một thông số rất quan trọng đối với nhiều quy trình công nghiệp khác nhau. Một số phản ứng quan trọng trong chế biến hóa chất bị ức chế hoặc chậm lại đáng kể nếu hoạt độ ion hydro của dung dịch nằm ngoài một dải hẹp. Một số chất phụ gia dùng trong các quy trình xử lý nước (ví dụ: chất keo tụ - flocculants) sẽ không thể hoạt động hiệu quả nếu hoạt độ ion hydro trong nước không được duy trì trong một khoảng nhất định. Các quy trình sản xuất rượu và quá trình lên men khác phụ thuộc rất nhiều vào việc kiểm soát chặt chẽ hoạt độ ion hydro, vì mức hoạt độ ion không chính xác không chỉ làm chậm quá trình sản xuất mà còn có thể làm hỏng sản phẩm. Nồng độ của các ion hydro hoạt động (active hydrogen ions)<sup>41</sup> trong một dung dịch luôn được đo trên thang logarit (logarithmic scale), và được gọi là độ pH (pH).</p>
+
+<p>Độ pH được định nghĩa về mặt toán học là giá trị âm của logarit thập phân (negative common logarithm) của nồng độ ion hydro hoạt động trong dung dịch<sup>42</sup>. Nồng độ ion hydro được biểu thị bằng nồng độ mol (molarity - số mol ion trên mỗi lít tổng thể tích dung dịch lỏng), với "pH" là đơn vị đo cho kết quả logarit đó:</p>
+
+\[\text{pH} = -\log[\text{H}^+]\]
+
+<p>Ví dụ, một dung dịch nước có nồng độ hydro hoạt động là \(0.00044\text{ M}\) có giá trị pH là \(3.36\text{ pH}\).</p>
+
+<p>Nước là một hợp chất cộng hóa trị, vì vậy có rất ít sự ion hóa các phân tử nước ở dạng lỏng. Hầu hết các phân tử trong một mẫu nước tinh khiết vẫn tồn tại dưới dạng phân tử nguyên vẹn (\(\text{H}_2\text{O}\)) trong khi một tỷ lệ rất nhỏ bị ion hóa thành các ion hydro dương (\(\text{H}^+\)) và các ion hydroxyl âm (\(\text{OH}^-\)). Tích số toán học giữa nồng độ mol của ion hydro và ion hydroxyl trong nước được gọi là hằng số ion hóa (ionization constant - \(K_w\)), và giá trị của nó thay đổi theo nhiệt độ:</p>
+
+\[K_w = [\text{H}^+] \times [\text{OH}^-]\]
+
+<p>Ở \(25\text{ độ C}\) (nhiệt độ phòng), giá trị của \(K_w\) rất gần bằng \(1.0 \times 10^{-14}\). Vì mỗi phân tử nước bị ion hóa trong mẫu nước hoàn toàn tinh khiết này đều tách thành đúng một ion hydro (\(\text{H}^+\)) và một ion hydroxyl (\(\text{OH}^-\)), nên nồng độ mol của ion hydro và ion hydroxyl phải bằng nhau. Sự bằng nhau giữa các ion hydro và hydroxyl trong một mẫu nước tinh khiết có nghĩa là nước tinh khiết là trung tính (neutral), và nồng độ mol của ion hydro bằng căn bậc hai của \(K_w\):</p>
+
+\[[\text{H}^+] = \sqrt{K_w} = \sqrt{1.0 \times 10^{-14}} = 1.0 \times 10^{-7}\text{ M}\]
+
+<aside class="footnote">
+<p><sup>41</sup> Các ion hydro tự do (\(\text{H}^+\)) rất hiếm gặp trong dung dịch lỏng, và thường được tìm thấy gắn với các phân tử nước nguyên vẹn để tạo thành một ion dương gọi là hydroni (\(\text{H}_3\text{O}^+\)). Tuy nhiên, các chuyên gia điều khiển quá trình (process control) thường gọi đơn giản các ion dương này là "hydro" mặc dù thực tế có phần phức tạp hơn.</p>
+<p><sup>42</sup> Chữ "p" đề cập đến "tiềm năng/thế" (potential), ám chỉ bản chất logarit của phép đo. Các phép đo logarit khác về nồng độ cũng tồn tại đối với các thành phần phân tử, bao gồm \(\text{pO}_2\) và \(\text{pCO}_2\) (tương ứng là nồng độ phân tử oxy và cacbon đioxit trong dung dịch lỏng).</p>
+</aside>
+
+<a class="page-marker" id="p285" href="../liii.pdf#page=312" target="_blank" rel="noopener" title="Mở trang gốc PDF 312 (Trang sách 285) trong liii.pdf">Trang 285 ↗ PDF</a>
+
+<p>Vì chúng ta biết pH được định nghĩa là giá trị âm của logarit hoạt độ ion hydro, và chúng ta có thể chắc chắn mọi ion hydro có mặt trong mẫu nước tinh khiết đều ở trạng thái "hoạt động" do không có các ion dương khác gây nhiễu, nên giá trị pH của nước ở \(25\text{ độ C}\) là:</p>
+
+\[\text{pH của nước tinh khiết ở } 25^\circ\text{C} = -\log(1.0 \times 10^{-7}\text{ M}) = 7.0\text{ pH}\]
+
+<p>Khi nhiệt độ của một mẫu nước tinh khiết thay đổi, hằng số ion hóa cũng thay đổi theo. Nhiệt độ tăng làm cho nhiều phân tử nước bị ion hóa thành các ion \(\text{H}^+\) và \(\text{OH}^-\) hơn, dẫn đến giá trị \(K_w\) lớn hơn và giá trị pH thấp hơn. Bảng sau đây trình bày các giá trị \(K_w\) và pH của nước tinh khiết ở các nhiệt độ khác nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0312_f01"><img src="../assets/images/ch03/p0312_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 285" /><figcaption>Hình minh họa — Trang sách 285</figcaption></figure>
+
+<p>Điều này có nghĩa là mặc dù bất kỳ mẫu nước tinh khiết nào cũng đều trung tính (có số lượng ion hydro dương và ion hydroxyl âm bằng nhau) ở mọi nhiệt độ, nhưng giá trị pH của nước tinh khiết thực chất thay đổi theo nhiệt độ, và chỉ bằng \(7.0\text{ pH}\)<sup>43</sup> tại một nhiệt độ cụ thể ("tiêu chuẩn"): \(25^\circ\text{C}\). Dựa trên các giá trị \(K_w\) trình bày trong bảng, nước tinh khiết sẽ có giá trị \(6.51\text{ pH}\) ở \(60^\circ\text{C}\) và \(7.47\text{ pH}\) ở điểm đóng băng.</p>
+
+<aside class="footnote">
+<p><sup>43</sup> Thường thì sinh viên hay cho rằng giá trị \(7\text{ pH}\) của nước là một sự gán ghép tùy ý, lấy nước làm tiêu chuẩn vạn năng giống như cách chúng ta dùng nước làm chuẩn cho thang nhiệt độ Celsius, đơn vị độ nhớt, tỷ trọng riêng, v.v. Tuy nhiên, đây không phải là trường hợp đó. Nước tinh khiết ở nhiệt độ phòng chỉ tình cờ có nồng độ mol ion hydro tương đương với một giá trị (gần) tròn số là \(7\text{ pH}\).</p>
+</aside>
+
+<a class="page-marker" id="p286" href="../liii.pdf#page=313" target="_blank" rel="noopener" title="Mở trang gốc PDF 313 (Trang sách 286) trong liii.pdf">Trang 286 ↗ PDF</a>
+
+<p>Nếu chúng ta thêm một chất điện ly (electrolyte) vào một mẫu nước tinh khiết, các phân tử của chất điện ly đó sẽ tách thành các ion dương và ion âm<sup>44</sup>. Nếu ion dương của chất điện ly đó là ion hydro (\(\text{H}^+\)), ta gọi chất điện ly đó là axit (acid). Nếu ion âm của chất điện ly đó là ion hydroxyl (\(\text{OH}^-\)), ta gọi chất điện ly đó là kiềm (caustic, alkaline, hoặc base). Một số chất axit và chất kiềm phổ biến được liệt kê dưới đây, cho thấy các ion dương và ion âm tương ứng của chúng trong dung dịch:</p>
+
+<ul>
+<li>Axit sunfuric (Sulfuric acid) là một axit (tạo ra \(\text{H}^+\) trong dung dịch):
+\[\text{H}_2\text{SO}_4 \rightarrow 2\text{H}^+ + \text{SO}_4^{2-}\]</li>
+<li>Axit nitric (Nitric acid) là một axit (tạo ra \(\text{H}^+\) trong dung dịch):
+\[\text{HNO}_3 \rightarrow \text{H}^+ + \text{NO}_3^-\]</li>
+<li>Axit xyanhydric (Hydrocyanic acid) là một axit (tạo ra \(\text{H}^+\) trong dung dịch):
+\[\text{HCN} \rightarrow \text{H}^+ + \text{CN}^-\]</li>
+<li>Axit flohydric (Hydrofluoric acid) là một axit (tạo ra \(\text{H}^+\) trong dung dịch):
+\[\text{HF} \rightarrow \text{H}^+ + \text{F}^-\]</li>
+<li>Liti hydroxit (Lithium hydroxide) là một kiềm (tạo ra \(\text{OH}^-\) trong dung dịch):
+\[\text{LiOH} \rightarrow \text{Li}^+ + \text{OH}^-\]</li>
+<li>Kali hydroxit (Potassium hydroxide) là một kiềm (tạo ra \(\text{OH}^-\) trong dung dịch):
+\[\text{KOH} \rightarrow \text{K}^+ + \text{OH}^-\]</li>
+<li>Natri hydroxit (Sodium hydroxide) là một kiềm (tạo ra \(\text{OH}^-\) trong dung dịch):
+\[\text{NaOH} \rightarrow \text{Na}^+ + \text{OH}^-\]</li>
+<li>Canxi hydroxit (Calcium hydroxide) là một kiềm (tạo ra \(\text{OH}^-\) trong dung dịch):
+\[\text{Ca(OH)}_2 \rightarrow \text{Ca}^{2+} + 2\text{OH}^-\]</li>
+</ul>
+
+<p>Khi một chất axit được thêm vào nước, một phần<sup>45</sup> các phân tử axit phân ly thành các ion hydro dương (\(\text{H}^+\)) và các ion âm (loại ion âm tùy thuộc vào loại axit là gì). Điều này làm tăng nồng độ mol của các ion hydro (số mol ion \(\text{H}^+\) trên mỗi lít dung dịch), do đó kéo giá trị pH của dung dịch xuống một con số nhỏ hơn. Ví dụ, một mẫu axit được thêm vào một mẫu nước trung tính ở nhiệt độ phòng (\(7\text{ pH}\)) sẽ làm giá trị pH giảm xuống dưới \(7\) do sự gia tăng nồng độ mol của các ion hydro trong dung dịch. Việc bổ sung các ion hydro vào dung dịch cũng làm giảm nồng độ mol của các ion hydroxyl (số mol ion \(\text{OH}^-\) trên mỗi lít dung dịch) vì một số ion \(\text{OH}^-\) của nước kết hợp với các ion \(\text{H}^+\) của axit để tạo thành các phân tử nước khử ion (\(\text{H}_2\text{O}\)).</p>
+
+<p>Nếu một chất kiềm (alkaline substance - còn được gọi là caustic hoặc base) được thêm vào nước, một phần<sup>46</sup> các phân tử kiềm phân ly thành các ion hydroxyl âm (\(\text{OH}^-\)) và các ion dương (loại ion dương tùy thuộc vào loại kiềm là gì). Điều này làm tăng nồng độ mol của các ion \(\text{OH}^-\) trong</p>
+
+<aside class="footnote">
+<p><sup>44</sup> Nếu chất điện ly được coi là mạnh, tất cả hoặc gần như tất cả các phân tử của nó sẽ phân ly thành ion. Một chất điện ly yếu là chất chỉ có một phần nhỏ các phân tử của nó phân ly thành ion.</p>
+<p><sup>45</sup> Đối với các axit "mạnh" (strong acids), tất cả hoặc gần như tất cả các phân tử phân ly thành ion. Đối với các axit "yếu" (weak acids), chỉ có một phần các phân tử phân ly.</p>
+<p><sup>46</sup> Đối với các bazơ "mạnh" (strong bases), tất cả hoặc gần như tất cả các phân tử phân ly thành ion. Đối với các bazơ "yếu" (weak bases), chỉ có một phần các phân tử phân ly.</p>
+</aside>
+
+<a class="page-marker" id="p287" href="../liii.pdf#page=314" target="_blank" rel="noopener" title="Mở trang gốc PDF 314 (Trang sách 287) trong liii.pdf">Trang 287 ↗ PDF</a>
+
+<p>dung dịch, cũng như làm giảm nồng độ mol của các ion hydro (một lần nữa, vì một số ion \(\text{OH}^-\) của kiềm kết hợp với các ion \(\text{H}^+\) của nước để tạo thành các phân tử nước khử ion, \(\text{H}_2\text{O}\)). Sự suy giảm nồng độ mol ion hydro này sẽ làm tăng giá trị pH của dung dịch. Ví dụ, nếu chúng ta thêm một mẫu kiềm vào một mẫu nước trung tính ở nhiệt độ phòng (\(7\text{ pH}\)), độ pH của dung dịch sẽ tăng lên khi nồng độ mol ion hydro giảm xuống.</p>
+
+<p>Kết quả của hiệu ứng bù trừ này (tăng một loại ion của nước, giảm loại kia) giữ cho hằng số ion hóa tổng thể tương đối không đổi, ít nhất là đối với các dung dịch loãng (dilute solutions). Nói cách khác, việc thêm axit hoặc kiềm vào nước có thể làm thay đổi \([\text{H}^+]\), nhưng ít ảnh hưởng đến \(K_w\).</p>
+
+<p>Một cách đơn giản để hình dung hiệu ứng này là nghĩ về một chiếc cân đĩa trong phòng thí nghiệm, cân bằng số lượng ion hydro trong một dung dịch với số lượng ion hydroxyl trong cùng dung dịch đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch03_p0314_f01"><img src="../assets/images/ch03/p0314_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 287" /><figcaption>Hình minh họa — Trang sách 287</figcaption></figure>
+
+<p>Khi dung dịch là nước tinh khiết, chiếc cân tưởng tượng này ở trạng thái cân bằng (trung tính), với \([\text{H}^+] = [\text{OH}^-]\). Việc thêm axit vào dung dịch làm chiếc cân nghiêng sang bên trái (giá trị pH thấp hơn), trong khi thêm kiềm vào dung dịch làm chiếc cân nghiêng sang bên phải (giá trị pH cao hơn)<sup>47</sup>.</p>
+
+<aside class="footnote">
+<p><sup>47</sup> Cần lưu ý rằng dung dịch không bao giờ bị mất cân bằng về điện khi thêm axit hoặc kiềm. Ở đây chúng ta chỉ đang đề cập đến sự cân bằng giữa các ion hydro và các ion hydroxyl. Điện tích thuần (net electrical charge) của dung dịch vẫn phải bằng không sau khi thêm axit hoặc kiềm, bởi vì trong khi sự cân bằng của các ion hydro so với hydroxyl có thay đổi, sự mất cân bằng điện tích đó được bù đắp bởi các ion khác sinh ra từ việc thêm chất điện ly (các anion đối với axit, các cation đối với kiềm). Kết quả cuối cùng vẫn là một ion âm cho mỗi ion dương (số lượng điện tích bằng nhau và trái dấu) trong dung dịch bất kể chúng ta hòa tan chất gì vào đó.</p>
+</aside>
+
+<a class="page-marker" id="p288" href="../liii.pdf#page=315" target="_blank" rel="noopener" title="Mở trang gốc PDF 315 (Trang sách 288) trong liii.pdf">Trang 288 ↗ PDF</a>
+
+<p>Nếu một chất điện ly không có tác động gì đến hoạt độ của cả ion hydro và ion hydroxyl trong một dung dịch nước, ta gọi nó là muối (salt). Dưới đây là danh sách một số muối phổ biến, cho thấy các ion tương ứng của chúng trong dung dịch:</p>
+
+<ul>
+<li>Kali clorua (Potassium chloride) là một muối (không tạo ra \(\text{H}^+\), \(\text{OH}^-\) hay \(\text{O}^{2-}\) trong dung dịch):
+\[\text{KCl} \rightarrow \text{K}^+ + \text{Cl}^-\]</li>
+<li>Natri clorua (Sodium chloride) là một muối (không tạo ra \(\text{H}^+\), \(\text{OH}^-\) hay \(\text{O}^{2-}\) trong dung dịch):
+\[\text{NaCl} \rightarrow \text{Na}^+ + \text{Cl}^-\]</li>
+<li>Kẽm sunfat (Zinc sulfate) là một muối (không tạo ra \(\text{H}^+\), \(\text{OH}^-\) hay \(\text{O}^{2-}\) trong dung dịch):
+\[\text{ZnSO}_4 \rightarrow \text{Zn}^{2+} + \text{SO}_4^{2-}\]</li>
+</ul>
+
+<p>Việc thêm một muối vào dung dịch nước sẽ không ảnh hưởng đến pH, vì các ion được tạo ra không bổ sung thêm cũng không lấy bớt đi hoạt độ ion hydro<sup>48</sup>.</p>
+
+<p>Axit và kiềm có xu hướng trung hòa lẫn nhau, các ion hydro do axit giải phóng ra kết hợp (và triệt tiêu) với các ion hydroxyl do kiềm giải phóng ra. Quá trình này được gọi là trung hòa pH (pH neutralization), và nó được sử dụng rộng rãi để điều chỉnh giá trị pH của các dung dịch. Nếu một dung dịch quá axit, chỉ cần thêm kiềm để nâng giá trị pH lên. Nếu một dung dịch quá kiềm, chỉ cần thêm axit để hạ giá trị pH xuống.</p>
+
+<p>Kết quả của một hỗn hợp cân bằng hoàn hảo giữa axit và kiềm là nước khử ion (deionized water - \(\text{H}_2\text{O}\)) và một muối được tạo thành từ sự kết hợp của các ion còn lại của axit và kiềm. Chẳng hạn, khi axit clohydric (\(\text{HCl}\)) và kali hydroxit (\(\text{KOH}\)) trung hòa lẫn nhau, kết quả thu được là nước (\(\text{H}_2\text{O}\)) và kali clorua (\(\text{KCl}\)), một loại muối. Việc tạo ra muối này là một tác dụng phụ tất yếu của quá trình trung hòa pH, điều này có thể đòi hỏi phải xử lý ở các công đoạn sau của quá trình xử lý dung dịch. Các phản ứng trung hòa như vậy là phản ứng tỏa nhiệt (exothermic), do trạng thái năng lượng của các ion hydro và hydroxyl bị giảm xuống sau khi kết hợp. Việc trộn lẫn các axit và kiềm nguyên chất với nhau mà không có sự hiện diện của một lượng nước đáng kể (đóng vai trò dung môi) thường tỏa nhiệt dữ dội, gây ra mối nguy hiểm an toàn nghiêm trọng cho bất kỳ ai ở gần phản ứng.</p>
+
+<p>Cả dung dịch axit và dung dịch kiềm đều gây ra các mối nguy hiểm an toàn cho con người và động vật. Axit đậm đặc sẽ gây bỏng cho mô sống, trong khi kiềm đậm đặc biến đổi hóa học chất béo bên trong mô thành xà phòng (xà phòng hóa). Những mối nguy hiểm này không chỉ liên quan đến tiếp xúc ngoài da, mà còn liên quan đến tiếp xúc bên trong dưới dạng nuốt phải hoặc hít phải.</p>
+
+<p>Để biết thêm thông tin về pH và phép đo pH, hãy tham khảo mục 23.2 bắt đầu từ trang 1765 thảo luận về các công nghệ khác nhau để đo nồng độ ion hydro trong các dung dịch lỏng.</p>
+
+<aside class="footnote">
+<p><sup>48</sup> Các ngoại lệ có tồn tại đối với các nồng độ đậm đặc, khi mà các ion hydro có thể hiện diện trong dung dịch nhưng lại không thể phản ứng được do bị "chèn ép" (crowded out) bởi các ion khác trong dung dịch.</p>
+</aside>
+
+<a class="page-marker" id="p289" href="../liii.pdf#page=316" target="_blank" rel="noopener" title="Mở trang gốc PDF 316 (Trang sách 289) trong liii.pdf">Trang 289 ↗ PDF</a>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>Chase, Malcolm W. Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, Part I, Al-Co, Journal of Physical and Chemical Reference Data, Monograph No. 9, American Institute of Physics, American Chemical Society, 1998.</p>
+
+<p>Dolmalski, Eugene S., Selected Values of Heats of Combustion and Heats of Formation of Organic Compounds Containing the Elements C, H, N, O, P, and S, Chemical Thermodynamics Data Center, National Bureau of Standards, Washington, D.C., 1972.</p>
+
+<p>“Fundamental Physical Constants – Extensive Listing”, from http://physics.nist.gov/constants, National Institute of Standards and Technology (NIST), 2006.</p>
+
+<p>“Gas Detection – the professional guide”, FLIR Systems AB, 2009.</p>
+
+<p>Geddes, L.A. and Baker, L.E., Principles of Applied Biomedical Instrumentation, John Wiley &amp; Sons, Inc., New York, NY, 1968.</p>
+
+<p>Giancoli, Douglas C., Physics for Scientists &amp; Engineers, Third Edition, Prentice Hall, Upper Saddle River, NJ, 2000.</p>
+
+<p>Haug, Roger Tim, The Practical Handbook of Compost Engineering, CRC Press, LLC, Boca Raton, FL, 1993.</p>
+
+<p>Mills, Ian; Cvita˘s, Tomislav; Homann, Klaus; Kallay, Nikola; Kuchitsu, Kozo, Quantities, Units and Symbols in Physical Chemistry (the “Green Book”), Second Edition, International Union of Pure and Applied Chemistry (IUPAC), Blackwell Science Ltd., Oxford, England, 1993.</p>
+
+<p>“NIOSH Pocket Guide to Chemical Hazards”, DHHS (NIOSH) publication # 2005-149, Department of Health and Human Services (DHHS), Centers for Disease Control and Prevention (CDC), National Institute for Occupational Safety and Health (NIOSH), Cincinnati, OH, September 2005.</p>
+
+<p>Pauling, Linus, General Chemistry, Dover Publications, Inc., Mineola, NY, 1988.</p>
+
+<p>Rosman, K.J.R. and Taylor, P.D.P, Isotopic Compositions of the Elements 1997, International Union of Pure and Applied Chemistry (IUPAC), 1997.</p>
+
+<p>Scerri, Eric R., “How Good Is the Quantum Mechanical Explanation of the Periodic System?”, Journal of Chemical Education, Volume 75, Number 11, pages 1384-1385, 1998.</p>
+
+<p>Theory and Practice of pH Measurement, PN 44-6033, Rosemount Analytical, 1999.</p>
+
+<p>Weast, Robert C.; Astel, Melvin J.; and Beyer, William H., CRC Handbook of Chemistry and Physics, 64th Edition, CRC Press, Inc., Boca Raton, FL, 1984.</p>
+
+<p>Whitten, Kenneth W.; Gailey, Kenneth D.; and Davis, Raymond E., General Chemistry, Third Edition, Saunders College Publishing, Philadelphia, PA, 1988.</p>
+
+<a class="page-marker" id="p290" href="../liii.pdf#page=317" target="_blank" rel="noopener" title="Mở trang gốc PDF 317 (Trang sách 290) trong liii.pdf">Trang 290 ↗ PDF</a></div><div class="chapter-nav"><a class="btn" href="ch02.html">← Chương 2: Vật lý</a><a class="btn" href="ch04.html">Chương 4: Điện một chiều (DC) →</a></div></article>
+  </main>
+</body>
+</html>

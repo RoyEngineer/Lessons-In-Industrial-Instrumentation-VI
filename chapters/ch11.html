@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 11: Hệ thống Điều khiển Rơ-le — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch11" data-unit-file="ch11.html" data-unit-title="Chương 11: Hệ thống Điều khiển Rơ-le">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-11">Chương 11: Hệ thống điều khiển rơ-le (Relay control systems)</a></li>
+<li class="lvl-3"><a href="#s-11-1">11.1 Rơ-le điều khiển (Control relays)</a></li>
+<li class="lvl-3"><a href="#s-11-2">11.2 Mạch rơ-le (Relay circuits)</a></li>
+<li class="lvl-2"><a href="#s-11-3">11.3 Rơ-le trung gian (Interposing relays)</a></li>
+<li class="lvl-2"><a href="#s-11-4">11.4 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 749–766 (PDF 776–793)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=776" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.776)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 11: Hệ thống Điều khiển Rơ-le</h1>  <p class="chapter-subtitle">Relay control systems</p></div><div class="reader-content"><a class="page-marker" id="p749" href="../liii.pdf#page=776" target="_blank" rel="noopener" title="Mở trang gốc PDF 776 (Trang sách 749) trong liii.pdf">Trang 749 ↗ PDF</a>
+
+<h2 id="ch-11">Chương 11: Hệ thống điều khiển rơ-le (Relay control systems)</h2>
+
+<p>Từ “rời rạc” (discrete) có nghĩa là riêng lẻ hoặc phân biệt. Trong kỹ thuật, một biến số hoặc phép đo “rời rạc” (discrete variable/measurement) đề cập đến một trạng thái đúng hoặc sai. Do đó, hệ thống điều khiển rời rạc (discrete control system) là hệ thống được thiết kế để hoạt động dựa trên các tín hiệu Boole (Boolean signals, tức trạng thái “bật” hoặc “tắt”) được cung cấp bởi các cảm biến rời rạc (discrete sensors) chẳng hạn như công tắc quá trình (process switches).</p>
+
+<p>Một dạng điều khiển rời rạc được giảng dạy trong mọi khóa học nhập môn về điện tử số liên quan đến việc sử dụng các mạch được gọi là cổng logic (logic gates). Các mạch này nhận vào một hoặc nhiều tín hiệu Boole và xuất ra một tín hiệu Boole theo một quy tắc đơn giản như “VÀ” (AND) hoặc “HOẶC” (OR):</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0776_f01"><img src="../assets/images/ch11/p0776_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 749" /><figcaption>Hình minh họa — Trang sách 749</figcaption></figure>
+
+<p>Các hệ thống điều khiển công nghiệp hiếm khi sử dụng cổng logic một cách trực tiếp cho các hệ thống điều khiển rời rạc, mặc dù các khái niệm cơ bản về “AND”, “OR” và các loại cổng khác được áp dụng phổ biến. Thay vào đó, các chức năng điều khiển được thực hiện bằng rơ-le điện cơ (electromechanical relays) và/hoặc
+<a class="page-marker" id="p750" href="../liii.pdf#page=777" target="_blank" rel="noopener" title="Mở trang gốc PDF 777 (Trang sách 750) trong liii.pdf">Trang 750 ↗ PDF</a>
+bằng các thiết bị số khả trình như Bộ điều khiển logic khả trình (Programmable Logic Controllers - PLCs). Chương này tập trung vào việc ứng dụng thực tế của cả hai công nghệ này trong điều khiển rời rạc công nghiệp.</p>
+
+<p>Hàm “AND” tương đương với các tiếp điểm thường mở (normally-open contacts) mắc nối tiếp trong mạch điều khiển rơ-le, vì đèn sẽ chỉ được cấp điện nếu cả công tắc A và công tắc B đều được tác động (actuated):</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0777_f01"><img src="../assets/images/ch11/p0777_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 750" /><figcaption>Hình minh họa — Trang sách 750</figcaption></figure>
+
+<p>Hàm “OR” tương đương với các tiếp điểm thường mở mắc song song trong mạch điều khiển rơ-le, vì đèn sẽ được cấp điện nếu công tắc A hoặc công tắc B được tác động:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0777_f02"><img src="../assets/images/ch11/p0777_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 750" /><figcaption>Hình minh họa — Trang sách 750</figcaption></figure>
+
+<p>Hàm “ĐẢO” (NOT) tương đương với một tiếp điểm thường đóng (normally-closed contact) đơn lẻ trong mạch điều khiển rơ-le, vì đèn sẽ chỉ được cấp điện nếu công tắc không bị tác động:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0777_f03"><img src="../assets/images/ch11/p0777_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 750" /><figcaption>Hình minh họa — Trang sách 750</figcaption></figure>
+
+<a class="page-marker" id="p751" href="../liii.pdf#page=778" target="_blank" rel="noopener" title="Mở trang gốc PDF 778 (Trang sách 751) trong liii.pdf">Trang 751 ↗ PDF</a>
+
+<h3 id="s-11-1">11.1 Rơ-le điều khiển (Control relays)</h3>
+
+<p>Rơ-le điện cơ (electromechanical relay) là một công tắc điện được tác động bởi một cuộn dây nam châm điện (electromagnet coil). Là thiết bị đóng cắt, chúng chỉ thể hiện hành vi “bật” và “tắt” đơn giản mà không có các trạng thái trung gian. Rơ-le là những thiết bị rất hữu ích, vì chúng cho phép một tín hiệu điện rời rạc (bật/tắt) đơn lẻ điều khiển các mức công suất điện lớn hơn nhiều, và/hoặc điều khiển nhiều tín hiệu công suất hoặc điều khiển vốn được cách ly với nhau.</p>
+
+<p>Ví dụ, một rơ-le có thể được điều khiển bởi một tín hiệu điện áp thấp, dòng điện thấp đi qua một công tắc nhạy cảm nào đó (chẳng hạn như công tắc hành trình (limit switch), công tắc tiệm cận (proximity switch), cảm biến quang (optical sensor)), và sau đó các tiếp điểm đóng cắt của rơ-le đó có thể được dùng để điều khiển một mạch có điện áp cao hơn, dòng điện lớn hơn nhiều, thậm chí điều khiển nhiều mạch nếu có nhiều bộ tiếp điểm đóng cắt.</p>
+
+<p>Ký hiệu sơ đồ nguyên lý điện tử cho một rơ-le một cực một ngả (single-pole, single-throw - SPST) đơn giản được minh họa dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0778_f01"><img src="../assets/images/ch11/p0778_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 751" /><figcaption>Hình minh họa — Trang sách 751</figcaption></figure>
+
+<p>Một cuộn dây quấn quanh lõi sắt lá (laminated ferrous core) tạo ra từ trường cần thiết để tác động cơ cấu công tắc. Ảnh hưởng tác động của cuộn dây nam châm điện này lên (các) tiếp điểm của rơ-le được biểu diễn bằng đường nét đứt. Rơ-le cụ thể này được trang bị các tiếp điểm công tắc thường mở (normally open - NO), nghĩa là công tắc sẽ ở trạng thái hở (tắt) khi cuộn dây rơ-le không được cấp điện (de-energized). Hãy nhớ lại từ mục 9.1 rằng trạng thái “bình thường” (normal status) của một công tắc là điều kiện nghỉ khi không có kích thích. Tiếp điểm công tắc của rơ-le sẽ ở trạng thái “bình thường” của nó khi cuộn dây của nó không được cấp điện. Một rơ-le một cực một ngả có tiếp điểm công tắc thường đóng (normally-closed - NC) sẽ được biểu diễn trong sơ đồ nguyên lý điện tử như thế này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0778_f02"><img src="../assets/images/ch11/p0778_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 751" /><figcaption>Hình minh họa — Trang sách 751</figcaption></figure>
+
+<a class="page-marker" id="p752" href="../liii.pdf#page=779" target="_blank" rel="noopener" title="Mở trang gốc PDF 779 (Trang sách 752) trong liii.pdf">Trang 752 ↗ PDF</a>
+
+<p>Trong lĩnh vực điều khiển điện, các nhãn “Form-A” (dạng A) và “Form-B” (dạng B) lần lượt đồng nghĩa với tiếp điểm “thường mở” và “thường đóng”. Do đó, chúng ta có thể dán nhãn các tiếp điểm rơ-le SPST lần lượt là “Form-A” và “Form-B”:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0779_f01"><img src="../assets/images/ch11/p0779_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 752" /><figcaption>Hình minh họa — Trang sách 752</figcaption></figure>
+
+<p>Một sự mở rộng của cấu trúc này là tiếp điểm rơ-le một cực hai ngả (single-pole, double-throw - SPDT), hay còn gọi là tiếp điểm “Form-C” (dạng C). Thiết kế công tắc này cung cấp cả một bộ tiếp điểm thường mở và thường đóng trong cùng một cụm, được tác động bởi cuộn dây nam châm điện:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0779_f02"><img src="../assets/images/ch11/p0779_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 752" /><figcaption>Hình minh họa — Trang sách 752</figcaption></figure>
+
+<p>Một sự mở rộng tiếp theo là tiếp điểm rơ-le hai cực hai ngả (double-pole, double-throw - DPDT). Thiết kế công tắc này cung cấp hai bộ tiếp điểm Form-C trong cùng một cụm, được tác động đồng thời bởi cuộn dây nam châm điện:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0779_f03"><img src="../assets/images/ch11/p0779_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 752" /><figcaption>Hình minh họa — Trang sách 752</figcaption></figure>
+
+<p>Rơ-le DPDT là một trong những loại phổ biến nhất trong công nghiệp nhờ tính linh hoạt của chúng. Mỗi bộ tiếp điểm Form-C cung cấp lựa chọn tiếp điểm thường mở hoặc thường đóng, và hai
+<a class="page-marker" id="p753" href="../liii.pdf#page=780" target="_blank" rel="noopener" title="Mở trang gốc PDF 780 (Trang sách 753) trong liii.pdf">Trang 753 ↗ PDF</a>
+bộ tiếp điểm (hai “cực” - poles) được cách ly về điện với nhau để có thể sử dụng trong các mạch khác nhau.</p>
+
+<p>Một kiểu đóng gói phổ biến cho rơ-le công nghiệp là loại thường được gọi là rơ-le khối trong suốt (ice cube relay), đặt tên theo vỏ nhựa trong suốt cho phép quan sát các phần tử làm việc bên trong. Các rơ-le này cắm vào đế cắm nhiều chân (multi-pin base sockets) để dễ dàng tháo lắp và thay thế khi hỏng hóc. Một rơ-le DPDT dạng “ice cube” được minh họa trong các ảnh chụp sau, sẵn sàng để cắm vào đế (bên trái) và khi tháo vỏ nhựa ra để lộ cả hai bộ tiếp điểm Form-C (bên phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0780_f01"><img src="../assets/images/ch11/p0780_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 753" /><figcaption>Hình minh họa — Trang sách 753</figcaption></figure>
+
+<p>Các rơ-le này kết nối với đế cắm bằng tám chân: ba chân cho mỗi bộ trong hai bộ tiếp điểm Form-C, cộng thêm hai chân nữa cho các kết nối cuộn dây. Do có số chân (8), kiểu đế rơ-le này thường được gọi là đế tám chân (octal base).</p>
+
+<a class="page-marker" id="p754" href="../liii.pdf#page=781" target="_blank" rel="noopener" title="Mở trang gốc PDF 781 (Trang sách 754) trong liii.pdf">Trang 754 ↗ PDF</a>
+
+<p>Góc nhìn cận cảnh một tiếp điểm Form-C cho thấy “lá” kim loại di động (moving metal “leaf”) tiếp xúc với một trong hai điểm tĩnh, điểm tiếp xúc thực tế được tạo bởi một “nút” mạ bạc (silver-coated “button”) ở đầu lá kim loại. Các ảnh chụp sau đây cho thấy một tiếp điểm Form-C ở cả hai vị trí:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0781_f01"><img src="../assets/images/ch11/p0781_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 754" /><figcaption>Hình minh họa — Trang sách 754</figcaption></figure>
+
+<p>Rơ-le điều khiển công nghiệp thường có sơ đồ đấu nối (connection diagrams) được in ở đâu đó trên vỏ ngoài để chỉ ra chân nào nối với phần tử nào bên trong rơ-le. Kiểu dáng của các sơ đồ này có thể hơi khác nhau, ngay cả giữa các rơ-le có chức năng giống hệt nhau. Ví dụ như các sơ đồ được chụp trên ba thương hiệu rơ-le DPDT khác nhau dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0781_f02"><img src="../assets/images/ch11/p0781_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 754" /><figcaption>Hình minh họa — Trang sách 754</figcaption></figure>
+
+<p>Hãy lưu ý rằng ba rơ-le này hoàn toàn giống nhau về chức năng cốt lõi (đóng cắt DPDT), bất chấp sự khác biệt về kích thước vật lý và thông số định mức tiếp điểm (contact ratings, tức khả năng chịu điện áp và dòng điện). Chỉ có hai trong ba sơ đồ hiển thị sử dụng cùng một ký hiệu để biểu diễn các tiếp điểm, và cả ba đều sử dụng các ký hiệu riêng biệt để biểu diễn cuộn dây.</p>
+
+<a class="page-marker" id="p755" href="../liii.pdf#page=782" target="_blank" rel="noopener" title="Mở trang gốc PDF 782 (Trang sách 755) trong liii.pdf">Trang 755 ↗ PDF</a>
+
+<h3 id="s-11-2">11.2 Mạch rơ-le (Relay circuits)</h3>
+
+<p>Các rơ-le điện cơ có thể được kết nối với nhau để thực hiện các chức năng logic và điều khiển, đóng vai trò như các phần tử logic tương tự như cổng số (AND, OR, v.v.). Một dạng sơ đồ nguyên lý rất phổ biến thể hiện sự kết nối liên hoàn giữa các rơ-le để thực hiện các chức năng này được gọi là sơ đồ bậc thang (ladder diagram). Trong một “sơ đồ bậc thang”, hai cực của nguồn điện được vẽ thành hai thanh ray dọc của chiếc thang, với các “nấc thang” (rungs) nằm ngang thể hiện các tiếp điểm công tắc, tiếp điểm rơ-le, cuộn dây rơ-le và các phần tử điều khiển cuối (final control elements như đèn, cuộn dây van điện từ (solenoid coils), động cơ) được vẽ ở giữa hai thanh nguồn.</p>
+
+<p>Sơ đồ bậc thang khác với các sơ đồ nguyên lý thông thường quen thuộc với kỹ thuật viên điện tử chủ yếu ở hướng đi dây nghiêm ngặt: các “thanh ray” nguồn thẳng đứng và các “nấc thang” điều khiển nằm ngang. Các ký hiệu cũng hơi khác một chút so với ký hiệu điện tử phổ biến: cuộn dây rơ-le được vẽ dưới dạng hình tròn, còn các tiếp điểm rơ-le được vẽ theo cách trông giống tụ điện:</p>
+
+<p><strong>Các ký hiệu sơ đồ bậc thang (Ladder diagram symbols)</strong></p>
+<ul>
+  <li>Tiếp điểm rơ-le thường mở (NO relay contact)</li>
+  <li>Tiếp điểm rơ-le thường đóng (NC relay contact)</li>
+  <li>Cuộn dây rơ-le (Relay coil)</li>
+  <li>Đèn báo (Indicator lamp)</li>
+  <li>Phần tử gia nhiệt (Heating element)</li>
+  <li>Cuộn dây van điện từ (Solenoid coil)</li>
+</ul>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0782_f01"><img src="../assets/images/ch11/p0782_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 755" /><figcaption>Hình minh họa — Trang sách 755</figcaption></figure>
+
+<p>Không giống như sơ đồ nguyên lý điện tử nơi mối liên hệ giữa cuộn dây rơ-le và các tiếp điểm rơ-le được biểu diễn bằng đường nét đứt, sơ đồ bậc thang liên kết cuộn dây và tiếp điểm bằng nhãn (label). Đôi khi bạn sẽ thấy các tiếp điểm rơ-le được gắn nhãn giống hệt cuộn dây (ví dụ: cuộn dây gắn nhãn CR5 và tất cả tiếp điểm của rơ-le đó cũng gắn nhãn CR5), trong khi những lần khác bạn sẽ thấy các số hậu tố được dùng để phân biệt từng tiếp điểm riêng lẻ trong mỗi rơ-le với nhau (ví dụ: cuộn dây gắn nhãn CR5 và ba tiếp điểm của nó được gắn nhãn CR5-1, CR5-2 và CR5-3).</p>
+
+<p>Một quy ước đáng chú ý khác trong mạch rơ-le và sơ đồ bậc thang của chúng là từng sợi dây trong mạch đều được gắn nhãn bằng một con số tương ứng với các điểm đấu nối chung. Nghĩa là các dây được nối với nhau luôn mang cùng một số: số chung đó chỉ định trạng thái đồng nhất về điện (tất cả các điểm mang cùng một số đều đẳng thế (equipotential) với nhau). Số dây chỉ thay đổi khi kết nối đi qua một công tắc hoặc thiết bị khác có khả năng gây sụt áp.</p>
+
+<a class="page-marker" id="p756" href="../liii.pdf#page=783" target="_blank" rel="noopener" title="Mở trang gốc PDF 783 (Trang sách 756) trong liii.pdf">Trang 756 ↗ PDF</a>
+
+<p>Một sơ đồ bậc thang thực tế của hệ thống điều khiển động cơ dùng rơ-le được trình bày dưới đây, kèm theo các chỉnh sửa bằng mực đỏ thể hiện những thay đổi đối với mạch do một thợ điện công nghiệp thực hiện:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0783_f01"><img src="../assets/images/ch11/p0783_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 756" /><figcaption>Hình minh họa — Trang sách 756</figcaption></figure>
+
+<a class="page-marker" id="p757" href="../liii.pdf#page=784" target="_blank" rel="noopener" title="Mở trang gốc PDF 784 (Trang sách 757) trong liii.pdf">Trang 757 ↗ PDF</a>
+
+<p>Có lẽ khía cạnh gây bối rối nhất của mạch điều khiển rơ-le đối với sinh viên là ý nghĩa của từ “bình thường” (normal) khi áp dụng cho trạng thái của các tiếp điểm rơ-le. Như đã thảo luận trước đó, từ “bình thường” trong ngữ cảnh này – dù là trạng thái của công tắc tay (hand switches), công tắc quá trình, hay các tiếp điểm công tắc bên trong rơ-le điều khiển – có nghĩa là “ở trạng thái nghỉ” hoặc không có kích thích. Nói cách khác, một tiếp điểm rơ-le “thường mở” (normally-open) sẽ hở khi cuộn dây rơ-le không được cấp điện và đóng khi cuộn dây rơ-le được cấp điện. Tương tự, một tiếp điểm rơ-le “thường đóng” (normally-closed) sẽ đóng khi cuộn dây rơ-le không được cấp điện và hở khi cuộn dây rơ-le được cấp điện.</p>
+
+<p>Để minh họa khái niệm này, hãy xem xét một mạch điều khiển rơ-le trong đó một công tắc áp suất (pressure switch) kích hoạt đèn báo động:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0784_f01"><img src="../assets/images/ch11/p0784_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 757" /><figcaption>Hình minh họa — Trang sách 757</figcaption></figure>
+
+<p>Ở đây, cả công tắc áp suất và tiếp điểm rơ-le (CR1-1) đều được vẽ dưới dạng tiếp điểm công tắc thường đóng. Điều này có nghĩa là tiếp điểm công tắc áp suất sẽ đóng khi áp suất tác dụng nhỏ hơn điểm tác động (trip point) của nó (50 PSI), và tiếp điểm công tắc của rơ-le sẽ đóng khi cuộn dây rơ-le không được cấp điện.</p>
+
+<a class="page-marker" id="p758" href="../liii.pdf#page=785" target="_blank" rel="noopener" title="Mở trang gốc PDF 785 (Trang sách 758) trong liii.pdf">Trang 758 ↗ PDF</a>
+
+<p>Khi phân tích hoạt động của một hệ thống điều khiển rơ-le, sẽ rất hữu ích nếu có một cách ký hiệu tạm thời để biểu thị trạng thái dẫn điện của các tiếp điểm công tắc và trạng thái cấp điện của các cuộn dây rơ-le (tức là ký hiệu chúng ta có thể phác thảo bằng bút chì lên sơ đồ để giúp theo dõi hoạt động của mạch). Một hệ ký hiệu mà tôi khuyên dùng là sử dụng ký hiệu mũi tên và dấu “X” để lần lượt biểu diễn có dòng điện chạy qua và không có dòng điện chạy qua. Các ký hiệu này biểu thị rõ ràng trạng thái linh kiện trong khi tránh nhầm lẫn với các ký hiệu dùng để chỉ trạng thái bình thường của tiếp điểm công tắc<sup>1</sup>.</p>
+
+<p>Trong sơ đồ tiếp theo này, chúng ta giả sử áp suất tác dụng nhỏ hơn 50 PSI, giữ công tắc áp suất ở trạng thái “bình thường” (đóng) của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0785_f01"><img src="../assets/images/ch11/p0785_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 758" /><figcaption>Hình minh họa — Trang sách 758</figcaption></figure>
+
+<p>Vì áp suất không đủ để tác động công tắc áp suất, tiếp điểm của nó vẫn giữ ở trạng thái “bình thường” (đóng). Điều này cấp điện cho cuộn dây rơ-le CR1, do đó tác động tiếp điểm CR1-1 và giữ nó ở trạng thái hở. Khi tiếp điểm CR1-1 hở, đèn báo động không nhận được điện. Trong ví dụ này, chúng ta thấy công tắc áp suất ở trạng thái “bình thường” nhưng rơ-le lại ở trạng thái bị tác động.</p>
+
+<aside class="footnote">
+<p><sup>1</sup>Một thói quen phổ biến nhưng đáng tiếc ở người mới học là vẽ các gạch chéo xuyên qua ký hiệu tiếp điểm rơ-le để biểu thị khi chúng đang đóng. Đây là một thói quen rất xấu và cần tránh tuyệt đối! Các đường chéo vẽ xuyên qua ký hiệu tiếp điểm là để biểu thị tiếp điểm đó là loại <em>thường đóng</em> (normally-closed), chứ không phải <em>đang đóng</em> (closed): nó cho biết tiếp điểm công tắc sẽ ở trạng thái đóng (dẫn điện) khi ở trạng thái nghỉ. Thứ chúng ta thực sự cần là một loại ký hiệu khác để chỉ ra khi nào tiếp điểm đang đóng trong bất kỳ điều kiện tùy ý nào chúng ta xét đến. Khi ai đó dùng chính ký hiệu đó để chỉ một tiếp điểm tình cờ đóng trong một điều kiện nào đó, nó sẽ gây nhầm lẫn không đáng có giữa khái niệm đang đóng với thường đóng.</p>
+</aside>
+
+<a class="page-marker" id="p759" href="../liii.pdf#page=786" target="_blank" rel="noopener" title="Mở trang gốc PDF 786 (Trang sách 759) trong liii.pdf">Trang 759 ↗ PDF</a>
+
+<p>Sử dụng lại các ký hiệu mũi tên và dấu “X” để biểu diễn sự có mặt hay vắng mặt của nguồn điện trong mạch này, bây giờ chúng ta sẽ phân tích trạng thái của nó khi áp suất tác dụng lên công tắc lớn hơn 50 PSI:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0786_f01"><img src="../assets/images/ch11/p0786_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 759" /><figcaption>Hình minh họa — Trang sách 759</figcaption></figure>
+
+<p>Bây giờ, khi có đủ áp suất lưu chất tác dụng lên công tắc để tác động nó, tiếp điểm của nó bị ép chuyển sang trạng thái bị tác động, mà đối với công tắc “thường đóng” này là trạng thái hở. Trạng thái hở này làm ngắt điện cuộn dây rơ-le CR1, cho phép tiếp điểm rơ-le CR1-1 hồi vị bằng lò xo (spring-return) về trạng thái bình thường của nó (đóng), từ đó cấp điện cho đèn báo động. Từ phân tích này, chúng ta thấy đèn thực hiện chức năng báo động áp suất cao, bật sáng khi áp suất tác dụng vượt quá điểm tác động.</p>
+
+<p>Chỗ mà sinh viên thường thấy bối rối là mặc định rằng tiếp điểm công tắc sẽ ở đúng trạng thái như hình vẽ của nó. Điều này không nhất thiết đúng. Cách các tiếp điểm công tắc được vẽ chỉ phản ánh <em>trạng thái bình thường</em> (normal status) của chúng theo định nghĩa của nhà sản xuất công tắc, tức là trạng thái của công tắc khi không có (hoặc không đủ) kích thích tác động. Việc công tắc có thực sự ở trạng thái bình thường tại một thời điểm bất kỳ hay không phụ thuộc vào việc có đủ kích thích để tác động công tắc đó hay không. Chỉ vì một công tắc được vẽ là thường đóng không nhất thiết có nghĩa là nó sẽ đóng khi bạn phân tích nó. Tất cả những gì nó thể hiện chỉ là công tắc sẽ đóng khi không có gì tác động lên nó.</p>
+
+<p>Nguyên lý hoàn toàn tương tự này cũng áp dụng cho lập trình logic bậc thang rơ-le (relay ladder-logic programming) trong các hệ thống điều khiển điện tử gọi là PLC (Programmable Logic Controllers). Trong PLC, một bộ vi xử lý kỹ thuật số thực hiện các chức năng logic vốn do rơ-le điện cơ đảm nhiệm theo truyền thống, với chương trình cho bộ vi xử lý này mang hình thức của một sơ đồ rơ-le (còn gọi là “sơ đồ logic bậc thang” - ladder-logic diagram).</p>
+
+<a class="page-marker" id="p760" href="../liii.pdf#page=787" target="_blank" rel="noopener" title="Mở trang gốc PDF 787 (Trang sách 760) trong liii.pdf">Trang 760 ↗ PDF</a>
+
+<p>Ở đây, chúng ta sẽ mô phỏng chính xác mạch báo động áp suất cao đó bằng cách sử dụng một PLC Allen-Bradley MicroLogix 1000 thay cho cuộn dây rơ-le:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0787_f01"><img src="../assets/images/ch11/p0787_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 760" /><figcaption>Hình minh họa — Trang sách 760</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0787_f02"><img src="../assets/images/ch11/p0787_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 760" /><figcaption>Hình minh họa — Trang sách 760</figcaption></figure>
+
+<p>Giả sử một áp suất lưu chất 36 PSI được đặt vào công tắc áp suất. Mức này nhỏ hơn ngưỡng cài đặt tác động (trip setting) 50 PSI của công tắc, giữ cho công tắc ở trạng thái “bình thường” (đóng). Điều này cấp nguồn tới đầu vào <code>I:0/2</code> của PLC. Tiếp điểm gắn nhãn <code>I:0/2</code> được vẽ trong chương trình logic bậc thang của PLC hoạt động giống như một tiếp điểm rơ-le được điều khiển bởi một cuộn dây cấp điện từ cực đầu vào <code>I:0/2</code>. Như vậy, tiếp điểm công tắc áp suất đang đóng
+<a class="page-marker" id="p761" href="../liii.pdf#page=788" target="_blank" rel="noopener" title="Mở trang gốc PDF 788 (Trang sách 761) trong liii.pdf">Trang 761 ↗ PDF</a>
+sẽ cấp điện cho cực đầu vào <code>I:0/2</code>, làm “đóng” ký hiệu tiếp điểm thường mở <code>I:0/2</code> được vẽ trong chương trình logic bậc thang. Tiếp điểm “ảo” (virtual contact) này gửi nguồn ảo tới một cuộn dây ảo (virtual coil) gắn nhãn <code>B3:0/0</code>, thực chất chỉ là một bit dữ liệu đơn lẻ trong bộ nhớ vi xử lý của PLC. Việc “cấp điện” cho cuộn dây ảo này có tác dụng “tác động” mọi tiếp điểm được vẽ trong chương trình mang cùng nhãn đó. Điều này có nghĩa là tiếp điểm thường đóng <code>B3:0/0</code> giờ đây sẽ bị “tác động” và do đó chuyển sang trạng thái hở, không gửi nguồn ảo tới cuộn dây đầu ra <code>O:0/1</code>. Khi cuộn dây ảo <code>O:0/1</code> “không có nguồn”, đầu ra thực tế <code>O:0/1</code> trên PLC sẽ hở về mặt điện, và đèn báo động sẽ không được cấp điện (tắt).</p>
+
+<p>Nếu chúng ta đặt áp suất lưu chất 61 PSI vào công tắc áp suất, tiếp điểm công tắc áp suất thường đóng sẽ bị tác động (ép) chuyển sang trạng thái hở. Điều này sẽ làm ngắt điện đầu vào <code>I:0/2</code> của PLC, do đó làm “hở” tiếp điểm ảo thường mở mang cùng nhãn trong chương trình PLC. Tiếp điểm ảo đang “hở” này ngắt nguồn ảo tới cuộn dây ảo <code>B3:0/0</code>, làm cho tiếp điểm ảo thường đóng <code>B3:0/0</code> “đóng” lại, gửi nguồn ảo tới cuộn dây ảo <code>O:0/1</code>. Khi cuộn dây đầu ra ảo này được “cấp điện”, kênh đầu ra thực tế của PLC kích hoạt, cấp nguồn thực tế tới đèn báo động để bật sáng, báo hiệu tình trạng báo động áp suất cao.</p>
+
+<p>Chúng ta có thể đơn giản hóa chương trình PLC này hơn nữa bằng cách loại bỏ rơ-le điều khiển ảo <code>B3:0/0</code> và chỉ đơn giản cho đầu vào <code>I:0/2</code> kích hoạt đầu ra <code>O:0/1</code> thông qua một tiếp điểm ảo “thường đóng”:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0788_f01"><img src="../assets/images/ch11/p0788_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 761" /><figcaption>Hình minh họa — Trang sách 761</figcaption></figure>
+
+<p>Hiệu quả vẫn như nhau: đầu ra <code>O:0/1</code> của PLC sẽ kích hoạt bất cứ khi nào đầu vào <code>I:0/2</code> bị ngắt điện (bất cứ khi nào công tắc áp suất bị hở do áp suất cao), bật đèn báo động trong điều kiện áp suất cao. Trong điều kiện áp suất thấp, đầu vào <code>I:0/2</code> được cấp điện sẽ ép tiếp điểm ảo thường đóng <code>I:0/2</code> hở ra, qua đó ngắt điện đầu ra <code>O:0/1</code> của PLC và tắt đèn báo động.</p>
+
+<p>Bộ điều khiển logic khả trình (Programmable Logic Controller – PLC) không chỉ đơn giản hóa đáng kể việc đi dây cho các hệ thống điều khiển logic công nghiệp bằng cách thay thế hàng loạt rơ-le cơ điện (electromechanical relay) bằng một bộ vi xử lý (microprocessor), mà còn bổ sung nhiều tính năng tiên tiến như bộ đếm (counter), bộ định thời (timer), bộ điều khiển trình tự (sequencer), các hàm toán học, truyền thông, và tất nhiên là khả năng dễ dàng chỉnh sửa logic điều khiển thông qua lập trình thay vì phải đấu dây lại các rơ-le. Vẻ đẹp của lập trình hình thang (ladder-logic programming) nằm ở chỗ nó chuyển hóa sự hiểu biết của kỹ thuật viên về các mạch điều khiển rơ-le truyền thống sang dạng ảo, nơi các tiếp điểm (contact) và cuộn dây (coil) tương tác với nhau để thực hiện các chức năng điều khiển thực tế. Tuy nhiên, một khái niệm cốt lõi cần nắm vững là sự liên hệ giữa các điều kiện thực tế với trạng thái đóng/mở của công tắc dựa trên biểu diễn “bình thường” (normal) của các tiếp điểm công tắc đó, cho dù các công tắc này là công tắc thực (rơ-le) hay công tắc ảo (PLC). Một khi đã nắm vững khái niệm thiết yếu này, cả mạch điều khiển rơ-le đấu dây cứng (hard-wired) lẫn chương trình PLC đều trở nên có thể hiểu được. Nếu không nắm vững khái niệm thiết yếu này, bạn sẽ không thể hiểu được cả mạch điều khiển rơ-le lẫn chương trình PLC.</p>
+
+<a class="page-marker" id="p762" href="../liii.pdf#page=789" target="_blank" rel="noopener" title="Mở trang gốc PDF 789 (Trang sách 762) trong liii.pdf">Trang 762 ↗ PDF</a>
+
+<h2 id="s-11-3">11.3 Rơ-le trung gian (Interposing relays)</h2>
+
+<p>Ngoài việc trực tiếp thực hiện các chức năng logic, rơ-le cơ điện còn có thể được sử dụng làm thiết bị trung gian (interposing device) giữa các cảm biến (sensor), bộ điều khiển (controller) và/hoặc thiết bị chấp hành không tương thích với nhau. Một ví dụ rất đơn giản về rơ-le được dùng làm trung gian giữa các thiết bị không tương thích được minh họa trong sơ đồ mạch dưới đây, trong đó một công tắc gạt (toggle switch) mỏng manh được sử dụng để điều khiển một dãy đèn công suất cao cho xe địa hình:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0789_f01"><img src="../assets/images/ch11/p0789_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 762" /><figcaption>Hình minh họa — Trang sách 762</figcaption></figure>
+
+<p>Trong mạch này, rơ-le không thực hiện bất kỳ chức năng logic nào cả. Thay vào đó, nó đơn thuần “khuếch đại” (amplify) tín hiệu do công tắc gạt trên bảng điều khiển gửi tới để cấp hoặc ngắt nguồn cho dãy đèn công suất cao. Nếu không có rơ-le, người ta sẽ phải lắp một công tắc gạt chịu tải nặng hơn nhiều trên bảng điều khiển của chiếc xe này để đóng và ngắt mạch đèn một cách an toàn và tin cậy.</p>
+
+<p>Một ví dụ khác về rơ-le trung gian gặp trong các ứng dụng ô tô là việc sử dụng “cuộn hút” (solenoid) trong mạch động cơ khởi động điện (electric starting motor) cho động cơ đốt trong (internal combustion engine). Công tắc điều khiển “khởi động” (start) thường được người lái tác động bằng cách vặn chìa khóa, công tắc này được lắp trên trụ lái hoặc bảng điều khiển của xe. Trong khi đó, động cơ khởi động thường tiêu thụ dòng điện lên tới hàng trăm ampe khi vận hành nặng nhọc để khởi động động cơ. Một công tắc chìa khóa (keyswitch) có khả năng đóng và ngắt dòng điện hàng trăm ampe sẽ cực kỳ cồng kềnh, và thực tế là rất nguy hiểm nếu đặt trong khoang lái của xe. Rơ-le “cuộn hút” được nối giữa công tắc chìa khóa và động cơ khởi động sẽ chuyển mối nguy hiểm đó ra ngoài, đồng thời cho phép một công tắc chìa khóa tương đối mỏng manh kích hoạt động cơ công suất lớn một cách an toàn.</p>
+
+<a class="page-marker" id="p763" href="../liii.pdf#page=790" target="_blank" rel="noopener" title="Mở trang gốc PDF 790 (Trang sách 763) trong liii.pdf">Trang 763 ↗ PDF</a>
+
+<p>Một ví dụ công nghiệp về rơ-le trung gian giữa các thiết bị không tương thích được trình bày dưới đây, trong đó một công tắc tiệm cận (proximity switch) ngõ ra DC phải kích hoạt một kênh ngõ vào của Bộ điều khiển logic khả trình (Programmable Logic Controller – PLC) có định mức 120 volt AC:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0790_f01"><img src="../assets/images/ch11/p0790_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 763" /><figcaption>Hình minh họa — Trang sách 763</figcaption></figure>
+
+<p>Một lần nữa, rơ-le trong hệ thống này không thực hiện chức năng logic nào, mà chỉ đơn thuần cho phép công tắc tiệm cận kích hoạt một trong các kênh ngõ vào của PLC. Việc nối trực tiếp công tắc tiệm cận vào một trong các kênh ngõ vào của PLC không phải là phương án khả thi, bởi vì ngõ vào PLC cụ thể này yêu cầu điện áp 120 volt AC để kích hoạt, trong khi công tắc tiệm cận của chúng ta hoạt động ở mức 24 volt DC. Sự không tương thích giữa điện áp công tắc và điện áp ngõ vào PLC đòi hỏi chúng ta phải sử dụng rơ-le để “làm trung gian” (interpose) giữa công tắc và PLC. Khi công tắc tiệm cận phát hiện có vật thể ở gần, ngõ ra của nó kích hoạt, từ đó cấp điện cho cuộn dây rơ-le (relay coil). Khi tiếp điểm rơ-le đóng lại nhờ lực từ, nó khép kín mạch để điện áp 120 volt AC đi tới kênh ngõ vào 0 trên PLC, qua đó kích hoạt kênh này.</p>
+
+<p>Một chi tiết quan trọng trong mạch rơ-le này là việc mắc thêm một đi-ốt dập xung (commutating diode) song song với cuộn dây rơ-le, nhằm mục đích tiêu tán năng lượng tích trữ trong cuộn dây khi mất điện lúc công tắc tiệm cận ngắt. Nếu không có đi-ốt này, điện áp “dội ngược” (kickback voltage) của cuộn dây (có thể đạt tới điện thế hàng trăm volt) sẽ phá hủy transistor ngõ ra của công tắc tiệm cận.</p>
+
+<p>Lưu ý cách đi-ốt dập xung này dường như được mắc “ngược” xét theo cực tính của nguồn điện 24 volt DC: ca-tốt (cathode) hướng về cực dương của nguồn và a-nốt (anode) hướng về cực âm của nguồn. Điều này là có chủ ý, vì chúng ta không muốn đi-ốt dẫn điện khi nguồn được cấp cho cuộn dây rơ-le thông qua công tắc tiệm cận<sup>2</sup>. Đi-ốt chỉ dẫn khi cực tính bị đảo ngược, đó là điều xảy ra khi công tắc tiệm cận ngắt và từ trường của cuộn dây rơ-le suy sụp (lúc này đóng vai trò như một nguồn phát thay vì một phụ tải). Khi cuộn dây rơ-le tạm thời tạo ra một điện áp “ngược”, đi-ốt cung cấp cho cuộn dây đó một đường dẫn liên tục cho dòng điện của nó trong khi chỉ sụt một điện áp thấp (khoảng 0,7 volt DC), tiêu tán năng lượng tích trữ của cuộn dây dưới dạng nhiệt tại đi-ốt.</p>
+
+<aside class="footnote"><sup>2</sup>Nếu đi-ốt được mắc theo chiều ngược lại, nó sẽ cho dòng điện đi qua mỗi khi công tắc tiệm cận bật, gây ngắn mạch vòng qua cuộn dây rơ-le và rất có thể làm hỏng công tắc tiệm cận khi làm như vậy!</aside>
+
+<a class="page-marker" id="p764" href="../liii.pdf#page=791" target="_blank" rel="noopener" title="Mở trang gốc PDF 791 (Trang sách 764) trong liii.pdf">Trang 764 ↗ PDF</a>
+
+<p>Rơ-le trung gian cũng được sử dụng để kết nối các ngõ ra PLC và thiết bị điều khiển không tương thích với nhau. Trong ứng dụng này, sự không tương thích có thể nằm ở định mức điện áp (voltage rating) và/hoặc định mức dòng điện (current rating). Tương tự như mạch trung gian ngõ vào đã trình bày trước đó, nhiệm vụ của rơ-le trong mạch trung gian ngõ ra là được điều khiển bởi kênh ngõ ra của PLC, và đổi lại cấp nguồn tới một thiết bị hiện trường (field device) vốn không tương thích với ngõ ra của PLC.</p>
+
+<p>Sơ đồ sau đây minh họa một ví dụ về rơ-le trung gian được kết nối với một kênh ngõ ra của PLC:</p>
+
+<figure class="ebook-figure" data-fig-id="ch11_p0791_f01"><img src="../assets/images/ch11/p0791_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 764" /><figcaption>Hình minh họa — Trang sách 764</figcaption></figure>
+
+<p>Trong mạch này, các ngõ ra transistor của PLC chỉ có thể chịu được điện áp 24 volt DC và ở mức dòng điện khá thấp. Cuộn dây công-tắc-tơ ba pha (three-phase contactor)<sup>3</sup> yêu cầu điện áp 120 volt AC ở mức dòng điện vừa phải để hoạt động, do đó rơ-le đóng vai trò trung gian giữa kênh ngõ ra điện áp thấp, dòng điện thấp của PLC với nhu cầu điện áp cao hơn và dòng điện lớn hơn tương đối của cuộn dây công-tắc-tơ. Một lần nữa, chúng ta thấy việc sử dụng một đi-ốt dập xung để tiêu tán năng lượng tích trữ của cuộn dây rơ-le mỗi khi PLC ngắt điện nó, sao cho điện áp “dội ngược” phát sinh không làm hỏng mạch ngõ ra transistor mỏng manh bên trong PLC.</p>
+
+<aside class="footnote"><sup>3</sup>Một “công-tắc-tơ” (contactor) chẳng qua là một rơ-le cơ điện cỡ rất lớn, và bản thân nó cũng là một dạng thiết bị trung gian. Mục đích của nó là đóng và ngắt nguồn điện xoay chiều ba pha cấp cho phụ tải nặng (ví dụ: động cơ điện) theo lệnh của một tín hiệu điện nhỏ hơn nhiều, trong trường hợp này là tín hiệu 120 volt AC được gửi tới cuộn dây của công-tắc-tơ.</aside>
+
+<a class="page-marker" id="p765" href="../liii.pdf#page=792" target="_blank" rel="noopener" title="Mở trang gốc PDF 792 (Trang sách 765) trong liii.pdf">Trang 765 ↗ PDF</a>
+
+<h2 id="s-11-4">11.4 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách một phần các nguyên lý được áp dụng trong nội dung của chương này, được đưa ra nhằm mục đích mở rộng góc nhìn của người đọc về các khái niệm trong chương và về mối liên hệ qua lại tổng quát của chúng với các khái niệm ở những phần khác trong sách. Năng lực của bạn với tư cách là người giải quyết vấn đề và người học tập suốt đời sẽ được nâng cao đáng kể khi nắm vững việc áp dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng đa dạng càng tốt.</p>
+
+<ul>
+  <li><strong>Khuếch đại (Amplification):</strong> việc điều khiển một tín hiệu tương đối lớn bằng một tín hiệu tương đối nhỏ. Liên quan đến vai trò của rơ-le như các thiết bị trung gian.</li>
+  <li><strong>Kết nối trung gian (Interposing):</strong> việc sử dụng rơ-le làm bộ phận trung gian giữa các thiết bị không tương thích về mặt điện.</li>
+  <li><strong>Trạng thái công tắc “bình thường” (“Normal” switch status):</strong> trạng thái “bình thường” của một tiếp điểm công tắc theo định nghĩa của nhà sản xuất là trạng thái nghỉ của nó (khi tác động kích thích ở mức tối thiểu).</li>
+  <li><strong>Mạch “tự giữ” (“Seal-in” circuit):</strong> khi một rơ-le điện sử dụng một trong các tiếp điểm công tắc của chính nó để tiếp tục duy trì việc cấp điện cho cuộn dây của chính nó sau khi sự kiện kích hoạt ban đầu đã qua đi. Liên quan đến mọi loại mạch điều khiển rơ-le.</li>
+</ul>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>Summers, Wilford I. và Croft, Terrell, <em>American Electrician’s Handbook</em>, Ấn bản lần thứ 11, McGraw-Hill Book Company, New York, NY, 1987.</p>
+
+<a class="page-marker" id="p766" href="../liii.pdf#page=793" target="_blank" rel="noopener" title="Mở trang gốc PDF 793 (Trang sách 766) trong liii.pdf">Trang 766 ↗ PDF</a></div><div class="chapter-nav"><a class="btn" href="ch10.html">← Chương 10: Phần tử Điều khiển Rời rạc</a><a class="btn" href="ch12.html">Chương 12: Bộ điều khiển Logic Khả trình (PLC) →</a></div></article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên) — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="appD" data-unit-file="appD.html" data-unit-title="Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#app-d">Phụ lục D: Cách sử dụng cuốn sách này – Một số lời khuyên dành cho giảng viên (How to use this book – some advice for teachers)</a></li>
+<li class="lvl-3"><a href="#s-d-1">D.1 Giảng dạy lý thuyết kỹ thuật (Teaching technical theory)</a></li>
+<li class="lvl-3"><a href="#s-d-1-1">D.1.1 Vấn đề của việc giảng bài (The problem with lecture)</a></li>
+<li class="lvl-3"><a href="#s-d-1-2">D.1.2 Một mô hình học tập chính xác hơn (A more accurate model of learning)</a></li>
+<li class="lvl-3"><a href="#s-d-1-3">D.1.3 Mục tiêu tối hậu của giáo dục (The ultimate goal of education)</a></li>
+<li class="lvl-2"><a href="#s-d-2">D.2 Giảng dạy thực hành kỹ thuật (công tác phòng thí nghiệm) (Teaching technical practices (labwork))</a></li>
+<li class="lvl-2"><a href="#s-d-3">D.3 Giảng dạy các nguyên lý và thực hành chẩn đoán (Teaching diagnostic principles and practices)</a></li>
+<li class="lvl-3"><a href="#s-d-3-1">D.3.1 Các bài tập chẩn đoán diễn dịch (Deductive diagnostic exercises)</a></li>
+<li class="lvl-2"><a href="#s-d-3-2">D.3.2 Bài tập chẩn đoán quy nạp (Inductive diagnostic exercises)</a></li>
+<li class="lvl-3"><a href="#s-v-d-xu-t-l-i-trong-s-v">Ví dụ: Đề xuất lỗi trong sơ đồ vòng điều khiển (proposing faults in loop diagram)</a></li>
+<li class="lvl-3"><a href="#s-v-d-x-l-s-c-o-virtua">Ví dụ: “Xử lý sự cố ảo” (“virtual troubleshooting”)</a></li>
+<li class="lvl-3"><a href="#s-v-d-c-c-l-i-th-c-t-tr-n-b-ng">Ví dụ: Các lỗi thực tế trên bảng mạch cắm không hàn (realistic faults in solderless breadboards)</a></li>
+<li class="lvl-3"><a href="#s-v-d-c-c-l-i-th-c-t-trong-h">Ví dụ: Các lỗi thực tế trong hệ thống thiết bị đo nhiều vòng (realistic faults in a multi-loop instrument system)</a></li>
+<li class="lvl-2"><a href="#s-d-4">D.4 Bao quát các chủ đề thực tiễn (Practical topic coverage)</a></li>
+<li class="lvl-2"><a href="#s-d-5">D.5 Nguyên lý, không phải quy trình (Principles, not procedures)</a></li>
+<li class="lvl-2"><a href="#s-d-6">D.6 Đánh giá việc học của học viên (Assessing student learning)</a></li>
+<li class="lvl-2"><a href="#s-d-7">D.7 Những ngộ nhận phổ biến trong giáo dục (Common educational fallacies)</a></li>
+<li class="lvl-3"><a href="#s-d-7-1">D.7.1 Ngộ nhận: sự truyền đạt rõ ràng là đủ (Fallacy: the sufficiency of presentation)</a></li>
+<li class="lvl-3"><a href="#s-d-7-2">D.7.2 Ngộ nhận: bạn cần một phòng thí nghiệm trang bị đầy đủ (Fallacy: you need a well-equipped lab)</a></li>
+<li class="lvl-3"><a href="#s-d-7-3">D.7.3 Ngộ nhận: dạy những gì họ sẽ làm thường xuyên nhất (Fallacy: teach what they’ll most often do)</a></li>
+<li class="lvl-3"><a href="#s-d-7-4">D.7.4 Ngộ nhận: hoàn thành thành công đồng nghĩa với việc đã học được (Fallacy: successful completion equals learning)</a></li>
+<li class="lvl-3"><a href="#s-d-7-5">D.7.5 Ngộ nhận: làm việc nhóm (Fallacy: teamwork)</a></li>
+<li class="lvl-3"><a href="#s-d-7-6">D.7.6 Ngộ nhận: dạy kèm là phương thuốc vạn năng (Fallacy: tutoring as a panacea)</a></li>
+<li class="lvl-3"><a href="#s-d-7-7">D.7.7 Ngộ nhận: các phong cách học tập (Fallacy: learning styles)</a></li>
+<li class="lvl-3"><a href="#s-d-7-8">D.7.8 Ngụy biện: thiết kế học phần theo lối giản lược (reductionistic course design)</a></li>
+<li class="lvl-2"><a href="#s-d-8">D.8 Tóm tắt (Summary)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 3193–3236 (PDF 3220–3263)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=3220" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.3220)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</h1>  <p class="chapter-subtitle">How to use this book – some advice for teachers</p></div><div class="reader-content"><a class="page-marker" id="p3193" href="../liii.pdf#page=3220" target="_blank" rel="noopener" title="Mở trang gốc PDF 3220 (Trang sách 3193) trong liii.pdf">Trang 3193 ↗ PDF</a>
+<h2 id="app-d">Phụ lục D: Cách sử dụng cuốn sách này – Một số lời khuyên dành cho giảng viên (How to use this book – some advice for teachers)</h2>
+
+<p>Nếu bạn muốn tối đa hóa kết quả học tập của sinh viên trong một lĩnh vực đòi hỏi cao về tư duy phản biện (critical thinking) như ngành Đo lường &amp; Điều khiển Công nghiệp (Instrumentation), tôi chỉ có một lời khuyên đơn giản: hãy lôi cuốn sinh viên cùng tham gia chủ động, chứ đừng chỉ truyền đạt thông tin một chiều cho họ. Đừng mắc phải sai lầm mà rất nhiều giảng viên thường gặp, đó là nghĩ rằng vai trò của mình trên lớp chỉ là cung cấp thông tin ở dạng đã được "tiêu hóa sẵn" cho sinh viên, còn trách nhiệm của từng sinh viên là tiếp thu thụ động những thông tin đó.</p>
+
+<p>Thành tích cao chỉ xuất hiện trong một môi trường có kỳ vọng cao. Nếu bạn thiết kế môn học theo cách cho phép sinh viên chỉ cần bỏ ra nỗ lực tối thiểu, họ sẽ chỉ đạt được lượng kiến thức tối thiểu. Ngược lại, nếu bạn yêu cầu sinh viên suy nghĩ sâu sắc về môn học, thử thách họ bằng những bài tập thú vị và sát thực tế, đồng thời buộc họ phải chịu trách nhiệm trước những tiêu chuẩn khắt khe về năng lực thực chứng (demonstrated competence), sinh viên của bạn hoàn toàn có thể và sẽ làm nên những điều phi thường.</p>
+
+<p>Trong phụ lục này, tôi xin trình bày một số khái niệm và mô hình nhằm đạt được các tiêu chuẩn học tập cao trong lĩnh vực Đo lường &amp; Điều khiển (Instrumentation). Những ý tưởng được ghi lại ở đây đều đã được chứng minh hiệu quả trong chính quá trình giảng dạy của tôi, và tôi vẫn tiếp tục áp dụng chúng hằng ngày. Tuy nhiên, đây không phải là một khuôn mẫu cứng nhắc dẫn đến thành công – tôi mời gọi và khuyến khích các đồng nghiệp thử nghiệm những biến thể khác nhau dựa trên cùng các chủ đề này. Hơn hết, tôi hy vọng có thể khích lệ các nhà giáo dục bằng những ví dụ về tư duy phi truyền thống và chương trình giảng dạy phá cách, để cho thấy những gì có thể đạt được nếu bạn cho phép bản thân sáng tạo và hướng đến kết quả thực chất trong thiết kế giảng dạy (instructional design).</p>
+
+<a class="page-marker" id="p3194" href="../liii.pdf#page=3221" target="_blank" rel="noopener" title="Mở trang gốc PDF 3221 (Trang sách 3194) trong liii.pdf">Trang 3194 ↗ PDF</a>
+<h3 id="s-d-1">D.1 Giảng dạy lý thuyết kỹ thuật (Teaching technical theory)</h3>
+
+<p>Học tập không đơn thuần là một quá trình chuyển giao thông tin. Trước hết và quan trọng nhất, đó là sự chuyển hóa trong tư duy của một người. Khi chúng ta thực sự lĩnh hội một điều gì đó có chiều sâu, nó sẽ làm thay đổi cách chúng ta nhận thức và tương tác với thế giới xung quanh. Việc học bất kỳ môn học nào cũng bao gồm việc tích lũy một lượng lớn dữ kiện trong trí nhớ, nhưng ghi nhớ đơn thuần không thực sự là học (ít nhất là không phải việc học ở bậc đại học và cao đẳng). Việc truyền nạp dữ kiện vào trí nhớ của sinh viên rất dễ dàng và không đòi hỏi phải có một người giảng trực tiếp. Một cuốn sách viết tốt hoặc một video được biên tập kỹ lưỡng có thể truyền đạt các dữ kiện và khái niệm tốt hơn và nhất quán hơn nhiều so với bất kỳ bài giảng trực tiếp nào<sup>1</sup>. Do đó, vai trò phù hợp hơn đối với một giảng viên là nuôi dưỡng các kỹ năng tư duy bậc cao (higher-order thinking skills) như giải quyết vấn đề (problem-solving), suy luận logic (logical reasoning), kỹ thuật chẩn đoán (diagnostic techniques) và siêu nhận thức (metacognition – tự đánh giá và phản biện tư duy của chính mình).</p>
+
+<p>Thay vì dành phần lớn thời gian trên lớp cho các bài giảng thuyết trình một chiều – nơi dòng thông tin chủ yếu đi từ bạn đến sinh viên – hãy trao trách nhiệm thu thập dữ kiện cho chính sinh viên. Hãy yêu cầu họ đọc những cuốn sách như cuốn này<sup>2</sup> và đến lớp trong tâm thế đã chuẩn bị sẵn sàng để thảo luận về những gì họ đã tự nghiên cứu trước đó.</p>
+
+<p>Khi sinh viên ở cùng bạn trên lớp và trong phòng thí nghiệm, hãy thăm dò mức độ hiểu bài của họ bằng các câu hỏi – thật nhiều câu hỏi. Hãy giao cho họ những bài toán thực tế để giải quyết. Thử thách họ bằng các dự án đòi hỏi tư duy sáng tạo. Hãy khiến sinh viên bộc lộ cách họ tư duy, cả với bạn và với bạn học của mình. Điều này sẽ biến đổi bầu không khí lớp học của bạn từ một cuộc độc thoại thành một cuộc đối thoại, nơi bạn tương tác với trí tuệ của sinh viên như những người bạn đồng hành trong quá trình học tập, thay vì giảng giải cho họ như đối với cấp dưới.</p>
+
+<p>Một mô hình mà tôi đã áp dụng rất thành công là giao bài tập về nhà khám phá các chủ đề mới, sao cho sinh viên phải tự nghiên cứu trước những chủ đề đó trước khi chúng tôi đi sâu vào trên lớp. Thuật ngữ sư phạm cho phương pháp này là lớp học đảo ngược (inverted classroom), trong đó việc truyền đạt dữ kiện diễn ra bên ngoài lớp học, còn các hoạt động tư duy bậc cao như giải quyết vấn đề diễn ra ngay trong lớp học. Điều này hoàn toàn trái ngược với cấu trúc học tập truyền thống, nơi giảng viên dành phần lớn thời gian trên lớp để truyền đạt dữ kiện và giải mẫu bài tập, trong khi các câu hỏi bài tập về nhà sau đó (vốn được cho là sinh viên tự làm ngoài giờ) mới kích thích phát triển kỹ năng giải quyết vấn đề.</p>
+
+<p>Bài tập về nhà trong "lớp học đảo ngược" của tôi có dạng các bộ câu hỏi được thiết kế nhằm dẫn dắt sinh viên trên con đường tự tiếp thu các dữ kiện cần thiết và tiếp xúc với một số kỹ thuật giải quyết vấn đề nhất định. Một số câu hỏi chỉ dẫn sinh viên đọc trực tiếp những đoạn tài liệu cụ thể, trong khi những câu khác cho phép sinh viên tự do lựa chọn nguồn tài liệu nghiên cứu của riêng mình. Nhiều câu hỏi đơn thuần là các bài toán khái niệm hoặc định lượng cần giải quyết mà không cần tham chiếu tài liệu nguồn. Khi sinh viên đến lớp, đầu tiên họ sẽ làm một bài kiểm tra nhanh (quiz) về nội dung mà lẽ ra họ phải tự học cho buổi hôm đó. Sau bài kiểm tra nhanh, sinh viên làm việc cá nhân hoặc theo nhóm nhỏ để giải các bài toán được giao. Vai trò của tôi với tư cách giảng viên là hỗ trợ sinh viên trong nỗ lực giải quyết vấn đề, quan sát cách họ thử nghiệm, đưa ra lời khuyên, cũng như giúp nhận diện và sửa chữa các quan niệm sai lầm (misconceptions). Sinh viên trở nên gắn kết hơn nhiều, ít bị xao nhãng hơn,</p>
+
+<aside class="footnote">
+<p><sup>1</sup> Dĩ nhiên trên thế giới có những giảng viên thiên tài. Tuy nhiên, thay vì phụ thuộc vào màn trình diễn trực tiếp của một con người, tốt hơn hết là ghi lại sự xuất sắc của một bài giảng tuyệt vời ở dạng tĩnh để nó có thể được đồng nghiệp phản biện và biên tập đến mức hoàn hảo, rồi trao tận tay số lượng sinh viên không giới hạn mãi mãi về sau. Nói cách khác, nếu bạn nghĩ mình rất giỏi giải thích vấn đề, hãy giúp tất cả chúng tôi bằng cách chuyển hóa tài năng đó sang một định dạng có khả năng tiếp cận nhiều người hơn!</p>
+<p><sup>2</sup> Sẽ thật kiêu ngạo nếu tôi cho rằng cuốn sách của mình là nguồn thông tin tốt nhất cho sinh viên của bạn. Hãy để họ tra cứu thông tin về đo lường và điều khiển (instrumentation) từ các giáo trình khác, từ tài liệu của nhà sản xuất (manufacturers' literature), từ báo cáo chuyên đề (whitepapers), từ sổ tay tham khảo (reference manuals), từ bộ bách khoa toàn thư, hoặc bất kỳ nguồn nào mà bạn cho là phù hợp nhất. Nếu bạn nắm giữ kiến thức mà sinh viên cần biết nhưng chưa dễ tìm thấy trong bất kỳ cuốn sách nào, hãy xuất bản nó vì lợi ích chung của mọi người!</p>
+</aside>
+
+<a class="page-marker" id="p3195" href="../liii.pdf#page=3222" target="_blank" rel="noopener" title="Mở trang gốc PDF 3222 (Trang sách 3195) trong liii.pdf">Trang 3195 ↗ PDF</a>
+<p>và cảm thấy thoải mái khi đặt câu hỏi trong lúc làm việc cùng nhau ở các nhóm nhỏ như vậy hơn bao giờ hết so với khi học chung trong một lớp lớn.</p>
+
+<p>Sinh viên được xem là đã hoàn thành buổi học (và được phép ra về) khi họ có thể chứng minh thành công với tôi rằng mình đã nắm vững nội dung của ngày hôm đó. Việc này diễn ra dưới hình thức một "bài kiểm tra tóm tắt" (summary quiz), có thể thực hiện trực tiếp một-kèm-một (cách tôi ưa thích) hoặc với cả lớp. Nếu thực hiện theo từng cá nhân, các bài kiểm tra tóm tắt phải đủ đa dạng để tôi có thể thử thách tương xứng từng sinh viên ngay cả khi họ đã tình cờ nghe được bạn cùng lớp trả lời các câu hỏi kiểm tra tóm tắt tương tự.</p>
+
+<p>Cấu trúc lớp học đảo ngược chuyển gánh nặng truyền đạt dữ kiện và khái niệm từ người giảng trực tiếp sang các nguồn tài liệu tĩnh như sách giáo trình<sup>3</sup>. Sự chuyển dịch trách nhiệm này giải phóng quỹ thời gian quý giá trên lớp cho những nhiệm vụ quan trọng hơn, cụ thể là trau dồi các kỹ năng tư duy bậc cao. Thật vô lý khi để một chuyên gia đầu ngành (chính là giảng viên) tiêu tốn hầu hết hoặc toàn bộ thời gian quý báu của sinh viên tại trường chỉ để làm những việc mà một cuốn sách hay một video cũng có thể làm tốt tương đương<sup>4</sup>. Tốt hơn nhiều là dùng chính năng lực chuyên môn đó cho những thách thức mà không cuốn sách hay video nào giải quyết được: chủ động nhận diện những hiểu nhầm của sinh viên, đưa ra lời khuyên trúng đích để vượt qua khó khăn, và kích thích tư duy sinh viên bằng các câu hỏi nối tiếp nhằm làm sáng tỏ các khái niệm ở mức độ chi tiết hơn.</p>
+
+<p>Nhiều lợi ích quan trọng đạt được khi quản lý lớp học theo cách này. Thứ nhất, giảng viên có được góc nhìn đặc quyền về mức độ thông hiểu, những vướng mắc và những quan niệm sai lầm của từng sinh viên. Nếu bạn đã quen giảng dạy theo kiểu thuyết trình hoặc các hình thức "đứng trên bục giảng" khác, bạn sẽ vô cùng kinh ngạc khi thấy những gì sinh viên thực sự hiểu và không hiểu lúc quan sát họ đối thoại và giải quyết vấn đề trong các nhóm nhỏ. Phần lớn những gì diễn ra bên trong tâm trí sinh viên bị che khuất khỏi bạn khi họ ngồi thành từng hàng ngay ngắn nhìn lên bục giảng. Khi sinh viên được tự do làm việc cùng nhau trong một không gian gần gũi hơn, bạn sẽ thấy được cách họ tư duy, những gì họ hiểu, và quan trọng nhất là những gì họ hiểu sai.</p>
+
+<p>Một lợi ích quan trọng khác của lớp học đảo ngược là khả năng tối đa hóa sự tương tác của bạn với những sinh viên cần hỗ trợ nhất. Những sinh viên tiếp thu nhanh có thể hoàn thành bài sớm và ra về (hoặc ở lại lớp để kèm cặp bạn bè), trong khi những sinh viên chậm hơn có thể ở lại đến cuối giờ cùng bạn cho đến khi hoàn tất công việc theo đúng nhịp độ của họ. Khi trao đổi với các nhóm nhỏ (3 đến 4 sinh viên) trong lớp, trung bình tôi chỉ mất khoảng 5 đến 6 phút cho mỗi sinh viên để kiểm tra mức độ hiểu bài của ngày hôm đó và thử thách họ với ít nhất một bài toán cần giải. Khoảng thời gian tiết kiệm được vô cùng hữu ích, cho phép bạn cơ cấu lại nội dung giảng dạy để ôn tập nhiều hơn, truyền tải thêm kiến thức mở rộng, hoặc dành nhiều thời gian hơn cho thực hành phòng thí nghiệm và các dự án thực tế.</p>
+
+<p>Có lẽ lợi ích quan trọng nhất của lớp học đảo ngược là sinh viên học được cách tự nghiên cứu độc lập – một kỹ năng không hề nhỏ. Trong một lĩnh vực phức tạp nơi công nghệ tiến bộ từng ngày, sinh viên của bạn sẽ cần có khả năng tự học hỏi những kiến thức mới (mà không có sự trợ giúp của bạn!) sau khi tốt nghiệp. Các nhà tuyển dụng luôn khẳng định với tôi rằng đây là kỹ năng quan trọng bậc nhất mà một người có thể học được ở nhà trường: biết cách tự mình tiếp thu tri thức mới và năng lực mới. Một kỹ năng như vậy không chỉ chuẩn bị hành trang để họ đạt sự xuất sắc trong sự nghiệp đã chọn, mà còn mang lại lợi ích to lớn cho mọi khía cạnh khác của cuộc sống nơi việc thu thập thông tin mới là thiết yếu để ra quyết định (ví dụ: tham gia vào tiến trình dân chủ, các thủ tục pháp lý, quyết định y tế, đầu tư, nuôi dạy con cái, v.v.). Theo cách đó, lớp học đảo ngược không chỉ là một "chiếc bẫy chuột tốt hơn" mà thực chất là đang bắt được một "chú chuột tốt hơn".</p>
+
+<aside class="footnote">
+<p><sup>3</sup> Và cả các nguồn tài nguyên đa phương tiện nữa! Với tất cả những tiến bộ trong trình chiếu đa phương tiện, không có lý do gì khiến giảng viên không thể xây dựng một thư viện video, mô phỏng trên máy tính và các tài nguyên hấp dẫn khác để trình bày dữ kiện và khái niệm cho sinh viên ngoài giờ lên lớp.</p>
+<p><sup>4</sup> Bất kỳ giảng viên nào có thể bị thay thế bằng một cuốn sách hoặc một video thì đều nên được thay thế bằng một cuốn sách hoặc một video!</p>
+</aside>
+
+<a class="page-marker" id="p3196" href="../liii.pdf#page=3223" target="_blank" rel="noopener" title="Mở trang gốc PDF 3223 (Trang sách 3196) trong liii.pdf">Trang 3196 ↗ PDF</a>
+
+<h3 id="s-d-1-1">D.1.1 Vấn đề của việc giảng bài (The problem with lecture)</h3>
+
+<p>Tôi đánh giá tiêu cực về việc giảng bài (lecture) như một công cụ giảng dạy bởi chính bản thân tôi đã nếm trải sự kém hiệu quả của nó dưới góc độ người thầy trong suốt nhiều năm. Vấn đề không nằm ở chỗ sinh viên không thể học từ bài thuyết trình lưu loát của giảng viên; mà là việc dõi theo mạch trình bày của một chuyên gia lại làm mờ đi nhận thức của sinh viên về quá trình tự học của chính họ. Nói một cách đơn giản, việc giảng bài ép mọi sinh viên vào vai trò của khán giả (spectator) trong khi lẽ ra họ phải là người trực tiếp tham gia (participants). Sinh viên ngồi nghe giảng không thể biết chắc liệu họ có thực sự đang lĩnh hội kiến thức từ bài trình bày của chuyên gia hay chỉ đơn thuần là đang bị kích thích tư duy nhất thời. Đây không phải là một khái niệm dễ nắm bắt ngay, vì vậy hãy để tôi giải thích chi tiết hơn.</p>
+
+<p>Khi mới bắt đầu sự nghiệp giảng dạy chuyên nghiệp, tôi đã làm điều mà mọi giáo viên khác mà tôi biết đều làm: tôi giảng bài hằng ngày cho sinh viên của mình. Mục tiêu của tôi là truyền đạt kiến thức vào tâm trí sinh viên, và vì thế tôi đã chọn phương pháp trực tiếp nhất mà tôi biết để thực hiện việc chuyển giao thông tin cần thiết đó.</p>
+
+<p>Năm giảng dạy đầu tiên của tôi, giống như năm đầu tiên của hầu hết các giáo viên khác, là một thử thách khắc nghiệt. Có nhiều ngày tôi giảng cho sinh viên về một chủ đề mà tôi chỉ mới xem lại (lần đầu tiên sau một thời gian dài) trước đó không quá vài ngày. Giáo án (lesson plans) của tôi lúc đó hết sức lộn xộn, thậm chí gần như không có. Tuy nhiên, đến năm thứ hai và thứ ba, tôi đã xây dựng được các giáo án hoàn chỉnh và nhờ đó có thể điều phối bài giảng của mình hiệu quả hơn nhiều. Những giáo án này đủ chi tiết để hỗ trợ thực hiện các phần trình diễn trực quan (live demonstrations) cho các khái niệm trong hầu hết mọi buổi giảng, liệt kê toàn bộ vật tư, linh kiện và thiết bị tôi cần chuẩn bị lắp đặt. Nếu một phần trình diễn nào đó đòi hỏi công tác chuẩn bị phức tạp, các hướng dẫn sẽ được ghi sẵn trong giáo án trước nhiều ngày để tôi có đủ thời gian thực hiện. Kết quả là bài trình bày của tôi trong gần như mọi buổi giảng đều rất trôi chảy và trau chuốt. Tôi đã khá tự hào về công sức mình bỏ ra.</p>
+
+<p>Tuy nhiên, tôi nhận thấy một hệ quả kỳ lạ và hoàn toàn ngoài ý muốn từ tất cả sự chuẩn bị kỹ lưỡng này: qua mỗi năm, khả năng ghi nhớ dài hạn (long-term recall) của sinh viên đối với các khái niệm được trình bày trên lớp dường như ngày càng kém đi. Ngay cả những sinh viên xuất sắc nhất của tôi—những người thể hiện rõ sự cam kết với việc học qua thói quen học tập đều đặn, tỷ lệ chuyên cần vượt trội và chất lượng bài làm cao—cũng khiến tôi sững sờ khi nhờ tôi giảng lại những khái niệm cơ bản mà chúng tôi đã phân tích vô cùng chi tiết từ nhiều tháng trước. Họ chưa bao giờ phàn nàn rằng bài giảng tệ—hoàn toàn trái lại, đánh giá của họ về các bài giảng của tôi trong các phiếu khảo sát chất lượng giảng dạy luôn ở mức “xuất sắc”.</p>
+
+<p>Một lời than phiền ngày càng phổ biến của sinh viên khi họ bắt tay vào làm bài tập về nhà là: “Khi thầy giảng trên lớp thì em hiểu rất rõ, nhưng không hiểu sao về tự làm một mình thì em lại không tài nào giải ra được.” Điều này khiến tôi bối rối, bởi tôi đã trình bày rõ ràng hết mức có thể, và sinh viên có vẻ rất cuốn hút và chăm chú suốt buổi học. Sau này khi làm việc trực tiếp với những sinh viên ấy, tôi thấy rõ rằng họ thường bị hổng những khái niệm cốt lõi và/hoặc mang những ngộ nhận (misconceptions) nghiêm trọng, đến mức đáng lẽ họ không thể nào thấy mọi thứ hợp lý trong lúc nghe giảng nếu giữ những ngộ nhận đó.</p>
+
+<p>Một chi tiết khác thu hút sự chú ý của tôi là tình trạng còn rất mới của sách giáo khoa (textbooks) mà họ sử dụng. Thực tế là sách giáo khoa của sinh viên trông ngày càng mới hơn qua từng năm. Vào cuối năm giảng dạy đầu tiên của tôi, sách của sinh viên trông như thể vừa bị kéo lê sau một chiếc xe đang chạy: các trang giấy nhăn nhúm, gáy sách sờn rách và các ghi chú viết nguệch ngoạc khắp các trang. Khi bài giảng của tôi càng trở nên trau chuốt, những cuốn sách giáo khoa lại có vẻ càng ít được đụng tới. Bài tập đọc tài liệu tôi giao không hề ít kỹ lưỡng hơn trước, vậy tại sao sách lại ít được sử dụng đi?</p>
+
+<p>Một ngày nọ, tôi tình cờ nghe được một nhận xét của sinh viên giúp giải thích tất cả mọi chuyện. Lúc đó tôi đang làm việc trong văn phòng, và ngay bên ngoài cửa có hai sinh viên đang trò chuyện mà không nghĩ rằng tôi có thể nghe thấy. Một người nói với người kia: “Lớp này chẳng phải tuyệt nhất sao? Thầy giảng hay đến mức cậu thậm chí còn không
+<a class="page-marker" id="p3197" href="../liii.pdf#page=3224" target="_blank" rel="noopener" title="Mở trang gốc PDF 3224 (Trang sách 3197) trong liii.pdf">Trang 3197 ↗ PDF</a>
+cần phải đọc sách nữa!” Nghe thấy câu đó, lòng tôi chùng xuống. Tôi bắt đầu nhận ra vấn đề nằm ở đâu, cần phải làm gì để khắc phục nó, và cách tôi đã vô tình tạo ra một môi trường học tập kém hiệu quả bất chấp những ý định tốt đẹp nhất.</p>
+
+<p>Vấn đề cốt lõi là đây: sinh viên khi quan sát một bài trình bày của chuyên gia sẽ bị đánh lừa rằng các khái niệm dễ nắm bắt và các quy trình dễ thực hiện hơn nhiều so với thực tế. Sự thông thạo và trau chuốt của giảng viên thực chất lại cản trở việc học của sinh viên bằng cách che khuất đi độ khó của các nhiệm vụ. Mọi chuyện cũng không khác gì khi bạn xem một vận động viên hoặc nhạc công chuyên nghiệp biểu diễn: một bậc thầy khiến bất kỳ công việc nào trông cũng thật nhẹ nhàng. Chỉ đến khi chính bạn (khán giả) thực sự bắt tay vào làm điều tương tự (với tư cách người tham gia), bạn mới nhận ra nó đầy thử thách đến nhường nào, bạn còn phải học nhiều ra sao và phải đầu tư bao nhiêu công sức trước khi đạt được mức độ thành thạo (proficiency) tương đương.</p>
+
+<p>Khi sinh viên nói với tôi rằng “không hiểu sao” họ không thể tự giải những bài toán giống như tôi đã giải trên lớp “mặc dù lúc thầy giảng em hiểu hoàn toàn”, họ hoàn toàn thành thật. Đó không phải là lời bào chữa bịa ra để che đậy sự thiếu nỗ lực. Từ góc độ của họ, họ thực sự tin rằng mình đã nắm bắt được các khái niệm khi xem tôi giải quyết chúng trên bục giảng, và họ thực sự hoang mang không hiểu tại sao mình lại gặp khó khăn đến thế khi tự thực hiện các nhiệm vụ giải quyết vấn đề (problem-solving) tương tự.</p>
+
+<p>Sự thật đơn giản của vấn đề là sinh viên của tôi thực chất đã không nắm bắt được các khái niệm khi ngồi xem tôi giảng. Nếu họ thực sự hiểu, việc giải các bài toán tương tự sau buổi giảng hẳn sẽ không gây mấy trở ngại cho họ. Việc giảng bài đã tạo ra một cảm giác hiểu bài giả tạo (false sense of understanding) trong tâm trí họ. Điều này khiến các bài giảng của tôi còn tệ hơn cả sự vô ích, bởi chúng không những thất bại trong việc truyền đạt kiến thức và kỹ năng cần thiết, mà còn tạo ra một ảo tưởng về sự thành thạo (illusion of proficiency) trong tâm trí sinh viên—đủ mạnh để thuyết phục họ rằng họ không cần phải tìm hiểu sâu hơn về các khái niệm nữa (bằng cách đọc sách giáo khoa). Điều này rốt cuộc lại cản trở việc học thay vì thúc đẩy nó.</p>
+
+<p>Điều tôi cần làm là đập tan ảo tưởng này nếu muốn sinh viên học hỏi từ tôi hiệu quả hơn, và đặc biệt là nếu muốn họ trở thành những người học độc lập (independent learners). Từ đó bắt đầu hành trình cải cách giáo dục của riêng cá nhân tôi.</p>
+
+<a class="page-marker" id="p3198" href="../liii.pdf#page=3225" target="_blank" rel="noopener" title="Mở trang gốc PDF 3225 (Trang sách 3198) trong liii.pdf">Trang 3198 ↗ PDF</a>
+
+<h3 id="s-d-1-2">D.1.2 Một mô hình học tập chính xác hơn (A more accurate model of learning)</h3>
+
+<p>Một thực tế khiến mọi người thầy rồi cũng phải khiêm nhường nhận ra là chiều sâu kiến thức mà sinh viên đạt được chủ yếu phụ thuộc vào nỗ lực của chính sinh viên chứ không phải của người dạy. Ngay cả người giảng viên tận tâm và tài năng nhất cũng không thể khiến một sinh viên học được nếu sinh viên đó không đầu tư thời gian và công sức cần thiết. Ngược lại, ngay cả một giảng viên thiếu động lực hay kém năng lực cũng không thể ngăn cản một sinh viên giàu ý chí tự giác tự học hỏi cho riêng mình.</p>
+
+<p>Tuy nhiên, rất nhiều sinh viên bước vào đại học với niềm tin rằng học tập là một hoạt động thụ động (passive activity): “Nhiệm vụ của giảng viên là cung cấp thông tin cho chúng em – tất cả những gì chúng em phải làm chỉ là đi học và quan sát.” Đáng tiếc thay, mô hình học tập sai lầm này dường như đã ăn sâu vào văn hóa Mỹ hiện đại, bám rễ trong tâm trí sinh viên qua nhiều năm giáo dục bắt buộc dựa trên hình thức giảng bài. Vai trò của người thầy như một diễn giả chuyên gia được củng cố liên tục đến mức chúng ta khó lòng nhận ra những khiếm khuyết của nó, chứ chưa nói đến việc hình dung ra những lựa chọn thay thế tốt hơn. Những giảng viên chọn rời bỏ mô hình này thường vấp phải sự nghi ngờ và thậm chí là sự tức giận từ những sinh viên đã quen với nếp học nghe giảng truyền thống.</p>
+
+<p>Một cách giúp nhìn thấu qua những định kiến của bản thân về một vấn đề là đặt chính vấn đề đó (hoặc vấn đề tương tự) vào một bối cảnh khác. Ở đây, sự vô lý của việc học thụ động (passive learning) trở nên hiển nhiên nếu chúng ta đơn giản chuyển bối cảnh từ giảng dạy học thuật sang huấn luyện thể thao. Sẽ thật nực cười nếu một huấn luyện viên thể hình lại là người trực tiếp thực hiện toàn bộ các bài cử tạ, chạy nước rút, giãn cơ và các động tác luyện tập trong khi học viên chẳng làm gì ngoài việc ngồi quan sát. Cũng chỉ đỡ buồn cười hơn đôi chút nếu huấn luyện viên dành trọn vẹn mọi buổi tập để làm mẫu các hoạt động đó, rồi để mặc học viên tự tập luyện vào thời gian rảnh như “bài tập về nhà”. Thay vào đó, các buổi huấn luyện thể chất hiệu quả luôn đặt học viên vào vai trò chủ động (active role) càng sớm và càng thường xuyên càng tốt, để chuyên môn quý giá của người hướng dẫn có thể được dùng vào việc phát hiện lỗi sai và đề xuất cách điều chỉnh. Việc làm mẫu do người hướng dẫn thực hiện được giảm thiểu nhằm tối đa hóa thời gian học viên trực tiếp thực hành kỹ năng của mình.</p>
+
+<p>Việc học tập học thuật thực ra không khác biệt là bao. Nếu muốn sinh viên học được các kỹ năng mới và rèn luyện những năng lực tư duy mới, sinh viên bắt buộc phải tự thực hành các kỹ năng và quá trình tư duy đó, và chính trong khoảng thời gian thực hành này thì chuyên môn của giảng viên mới phát huy giá trị cao nhất. Sự tự nhận thức chính xác (accurate self-perception) về bản thân là một lý do khác để đưa sinh viên vào thực hành ngay lập tức các kỹ năng và quy trình mà họ muốn lĩnh hội. Khi trực tiếp trải nghiệm một khái niệm hay nhiệm vụ khó chinh phục đến mức nào, sinh viên sẽ lập tức nhận ra mình còn phải học hỏi nhiều ra sao. Sự tự nhận thức này là bước đầu tiên thiết yếu của quá trình học tập, chứng minh sự cần thiết của hành động cam kết từ phía họ. Chỉ sau khi nhận ra điều này, sinh viên mới sẵn sàng về mặt tâm lý cho công việc học tập đầy vất vả.</p>
+
+<p>Đây là lý do tôi ủng hộ phương pháp “lớp học đảo ngược” (inverted classroom). Sinh viên phải tiếp cận và làm quen trước với các chủ đề mới trước mỗi buổi học trên lớp. Ngay từ khoảnh khắc bước vào lớp, họ đã nhận thức được những thách thức của nội dung bài học và biết rõ mình cần được hỗ trợ hiểu ở đâu. Nhờ phần trình bày các dữ kiện kiến thức đã diễn ra trước giờ lên lớp, phần lớn thời gian trên lớp có thể được dành cho việc thực sự vận dụng các khái niệm thay vì mới chỉ tiếp xúc sơ qua với chúng. Công việc thu thập dữ kiện vốn tương đối đơn điệu được chuyển sang thời gian tự học ngoài giờ của sinh viên, trong khi những nhiệm vụ khó khăn và ý nghĩa hơn như giải quyết vấn đề và phân tích (analysis) lại diễn ra ngay tại nơi giảng viên có thể trực tiếp quan sát và hướng dẫn.</p>
+
+<p>Tuy nhiên, để mô hình lớp học đảo ngược vận hành hiệu quả, mỗi sinh viên phải được tiếp cận nguồn thông tin cần thiết ở dạng tĩnh (ví dụ: sách giáo khoa, video, v.v.) và phải chịu trách nhiệm giải trình (accountability) về việc hoàn thành phần chuẩn bị cần thiết. Khả năng tiếp cận (access) và tính trách nhiệm giải trình là hai yếu tố tuyệt đối thiết yếu để đảm bảo lớp học đảo ngược hoạt động thành công. Thiếu yếu tố đầu tiên, sinh viên sẽ trở nên chán nản; thiếu yếu tố thứ hai, một số sinh viên sẽ không chịu tham gia chuẩn bị bài.</p>
+
+<a class="page-marker" id="p3199" href="../liii.pdf#page=3226" target="_blank" rel="noopener" title="Mở trang gốc PDF 3226 (Trang sách 3199) trong liii.pdf">Trang 3199 ↗ PDF</a>
+
+<h3 id="s-d-1-3">D.1.3 Mục tiêu tối hậu của giáo dục (The ultimate goal of education)</h3>
+<p>Khi chuyển mình từ một giảng viên truyền thống sang một nhà giáo dục “có tư duy cải cách” (reform-minded), triết lý giáo dục tổng quát của tôi đã thay đổi. Chắc chắn rằng những thay đổi về kỹ thuật giảng dạy và cách tổ chức lớp học của tôi đã diễn ra trước sự chuyển dịch triết lý này, nhưng càng ngày tôi càng nhận ra tầm quan trọng của việc có một triết lý giáo dục, và cách mà một triết lý như vậy giúp định hướng cho những cải cách trong tương lai.</p>
+<p>Khi mới bắt đầu giảng dạy, niềm tin của tôi là việc dạy học xoay quanh sự truyền đạt kiến thức và kỹ năng: công việc hàng đầu của tôi với tư cách là một nhà giáo dục là truyền tải thông tin vào tâm trí sinh viên. Giờ đây, tôi tin rằng nhiệm vụ chính của mình là giúp sinh viên trở nên tự chủ (autonomous): có khả năng phân tích dữ liệu phức tạp, biến suy nghĩ thành hành động thực tiễn và tiếp tục học hỏi rất lâu sau khi đã rời khỏi lớp học của tôi. Nếu tất cả những gì tôi đạt được chỉ là giúp sinh viên ghi nhớ các sự kiện, quy trình và công thức về thiết bị đo lường (instrumentation), thì tôi đã hoàn toàn thất bại với họ. Công việc thực sự của tôi là thách thức họ trở thành những người tư duy phản biện (critical thinkers) và người thực hành tự chủ, để họ có thể hoàn toàn chịu trách nhiệm cho cuộc sống và sự nghiệp của chính mình.</p>
+<p>Sự chuyển dịch triết lý này bắt nguồn từ việc tiếp xúc với nhiều nhà tuyển dụng của các sinh viên do tôi đào tạo; họ nói với tôi rằng điều quan trọng nhất mà bất kỳ sinh viên nào có thể học ở trường là cách tự học (how to learn). Trong cuộc sống, việc học không phải là một lựa chọn mà là một nhu cầu tất yếu, đặc biệt trong các lĩnh vực có độ phức tạp cao như đo lường và điều khiển (instrumentation and control). Bất kỳ kỹ thuật viên thiết bị đo (instrument technician) hay kỹ sư nào trì trệ trong việc học hỏi đều chắc chắn sẽ bị lạc hậu. Ngược lại, những người có năng lực và động lực không ngừng học hỏi những điều mới sẽ thấy các cơ hội luôn rộng mở với mình trong suốt sự nghiệp.</p>
+<p>Một người bạn học cũ từng học ngành thiết bị đo lường cùng tôi đã kể về con đường đi đến thành công của anh ấy trong lĩnh vực này. Tuy chưa bao giờ là người thông minh nhất lớp (anh từng chật vật rất nhiều với các khái niệm toán học), anh luôn rất quyết tâm và hướng tới mục tiêu. Công việc đầu tiên đưa anh vào lĩnh vực nghiên cứu và phát triển ô tô (automotive research and development), nơi anh chịu trách nhiệm “gắn thiết bị đo” (“instrumenting”) bằng các cảm biến (sensors) lên những chiếc xe tải hạng nặng để thực hiện cả các thử nghiệm phá hủy và không phá hủy (destructive and non-destructive tests) trên chúng. Hệ thống thiết bị đo mà anh sử dụng ở công việc này thường khá khác so với các thiết bị công nghiệp được học ở trường, và vì thế anh thấy mình phải liên tục tra cứu sách giáo khoa và tài liệu hướng dẫn thiết bị để học cách công nghệ đó vận hành. Điều này đúng ngay cả khi anh đang “trên đường” làm công tác dịch vụ hiện trường (field-service). Anh kể cho tôi nghe về nhiều buổi tối ngồi trong một quán rượu hay quán bia nào đó, một tay cầm cốc bia và tay kia cầm cuốn hướng dẫn sử dụng thiết bị, tự học cách thiết bị phải hoạt động như thế nào để ngày hôm sau có thể khắc phục sự cố cho khách hàng.</p>
+<p>Sự chăm chỉ và tinh thần tự học có định hướng (self-directed learning) này đã đền đáp xứng đáng cho người bạn của tôi: anh tiếp tục gây dựng toàn bộ một bộ phận thử nghiệm cho một hãng sản xuất xe máy lớn, và sau đó tự mở công ty thử nghiệm phương tiện của riêng mình (chuyên về các dòng xe thể thao động cơ công suất cao - power-sport vehicles). Không điều nào trong số này có thể thành hiện thực nếu người bạn của tôi chỉ phụ thuộc hoàn toàn vào người khác để dạy cho mình những gì cần biết, theo cách tiếp cận học tập thụ động mà rất nhiều sinh viên vẫn làm. Bài học rút ra rất khái quát và vô cùng quan trọng: học tập liên tục là chìa khóa tất yếu dẫn đến thành công.</p>
+<p>Một trong những hệ quả rút ra từ triết lý giáo dục của tôi là xét đến cùng, chúng ta không nên nuông chiều các phong cách học tập (learning styles) cá nhân. Điều này có thể gây sốc cho nhiều nhà giáo dục, những người đã được học về các phong cách học tập khác nhau (thính giác - auditory, vận động/thực hành - kinesthetic, thị giác - visual, v.v.) và cách việc tiếp thu thông tin mới có thể được cải thiện bằng cách dạy sinh viên theo phương thức mà họ ưa thích. Xin hãy hiểu rằng tôi không phủ nhận thực tế là những người khác nhau thích học theo những cách khác nhau. Điều tôi muốn nói là chúng ta sẽ thất bại trong việc giáo dục sinh viên (tức là trao cho họ những năng lực mới) nếu tất cả những gì chúng ta làm chỉ là dạy theo sở thích của họ, nếu chúng ta không bao giờ thách thức họ làm những điều mới mẻ hoặc không thoải mái.</p>
+
+<a class="page-marker" id="p3200" href="../liii.pdf#page=3227" target="_blank" rel="noopener" title="Mở trang gốc PDF 3227 (Trang sách 3200) trong liii.pdf">Trang 3200 ↗ PDF</a>
+
+<p>Một người được giáo dục tốt có thể học bằng cách lắng nghe, học bằng cách quan sát người khác và học bằng cách thử nghiệm thực tế trực tiếp (hands-on experimentation). Một người thực sự có học thức vẫn có thể giữ sở thích đối với một trong các phương thức này hơn các phương thức khác, nhưng sở thích đó không giới hạn người đó chỉ học theo một cách duy nhất. Đây chính là mục tiêu của chúng ta với tư cách là những nhà giáo dục: không gì khác hơn ngoài việc mở rộng các phương thức học tập của mỗi sinh viên.</p>
+<p>Nếu một sinh viên gặp khó khăn khi học theo một cách cụ thể nào đó, người giảng viên cần tương tác với sinh viên đó bằng bất kỳ phương thức nào hợp lý nhất đối với họ nhằm mục tiêu củng cố những khía cạnh mà sinh viên đó còn yếu. Ví dụ, một sinh viên yếu về đọc hiểu (thị giác/ngôn từ - visual/verbal) nhưng lại học rất dễ dàng trong môi trường thực hành trực tiếp (vận động - kinesthetic) cần được chỉ dẫn cách liên hệ những gì họ cảm nhận được qua thao tác thực hành với những từ ngữ họ đọc trong sách. Dành thời gian cùng những sinh viên như vậy kiểm tra một thiết bị đo để tìm hiểu cách nó vận hành, sau đó đọc tài liệu hướng dẫn bảo trì (service manual) hoặc bảng thông số kỹ thuật (datasheet) của thiết bị đó để tìm những chỗ xác thực lại chính những nguyên lý ấy, là một ví dụ về cách giảng viên có thể giúp sinh viên xây dựng cầu nối giữa phương thức học tập mạnh và yếu của họ. Việc khảo sát các chủ đề thông qua nhiều hướng tiếp cận như vậy cũng cho sinh viên thấy giá trị của từng phương thức học tập: một sinh viên có thể nhận ra họ dễ dàng nắm bắt “cách thức” một thiết bị hoạt động bằng cách quan sát và thử nghiệm trực tiếp với nó, nhưng họ lại nắm bắt dễ dàng hơn câu hỏi “tại sao” nó được chế tạo theo cách đó khi đọc tài liệu “nguyên lý hoạt động” (“theory of operation”) của nhà sản xuất.</p>
+<p>Luôn ghi nhớ mục tiêu học tập suốt đời (life-long learning), chúng ta phải tự đặt câu hỏi rằng sinh viên của mình sẽ cần học những điều mới như thế nào một khi họ không còn dưới sự dìu dắt của chúng ta nữa. Câu trả lời hiển nhiên cho câu hỏi này là họ sẽ cần phải có khả năng học theo bất kỳ phương thức nào sẵn có đối với họ, nếu họ muốn phát triển rực rỡ. Cuộc sống vốn dĩ thờ ơ với nhu cầu của chúng ta: thực tế không tự điều chỉnh để chiều theo thế mạnh của ta hay né tránh việc thách thức điểm yếu của ta. Do đó, giáo dục phải tập trung vào việc phát triển toàn diện năng lực học tập.</p>
+<p>Cho đến nay, sự phản kháng lớn nhất mà tôi gặp phải từ phía sinh viên xét về mặt phong cách học tập chính là việc học qua đọc tài liệu. Chẳng hạn, rất hiếm khi thấy một sinh viên đọc tốt nhưng lại gặp khó khăn khi học trong môi trường thực hành (vận động) hoặc khó hiểu thông tin truyền đạt bằng lời nói (thính giác). Tôi tin rằng lý do cho điều này là vì đọc là một kỹ năng hoàn toàn không tự nhiên. Có cả những nền văn hóa tồn tại mà không có chữ viết, nhưng không có nền văn hóa nào trên thế giới thiếu ngôn ngữ nói. Việc diễn giải chữ viết đạt đến trình độ thành thạo cần thiết cho việc học kỹ thuật là một kỹ năng được hình thành từ rất nhiều sự luyện tập.</p>
+<p>Thật không may, việc áp dụng phổ biến khái niệm phong cách học tập trong giáo dục hiện đại lại cung cấp cho sinh viên một cái cớ có sẵn và được công nhận chính thức, không chỉ cho sự yếu kém của họ (“Bộ não của em vốn không hoạt động theo cách đó”), mà còn cho việc tiếp tục dung túng sự yếu kém đó (“Em không cần phải học theo cách mà em không giỏi”). Thách thức đối với người giảng viên là giúp sinh viên phát triển khả năng học tập ở những phương thức không phải sở trường bất chấp rào cản tâm lý này.</p>
+
+<a class="page-marker" id="p3201" href="../liii.pdf#page=3228" target="_blank" rel="noopener" title="Mở trang gốc PDF 3228 (Trang sách 3201) trong liii.pdf">Trang 3201 ↗ PDF</a>
+
+<p>Lời khuyên chung của tôi dành cho các nhà giáo dục là đừng bao giờ thỏa hiệp với triết lý “bức tranh toàn cảnh” về việc trao quyền cho tư duy của sinh viên. Một số điểm cốt lõi tôi luôn cố gắng ghi nhớ là:</p>
+<ul>
+<li><strong>Làm gương bằng hành động (Lead by example):</strong> Thường xuyên cho sinh viên thấy sự hào hứng của chính bạn đối với môn học và những hành trình học hỏi không ngừng của bản thân bạn. Tương tự, bạn cần làm mẫu chính những phương thức học tập mà bạn yêu cầu họ phát triển: hãy để họ thấy bạn học những điều mới, qua đó minh họa rằng nhiều phương thức khác nhau là cần thiết để trở thành một người tự học hiệu quả.</li>
+<li><strong>Dạy bằng cách đặt câu hỏi (Teach by asking questions):</strong> Socrates đã có một ý tưởng đúng đắn – nếu bạn muốn khiến mọi người tự kiểm tra lại các giả định của mình và phát hiện ra những ngộ nhận, hãy đặt thật nhiều câu hỏi mang tính thách thức. Đây là cách tôi đã rèn luyện bản thân để phản hồi các câu hỏi của sinh viên: tôi thường trả lời bằng một câu hỏi ngược lại nhằm tìm ra cốt lõi sự nhầm lẫn của sinh viên. Việc đưa ra các “thí nghiệm tư duy” (“thought experiments”) để sinh viên thực hiện là một hình thức đặt câu hỏi khác không chỉ làm rõ các khái niệm, mà còn xây dựng thói quen tư duy phản biện tốt. Tuy nhiên, bất kỳ ai quen thuộc với số phận của Socrates đều biết rằng con người có xu hướng phản ứng phòng thủ khi các giả định của họ bị thách thức bởi những câu hỏi dồn dập. Một gợi ý hữu ích để tránh kiểu phản ứng này là cho sinh viên đủ thời gian và không gian riêng tư để suy ngẫm câu hỏi của bạn. Nếu sinh viên cảm thấy không thoải mái vì bạn đang quan sát nỗ lực của họ hoặc vì tốc độ đặt câu hỏi quá nhanh, họ sẽ “đóng băng” (lock up) và từ chối tương tác. Đôi khi cách tốt nhất để xử lý hành vi này là đặt câu hỏi cho sinh viên, rồi nói với họ rằng bạn sẽ quay lại sau vài phút, thay vì đứng nhìn họ vật lộn trả lời câu hỏi của bạn.</li>
+<li><strong>Sẵn sàng cung cấp sự trợ giúp mà họ cần:</strong> Nếu sinh viên gặp khó khăn ở một số nhiệm vụ nhất định hoặc với cách tư duy theo một hướng nào đó, hãy dành thêm thời gian cùng họ để rèn luyện các kỹ năng này. Hãy cho họ thấy bằng những cách rất thiết thực rằng bạn sẵn sàng làm việc chăm chỉ không kém gì mức bạn đang yêu cầu họ. Lưu ý rằng điều này không có nghĩa là nhượng bộ trước những đòi hỏi được giảng bài theo lối truyền thống. Làm vậy sẽ là cho sinh viên thứ họ muốn, chứ không phải thứ họ cần. Thay vào đó, điều này có nghĩa là tập trung trực tiếp vào bất kỳ điểm yếu nào đang cản trở sự phát triển của họ với tư cách người học, và nỗ lực quyết liệt để củng cố những điểm yếu đó. Nếu điều đó đồng nghĩa với việc dành thời gian đọc cùng những sinh viên nói rằng họ không thể hiểu văn bản, thì đó chính là công việc của bạn với tư cách là người thầy của họ.</li>
+<li><strong>Không gì xây dựng sự tự tin và xua tan nỗi lo âu hiệu quả bằng thành công:</strong> Hãy nhắc nhở sinh viên của bạn về những thử thách mà họ đã vượt qua và những tiến bộ mà họ đã đạt được.</li>
+<li><strong>Hãy kiên nhẫn:</strong> Chính người sinh viên hiện đang phàn nàn về việc phải đọc tài liệu, phải suy nghĩ độc lập và giải quyết các bài toán hóc búa rồi sẽ quay lại cảm ơn bạn nhiều năm sau đó. Cũng giống như việc bạn kỳ vọng họ biết nghĩ dài hạn khi còn ngồi trong lớp học của bạn, bạn cũng cần suy nghĩ dài hạn về sự trân trọng của họ đối với các tiêu chuẩn và nỗ lực của bạn. Giáo dục mang tính chuyển hóa là một cuộc chạy marathon, không phải một cuộc chạy nước rút!</li>
+</ul>
+
+<a class="page-marker" id="p3202" href="../liii.pdf#page=3229" target="_blank" rel="noopener" title="Mở trang gốc PDF 3229 (Trang sách 3202) trong liii.pdf">Trang 3202 ↗ PDF</a>
+
+<h2 id="s-d-2">D.2 Giảng dạy thực hành kỹ thuật (công tác phòng thí nghiệm) (Teaching technical practices (labwork))</h2>
+
+<p>Thực hành phòng thí nghiệm (labwork) là một phần thiết yếu của bất kỳ chương trình giảng dạy dựa trên khoa học nào. Ở đây, có thể thực hiện nhiều cải tiến so với mô hình giáo dục “tiêu chuẩn” nhằm nâng cao khả năng tiếp thu của sinh viên. Trong các khóa học Đo lường &amp; Điều khiển (Instrumentation) dành cho sinh viên của tôi, tôi cấm sử dụng các hệ thống “mô hình huấn luyện” (trainer systems) dựng sẵn và các bài thực hành đặc trưng bởi những chỉ dẫn từng bước (step-by-step instructions). Thay vào đó, tôi cho sinh viên tự xây dựng các hệ thống thiết bị đo lường hoạt động thực tế. Trọng tâm của phương pháp này là một hệ thống “đa vòng” (multiple-loop system) trải rộng trên một khu vực địa lý lớn nhất có thể trong thực tế, với đủ loại thiết bị đo lường kết nối về một khu vực phòng điều khiển (control room) tập trung. Không thiết bị nào cần phải thực hiện một mục đích sản xuất thực tế nào, vì mục tiêu của hệ thống đa vòng là để sinh viên tìm hiểu về chính các thiết bị đo lường đó.</p>
+
+<p>Một mô hình cho hệ thống đa vòng có thể trông giống như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3229_f01"><img src="../assets/images/appD/p3229_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3202" /><figcaption>Hình minh họa — Trang sách 3202</figcaption></figure>
+
+<p>Các thiết bị đo lường có thể được nhóm lại với nhau để tạo thành các hệ thống điều khiển hoàn chỉnh hoặc không, vì điều khiển quá trình (process control) không nhất thiết là mục đích của hệ thống này. Mục đích chính của một hệ thống thiết bị đa vòng là cung cấp cơ sở hạ tầng để sinh viên khảo sát các thiết bị đo lường tách biệt khỏi động lực học (dynamics) của một quá trình đang vận hành. Việc tách rời phần điều khiển khỏi quá trình thoạt đầu có vẻ phản tác dụng, nhưng thực tế nó mang lại trải nghiệm học tập phong phú và linh hoạt. Sinh viên có thể đo các tín hiệu thiết bị (instrument signals) và đối chiếu chúng với các phép đo vật lý thực tế, đưa thiết bị vào hoặc ra khỏi trạng thái vận hành (in and out of service), kiểm tra hiệu chuẩn (calibration) thiết bị, quan sát ảnh hưởng của việc hiệu chuẩn đến độ chính xác (accuracy) và độ phân giải (resolution) của phép đo, thực hành quy trình khóa an toàn và gắn thẻ cảnh báo (lock-out and tag-out - LOTO), chẩn đoán các sự cố thiết bị do giảng viên cố tình tạo ra, thực hành lắp đặt và tháo dỡ thiết bị, tháo bỏ dây cũ và kéo dây mới vào vị trí, thực hành phác thảo và chỉnh sửa sơ đồ vòng điều khiển (loop diagrams), cùng nhiều công việc thực tế khác mà không phải cân đối với yêu cầu của một quá trình đang chạy. Hệ thống có thể được thay đổi bất cứ lúc nào khi cần thiết, vì không có các ràng buộc vận hành quá trình nào hạn chế
+
+<a class="page-marker" id="p3203" href="../liii.pdf#page=3230" target="_blank" rel="noopener" title="Mở trang gốc PDF 3230 (Trang sách 3203) trong liii.pdf">Trang 3203 ↗ PDF</a>
+
+công tác bảo trì (maintenance operations). Ưu điểm cơ bản của một hệ thống thiết bị không gắn với quá trình thực tế (process-less instrument system) là không có giới hạn của quá trình làm hạn chế các mục tiêu giáo dục. Theo nghĩa này, nó linh hoạt tương đương với một phần mềm mô phỏng trên máy tính, nhưng có lợi thế là sử dụng các linh kiện thực tế ngoài đời thực.</p>
+
+<p>Năm học đầu tiên tôi thử xây dựng một hệ thống như vậy cùng sinh viên của mình là niên khóa 2002–2003. Hệ thống của chúng tôi gần như không tốn chi phí nào<sup>5</sup>, với tủ bảng điều khiển (control panel) được chế tạo từ một vỏ tủ điện bằng sợi thủy tinh (fiberglass electrical enclosure) bỏ đi và hệ thống dây dẫn vòng dòng 4-20 mA (4-20 mA loop wiring) được tận dụng từ các cuộn cáp truyền thông dữ liệu loại 5 (category-5 data communications cable) bị thải loại (bốn cặp dây xoắn trên mỗi sợi cáp). Chúng tôi bấm ghim các tuyến cáp dọc theo tường phòng thí nghiệm và sử dụng các cụm cầu đấu dây (terminal block assemblies) giá rẻ để tạo điểm nối giữa các tuyến cáp trục cat-5 (trunk cables) và dây cáp của từng thiết bị riêng lẻ. Những vòng đo lường đầu tiên được xây dựng trên hệ thống này bao gồm:</p>
+
+<aside class="footnote">
+<p><sup>5</sup> Tất nhiên, chúng tôi phải có sẵn nhiều thiết bị đo lường để lắp đặt vào hệ thống vòng này, và các thiết bị đo lường công nghiệp không hề rẻ. Ý của tôi là phần cơ sở hạ tầng gồm bảng điều khiển, cáp trục, dây dẫn hiện trường (field wiring), cầu đấu dây, v.v. có chi phí rất thấp. Nếu một chương trình đào tạo Đo lường &amp; Điều khiển đã có sẵn một loạt thiết bị hiện trường (field instruments) cho sinh viên thực hành trong phòng thí nghiệm, thì việc tích hợp các thiết bị này vào một hệ thống đa vòng sát với thực tế sẽ chẳng tốn kém bao nhiêu so với việc để sinh viên thao tác trên từng thiết bị riêng lẻ trên bàn thí nghiệm hoặc lắp đặt trong các mô-đun “huấn luyện” chuyên dụng.</p>
+</aside>
+
+<ul>
+<li>Đo áp suất bình tích khí máy nén khí (air compressor receiver tank pressure measurement) – chỉ đo lường</li>
+<li>Đo nhiệt độ máy nén khí (air compressor temperature measurement) – chỉ đo lường</li>
+<li>Đo áp suất khí nén đã điều áp (khí dịch vụ) (regulated (service) air pressure measurement) – chỉ đo lường</li>
+<li>Đo mức nước bồn rửa (wash basin water level measurement) – chỉ đo lường</li>
+<li>Điều khiển mức và nhiệt độ cột nước (water column level and temperature control) – đo lường và điều khiển</li>
+<li>Điều khiển áp suất bình chứa khí (air reservoir pressure control) – đo lường và điều khiển</li>
+</ul>
+
+<p>Bốn vòng thiết bị đầu tiên trong số này mang tính “cố định” (permanent) ở chỗ chúng không bao giờ bị tháo rời một khi đã lắp đặt. Hệ thống điều khiển mức nước và nhiệt độ là phần bổ sung sau đó được thực hiện vào cuối năm học. Nó bắt đầu như một hệ thống khí nén (pneumatic system), sau đó được nâng cấp lên điện tử (bộ điều khiển số đơn vòng - single-loop digital controller), rồi chuyển sang quá trình điều khiển bằng PLC (PLC-controlled process), và cuối cùng là quá trình điều khiển bằng hệ thống điều khiển phân tán DCS (DCS-controlled process). Hệ thống điều khiển áp suất khí cũng tương tự như vậy. Trong suốt thời gian đó, chúng tôi giữ nguyên các bình chứa quá trình (process vessels) và các thiết bị hiện trường (field instruments) tại chỗ, sử dụng cùng một hệ thống ống dẫn và dây tín hiệu, chỉ thay đổi các thiết bị điều khiển ở đầu kia của đường ống và dây dẫn đó.</p>
+
+<p>Ngoài sáu vòng cố định và bán cố định này, sinh viên sử dụng hệ thống trong suốt cả năm để đấu nối từng thiết bị riêng lẻ phục vụ hiệu chuẩn vòng đo (loop calibration). Thông thường không có chức năng điều khiển nào tham gia, vì các em chỉ đang tìm hiểu từng thiết bị riêng lẻ và chưa sẵn sàng cho một hệ thống điều khiển hoàn chỉnh. Mỗi khi có một bộ chuyển đổi tín hiệu (transducer) cần hiệu chuẩn, một van điều khiển (control valve) cần kiểm tra, hoặc một bộ truyền tín hiệu (transmitter) cần cấu hình, tôi yêu cầu các em đấu nối nó vào hệ thống vòng và lập tài liệu cho vòng đó bằng sơ đồ vòng chuẩn ISA (ISA standard loop diagrams). Sau đó, tôi sẽ tạo lỗi (fault) cho các vòng của các em (thường là lỗi điện bằng cách tạo hở mạch hoặc ngắn mạch trên dây tín hiệu, hoặc lỗi khí nén bằng cách tạo rò rỉ hay nhét nút tai bằng xốp vào ống dẫn) và yêu cầu các em tìm và khắc phục sự cố (troubleshoot) các vòng đó bằng thiết bị đo kiểm thực tế, ghi chép lại các bước chẩn đoán để chấm điểm. Sau khi chạy thử (commissioning), hiệu chuẩn và khắc phục sự cố thành công, sinh viên tháo dỡ vòng đấu nối đó để các thiết bị có thể được tái sử dụng cho một vòng khác.</p>
+
+<p>Hệ thống thiết bị đo lường đa vòng của chúng tôi – mặc dù vẻ ngoài thô sơ và chi phí thấp – đã cực kỳ thành công với vai trò là một công cụ giáo dục. Sinh viên của tôi đã thu được lượng lớn kiến thức và kỹ năng thực hành bên cạnh lý thuyết cơ bản. Các nguyên lý trừu tượng về đo lường và ứng dụng thiết bị đo lường
+
+<a class="page-marker" id="p3204" href="../liii.pdf#page=3231" target="_blank" rel="noopener" title="Mở trang gốc PDF 3231 (Trang sách 3204) trong liii.pdf">Trang 3204 ↗ PDF</a>
+
+đã “trở nên sống động” đối với các em khi các em tận mắt thấy các mảnh ghép kết nối với nhau để tạo nên một hệ thống hoạt động. Bản chất phân tán có chủ đích của hệ thống – với bảng điều khiển đặt ở một góc xa của phòng và các thiết bị hiện trường bố trí rải rác khắp phần còn lại của căn phòng – buộc sinh viên phải tư duy và làm việc theo cách giống với môi trường làm việc thực tế hơn nhiều. Có những ngày các em hào hứng làm việc trên hệ thống này đến mức tôi phải thuyết phục mãi các em mới chịu rời lớp khi buổi học kết thúc!</p>
+
+<p>Vào mùa hè năm 2006, tôi đã nâng cấp hệ thống vòng đo để bổ sung một bảng điều khiển phòng điều khiển bằng kim loại kích thước \(12\text{ ft} \times 8\text{ ft}\) (do một nhà máy giấy địa phương tài trợ), một cụm trạm máy tính làm bàn điều khiển cho hệ thống DCS và SCADA (SCADA system consoles), các cụm cầu đấu dây tiêu chuẩn công nghiệp đặt trong vỏ tủ điện, cùng nhiều tuyến ống luồn dây điện (electrical conduit runs) giữa các vị trí khác nhau trong phòng thí nghiệm để cho phép kéo dây và cáp mới. Sinh viên vẫn phải đấu nối từng thiết bị mà các em học vào hệ thống, cấu hình màn hình gắn trên bảng điều khiển hoặc màn hình trên máy tính để ghi nhận biến đo được (measured variable) theo đúng đơn vị kỹ thuật (hoặc để nhận tín hiệu điều khiển nếu thiết bị đang xét là phần tử điều khiển cuối - final control element). Việc xây dựng các hệ thống điều khiển hoạt động thực tế (gồm bộ truyền tín hiệu, bộ điều khiển, van hoặc động cơ) trở nên khá dễ dàng với cơ sở hạ tầng sẵn có này. Bản chất phân tán về mặt địa lý của hệ thống rất phù hợp cho việc thực hành tìm và khắc phục sự cố sát thực tế, trong đó sinh viên làm việc theo nhóm (liên lạc với nhau qua bộ đàm cầm tay - hand-held radios) để chẩn đoán các sự cố được cố tình cài cắm vào hệ thống.</p>
+
+<p>Một tính năng mới của hệ thống đa vòng năm 2006 là nó bao gồm cả truyền thông số (digital communication) bên cạnh truyền tín hiệu tương tự 4-20 mA (analog signaling). Nhiều bộ chia mạng Ethernet (Ethernet hubs) đã được lắp đặt khắp phòng thí nghiệm, kết nối liên thông với nhau để tạo thành một mạng 10 Mbps duy nhất liên kết các máy tính cá nhân với các bộ điều khiển vòng (loop controllers) và các PLC. Cáp loại 5 không chuyên dụng (non-dedicated category 5 cabling) cũng được dùng cho truyền thông RS-232 và RS-485 giữa các thiết bị nối tiếp (ví dụ như các mô-đun thu thập dữ liệu - data acquisition modules) khi cần thiết. Hệ thống dây dẫn FOUNDATION Fieldbus cũng được lắp đặt (cáp đôi dây có bọc chống nhiễu với trở kháng đặc tính \(100\ \Omega\)), cho phép kết nối liên thông các thiết bị hiện trường hoàn toàn kỹ thuật số như các bộ truyền tín hiệu và các bộ định vị van kỹ thuật số (digital valve positioners).</p>
+
+<p>Các bức ảnh sau đây cho thấy diện mạo của hệ thống đa vòng mới (năm 2006), bắt đầu với cụm bảng điều khiển và trạm máy tính. Hai thành phần này tạo thành “khu vực phòng điều khiển” (control room area) của phòng thí nghiệm:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3231_f01"><img src="../assets/images/appD/p3231_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3204" /><figcaption>Hình minh họa — Trang sách 3204</figcaption></figure>
+
+<a class="page-marker" id="p3205" href="../liii.pdf#page=3232" target="_blank" rel="noopener" title="Mở trang gốc PDF 3232 (Trang sách 3205) trong liii.pdf">Trang 3205 ↗ PDF</a>
+
+<p>Ở một khu vực khác của phòng thí nghiệm là bảng điều khiển khí nén (pneumatic control panel) và một tủ chứa giá đỡ vào/ra của hệ thống điều khiển phân tán (DCS I/O rack):</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3232_f01"><img src="../assets/images/appD/p3232_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3205" /><figcaption>Hình minh họa — Trang sách 3205</figcaption></figure>
+
+<a class="page-marker" id="p3206" href="../liii.pdf#page=3233" target="_blank" rel="noopener" title="Mở trang gốc PDF 3233 (Trang sách 3206) trong liii.pdf">Trang 3206 ↗ PDF</a>
+
+<p>Phần diện tích còn lại của phòng thí nghiệm được dành làm “khu vực hiện trường” (field area), nơi các thiết bị hiện trường được lắp đặt và các đường dây (hoặc ống dẫn) chạy tới kết nối các thiết bị đó với các thiết bị hiển thị và/hoặc điều khiển từ xa:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3233_f01"><img src="../assets/images/appD/p3233_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3206" /><figcaption>Hình minh họa — Trang sách 3206</figcaption></figure>
+
+<p>Lưu ý việc sử dụng phần cứng thanh giằng kim loại (metal strut hardware) để tạo thành khung gắn các thiết bị đo lường, và việc sử dụng ống ruột gà mềm kín nước (flexible liquid-tight conduit) để nối các thiết bị hiện trường vào các đoạn ống luồn dây cứng nhằm đảm bảo dây dẫn vòng đo không bao giờ bị lộ ra ngoài.</p>
+
+<a class="page-marker" id="p3207" href="../liii.pdf#page=3234" target="_blank" rel="noopener" title="Mở trang gốc PDF 3234 (Trang sách 3207) trong liii.pdf">Trang 3207 ↗ PDF</a>
+
+<p>Một giải pháp thay thế ít tốn kém hơn<sup>6</sup> cho thanh giằng kim loại là giá kệ chứa hàng công nghiệp tiêu chuẩn (standard industrial pallet racking), các ví dụ minh họa ở đây có gắn ống 2 inch để lắp đặt thiết bị đo lường, và các hộp tủ điện gắn kèm để đi dây và đấu nối cáp thiết bị:</p>
+
+<aside class="footnote">
+<p><sup>6</sup> Khi tôi xây dựng hệ thống vòng đo giáo dục hoàn chỉnh đầu tiên vào năm 2006 tại Cao đẳng Kỹ thuật Bellingham (Bellingham Technical College) ở bang Washington (tôi đã dựng một nguyên mẫu thô sơ vào năm 2003), tôi chọn thanh giằng kim loại Cooper B-Line vì nó có vẻ là lựa chọn tự nhiên cho ứng dụng này. Mãi đến năm 2009 khi cần mở rộng và nâng cấp hệ thống vòng đo để đáp ứng nhiều sinh viên hơn, tôi mới tình cờ nảy ra ý tưởng dùng giá kệ pallet làm vật liệu khung đỡ. Giá kệ pallet đã qua sử dụng rất sẵn có và rất rẻ so với việc xây dựng một kết cấu tương đương bằng thanh giằng kim loại. Như các bức ảnh này cho thấy, tôi vẫn dùng thanh giằng Cooper B-Line cho một số phần, nhưng phần lớn khung đỡ đơn giản là giá kệ pallet được cải biến cho ứng dụng phi truyền thống này.</p>
+</aside>
+
+<figure class="ebook-figure" data-fig-id="appD_p3234_f01"><img src="../assets/images/appD/p3234_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3207" /><figcaption>Hình minh họa — Trang sách 3207</figcaption></figure>
+
+<p>Hệ thống đa vòng được thiết kế để lắp ráp, tháo dỡ và lắp ráp lại nhiều lần khi mỗi nhóm sinh viên làm việc với một thiết bị mới. Do đó, nó luôn ở trong trạng thái thay đổi liên tục. Về bản chất, nó không hẳn là một hệ thống mà đúng hơn là một cơ sở hạ tầng để sinh viên xây dựng các vòng đo và hệ thống điều khiển hoạt động thực tế bên trong đó.</p>
+
+<a class="page-marker" id="p3208" href="../liii.pdf#page=3235" target="_blank" rel="noopener" title="Mở trang gốc PDF 3235 (Trang sách 3208) trong liii.pdf">Trang 3208 ↗ PDF</a>
+
+<p>Bên cạnh hệ thống đa vòng, phòng thí nghiệm của sinh viên tôi còn có các quá trình đang vận hành thực tế (cũng do sinh viên tự chế tạo!) mà chúng tôi cải tiến hằng năm. Một trong những quá trình như vậy là hệ thống điều khiển lưu lượng/mức/nhiệt độ nước (water flow/level/temperature control system), được trình bày dưới đây:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3235_f01"><img src="../assets/images/appD/p3235_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3208" /><figcaption>Hình minh họa — Trang sách 3208</figcaption></figure>
+
+<p>Một hệ thống khác là hệ thống máy nén tuabin (turbocompressor system), được chế tạo dựa trên bộ tăng áp động cơ diesel (diesel engine turbocharger) (được dẫn động bởi luồng khí xả của một quạt thổi khí công suất 2 mã lực - 2 horsepower air blower) và được trang bị hệ thống bôi trơn dầu có áp suất cùng thiết bị giám sát nhiệt độ/độ rung (temperature/vibration monitor):</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3235_f02"><img src="../assets/images/appD/p3235_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 3208" /><figcaption>Hình minh họa — Trang sách 3208</figcaption></figure>
+
+<a class="page-marker" id="p3209" href="../liii.pdf#page=3236" target="_blank" rel="noopener" title="Mở trang gốc PDF 3236 (Trang sách 3209) trong liii.pdf">Trang 3209 ↗ PDF</a>
+
+<p>Một quá trình cố định khác nữa là cụm giám sát công suất điện (electrical power monitoring unit) này, nơi có thể trình diễn hoạt động của rơ-le bảo vệ (quá dòng) (protective (overcurrent) relay):</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3236_f01"><img src="../assets/images/appD/p3236_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3209" /><figcaption>Hình minh họa — Trang sách 3209</figcaption></figure>
+
+<p>Các phép đo điện áp và dòng điện trong hệ thống cụ thể này có thể được tích hợp vào phần còn lại của hệ thống đa vòng bằng cách sử dụng các bộ chuyển đổi điện áp và dòng điện (voltage and current transducers) có tín hiệu ngõ ra 4-20 mA. Các rơ-le bảo vệ kỹ thuật số (digital protective relays) có thể được kết nối với hệ thống đa vòng bằng các tín hiệu truyền thông dữ liệu nối tiếp (RS-232, RS-485).</p>
+
+<p>Hệ thống đường ống quá trình (process piping) và thiết bị trên các hệ thống cố định này chỉ bị thay đổi khi thật sự cần thiết, nhưng các hệ thống điều khiển trên những quá trình đó có thể trải qua những đợt chỉnh sửa lớn mỗi năm khi một khóa sinh viên mới học các học phần liên quan đến các hệ thống này. Việc luôn có sẵn một tập hợp các hệ thống quá trình đang hoạt động trong phòng thí nghiệm cũng cung cấp cho sinh viên các ví dụ về hệ thống thiết bị đo lường thực tế để nghiên cứu khi các em lên kế hoạch xây dựng các vòng đo tạm thời của mình trong hệ thống đa vòng.</p>
+
+<a class="page-marker" id="p3210" href="../liii.pdf#page=3237" target="_blank" rel="noopener" title="Mở trang gốc PDF 3237 (Trang sách 3210) trong liii.pdf">Trang 3210 ↗ PDF</a>
+
+<h2 id="s-d-3">D.3 Giảng dạy các nguyên lý và thực hành chẩn đoán (Teaching diagnostic principles and practices)</h2>
+
+<p>Khả năng chẩn đoán (diagnostic ability) có thể nói là kỹ năng khó phát triển nhất ở một sinh viên, đồng thời cũng là kỹ năng giá trị nhất mà một kỹ thuật viên đang làm việc có thể sở hữu<sup>7</sup>. Trong mục này, tôi sẽ phác thảo một số nguyên lý và phương pháp thực hành mà giảng viên có thể áp dụng vào chương trình giảng dạy để truyền đạt cả khoa học lẫn nghệ thuật xử lý sự cố (troubleshooting) cho sinh viên của mình.</p>
+
+<p>Trước hết, chúng ta cần định nghĩa “xử lý sự cố” (troubleshooting) là gì và không phải là gì. Đó không phải là khả năng làm theo các hướng dẫn xử lý sự cố được in sẵn trong sổ tay hướng dẫn sử dụng thiết bị<sup>8</sup>. Đó cũng không phải là khả năng tuân theo một trình tự các bước cứng nhắc dường như có thể áp dụng cho bất kỳ sự cố thiết bị hay hệ thống nào<sup>9</sup>. Xử lý sự cố trước hết và trên hết là việc áp dụng thực tiễn tư duy khoa học (scientific thinking) để sửa chữa các hệ thống đang gặp trục trặc. Các nguyên tắc hình thành giả thuyết (hypothesis formation), kiểm chứng thực nghiệm (experimental testing), thu thập dữ liệu (data collection) và tái lập giả thuyết (re-formulation of hypotheses) là nền tảng của mọi quá trình phân tích nguyên nhân – kết quả (cause-and-effect analysis) chi tiết, cho dù được thực hiện bởi các nhà khoa học tiến hành nghiên cứu cơ bản, các bác sĩ chẩn đoán bệnh cho bệnh nhân, hay các kỹ thuật viên cô lập sự cố trong một hệ thống điện – cơ – hóa phức tạp. Để bất kỳ ai đạt được sự tinh thông về kỹ năng xử lý sự cố, họ cần sở hữu các phẩm chất sau:</p>
+
+<ul>
+  <li>Sự am hiểu vững chắc các nguyên lý nền tảng liên quan (ví dụ: cách mạch điện hoạt động, cách các vòng điều khiển hồi tiếp (feedback control loops) hoạt động)</li>
+  <li>Sự chú ý tỉ mỉ đến từng chi tiết</li>
+  <li>Tư duy cởi mở, sẵn sàng hành động dựa trên dẫn dắt của dữ liệu chứ không phải dựa trên những định kiến sẵn có</li>
+</ul>
+
+<p>Điểm đầu tiên trong số này được giải quyết bởi bất kỳ chương trình đào tạo đủ chặt chẽ nào. Các điểm còn lại là thói quen tư duy, được trau dồi tốt nhất qua nhiều tháng thực hành. Việc phát triển kỹ năng chẩn đoán đòi hỏi rất nhiều thời gian và luyện tập, vì vậy người làm giáo dục phải lập kế hoạch cho điều này ngay trong thiết kế chương trình giảng dạy. Chỉ rải rác một vài hoạt động xử lý sự cố xuyên suốt chương trình học, hoặc (tệ hơn nữa!) dành riêng một môn học tách biệt cho chủ đề này là chưa đủ. Xử lý sự cố phải là một nội dung được kiểm tra trong mọi kỳ thi, hiện diện trong mọi bài thực hành phòng thí nghiệm, và (lý tưởng nhất là) được đề cập đến trong mỗi ngày học tập kỹ thuật của sinh viên.</p>
+
+<p>Tư duy khoa học mang tính chẩn đoán được đặc trưng bởi một chu trình lặp đi lặp lại giữa suy luận quy nạp (inductive reasoning) và suy luận diễn dịch (deductive reasoning). Suy luận quy nạp là khả năng đi đến một kết luận tổng quát bằng cách quan sát các chi tiết cụ thể. Suy luận diễn dịch là khả năng dự đoán các chi tiết từ các nguyên lý tổng quát. Ví dụ, một sinh viên đang thực hiện suy luận diễn dịch khi kết luận rằng lỗi “hở mạch” (“open” fault) trong một mạch điện một chiều (DC) nối tiếp sẽ làm dòng điện trong mạch đó ngừng chạy. Cũng chính sinh viên đó sẽ đang tư duy quy nạp nếu họ đo được dòng điện bằng không trong một mạch DC nối tiếp và từ đó kết luận rằng có một lỗi “hở mạch” ở đâu đó bên trong mạch. Trong hai phương thức nhận thức này, quy nạp khó hơn rất nhiều vì có nhiều lời giải cùng tồn tại cho một tập dữ liệu duy nhất. Trong ví dụ mạch nối tiếp có dòng bằng không của chúng ta, suy luận quy nạp có thể dẫn người xử lý sự cố đến kết luận rằng tồn tại một lỗi hở mạch trong mạch. Tuy nhiên, một nguồn cấp không có điện (unpowered source) cũng có thể là nguyên nhân, hoặc thậm chí một ampe kế (ammeter) bị hỏng báo sai giá trị không trong khi thực tế vẫn có dòng điện.</p>
+
+<aside class="footnote">
+  <p><sup>7</sup> Một trong những lý do khiến kỹ năng chẩn đoán được đánh giá rất cao trong công nghiệp là vì có rất ít người thực sự giỏi kỹ năng này. Đây là một trường hợp kinh điển của quy luật cung – cầu thiết lập giá trị của một hàng hóa. Nhu cầu đối với các kỹ thuật viên biết cách xử lý sự cố sẽ luôn ở mức cao, bởi vì công nghệ sẽ luôn có lúc hư hỏng. Tuy nhiên, nguồn cung lại khan hiếm vì kỹ năng này rất khó giảng dạy. Sự kết hợp này đẩy giá trị của kỹ năng chẩn đoán lên một mức rất cao.</p>
+  <p><sup>8</sup> Đúng vậy, tôi thực sự đã từng nghe người ta đưa ra khẳng định này!</p>
+  <p><sup>9</sup> Chiến lược xử lý sự cố nổi tiếng “chia để trị” (“divide and conquer”), nơi kỹ thuật viên tìm cách chia đôi hệ thống để cô lập xem vấn đề nằm ở nửa nào, chỉ là một quy trình cụ thể: đơn thuần là một công cụ trong hộp đồ nghề của người chẩn đoán, chứ không cấu thành toàn bộ phương pháp chẩn đoán.</p>
+</aside>
+
+<a class="page-marker" id="p3211" href="../liii.pdf#page=3238" target="_blank" rel="noopener" title="Mở trang gốc PDF 3238 (Trang sách 3211) trong liii.pdf">Trang 3211 ↗ PDF</a>
+
+<p>Các kết luận quy nạp tiềm ẩn rủi ro vì bước nhảy từ các chi tiết cụ thể đến kết luận tổng quát luôn ẩn chứa khả năng sai sót. Các kết luận diễn dịch thì an toàn bởi vì chúng chắc chắn như chính các nguyên lý tổng quát làm nền tảng cho chúng (ví dụ: nếu tồn tại một điểm “hở mạch” trong mạch DC nối tiếp, chắc chắn sẽ không có dòng điện trong mạch). Đây là lý do tại sao các kết luận quy nạp luôn được kiểm chứng bằng các phép thử diễn dịch tiếp theo, chứ không bao giờ ngược lại. Ví dụ, nếu sinh viên suy luận quy nạp rằng một nguồn áp mất điện có thể khiến mạch DC nối tiếp có dòng bằng không, họ có thể chọn kiểm chứng giả thuyết đó bằng cách đo điện áp trực tiếp tại hai đầu cực của bộ nguồn (power supply). Nếu có điện áp, thì giả thuyết về bộ nguồn bị hỏng là sai. Nếu không có điện áp, giả thuyết đó tạm thời được xem là đúng<sup>10</sup>.</p>
+
+<p>Phương pháp khoa học (scientific method) là sự áp dụng mang tính chu kỳ của suy luận quy nạp và suy luận diễn dịch. Đầu tiên, một giả thuyết (hypothesis) được đặt ra từ việc quan sát dữ liệu (quy nạp). Tiếp theo, giả thuyết này được kiểm tra tính hợp lệ – một phép thử thực nghiệm để xem một dự đoán dựa trên giả thuyết đó có đúng hay không (diễn dịch). Nếu dữ liệu thu thập được từ phép thử thực nghiệm bác bỏ giả thuyết, nhà khoa học sẽ điều chỉnh lại giả thuyết cho phù hợp với dữ liệu mới (quy nạp) và chu trình lại lặp lại.</p>
+
+<p>Vì tư duy chẩn đoán đòi hỏi cả suy luận diễn dịch lẫn quy nạp, và suy luận diễn dịch là phương thức dễ thực hiện hơn trong hai loại, nên việc giảng viên tập trung xây dựng kỹ năng diễn dịch trước là hoàn toàn hợp lý. Điều này tương đối dễ thực hiện, chỉ đơn giản bằng cách bổ sung thêm vào phần lý thuyết và các bài tập thực hành mà sinh viên vốn đã thực hiện trong quá trình học.</p>
+
+<p>Cả bài tập chẩn đoán diễn dịch và quy nạp đều rất phù hợp với các buổi thảo luận theo phương pháp Socrates (Socratic discussions) trên lớp, nơi giảng viên đặt câu hỏi cho sinh viên và sinh viên lần lượt đề xuất câu trả lời cho các câu hỏi đó. Hai tiểu mục tiếp theo sẽ trình bày các ví dụ cụ thể cho thấy cách rèn luyện và đánh giá suy luận diễn dịch và quy nạp trong cả môi trường lớp học lẫn môi trường phòng thí nghiệm.</p>
+
+<aside class="footnote">
+  <p><sup>10</sup> Những thứ khác vẫn có thể là nguyên nhân. Chẳng hạn, một dây đo bị “đứt/hở” trên đồng hồ vạn năng (multimeter) có thể giải thích cho cả phép đo dòng điện bằng không lẫn phép đo điện áp bằng không. Khái niệm khoa học này thường khiến nhiều người bỏ sót: việc bác bỏ một giả thuyết dễ hơn nhiều so với việc chứng minh nó đúng. Trích lời Albert Einstein: “Không một lượng thực nghiệm nào có thể chứng minh tôi đúng; chỉ một thí nghiệm duy nhất có thể chứng minh tôi sai.”</p>
+</aside>
+
+<a class="page-marker" id="p3212" href="../liii.pdf#page=3239" target="_blank" rel="noopener" title="Mở trang gốc PDF 3239 (Trang sách 3212) trong liii.pdf">Trang 3212 ↗ PDF</a>
+
+<h3 id="s-d-3-1">D.3.1 Các bài tập chẩn đoán diễn dịch (Deductive diagnostic exercises)</h3>
+
+<p>Suy luận diễn dịch là quá trình một người áp dụng các nguyên lý tổng quát vào một tình huống cụ thể, dẫn đến các kết luận tất yếu về mặt logic. Trong bối cảnh các hệ thống đo lường và điều khiển (instrumentation and control systems), điều này có nghĩa là yêu cầu sinh viên dự đoán (các) hệ quả của những lỗi được chỉ định sẵn trong hệ thống. Mục đích của việc xây dựng kỹ năng này là để sinh viên có thể nhanh chóng và chính xác kiểm tra các “giả thuyết lỗi” (“fault hypotheses”) trong đầu khi phân tích một hệ thống đang gặp sự cố. Chẳng hạn, nếu họ giả định rằng một sợi cáp bị đứt, họ phải có khả năng suy diễn ra những tác động mà một sợi cáp đứt sẽ gây ra cho hệ thống nhằm xây dựng một phép kiểm tra tốt để chứng minh hoặc bác bỏ giả thuyết đó.</p>
+
+<h4>Ví dụ: dự đoán hệ quả của một lỗi đơn lẻ (predicting consequence of a single fault)</h4>
+
+<p>Ví dụ, hãy xem xét một mạch DC nối tiếp đơn giản gồm ba điện trở, loại bài tập thực hành mà người ta thường kỳ vọng sẽ thấy ngay trong tháng đầu tiên của chương trình đào tạo ngành Đo lường (Instrumentation). Một bài tập phòng thí nghiệm điển hình sẽ yêu cầu sinh viên lắp ráp một mạch DC nối tiếp ba điện trở trên bo mạch cắm thử không hàn (solderless breadboard), dự đoán các giá trị điện áp và dòng điện trong mạch, và kiểm chứng các dự đoán đó bằng đồng hồ vạn năng (multimeter). Một bài tập mẫu được minh họa ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3239_f01"><img src="../assets/images/appD/p3239_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3212" /><figcaption>Hình minh họa — Trang sách 3212</figcaption></figure>
+
+<p>Hãy lưu ý phần Phân tích lỗi (Fault Analysis) ở cuối trang này. Tại đây, sau khi giảng viên đã xác nhận tính chính xác của các dự đoán toán học và kết quả đo đồng hồ vạn năng của sinh viên, giảng viên sẽ thử thách sinh viên dự đoán tác động của một lỗi linh kiện ngẫu nhiên (theo định lượng hoặc định tính), chẳng hạn một trong các điện trở bị hỏng hở mạch (open) hoặc ngắn mạch (shorted). Sinh viên đưa ra dự đoán của mình, sau đó giảng viên mô phỏng lỗi đó trong mạch (bằng cách rút điện trở ra khỏi bo mạch cắm thử để mô phỏng lỗi “hở mạch” hoặc đặt một dây nối tắt song song với điện trở để mô phỏng lỗi “ngắn mạch”). Sau đó, sinh viên sử dụng đồng hồ vạn năng của mình để kiểm chứng các dự đoán. Nếu kết quả dự đoán không khớp với số đo thực tế, giảng viên</p>
+
+<a class="page-marker" id="p3213" href="../liii.pdf#page=3240" target="_blank" rel="noopener" title="Mở trang gốc PDF 3240 (Trang sách 3213) trong liii.pdf">Trang 3213 ↗ PDF</a>
+
+<p>làm việc cùng sinh viên để xác định lý do tại sao (các) dự đoán của họ bị sai và hy vọng khắc phục được mọi hiểu lầm dẫn đến (các) kết quả không chính xác đó. Cuối cùng, một lỗi linh kiện khác được giảng viên lựa chọn, sinh viên đưa ra dự đoán và tiến hành kiểm chứng bằng đồng hồ vạn năng. Lượng thời gian thực tế cộng thêm vào quá trình giảng viên kiểm tra hoàn thành bài thực hành của sinh viên là tương đối nhỏ, nhưng lợi ích của việc rèn luyện các quy trình chẩn đoán diễn dịch lại vô cùng to lớn.</p>
+
+<h4>Ví dụ: dự đoán hệ quả của nhiều lỗi (predicting consequences of multiple faults)</h4>
+
+<p>Một ví dụ về bài tập chẩn đoán diễn dịch nâng cao hơn, phù hợp với các giai đoạn sau trong quá trình đào tạo ngành Đo lường của sinh viên, được trình bày ở đây. Một sơ đồ vòng điều khiển (loop diagram) thể hiện hệ thống ghi nhận áp suất (pressure recording system) cho một tháp chưng cất iso-butane (iso-butane distillation column):</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3240_f01"><img src="../assets/images/appD/p3240_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3213" /><figcaption>Hình minh họa — Trang sách 3213</figcaption></figure>
+
+<p>Một bộ câu hỏi đi kèm với sơ đồ này thử thách từng sinh viên dự đoán các tác động trong hệ thống thiết bị đo phát sinh từ các lỗi đã biết trước, chẳng hạn như:</p>
+
+<ul>
+  <li>Van chặn (block valve) của PT-325 bị bỏ quên ở trạng thái đóng và van xả (bleed valve) bị bỏ quên ở trạng thái mở (dự đoán điện áp giữa TB27-16 và TB27-17)</li>
+  <li>Mối nối dây bị lỏng tại TB64-9 (dự đoán giá trị áp suất hiển thị tại PIR-325)</li>
+  <li>Cầu dao (circuit breaker) #5 bị ngắt (dự đoán dòng điện vòng (loop current) khi áp suất đặt vào là 50 PSI)</li>
+</ul>
+
+<p>Với mỗi lỗi giả định được đưa ra, chỉ có duy nhất một kết luận đúng cho bất kỳ câu hỏi nào. Điều này giúp các bài tập diễn dịch trở nên rõ ràng, không mơ hồ khi đánh giá.</p>
+
+<a class="page-marker" id="p3214" href="../liii.pdf#page=3241" target="_blank" rel="noopener" title="Mở trang gốc PDF 3241 (Trang sách 3214) trong liii.pdf">Trang 3214 ↗ PDF</a>
+
+<h4>Ví dụ: xác định các lỗi có thể xảy ra (identifying possible faults)</h4>
+
+<p>Một dạng bài toán xử lý sự cố diễn dịch có tính thử thách cao hơn, dễ dàng đưa vào bài tập về nhà hoặc bài thi, được trình bày ở đây. Bài toán yêu cầu sinh viên xem xét một danh sách các lỗi tiềm ẩn và đánh dấu mỗi lỗi là “có thể” (“possible”) hay “không thể” (“impossible”) dựa trên việc liệu từng lỗi đó có khả năng độc lập giải thích cho toàn bộ các triệu chứng (symptoms) trong hệ thống hay không:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3241_f01"><img src="../assets/images/appD/p3241_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3214" /><figcaption>Hình minh họa — Trang sách 3214</figcaption></figure>
+
+<p>Đây vẫn là một bài tập tư duy diễn dịch bởi vì từng lỗi đã được cung cấp sẵn cho sinh viên, và vấn đề chỉ là suy diễn để xác định xem từng lỗi được đề xuất này có khả năng giải thích cho các triệu chứng hay không. Sinh viên chỉ cần áp dụng các quy tắc tổng quát của mạch điện để xác định xem mỗi lỗi này có gây ra hành vi mạch như đã báo cáo hay không.</p>
+
+<p>Đúng với bản chất của mọi bài toán diễn dịch, chỉ có thể có một đáp án đúng duy nhất cho mỗi lỗi được đề xuất. Điều này giúp bài tập dễ chấm điểm và không gây tranh cãi, đồng thời mài giũa những kỹ năng chẩn đoán hết sức quan trọng.</p>
+
+<a class="page-marker" id="p3215" href="../liii.pdf#page=3242" target="_blank" rel="noopener" title="Mở trang gốc PDF 3242 (Trang sách 3215) trong liii.pdf">Trang 3215 ↗ PDF</a>
+
+<p>Một trong những lợi ích của dạng bài toán phân tích lỗi này là nó đòi hỏi sinh viên phải xem xét tất cả các hệ quả của một lỗi được đề xuất. Để một lỗi được coi là “có thể” (“possible”), nó phải giải thích được tất cả các triệu chứng, chứ không chỉ một triệu chứng đơn lẻ. Một ví dụ của dạng bài toán này được thấy ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3242_f01"><img src="../assets/images/appD/p3242_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3215" /><figcaption>Hình minh họa — Trang sách 3215</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="appD_p3242_f02"><img src="../assets/images/appD/p3242_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 3215" /><figcaption>Hình minh họa — Trang sách 3215</figcaption></figure>
+
+<p>Một số lỗi khác nhau có khả năng làm đồng hồ đo chỉ giá trị âm lớn (ngắn mạch R1, hở mạch R2, hở mạch R3, ngắn mạch R4), nhưng chỉ có hai lỗi có khả năng làm được điều này mà không làm ảnh hưởng đến điện áp bình thường (6 V) giữa các điểm đo D và B: hở mạch R3 hoặc ngắn mạch R4. Thói quen đơn giản là kiểm tra xem lỗi được đề xuất có giải thích được toàn bộ các tình trạng biểu kiến (apparent conditions) hay không chứ không chỉ một vài tình trạng là điều thiết yếu để xử lý sự cố hiệu quả.</p>
+
+<a class="page-marker" id="p3216" href="../liii.pdf#page=3243" target="_blank" rel="noopener" title="Mở trang gốc PDF 3243 (Trang sách 3216) trong liii.pdf">Trang 3216 ↗ PDF</a>
+
+<p>Cùng một định dạng câu hỏi này có thể dễ dàng áp dụng cho hầu hết mọi hệ thống, không chỉ riêng mạch điện. Hãy xem xét ví dụ sau đây, xác định các lỗi có thể so với không thể trên một hệ thống tháp rửa khí thải (exhaust scrubber system):</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3243_f01"><img src="../assets/images/appD/p3243_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3216" /><figcaption>Hình minh họa — Trang sách 3216</figcaption></figure>
+
+<p>Bài tập này đặc biệt hay bởi vì nó đòi hỏi sinh viên phải xác định tác động (action) của bộ điều khiển mức (level controller - LC) trước khi có thể phân tích một số lỗi được đề xuất. Trong trường hợp này, bộ điều khiển mức phải là loại tác động thuận (direct-acting), để mức chất lỏng tăng bên trong tháp rửa khí sẽ tạo ra tín hiệu khí nén tăng dần gửi đến van cấp khí để mở (air-to-open - ATO), cho phép xả nhiều chất lỏng ra khỏi tháp rửa khí hơn nhằm</p>
+
+<a class="page-marker" id="p3217" href="../liii.pdf#page=3244" target="_blank" rel="noopener" title="Mở trang gốc PDF 3244 (Trang sách 3217) trong liii.pdf">Trang 3217 ↗ PDF</a>
+
+<p>ổn định mức. Nếu không biết rằng bộ điều khiển mức thuộc loại tác động thuận, sẽ không thể nào kết luận được tác động của việc mất nguồn khí cấp cho bộ truyền mức (level transmitter - LT), vốn là lỗi đầu tiên được đề xuất trong bảng.</p>
+
+<a class="page-marker" id="p3218" href="../liii.pdf#page=3245" target="_blank" rel="noopener" title="Mở trang gốc PDF 3245 (Trang sách 3218) trong liii.pdf">Trang 3218 ↗ PDF</a>
+
+<h4>Ví dụ: đánh giá giá trị của nhiều phép kiểm tra chẩn đoán (assessing value of multiple diagnostic tests)</h4>
+
+<p>Một biến thể trên chủ đề xác định tính khả dĩ của các lỗi được đề xuất là đánh giá mức độ hữu ích của các phép kiểm tra chẩn đoán (diagnostic tests) được đề xuất. Nói cách khác, sinh viên được cung cấp một kịch bản trong đó hệ thống đang gặp trục trặc, nhưng thay vì chọn một tập hợp các lỗi đề xuất là có thể hoặc không thể, sinh viên phải xác định xem một tập hợp các phép kiểm tra được đề xuất có liên quan về mặt chẩn đoán (diagnostically relevant) hay không. Một ví dụ về dạng này trong một mạch điện trở hỗn hợp nối tiếp – song song đơn giản được trình bày ở đây:</p>
+
+<blockquote>
+  <p>Giả sử một vôn kế (voltmeter) đo được 0 V giữa các điểm đo E và F trong mạch này. Hãy xác định giá trị chẩn đoán của từng phép kiểm tra sau đây. Giả sử chỉ có duy nhất một lỗi trong hệ thống, bao gồm bất kỳ một linh kiện đơn lẻ nào hoặc bất kỳ một sợi dây/cáp/ống đơn lẻ nào nối các linh kiện với nhau. Nếu một phép kiểm tra được đề xuất có thể cung cấp thông tin mới giúp bạn xác định vị trí và/hoặc bản chất của lỗi duy nhất đó, hãy đánh dấu “có” (“yes”). Ngược lại, nếu một phép kiểm tra được đề xuất không tiết lộ thêm bất kỳ điều gì liên quan đến việc xác định lỗi (đã có thể suy ra được từ các phép đo và triệu chứng đã cho từ trước), hãy đánh dấu “không” (“no”).</p>
+</blockquote>
+
+<figure class="ebook-figure" data-fig-id="appD_p3245_f01"><img src="../assets/images/appD/p3245_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3218" /><figcaption>Hình minh họa — Trang sách 3218</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="appD_p3245_f02"><img src="../assets/images/appD/p3245_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 3218" /><figcaption>Hình minh họa — Trang sách 3218</figcaption></figure>
+
+<p>Dạng bài toán chẩn đoán này thường khó giải hơn nhiều so với việc chỉ đơn thuần xác định tính khả dĩ của các lỗi được đề xuất. Để giải dạng bài toán này, trước tiên sinh viên phải tự xác định tất cả các lỗi linh kiện có thể xảy ra, và sau đó đánh giá xem mỗi phép kiểm tra được đề xuất có cung cấp thông tin mới hữu ích để xác định lỗi nào trong số các lỗi có thể đó là lỗi thực tế hay không.</p>
+
+<a class="page-marker" id="p3219" href="../liii.pdf#page=3246" target="_blank" rel="noopener" title="Mở trang gốc PDF 3246 (Trang sách 3219) trong liii.pdf">Trang 3219 ↗ PDF</a>
+
+<p>Trong bài toán ví dụ này, thực chất chỉ có một vài lỗi có thể xảy ra: nguồn cấp bị mất điện (dead source), điện trở R1 bị hở mạch, điện trở R2 bị ngắn mạch, điện trở R3 bị ngắn mạch, hoặc một dây nối bị đứt (hở mạch kết nối) ở đâu đó trong vòng E-B-A-C-D-F.</p>
+
+<p>Phép kiểm tra được đề xuất đầu tiên – đo điện áp giữa điểm A và điểm B – sẽ hữu ích vì nó cho ra các kết quả khác nhau tùy thuộc vào việc đó là lỗi nguồn mất điện, hở R1, ngắn mạch R2 hay ngắn mạch R3 so với lỗi hở mạch giữa A-E hoặc giữa C-F. Bất kỳ lỗi nào thuộc nhóm đầu đều sẽ cho kết quả 0 V giữa A và B, trong khi bất kỳ lỗi nào thuộc nhóm sau đều sẽ cho toàn bộ điện áp nguồn (full source voltage) giữa A và B.</p>
+
+<p>Phép kiểm tra được đề xuất tiếp theo – đo điện áp giữa điểm J và điểm K – sẽ vô ích vì chúng ta đã biết trước kết quả sẽ là gì: 0 V. Kết quả của phép kiểm tra được đề xuất này sẽ luôn giống nhau bất kể lỗi nào trong số các lỗi có thể gây ra điện áp 0 V giữa hai điểm E và F đang tồn tại, điều đó có nghĩa là nó sẽ không làm sáng tỏ thêm điều gì mới về bản chất hoặc vị trí của lỗi.</p>
+
+<p>Mặc dù rất thử thách, dạng bài tập chẩn đoán diễn dịch này vẫn dễ tổ chức thực hiện và rõ ràng khi chấm điểm, khiến nó rất phù hợp cho các bài kiểm tra viết.</p>
+
+<h2 id="s-d-3-2">D.3.2 Bài tập chẩn đoán quy nạp (Inductive diagnostic exercises)</h2>
+
+<p>Suy luận quy nạp (inductive reasoning) là quá trình một người rút ra các nguyên lý tổng quát từ một tình huống cụ thể. Trong bối cảnh các hệ thống đo lường và điều khiển (instrumentation and control systems), điều này có nghĩa là yêu cầu học viên đề xuất các lỗi (faults) để giải thích cho các triệu chứng (symptoms) và dữ liệu cụ thể đo được trong hệ thống. Đây chính là công việc xử lý sự cố (troubleshooting) thực tế, trái ngược với chẩn đoán suy diễn (deductive diagnosis) vốn chỉ là một kỹ năng bổ trợ giúp việc xử lý sự cố đạt hiệu quả.</p>
+
+<p>Mặc dù các bài tập thực hành trực tiếp (hands-on exercises) là phương pháp tốt nhất để phát triển kỹ năng chẩn đoán quy nạp, phần lớn việc giảng dạy và đánh giá vẫn có thể được thực hiện dưới dạng bài viết trên giấy.</p>
+
+<a class="page-marker" id="p3220" href="../liii.pdf#page=3247" target="_blank" rel="noopener" title="Mở trang gốc PDF 3247 (Trang sách 3220) trong liii.pdf">Trang 3220 ↗ PDF</a>
+
+<h3 id="s-v-d-xu-t-l-i-trong-s-v">Ví dụ: Đề xuất lỗi trong sơ đồ vòng điều khiển (proposing faults in loop diagram)</h3>
+
+<p>Câu hỏi kiểm tra sau đây là một mẫu bài tập chẩn đoán quy nạp được trình bày dưới dạng bài viết:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3247_f01"><img src="../assets/images/appD/p3247_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3220" /><figcaption>Hình minh họa — Trang sách 3220</figcaption></figure>
+
+<p>Ở đây, học viên phải xác định hai lỗi có khả năng xảy ra để giải thích cho toàn bộ các triệu chứng được biểu hiện. Có nhiều hơn hai loại lỗi khác nhau có thể xảy ra<sup>11</sup>, nhưng học viên chỉ cần chỉ ra hai lỗi mà mỗi lỗi có khả năng độc lập khiến bộ điều khiển (controller) ghi nhận lưu lượng bằng không trong khi lẽ ra phải ghi nhận lớn hơn 2 GPH.</p>
+
+<aside class="footnote">
+<p><sup>11</sup> Kẹt bánh công tác tuabin (turbine wheel) trong lưu lượng kế (flowmeter), hỏng cuộn thu tín hiệu (pickup coil) trong lưu lượng kế, đứt dây trong cáp FT-112 hoặc cặp dây số 1 của cáp số 3 (giả sử màn hình hiển thị của bộ điều khiển lưu lượng (flow controller) không được cấu hình để hiển thị dưới 0% trong trạng thái hở vòng (open-loop condition)), v.v.</p>
+</aside>
+
+<a class="page-marker" id="p3221" href="../liii.pdf#page=3248" target="_blank" rel="noopener" title="Mở trang gốc PDF 3248 (Trang sách 3221) trong liii.pdf">Trang 3221 ↗ PDF</a>
+
+<h3 id="s-v-d-x-l-s-c-o-virtua">Ví dụ: “Xử lý sự cố ảo” (“virtual troubleshooting”)</h3>
+
+<p>Một hoạt động bổ trợ tuyệt vời cho bất kỳ bài thực hành xử lý sự cố nào là cho học viên thực hiện bài tập “xử lý sự cố ảo” (“virtual troubleshooting”) cùng với bạn — người hướng dẫn. Loại hình hoạt động này không thể tự luyện tập một mình, mà đòi hỏi sự tham gia của một người đã biết trước đáp án. Bài tập có thể được thực hiện với từng học viên riêng lẻ hoặc theo nhóm.</p>
+
+<p>Một bài tập “xử lý sự cố ảo” bắt đầu bằng một sơ đồ nguyên lý (schematic diagram) của hệ thống như hình dưới đây, có ghi nhãn rõ ràng các điểm kiểm tra (test points) và/hoặc các cầu đấu dây (terminal blocks) để xác định vị trí tiến hành các phép đo kiểm tra chẩn đoán:</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3248_f01"><img src="../assets/images/appD/p3248_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3221" /><figcaption>Hình minh họa — Trang sách 3221</figcaption></figure>
+
+<p>Mỗi học viên có một bản sao của sơ đồ, và người hướng dẫn cũng vậy. Ngoài ra, người hướng dẫn đã xác định sẵn một lỗi thực tế bên trong hệ thống này và nắm rõ toàn bộ tác động của lỗi đó. Nói cách khác, người hướng dẫn có thể trả lời ngay lập tức cho học viên biết giá trị điện áp đo được giữa hai điểm kiểm tra bất kỳ là bao nhiêu, hậu quả của việc đấu tắt (jumpering) một cặp điểm kiểm tra sẽ là gì, điều gì sẽ xảy ra khi nhấn một nút nhấn (pushbutton), v.v.</p>
+
+<p>Hoạt động bắt đầu bằng một bản tóm tắt ngắn gọn về sự cố trục trặc của hệ thống do người hướng dẫn tường thuật. Sau đó, các học viên đề xuất các phép kiểm tra chẩn đoán cho người hướng dẫn, và người hướng dẫn sẽ phản hồi lại cho từng học viên kết quả của các phép kiểm tra đó. Khi học viên thu thập dữ liệu về vấn đề, họ phải có khả năng thu hẹp phạm vi tìm kiếm để tìm ra lỗi, lựa chọn các phép kiểm tra phù hợp nhằm xác định bản chất và vị trí chính xác của lỗi. Sau đó, người hướng dẫn có thể đánh giá năng lực chẩn đoán của từng học viên dựa trên số lượng phép kiểm tra và trình tự thực hiện chúng.</p>
+
+<p>Khi được thực hiện trong lớp học với một nhóm lớn học viên, hoạt động này thực sự rất thú vị!</p>
+
+<a class="page-marker" id="p3222" href="../liii.pdf#page=3249" target="_blank" rel="noopener" title="Mở trang gốc PDF 3249 (Trang sách 3222) trong liii.pdf">Trang 3222 ↗ PDF</a>
+
+<h3 id="s-v-d-c-c-l-i-th-c-t-tr-n-b-ng">Ví dụ: Các lỗi thực tế trên bảng mạch cắm không hàn (realistic faults in solderless breadboards)</h3>
+
+<p>Bảng mạch cắm không hàn (solderless breadboards) được sử dụng phổ biến trong giảng dạy điện tử cơ bản vì chúng cho phép học viên lắp ráp nhanh chóng và hiệu quả nhiều mạch điện khác nhau bằng các linh kiện có thể thay thế. Tuy bảng mạch cắm không hàn rất tuyệt vời cho việc lắp mạch điện tử nhanh, nhưng gần như không thể tạo ra một lỗi linh kiện thực tế mà lỗi đó lại không bị học viên phát hiện ngay chỉ bằng cách quan sát trực quan. Để bảng mạch cắm không hàn có thể tạo ra một kịch bản chẩn đoán thực tế, bạn phải tìm cách che giấu mạch điện nhưng vẫn cho phép tiếp cận một số điểm kiểm tra nhất định trong mạch.</p>
+
+<p>Một cách đơn giản để thực hiện điều này là chế tạo một “bộ dây kiểm tra sự cố” (“troubleshooting harness”) bao gồm một khối nhiều đầu nối (multi-terminal block) được kết nối với một sợi cáp nhiều lõi (multi-conductor cable). Học viên được hướng dẫn nối các dây khác nhau của sợi cáp này vào những điểm quan trọng trong mạch, sau đó đậy kín bảng mạch bằng một hộp năm mặt sao cho không thể nhìn thấy mạch điện nữa. Các điện áp kiểm tra được đo giữa các đầu nối trên khối đấu dây, chứ không được chạm que đo trực tiếp vào chân linh kiện trên bảng mạch (vì lúc này bảng mạch không thể tiếp cận được).</p>
+
+<p>Hình minh họa sau đây cho thấy cách làm này trông như thế nào khi áp dụng cho một mạch khuếch đại một bóng bán dẫn (single-transistor amplifier circuit):</p>
+
+<figure class="ebook-figure" data-fig-id="appD_p3249_f01"><img src="../assets/images/appD/p3249_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 3222" /><figcaption>Hình minh họa — Trang sách 3222</figcaption></figure>
+
+<p>Nếu học viên không thể phát hiện lỗi bằng mắt thường, họ buộc phải dựa vào các phép đo điện áp lấy từ các đầu nối trên khối đấu dây. Điều này khá thử thách, vì ngay cả hình dạng của các linh kiện cũng không thể nhìn thấy khi chiếc hộp đã được đậy kín. Chỉ dẫn duy nhất mà học viên có để liên hệ các điểm kiểm tra trên khối đấu dây với các điểm trong mạch là sơ đồ nguyên lý (schematic diagram); đây là một bài luyện tập rất tốt vì nó buộc học viên phải đọc hiểu và bám sát sơ đồ nguyên lý.</p>
+
+<a class="page-marker" id="p3223" href="../liii.pdf#page=3250" target="_blank" rel="noopener" title="Mở trang gốc PDF 3250 (Trang sách 3223) trong liii.pdf">Trang 3223 ↗ PDF</a>
+
+<h3 id="s-v-d-c-c-l-i-th-c-t-trong-h">Ví dụ: Các lỗi thực tế trong hệ thống thiết bị đo nhiều vòng (realistic faults in a multi-loop instrument system)</h3>
+
+<p>Toàn bộ các hệ thống thiết bị đo (instrumentation systems) cũng có thể được sử dụng để xây dựng và đánh giá năng lực chẩn đoán của từng cá nhân. Trong các học phần thực hành của tôi, học viên làm việc theo nhóm để lắp dựng các vòng đo lường và điều khiển (measurement and control loops) hoạt động thực tế bằng cách sử dụng cơ sở hạ tầng của một hệ thống nhiều vòng (multiple-loop system) (xem Phụ lục mục D.2 bắt đầu từ trang 3202 để biết mô tả chi tiết). Làm việc nhóm giúp đẩy nhanh nhiệm vụ lắp dựng từng vòng điều khiển, sao cho ngay cả một nhóm chưa có kinh nghiệm cũng có thể lắp ráp một vòng hoạt động được (bộ truyền tín hiệu (transmitter) nối với bộ hiển thị (indicator) hoặc bộ điều khiển (controller), với dây dẫn được kéo qua các ống luồn dây (conduits) và đấu nối gọn gàng lên các cầu đấu dây) chỉ trong vài giờ.</p>
+
+<p>Mỗi học viên tự vẽ sơ đồ vòng điều khiển (loop diagram) của riêng mình thể hiện tất cả các thiết bị, dây dẫn và điểm đấu nối, tuân theo các tiêu chuẩn ISA (ISA standards). Các sơ đồ vòng điều khiển này được kiểm chứng bằng cách thực hiện một buổi “rà soát thực địa” (“walk-through”) dọc theo vòng điều khiển với sự có mặt của tất cả các thành viên trong nhóm học viên. Buổi “rà soát thực địa” cho phép người hướng dẫn kiểm tra chất lượng công việc và bảo đảm mọi chỉnh sửa cần thiết đều được thực hiện trên các sơ đồ. Sau khi vòng điều khiển của mỗi nhóm đã được kiểm tra và toàn bộ sơ đồ vòng điều khiển của học viên đã được hiệu chỉnh, các sơ đồ được đặt vào một tập hồ sơ tài liệu mà tất cả học viên trong khu vực phòng thí nghiệm đều có thể truy cập.</p>
+
+<p>Một khi vòng điều khiển đã được đấu dây, hiệu chuẩn (calibrated), kiểm tra và lập hồ sơ hoàn chỉnh, nó đã sẵn sàng để được cấy lỗi. Khi một học viên sẵn sàng bắt đầu bài tập chẩn đoán của mình, học viên đó tập hợp các thành viên trong nhóm và đến gặp người hướng dẫn. Người hướng dẫn chọn một sơ đồ vòng điều khiển từ tập hồ sơ tài liệu không phải do chính học viên đó vẽ, lý tưởng nhất là của một vòng điều khiển do nhóm khác lắp dựng. Học viên cùng các bạn cùng nhóm rời khỏi phòng thí nghiệm, tạo thời gian cho người hướng dẫn cấy lỗi vào vòng điều khiển. Các lỗi có thể cấy bao gồm:</p>
+
+<ul>
+  <li>Nới lỏng các mối nối dây (loosen wire connections)</li>
+  <li>Nối tắt các mối nối dây (short wire connections) (đặt có chủ đích các sợi đồng mảnh rời để làm chập các đầu nối liền kề với nhau)</li>
+  <li>Cắt đứt cáp ở những vị trí khó nhìn thấy</li>
+  <li>Đấu dây nhầm đầu nối (terminals)</li>
+  <li>Đấu ngược cực các cặp dây (wire pairs)</li>
+  <li>Cấu hình sai dải hiệu chuẩn (calibration ranges) của thiết bị</li>
+  <li>Chèn phép khai căn bậc hai (square root extraction) ở nơi không phù hợp</li>
+  <li>Cấu hình sai tác động của bộ điều khiển (controller action) hoặc hiển thị (display)</li>
+  <li>Đặt hằng số giảm chấn (damping constants) lớn một cách phi thực tế trong bộ truyền tín hiệu, bộ hiển thị hoặc phần tử chấp hành cuối (final element)</li>
+  <li>Nút kín các đường ống tín hiệu khí nén (pneumatic signal lines) bằng nút bịt tai bằng xốp</li>
+  <li>Đóng các van tay (hand valves)</li>
+  <li>Ngắt các cầu dao tự động / aptomat (circuit breakers)</li>
+</ul>
+
+<p>Sau khi lỗi đã được cấy vào, người hướng dẫn gọi nhóm học viên quay trở lại khu vực phòng thí nghiệm (lý tưởng nhất là sử dụng bộ đàm cầm tay (hand-held radio), mô phỏng môi trường làm việc của một nhà máy công nghiệp lớn nơi các kỹ thuật viên mang theo bộ đàm hai chiều (two-way radios)) để mô tả các triệu chứng. Phần này của bài tập đạt hiệu quả tốt nhất</p>
+
+<a class="page-marker" id="p3224" href="../liii.pdf#page=3251" target="_blank" rel="noopener" title="Mở trang gốc PDF 3251 (Trang sách 3224) trong liii.pdf">Trang 3224 ↗ PDF</a>
+
+<p>khi người hướng dẫn đóng vai một nhân viên vận hành đang lúng túng, mô tả những gì hệ thống đang làm không đúng mà không đưa ra bất kỳ gợi ý thực tế nào về vị trí của sự cố hay cách khắc phục nó<sup>12</sup>. Một chi tiết quan trọng mà người hướng dẫn cần đưa vào là “lịch sử” của lỗi: đây là một vòng điều khiển mới chưa từng hoạt động đúng bao giờ, hay là một hệ thống đang hoạt động bình thường rồi bị hỏng? Các lỗi như đấu nhầm dây là tình huống thực tế của việc lắp đặt sai quy cách (vòng mới), trong khi các lỗi như lỏng mối nối lại hoàn toàn phù hợp với các hệ thống từng hoạt động trước đó. Dù người hướng dẫn chủ động cung cấp “lịch sử” này hay chờ học viên hỏi, việc đưa thông tin này vào kịch bản chẩn đoán là rất quan trọng vì đó là một thông tin cực kỳ hữu ích cần biết khi xử lý sự cố các hệ thống thực tế trong công nghiệp. Gần như bất cứ thứ gì cũng có thể sai (bao gồm nhiều lỗi cùng lúc) ở một hệ thống lắp đặt mới hoàn toàn, trong khi các hệ thống từng hoạt động trước đó có xu hướng hỏng hóc theo ít cách hơn.</p>
+
+<p>Sau phần giới thiệu này, học viên đó bắt đầu quá trình chẩn đoán của mình, còn các thành viên khác trong nhóm đóng vai trò người ghi chép (scribes) để lập hồ sơ các bước thực hiện của học viên. Học viên đang chẩn đoán có thể nhờ một bạn cùng nhóm hỗ trợ thao tác thủ công (ví dụ: vận hành một bộ điều khiển trong khi học viên quan sát chuyển động của van điều khiển (control valve)), nhưng không ai được phép giúp học viên đó chẩn đoán vấn đề. Người hướng dẫn quan sát quy trình của học viên trong khi học viên giải thích cơ sở lập luận cho từng hành động, với một khoảng thời gian ngắn được ấn định (thường là 5 phút) để xác định vị trí tổng quát của lỗi gây ra sự cố (ví dụ: nằm ở bộ truyền tín hiệu, van điều khiển, hệ thống dây dẫn, bộ điều khiển/DCS, đường ống dẫn tín hiệu, v.v.). Nếu sau khoảng thời gian đó mà học viên không thể khoanh vùng đúng vị trí tổng quát, bài tập sẽ bị dừng lại và người hướng dẫn xem xét lại các hành động của học viên (do các bạn cùng nhóm ghi chép lại) để giúp học viên hiểu họ đã đi chệch hướng ở đâu trong quá trình chẩn đoán. Ngược lại, học viên sẽ được cấp thêm thời gian<sup>13</sup> để xác định chính xác bản chất của lỗi.</p>
+
+<p>Tùy thuộc vào trình tự chương trình học của học viên, một số bài tập chẩn đoán có thể bao gồm các thành phần mà học viên chưa quen thuộc. Ví dụ, một học viên tương đối mới chỉ nắm được chức năng tổng thể của một vòng điều khiển nhưng lại rất am hiểu nguyên lý hoạt động của các thiết bị đo lường (measurement devices) có thể được yêu cầu xử lý sự cố một vòng điều khiển mà lỗi nằm ở bộ định vị van điều khiển (control valve positioner) thay vì ở bộ truyền tín hiệu. Tôi vẫn coi đây là một bài đánh giá công bằng về năng lực chẩn đoán của học viên, miễn là các yêu cầu đặt ra tương xứng với kiến thức của học viên. Tôi sẽ không yêu cầu một học viên xác định chính xác bản chất lỗi của bộ định vị nếu họ chưa từng học về chức năng hoặc cách cấu hình của bộ định vị van, nhưng tôi kỳ vọng họ có thể xác định được một cách tổng quát vị trí của lỗi (ví dụ: “nó nằm ở đâu đó trong van”) miễn là họ biết tín hiệu điều khiển (control signal) phải ra lệnh cho van điều khiển di chuyển như thế nào. Học viên đó phải có khả năng xác định — bằng cách điều chỉnh thủ công đầu ra bộ điều khiển (controller output) và đo tín hiệu đầu ra bằng các dụng cụ kiểm tra vòng điều khiển phù hợp — rằng van không đáp ứng như bình thường mặc dù bộ điều khiển vẫn đang thực hiện đúng chức năng của nó. Khả năng chẩn đoán sự cố trong các hệ thống thiết bị đo mà một số thành phần của hệ thống là những “hộp đen” (“black boxes”) bí ẩn là một kỹ năng rất quan trọng, bởi vì học viên của bạn sẽ phải làm chính xác điều đó khi bước vào môi trường công nghiệp và làm việc với những thiết bị chuyên dụng mà họ chưa bao giờ có thời gian học ở trường<sup>14</sup>.</p>
+
+<aside class="footnote">
+<p><sup>12</sup> Tôi phải thú nhận rằng mình thấy rất vui ở phần này. Đôi khi tôi thậm chí còn cố tình mô tả vấn đề một cách sai lệch. Chẳng hạn, nếu vấn đề là một hằng số giảm chấn quá lớn, tôi có thể nói với học viên rằng thiết bị hoàn toàn không phản hồi, bởi vì đó chính là cảm giác quan sát được nếu bạn không dành thời gian chờ đợi để thấy nó đáp ứng cực kỳ chậm.</p>
+
+<p><sup>13</sup> Lúc này người hướng dẫn có thể chọn cách tạm rời khỏi nhóm và để học viên tự thực hiện mà không có sự giám sát trong một khoảng thời gian trước khi quay lại quan sát.</p>
+
+<p><sup>14</sup> Tôi nhớ rất rõ một lần trong nhiệm vụ đầu tiên của mình với tư cách là kỹ thuật viên thiết bị đo công nghiệp (industrial instrument technician), tôi phải xử lý sự cố trong một vòng điều khiển mà bộ truyền tín hiệu là một máy phân tích oxy (oxygen analyzer). Tôi hoàn toàn không biết chiếc máy phân tích cụ thể này hoạt động ra sao, nhưng tôi nhận ra từ tài liệu vòng điều khiển rằng nó đo nồng độ oxy và xuất ra một tín hiệu tương ứng với nồng độ phần trăm (0 đến 21 phần trăm) của \(\mathrm{O}_2\). Bằng cách đưa máy phân tích tiếp xúc với các nồng độ oxy đã biết (không khí môi trường cho mức 21%, khí trơ (inert gas) cho mức 0%), tôi đã có thể xác định rằng máy phân tích vẫn đáp ứng khá tốt, và vấn đề nằm ở một nơi khác trong hệ thống. Nếu máy phân tích không vượt qua được phép kiểm tra hiệu chuẩn đơn giản của tôi, hẳn tôi đã biết có trục trặc xảy ra với chính nó, điều đó sẽ dẫn tôi tới việc nhờ sự trợ giúp từ các kỹ thuật viên khác làm việc tại nhà máy đó hoặc đơn giản là thay thế máy phân tích bằng một thiết bị mới rồi tìm hiểu và sửa chữa thiết bị cũ tại xưởng. Nói cách khác, sự thiếu hiểu biết của tôi về cơ chế hoạt động cụ thể của bộ truyền tín hiệu đã không ngăn cản tôi chẩn đoán vòng điều khiển một cách tổng quát.</p>
+</aside>
+
+<a class="page-marker" id="p3225" href="../liii.pdf#page=3252" target="_blank" rel="noopener" title="Mở trang gốc PDF 3252 (Trang sách 3225) trong liii.pdf">Trang 3225 ↗ PDF</a>
+
+<p>Tôi thấy gần như không thể chấm điểm bằng chữ hoặc điểm phần trăm một cách công bằng cho bất kỳ nỗ lực xử lý sự cố cụ thể nào, vì không có hai kịch bản nào hoàn toàn giống nhau. Đánh giá theo mức độ thành thạo (mastery assessment) (chỉ có đạt hoặc không đạt (pass or fail), với nhiều cơ hội làm lại) dường như phù hợp hơn. Hình thức đánh giá thành thạo cho phép làm lại không bị trừ điểm cũng mang lại một lợi thế rõ rệt là tập trung sự chú ý cần thiết và tạo thêm cơ hội thực hành cho những học viên yếu hơn: học viên càng gặp khó khăn với việc xử lý sự cố thì họ càng phải rèn luyện các kỹ năng đó nhiều hơn.</p>
+
+<p>Để vượt qua thành công một bài tập xử lý sự cố, không chỉ đòi hỏi lỗi phải được xác định và định vị chính xác trong thời gian kịp thời, mà mọi bước dẫn đến chẩn đoán đều phải được luận giải một cách logic. Các phép thử “thử và sai” (“trial and error”) ngẫu nhiên của học viên sẽ dẫn đến một lần thi không đạt, ngay cả khi cuối cùng học viên có thể tìm ra lỗi. Một quá trình chẩn đoán không có các phép kiểm tra chủ động — chẳng hạn như các phép đo bằng đồng hồ vạn năng (multimeter) hay đồng hồ đo kiểm tra (test gauge), hoặc các thao tác nhằm kích thích các thành phần hệ thống — cũng sẽ không đạt yêu cầu. Ví dụ, một học viên tìm ra được mối nối dây bị hỏng bằng cách giật kéo ngẫu nhiên mọi mối nối dây sẽ không được công nhận đạt bài tập xử lý sự cố vì những hành động như vậy không thể hiện tư duy chẩn đoán (diagnostic thinking)<sup>15</sup>.</p>
+
+<p>Tóm tắt các điểm chính của bài tập chẩn đoán sử dụng hệ thống nhiều vòng (multiple-loop system):</p>
+
+<ul>
+  <li>Học viên làm việc theo nhóm để lắp dựng từng vòng điều khiển</li>
+  <li>Việc kiểm tra vòng điều khiển và lập hồ sơ được hoàn tất thông qua một buổi “rà soát thực địa” (“walk-through”) cùng người hướng dẫn</li>
+  <li>Người hướng dẫn thực hiện việc cấy lỗi (điều quan trọng là không học viên nào biết vòng điều khiển đang bị lỗi gì!)</li>
+  <li>Mỗi học viên tự mình chẩn đoán một vòng điều khiển, các thành viên khác trong nhóm chỉ đóng vai trò người ghi chép</li>
+  <li>Học viên phải sử dụng các sơ đồ vòng điều khiển do người khác vẽ, lý tưởng nhất là chẩn đoán một vòng điều khiển do một nhóm khác lắp dựng</li>
+  <li>Giới hạn thời gian ngắn cho mỗi học viên để thu hẹp phạm vi vấn đề về một vị trí tổng quát trong hệ thống</li>
+  <li>Để đạt bài tập chẩn đoán đòi hỏi:
+    <ul>
+      <li>Xác định chính xác vấn đề</li>
+      <li>Mỗi bước chẩn đoán được luận giải logic dựa trên các kết quả trước đó</li>
+      <li>Các phép kiểm tra (đo đạc, kiểm tra đáp ứng của thành phần) được thực hiện trước khi đi đến kết luận</li>
+    </ul>
+  </li>
+  <li>Đánh giá theo mức độ thành thạo (đạt/không đạt) cho mỗi lần thực hiện, với nhiều cơ hội làm lại nếu cần thiết</li>
+</ul>
+
+<aside class="footnote">
+<p><sup>15</sup> Bất kỳ ai (cuối cùng) cũng có thể tìm ra lỗi nếu họ kiểm tra mọi chi tiết của hệ thống. Việc dò thử ngẫu nhiên các mối nối dây hay tìm kiếm vô định trong phần cấu hình của một thiết bị đo kỹ thuật số không phải là xử lý sự cố. Tôi đã từng chứng kiến các kỹ thuật viên lãng phí lượng thời gian khổng lồ trong công việc chỉ để tìm lỗi một cách ngẫu nhiên, trong khi lẽ ra họ có thể tiến hành hiệu quả hơn nhiều bằng cách thực hiện một vài phép đo bằng đồng hồ vạn năng và/hoặc kích thích hệ thống theo những cách làm bộc lộ bản chất và vị trí của vấn đề. Một trong những nhiệm vụ của bạn với tư cách là một nhà giáo dục kỹ thuật là ngăn chặn thói quen xấu này bằng cách kiên quyết không chấp nhận hành vi làm việc ngẫu nhiên trong một bài tập xử lý sự cố!</p>
+</aside>
+
+<a class="page-marker" id="p3226" href="../liii.pdf#page=3253" target="_blank" rel="noopener" title="Mở trang gốc PDF 3253 (Trang sách 3226) trong liii.pdf">Trang 3226 ↗ PDF</a>
+
+<h2 id="s-d-4">D.4 Bao quát các chủ đề thực tiễn (Practical topic coverage)</h2>
+
+<p>Hầu như mọi khóa học kỹ thuật đều giảng dạy và kiểm tra học viên về các định nghĩa, khái niệm cơ bản, và ít nhất một dạng phân tích định lượng (quantitative analysis) nào đó. Tuy nhiên, nếu bạn thực sự muốn chuẩn bị cho học viên đối mặt với những thách thức của một nghề nghiệp như ngành đo lường và điều khiển (instrumentation), bạn phải giảng dạy nhiều hơn thế rất nhiều. Dưới đây là danh sách các chủ đề cần được đưa vào chương trình giảng dạy của bạn với mức độ phổ biến ngang bằng với các định nghĩa, khái niệm cơ bản và toán học:</p>
+
+<ul>
+  <li>Phân tích định tính (qualitative analysis) các hệ thống thiết bị đo (ví dụ: “Hãy dự đoán hệ thống điều khiển sẽ đáp ứng như thế nào nếu lưu lượng tăng lên”)</li>
+  <li>Phân tích định tính các quá trình công nghệ (processes) (ví dụ: “Hãy dự đoán điều gì sẽ xảy ra với áp suất trong bình phản ứng (reactor vessel) R-5 nếu van LV-21 đóng lại”)</li>
+  <li>Quan hệ không gian (spatial relations) (ví dụ: ánh xạ các dây dẫn trong sơ đồ nguyên lý (schematic diagram) với các điểm đấu nối trong sơ đồ minh họa thực tế (pictorial diagram))</li>
+  <li>Đánh giá tính hợp lệ trong chẩn đoán sự cố của người khác (ví dụ: “Kỹ thuật viên thiết bị đo gần nhất kiểm tra hệ thống này đã kết luận sự cố là do chập cáp (shorted cable). Dựa trên dữ liệu được trình bày ở đây, bạn đồng ý hay không đồng ý với kết luận đó?”)</li>
+  <li>Nhận diện các mối nguy mất an toàn (safety hazards) và các biện pháp giảm thiểu khả thi</li>
+  <li>Tài liệu kỹ thuật (documentation), bao gồm cả việc lập tài liệu và đọc hiểu tài liệu</li>
+  <li>Các nguyên tắc quản lý dự án cơ bản (basic project management principles) (ví dụ: lập lịch trình thời gian, lập ngân sách vật tư và nguồn lực tài chính, giới hạn phạm vi dự án, theo sát để xử lý dứt điểm các “công việc còn tồn đọng”)</li>
+  <li>Tính nhẩm (mental math) (ví dụ: tính toán xấp xỉ mà không sử dụng thiết bị tính toán)</li>
+  <li>Đánh giá các nghiên cứu tình huống thực tế (real-life case studies) (ví dụ: học viên đọc và trả lời câu hỏi về các báo cáo tai nạn công nghiệp như các báo cáo do Ủy ban Điều tra An toàn và Nguy cơ Hóa chất Hoa Kỳ (US Chemical Safety and Hazard Investigation Board) công bố)</li>
+</ul>
+
+<p>Những chủ đề này có thể và nên là một phần tường minh (explicit) – chứ không phải ngầm hiểu (implicit) – của cả giảng dạy lý thuyết lẫn thực hành phòng thí nghiệm (lab). Tôi không khuyến nghị giảng dạy các chủ đề này trong các khóa học tách biệt, mà nên lồng ghép chúng vào từng môn học được giảng dạy trong chương trình Đo lường và Điều khiển. Với từ “tường minh”, ý tôi là các chủ đề này cần được lên lịch thảo luận trong giáo án, đưa vào câu hỏi bài tập về nhà của học viên, xuất hiện dưới dạng câu hỏi thực sự trong các kỳ thi, và được học viên trực tiếp thực hiện minh chứng trong các buổi thực hành.</p>
+
+<a class="page-marker" id="p3227" href="../liii.pdf#page=3254" target="_blank" rel="noopener" title="Mở trang gốc PDF 3254 (Trang sách 3227) trong liii.pdf">Trang 3227 ↗ PDF</a>
+
+<h2 id="s-d-5">D.5 Nguyên lý, không phải quy trình (Principles, not procedures)</h2>
+
+<p>Một trong những dấu hiệu của người giải quyết vấn đề (problem-solver) thành công là thói quen áp dụng các nguyên lý tổng quát (general principles) cho mọi vấn đề mới gặp phải. Một trong những dấu hiệu của người giải quyết vấn đề kém hiệu quả là sự lệ thuộc cứng nhắc vào các bước quy trình (procedural steps). Đáng buồn thay, phần lớn học viên mà tôi từng gặp trên cương vị giảng viên cao đẳng kỹ thuật đều rơi vào nhóm thứ hai này, cũng như không ít kỹ thuật viên thiết bị đo đang làm việc ngoài thực tế.</p>
+
+<p>Giảng viên phải chịu một phần lớn trách nhiệm cho thực trạng đáng buồn này. Trong nỗ lực giúp học viên đạt đến trình độ có thể tự mình giải quyết vấn đề, người dạy thường có xu hướng cung cấp cho các em các quy trình từng bước (step-by-step procedures) cho từng dạng bài toán mà các em gặp phải. Đây là một cách tiếp cận sai lầm về mặt bản chất trong giảng dạy, bởi vì một tập hợp các quy trình cứng nhắc chỉ có tác dụng trên một tập hợp bài toán rất cụ thể. Chắc chắn rằng học viên của bạn có thể học được cách giải các bài toán nằm trong phạm vi hẹp này bằng cách làm theo các quy trình mang tính thuật toán (algorithmic procedures) của bạn, nhưng các em sẽ hoàn toàn bất lực khi đối mặt với những vấn đề không khớp chính xác với khuôn mẫu đó. Nói cách khác, các em có thể vượt qua các kỳ thi của bạn nhưng sẽ lúng túng thất bại khi đối mặt với các thách thức thực tế, và bạn đang hoàn toàn lãng phí thời gian của các em nếu bạn không chuẩn bị cho các em trước những thách thức ngoài đời thực.</p>
+
+<p>Tôi cũng mắc lỗi này chẳng kém bất kỳ giảng viên nào khác. Khi mới bắt đầu giảng dạy (môn điện tử học), tôi đã sửng sốt trước việc học viên gặp khó khăn như thế nào để nắm bắt một số khái niệm nền tảng nhất định, chẳng hạn như phân tích mạch điện trở nối tiếp-song song (series-parallel resistor circuits). Biết rằng mình chỉ có quỹ thời gian rất hạn hẹp để giúp học viên sẵn sàng vượt qua kỳ thi sắp tới về mạch nối tiếp-song song, tôi quyết định làm cho mọi thứ đơn giản hơn cho học viên bằng cách liên tục làm mẫu một tập hợp các bước đơn giản để qua đó có thể phân tích và giải bất kỳ mạch điện trở nối tiếp-song song nào. Các đồng nghiệp giảng dạy khác cũng làm điều tương tự, và vui vẻ chia sẻ quy trình của họ với tôi, bao gồm cả những mẹo như sử dụng các màu bút khác nhau (màu đen để vẽ dây dẫn và linh kiện, màu đỏ để ghi giá trị dòng điện và mũi tên chiều dòng, và màu xanh dương để ghi giá trị điện áp và dấu ngoặc ôm) nhằm giúp sắp xếp toàn bộ bài làm một cách gọn gàng. Quy trình đó có thể dài dòng tùy thuộc vào số tầng lồng nhau của các điện trở nối tiếp-song song trong mạch, nhưng nếu tuân thủ chính xác từng bước thì không bao giờ cho ra kết quả sai. Học viên rất cảm kích khi tôi cung cấp cho các em một bộ hướng dẫn từng bước để làm theo.</p>
+
+<p>Sự sai lầm của cách tiếp cận này ngày càng trở nên rõ ràng với tôi khi học viên cứ liên tục yêu cầu làm mẫu thêm hết bài tập ví dụ này đến bài tập ví dụ khác. Tôi nhớ một buổi học trên lớp cụ thể, sau khi đã áp dụng quy trình này cho ít nhất nửa tá bài toán ví dụ, một học viên vẫn giơ tay xin tôi làm thêm một ví dụ nữa. “Em đùa tôi đấy à?” là suy nghĩ thầm lặng lướt qua tâm trí tôi, “Các em còn phải xem làm mẫu bao nhiêu lần nữa trước khi tự mình làm được?” Chợt nhiên tôi nhận ra rằng học viên của mình không hề học cách giải quyết vấn đề – thay vào đó, các em chỉ đơn thuần học thuộc lòng một chuỗi các bước bao gồm cả thứ tự bấm phím trên máy tính cầm tay. Bất chấp mọi nỗ lực của tôi, điều duy nhất tôi đang rèn luyện để các em làm tốt là vượt qua kỳ thi sắp tới, và điều đó cũng chỉ xảy ra bởi vì đề thi chứa chính xác cùng một dạng bài toán mà tôi đã lặp đi lặp lại đến mòn bảng trắng trước lớp.</p>
+
+<a class="page-marker" id="p3228" href="../liii.pdf#page=3255" target="_blank" rel="noopener" title="Mở trang gốc PDF 3255 (Trang sách 3228) trong liii.pdf">Trang 3228 ↗ PDF</a>
+
+<p>Thay vào đó, điều lẽ ra tôi nên làm là chỉ trình bày cho học viên các nguyên lý tổng quát của mạch điện trở, vốn có thể được tóm tắt gọn gàng như sau:</p>
+
+<ul>
+  <li>Định luật Ohm (Ohm’s Law) (\(V = IR\), trong đó \(V\), \(I\) và \(R\) đều phải đề cập đến cùng một điện trở hoặc cùng một tập hợp con các điện trở)</li>
+  <li>Các điện trở mắc nối tiếp (series) cộng lại tạo thành điện trở tổng lớn hơn (\(R_{\text{series}} = R_1 + R_2 + \cdots + R_n\))</li>
+  <li>Các điện trở mắc song song (parallel) làm giảm đi tạo thành điện trở tổng nhỏ hơn (\(R_{\text{parallel}} = \frac{1}{\frac{1}{R_1} + \frac{1}{R_2} + \cdots + \frac{1}{R_n}}\))</li>
+  <li>Dòng điện (current) có giá trị như nhau qua tất cả các linh kiện mắc nối tiếp</li>
+  <li>Điện áp (voltage) có giá trị như nhau trên tất cả các linh kiện mắc song song</li>
+</ul>
+
+<p>Sau đó, bằng cách liên tục đối chiếu lại những nguyên lý này, lẽ ra tôi nên thử thách học viên tự xác định xem các nguyên lý đó có thể áp dụng ở đâu trên mạch điện, bắt đầu từ những mạch đơn giản nhất rồi tiến dần đến các mức độ khó ngày càng cao.</p>
+
+<p>Vấn đề không phải là tôi đã không trình bày những nguyên lý này đủ nhiều lần, cũng không phải là tôi đã không chỉ ra các nguyên lý này được áp dụng ở đâu trong quy trình. Lỗi của tôi ngay từ đầu là đã trao cho học viên một quy trình toàn diện, điều này gây ra hệ quả ngoài ý muốn là làm phân tán sự chú ý của các em khỏi các nguyên lý nền tảng. Lý do đơn giản khiến một quy trình từng bước làm cho bất kỳ bài toán nào trở nên dễ giải hơn là vì nó loại bỏ nhu cầu học viên phải tự áp dụng các nguyên lý tổng quát vào bài toán đó — mà đây mới chính là thứ học viên của tôi thực sự cần phải học. Nói một cách thẳng thắn, một quy trình trọn gói đã “suy nghĩ hộ” cho học viên, bởi vì việc áp dụng các nguyên lý tổng quát đã được định sẵn và mã hóa vào trong từng bước của chính quy trình đó. Thứ chúng ta nhận được khi làm theo quy trình một cách máy móc chỉ là ảo giác về năng lực giải quyết vấn đề. Phép thử thực sự để biết học viên đã làm chủ các nguyên lý (chứ không phải quy trình) hay chưa là kiểm tra kết quả làm bài của các em khi giải những bài toán tương tự nhưng có hình thức khác đi, nơi mà quy trình học vẹt không thể áp dụng được.</p>
+
+<p>Để dạy học viên tiếp cận việc giải quyết vấn đề từ góc độ khái niệm thay vì góc độ quy trình, bạn phải yêu cầu học viên chỉ ra cho bạn thấy cách các em thiết lập mối liên kết giữa các nguyên lý tổng quát và các chi tiết cụ thể của bài toán đã cho. Một công cụ hữu ích để làm việc này là yêu cầu học viên duy trì một cuốn sổ tay ghi lại và giải thích các nguyên lý tổng quát bằng chính ngôn từ của mình. Bạn có thể chọn cho phép học viên sử dụng một tờ ghi chú hoặc thẻ ghi chú (notecard) tự viết khi làm bài thi, như một động lực khuyến khích các em tóm tắt cô đọng toàn bộ các nguyên lý chính mà các em sẽ cần để giải quyết các bài toán trong kỳ thi.</p>
+
+<p>Mô hình lớp học đảo ngược (inverted classroom structure) rất phù hợp để khuyến khích tư duy giải quyết vấn đề dựa trên nguyên lý, ở chỗ nó tạo cơ hội cho bạn quan sát cách học viên tiếp cận bài toán và liên tục nhấn mạnh tầm quan trọng của nguyên lý hơn là quy trình.</p>
+
+<a class="page-marker" id="p3229" href="../liii.pdf#page=3256" target="_blank" rel="noopener" title="Mở trang gốc PDF 3256 (Trang sách 3229) trong liii.pdf">Trang 3229 ↗ PDF</a>
+
+<h2 id="s-d-6">D.6 Đánh giá việc học của học viên (Assessing student learning)</h2>
+
+<p>Theo quy luật chung, thành tích cao chỉ xuất hiện trong một môi trường có kỳ vọng cao. Đôi khi những kỳ vọng này xuất phát từ nội tại: một cá nhân có động lực tự thân tự thúc đẩy bản thân mình đạt được những điều phi thường. Nhưng phổ biến hơn cả là kỳ vọng được đặt ra từ bên ngoài: một người khác đòi hỏi hiệu suất vượt trội. Một trong những trách nhiệm của bạn trên cương vị người dạy là giữ tiêu chuẩn đánh giá năng lực học viên ở mức cao (nhưng hợp lý!), và điều này được thực hiện thông qua hoạt động kiểm tra đánh giá (assessment) có độ giá trị cao (valid) và nghiêm ngặt (rigorous).</p>
+
+<p>Khi đến lúc đánh giá kết quả học tập của học viên, hãy ưu tiên đánh giá thực hành biểu diễn năng lực (performance assessment) hơn là bài kiểm tra viết hay vấn đáp. Nói cách khác, hãy yêu cầu học viên chứng minh năng lực thực tế của mình thay vì chỉ giải thích suông bằng lời. Đánh giá thực hành tốn nhiều thời gian hơn các bài thi viết, nhưng kết quả mang lại hoàn toàn xứng đáng. Bạn không chỉ thu được thước đo chính xác và có giá trị hơn về việc học của học viên, mà bản thân các em cũng sẽ có động lực học tập lớn hơn vì biết rằng mình phải đưa kiến thức vào hành động thực tế.</p>
+
+<p>Hãy tận dụng rộng rãi hình thức đánh giá đạt chuẩn thành thạo (mastery assessments) trong các lĩnh vực kiến thức và kỹ năng thiết yếu, nơi học viên phải lặp lại phần chứng minh năng lực bao nhiêu lần tùy cần thiết cho đến khi đạt được kết quả thực hiện hoàn hảo. Điều này không chỉ đảm bảo tuyệt đối rằng học viên sẽ học được những gì cần thiết, mà viễn cảnh được trao nhiều cơ hội để chứng minh kiến thức hoặc kỹ năng còn có tác dụng tích cực trong việc giảm bớt căng thẳng tâm lý cho người học. Đánh giá đạt chuẩn thành thạo đặc biệt phù hợp để đo lường năng lực chẩn đoán sự cố (diagnostic ability).</p>
+
+<p>Một ý tưởng mà tôi tiếp thu được qua cuộc thảo luận trên một diễn đàn trực tuyến với một đồng nghiệp từ nước Anh về giáo dục kỹ thuật là tách các kỳ thi viết thành hai phần: một bài thi đạt chuẩn thành thạo (mastery exam) và một bài thi phân bậc theo tỷ lệ (proportional exam). Học viên phải vượt qua (các) bài thi đạt chuẩn thành thạo với độ chính xác 100% để được tính là đạt môn học, trong khi bài thi phân bậc được chấm điểm như mọi kỳ thi thông thường (với thang điểm từ 0% đến 100%) và đóng góp vào điểm chữ (letter grade) của các em<sup>16</sup>. Học viên được trao nhiều cơ hội để vượt qua mỗi bài thi đạt chuẩn thành thạo, với các phiên bản đề thi khác nhau được sử dụng cho mỗi lần thi lại. Các bài thi đạt chuẩn thành thạo bao quát toàn bộ những khái niệm cơ bản với các câu hỏi rất trực diện (không gài bẫy hay dùng từ ngữ gây mơ hồ). Ngược lại, bài thi phân bậc là một bài kiểm tra làm một lần duy nhất chứa đầy các bài toán thách thức đòi hỏi tư duy bậc cao. Bằng cách chia kỳ thi thành hai phần như vậy, người dạy có thể vừa đảm bảo cả lớp đã nắm vững các khái niệm cơ bản, vừa tạo thử thách cho ngay cả những học viên xuất sắc nhất.</p>
+
+<p>Một chiến lược đánh giá độc đáo khác là xây dựng các kỳ thi đa cấp độ (multi-stage exams), trong đó điểm số hoặc xếp loại đạt được phụ thuộc vào cấp độ cao nhất mà học viên vượt qua. Tôi đã áp dụng phương pháp này cho môn lập trình Bộ điều khiển logic khả trình (Programmable Logic Controller - PLC): một số lượng lớn các dự án lập trình được cung cấp làm ví dụ mẫu, mỗi dự án thuộc về một trong bốn cấp độ có độ khó tăng dần. Cấp độ đầu tiên là mức tối thiểu bắt buộc để qua môn, trong khi cấp độ thứ tư khó đến mức chỉ một số ít học viên có thể hoàn thành trong quỹ thời gian cho phép. Đối với mỗi cấp độ này, học viên được cung cấp các thông số thiết kế (design parameters) (ví dụ: “lập trình hệ thống khởi động-dừng động cơ có bộ định thời khóa liên động ngăn không cho khởi động lại cho đến khi đã trôi qua ít nhất 15 giây”); một bộ vi PLC (micro-PLC); một máy tính xách tay cài sẵn phần mềm lập trình PLC; các công tắc, rơ-le, động cơ cần thiết và các phần cứng liên quan khác; cùng 1 giờ đồng hồ để lắp ráp và lập trình thành một hệ thống hoạt động được. Có quá nhiều dự án mẫu được cung cấp đến mức không một học viên nào có thể học thuộc lòng lời giải cho tất cả chúng, đặc biệt là khi không được phép mang tài liệu ghi chú vào phòng đánh giá (chỉ được dùng tài liệu kỹ thuật của nhà sản xuất cho PLC và các phần cứng khác). Điều này đồng nghĩa với việc học viên phải chứng minh được cả sự thành thạo về các yếu tố lập trình và đấu dây PLC cơ bản, lẫn kỹ năng thiết kế sáng tạo để tự tìm ra giải pháp cho bài toán lập trình. Không có giới hạn về số lần học viên được phép thử để vượt qua một cấp độ nhất định, và cũng không bị trừ điểm cho những lần thử không thành công. Tuyệt vời nhất là phương pháp đánh giá này đòi hỏi rất ít công sức chấm bài từ giảng viên, bởi vì chính dự án hoạt động thực tế đó đã tự “chấm điểm” cho nó.</p>
+
+<aside class="footnote">
+  <p><sup>16</sup> Cần lưu ý rằng nên thiết lập một cơ chế khuyến khích (incentive) đi kèm với các bài thi đạt chuẩn thành thạo, nếu không học viên sẽ có xu hướng không ôn tập cho chúng (vì biết mình luôn có thể thi lại mà không bị phạt). Cơ chế khuyến khích này có thể thể hiện dưới dạng thời gian (ví dụ: việc thi lại đạt chuẩn thành thạo sẽ chiếm mất quỹ thời gian cần thiết để hoàn thành các bài tập môn học khác) và/hoặc dưới dạng tính một tỷ lệ phần trăm điểm thưởng dựa trên kết quả lần thi đầu tiên của mỗi học viên đối với bài thi đó.</p>
+</aside>
+
+<a class="page-marker" id="p3230" href="../liii.pdf#page=3257" target="_blank" rel="noopener" title="Mở trang gốc PDF 3257 (Trang sách 3230) trong liii.pdf">Trang 3230 ↗ PDF</a>
+
+<p>Triết lý của tôi về kiểm tra đánh giá là: đánh giá tốt thực sự còn quan trọng hơn cả giảng dạy tốt. Nếu các bài kiểm tra đánh giá có độ giá trị cao và nghiêm ngặt, việc học của học viên (cũng như việc giảng dạy của giảng viên!) sẽ tự nâng tầm để đáp ứng thử thách. Tuy nhiên, ngay cả phương pháp giảng dạy tốt nhất cũng sẽ thất bại trong việc tạo ra thành tích học tập cao một cách ổn định nếu học viên biết rằng việc học của mình sẽ không bao giờ bị đánh giá một cách nghiêm ngặt. Nói ngắn gọn: kiểm tra đánh giá dẫn dắt việc học (assessment drives learning).</p>
+
+<p>Đối với những ai lo ngại rằng việc chú trọng vào kiểm tra đánh giá sẽ cổ xúy giảng viên “dạy để thi” (“teach to the test”), tôi xin đưa ra lời khuyên này: chẳng có gì sai với việc dạy để thi miễn là bài thi đó có giá trị thực chất (valid)! Các nhà giáo dục thường né tránh việc dạy để thi vì lo sợ học viên có thể vượt qua (các) kỳ thi mà thực chất không học được những gì các em lẽ ra phải thu nhận từ khóa học. Nếu điều đó thậm chí có thể xảy ra, nó phơi bày một vấn đề căn bản ở chính bài thi: bài thi đó không thực sự đo lường được những gì bạn muốn học viên biết. Một bài thi có giá trị là bài thi không thể bị “qua mặt” bằng bất kỳ lối dạy tủ cụ thể nào. Các bài thi có giá trị buộc học viên phải tư duy, và không thể vượt qua chỉ bằng cách học thuộc lòng. Các bài thi có giá trị tránh việc hỏi những câu trả lời đơn giản, mà đòi hỏi học viên phải diễn giải lập luận rõ ràng trong câu trả lời của mình. Các bài thi có giá trị chỉ có thể vượt qua bằng năng lực thực sự.</p>
+
+<p>Một yếu tố quan trọng khác của kiểm tra đánh giá là ôn tập dài hạn (long-term review). Bạn nên thiết kế các khóa học sao cho những mảng kiến thức và kỹ năng quan trọng được đánh giá một cách liên tục xuyên suốt cho đến khi tốt nghiệp. Việc thường xuyên ôn tập các khái niệm nền tảng là một thông lệ tốt nhất (best practice) để đạt đến sự thành thạo trong bất kỳ lĩnh vực nào.</p>
+
+<a class="page-marker" id="p3231" href="../liii.pdf#page=3258" target="_blank" rel="noopener" title="Mở trang gốc PDF 3258 (Trang sách 3231) trong liii.pdf">Trang 3231 ↗ PDF</a>
+
+<h2 id="s-d-7">D.7 Những ngộ nhận phổ biến trong giáo dục (Common educational fallacies)</h2>
+
+<p>Khi tôi bắt đầu giảng dạy toàn thời gian vào năm 1998, hầu hết những gì tôi từng nghĩ mình hiểu về phương pháp giảng dạy tốt thực chất đều sai. Một phần là do sự thiếu hiểu biết và thiếu kinh nghiệm của bản thân tôi, nhưng phần lớn những gì tôi cho là giảng dạy tốt lại chẳng qua chỉ là thói quen theo lối mòn (convention). Tôi đã hồi tưởng lại trải nghiệm của chính mình khi còn là sinh viên và tin rằng đó là một hình mẫu đủ tốt để noi theo với tư cách một người thầy.</p>
+
+<p>Các tiểu mục dưới đây đều được đặt tiêu đề theo những ngộ nhận (fallacy) mà tôi từng tin theo và/hoặc chứng kiến ở những người khác. Trong mỗi tiểu mục, tôi sẽ mô tả ngộ nhận đó và sau đó giải thích vì sao nó lại sai lầm.</p>
+
+<h3 id="s-d-7-1">D.7.1 Ngộ nhận: sự truyền đạt rõ ràng là đủ (Fallacy: the sufficiency of presentation)</h3>
+
+<p>Một ngộ nhận phổ biến trong giáo dục là cho rằng việc trình bày (presentation) rõ ràng là đủ để người học tiếp thu. Mặc dù việc truyền đạt thông tin thật rõ ràng và dễ tiếp cận là quan trọng, nhưng đáng ngạc nhiên là điều này lại không quan trọng đến mức người ta vẫn nghĩ. Nó thậm chí càng trở nên ít quan trọng hơn khi sinh viên phát triển khả năng tự tìm kiếm và tiếp thu thông tin.</p>
+
+<p>Thực tế, một bài giảng có thể trở nên quá rõ ràng đến mức phản tác dụng. Việc trình bày thông tin mạch lạc và hoàn hảo ngay từ lần tiếp cận đầu tiên có thể ru ngủ người nghe, khiến họ tin rằng chủ đề đó đơn giản hơn bản chất thực của nó. Một bài giảng không khơi gợi được những câu hỏi nối tiếp đã thất bại trong mục tiêu tối hậu của nó, đó là nuôi dưỡng tư duy phản biện (critical thinking) cần thiết để trở thành một người tự học độc lập (autonomous learner).</p>
+
+<h3 id="s-d-7-2">D.7.2 Ngộ nhận: bạn cần một phòng thí nghiệm trang bị đầy đủ (Fallacy: you need a well-equipped lab)</h3>
+
+<p>Mỗi khi một cơ sở giáo dục tổ chức tham quan giới thiệu chương trình đào tạo mới, điểm dừng chân đầu tiên luôn là phòng thí nghiệm (laboratory) nơi sinh viên ứng dụng kiến thức đã học. Điều này đặc biệt đúng đối với các ngành kỹ thuật như Đo lường &amp; Điều khiển (Instrumentation). Nhà trường sẽ khoe khoang về số tiền họ đã chi để trang bị cơ sở vật chất, linh kiện và công cụ hiện đại ra sao, và môi trường phòng thí nghiệm giống với môi trường làm việc thực tế đến mức nào. Đáng ngạc nhiên là hầu hết những điều đó đều không quan trọng.</p>
+
+<p>Tôi đã học được bài học quan trọng này khi giảng dạy tại một trường cao đẳng thiếu thốn nguồn lực. Tôi đơn giản là không đủ kinh phí để mua sắm thiết bị thí nghiệm hiện đại, vì vậy tôi buộc phải xoay xở bằng những thiết bị do chính chúng tôi tự chế tạo. Điều tôi khám phá ra trong quá trình này là một hệ thống tự lắp dựng tại chỗ (site-built system) mang lại nhiều giá trị học tập hơn hẳn một hệ thống đóng gói sẵn (pre-packaged) vốn thường đắt gấp hàng chục lần. Điều này đặc biệt đúng nếu sinh viên được tham gia vào quá trình thiết kế và thi công các hệ thống thí nghiệm đó, bởi họ được chứng kiến toàn bộ quy trình phát triển thay vì chỉ nhìn thấy sản phẩm hoàn chỉnh.</p>
+
+<p>Nói như vậy không có nghĩa là mọi cơ sở thí nghiệm đều có thể xây dựng với ngân sách eo hẹp. Đối với một số chủ đề học tập, đơn giản là không có lựa chọn nào khác ngoài việc đầu tư đúng thiết bị (đắt tiền). Tuy nhiên, điều quan trọng nhất vẫn là cách bạn sử dụng thiết bị đó. Phòng thí nghiệm được trang bị tối tân nhất cũng gần như vô dụng nếu thiếu những bài tập và nhiệm vụ phù hợp để thử thách sinh viên khi sử dụng nó; ngược lại, với một chương trình giảng dạy (curriculum) đúng đắn, ngay cả một phòng thí nghiệm nghèo nàn cũng sẽ mang lại hiệu quả học tập phi thường.</p>
+
+<p>Tôi đặc biệt khuyến cáo các giảng viên kỹ thuật nên thận trọng khi cân nhắc mua các bộ “thiết bị thực hành huấn luyện” lắp sẵn (pre-built “trainer” units), vốn được nhiều nhà sản xuất (ví dụ: Festo, Lab-Volt, Hampden Engineering, v.v.) chào bán với mức giá cắt cổ. Trong hầu hết mọi trường hợp, bạn hoàn toàn có thể tự chế tạo các thiết bị tương đương với những bộ huấn luyện này với chi phí chỉ bằng một phần rất nhỏ, mà lại thu được hiệu quả học tập cao hơn.</p>
+
+<a class="page-marker" id="p3232" href="../liii.pdf#page=3259" target="_blank" rel="noopener" title="Mở trang gốc PDF 3259 (Trang sách 3232) trong liii.pdf">Trang 3232 ↗ PDF</a>
+
+<h3 id="s-d-7-3">D.7.3 Ngộ nhận: dạy những gì họ sẽ làm thường xuyên nhất (Fallacy: teach what they’ll most often do)</h3>
+
+<p>Ngộ nhận này thường xuyên xuất hiện trong các bộ tiêu chuẩn kỹ năng (skill standards) do các tổ chức công nghiệp và giáo dục ban hành: các đầu việc được xếp hạng theo tần suất (tức là mức độ thường xuyên mà một nhân viên phải thực hiện công việc đó) với hàm ý rằng chương trình đào tạo nên phản ánh đúng tần suất ấy. Điều này thật vô lý, vì một lý do hết sức đơn giản: nếu một công việc được thực hiện thường xuyên tại nơi làm việc, thì nhân viên mới sẽ nhanh chóng học được nó ngay trong quá trình làm việc. Nói cách khác, bản chất lặp đi lặp lại của công việc tự nhiên chuyển hóa thành đào tạo tại chỗ (on-the-job training - OJT) và khiến bất kỳ khoảng thời gian nào dành cho các công việc đó trong giáo dục chính quy (formal education) trở nên đáng đặt dấu hỏi.</p>
+
+<p>Rõ ràng mục đích của giáo dục chính quy phục vụ cho môi trường làm việc là dạy cho sinh viên cách làm những việc không dễ học được ngay tại chỗ làm. Nếu không thì sao không tuyển dụng luôn theo diện học việc (apprentice) và học toàn bộ nghề nghiệp của mình chỉ bằng cách làm việc trực tiếp?</p>
+
+<p>Điều mà các cuộc khảo sát tiêu chuẩn kỹ năng và các bảng xếp hạng đầu việc khác nên làm là phân loại các chức năng công việc theo cả mức độ quan trọng (importance) lẫn mức độ khó học (difficulty to learn). Khi xây dựng một chương trình đào tạo chính quy, trước tiên bạn nên xác định những nhiệm vụ nào có thứ hạng cao về tầm quan trọng, sau đó bỏ qua (hoặc chỉ lướt qua) những phần dễ dàng và tập trung quyết liệt vào những nhiệm vụ quan trọng nhưng khó thành thạo đó.</p>
+
+<h3 id="s-d-7-4">D.7.4 Ngộ nhận: hoàn thành thành công đồng nghĩa với việc đã học được (Fallacy: successful completion equals learning)</h3>
+
+<p>Sinh viên là những bậc thầy trong việc tìm cách tối đa hóa tỷ lệ giữa điểm số và công sức bỏ ra (grade-to-effort ratio). Đây là một bài toán mà họ biết rất rõ cách giải. Khi nhận thức được thực tế này, với tư cách là người làm giáo dục, chúng ta phải đảm bảo rằng các nhiệm vụ giao cho họ không thể hoàn thành được trừ phi và cho đến khi việc học tập mong muốn thực sự diễn ra.</p>
+
+<p>Một ví dụ điển hình cho điều này là bất kỳ bài toán nào được giao cho sinh viên giải. Giả sử đáp án đúng là một con số hoặc một công thức. Nếu một sinh viên hoàn thành bài tập bằng cách đưa ra đúng công thức, điều đó có nghĩa là họ thực sự hiểu các nguyên lý cốt lõi của bài toán này hay không? Việc thiết kế các hoạt động học tập và đánh giá hợp lệ (valid learning activities and assessments) khó đến bất ngờ do sự khó khăn trong việc phân biệt mức độ hiểu biết thực sự của một người khác. Có thể sinh viên đó đi đến cùng một đáp án đúng thông qua một lập luận sai. Có thể họ đã chép kết quả từ một bạn cùng lớp. Cũng có thể họ chỉ đoán mò, điều rất dễ xảy ra khi đáp án chỉ là việc chọn giữa một vài phương án.</p>
+
+<h3 id="s-d-7-5">D.7.5 Ngộ nhận: làm việc nhóm (Fallacy: teamwork)</h3>
+
+<p>Khả năng phối hợp tốt trong một nhóm làm việc rõ ràng là rất quan trọng, và cần được bồi đắp cùng với các kỹ năng giao tiếp ứng xử (interpersonal skills) và thói quen khác trong bất kỳ chương trình giáo dục nào hướng tới việc đưa sinh viên tốt nghiệp vào lực lượng lao động. Tuy nhiên, làm việc nhóm (teamwork) hoàn toàn không phải là một phương pháp giảng dạy lý tưởng. Lý do rất đơn giản: sinh viên có xu hướng giúp đỡ lẫn nhau theo những cách không dẫn đến việc học thực chất, ngay cả khi ý định của họ là trong sáng. Điều bạn gần như luôn thấy trong môi trường làm việc nhóm là mục tiêu của cả nhóm chỉ nhằm hoàn thành nhiệm vụ, chứ không phải để đảm bảo mọi thành viên đều học được kiến thức. Thực chất đây chỉ là ngộ nhận “Hoàn thành thành công đồng nghĩa với việc đã học được” dưới một hình thức khác. Với những ai từng giảng dạy khi cho sinh viên làm việc theo nhóm, đã bao nhiêu lần bạn thấy một nhóm cùng nhau quyết định hy sinh tiến độ chung chỉ để đảm bảo một thành viên yếu hơn hiểu được một khái niệm quan trọng? Tôi cá rằng đó là một sự việc cực kỳ hiếm hoi trong kinh nghiệm của bất kỳ người thầy nào.</p>
+
+<p>Hơn nữa, làm việc nhóm che giấu những điểm yếu cá nhân của sinh viên khỏi tầm mắt của giảng viên. Nếu một sinh viên yếu ở một hoặc nhiều khía cạnh kiến thức, sự thiếu hụt này sẽ lộ rõ mồn một khi sinh viên phải tự mình chứng minh năng lực hiểu biết, nhưng lại gần như bị che lấp hoàn toàn khi tất cả những gì bạn nhìn thấy chỉ là sản phẩm của cả nhóm.</p>
+
+<a class="page-marker" id="p3233" href="../liii.pdf#page=3260" target="_blank" rel="noopener" title="Mở trang gốc PDF 3260 (Trang sách 3233) trong liii.pdf">Trang 3233 ↗ PDF</a>
+
+<p>Từ thực tiễn giảng dạy của bản thân, tôi nhận thấy rằng khi sinh viên bị hoàn cảnh buộc phải tự mình hoàn thành một nhiệm vụ vốn thường dành cho cả nhóm, lượng kiến thức học được tăng lên vượt bậc. Sinh viên không còn có thể dựa dẫm vào thế mạnh của bạn bè đồng trang lứa nữa, và chính vì vậy họ buộc phải đối mặt trực tiếp với những điểm yếu của chính mình.</p>
+
+<h3 id="s-d-7-6">D.7.6 Ngộ nhận: dạy kèm là phương thuốc vạn năng (Fallacy: tutoring as a panacea)</h3>
+
+<p>Khi điểm số của một sinh viên tụt xuống dưới mức bình thường, phản xạ phổ biến của các nhà giáo dục là bố trí một hình thức dạy kèm (tutoring) nào đó cho sinh viên ấy. Các buổi dạy kèm thường bao gồm những cuộc gặp gỡ một-kèm-một với một người có chuyên môn để ôn tập bất kỳ môn học nào đang gây trở ngại. Vấn đề của phản ứng tưởng chừng hợp lý này là ở chỗ việc dạy kèm thường giống với hình thức giảng dạy tệ nhất: tăng cường mức độ trình bày thông tin mà không hề nâng cao mức độ hay loại hình thử thách.</p>
+
+<p>Dạy kèm có thể hữu ích, nhưng chỉ khi được thực hiện đúng cách và áp dụng cho đúng đối tượng sinh viên. Có rất nhiều trường hợp sinh viên không phù hợp để hưởng lợi từ việc dạy kèm. Một ví dụ mà tôi đã chứng kiến quá nhiều lần là khi một sinh viên chật vật với việc học vì những nguyên nhân phi nhận thức (non-cognitive reasons) như áp lực từ bên ngoài, thiếu động lực, hoặc khả năng phán đoán kém và/hoặc thói quen cá nhân không tốt. Chìa khóa để dạy kèm thành công là trước hết phải chẩn đoán đúng bản chất thực sự của trở ngại đang kìm hãm sự tiến bộ của sinh viên, và chỉ kết nối sinh viên với người dạy kèm phù hợp nếu đó thực sự là điều sẽ giúp ích cho họ.</p>
+
+<h3 id="s-d-7-7">D.7.7 Ngộ nhận: các phong cách học tập (Fallacy: learning styles)</h3>
+
+<p>Có thể nói rất nhiều điều về chủ đề đang thịnh hành hiện nay. Dường như người ta không thể đọc bất kỳ tài liệu hiện đại nào về việc học của sinh viên mà không bắt gặp điều gì đó về phong cách học tập (learning styles): quan niệm cho rằng mỗi người tiếp thu thông tin tốt nhất theo những cách riêng biệt, và do đó phương pháp giảng dạy tối ưu phải điều chỉnh cách trình bày theo từng phong cách một<sup>17</sup>. Tôi sẽ không cố gắng phân tích mổ xẻ các lý thuyết khác nhau về phong cách học tập, vì tôi không có đủ chuyên môn để làm việc đó. Tuy nhiên, điều tôi sẽ làm là chỉ ra sự ngộ nhận của phong cách học tập theo cách chúng thường được áp dụng trong thực tế.</p>
+
+<p>Khi một sinh viên giải thích với tôi với tư cách giảng viên rằng họ có một phong cách học tập đặc thù, điều đó luôn diễn ra trong bối cảnh của một cuộc thảo luận rộng hơn về lý do vì sao họ đang gặp khó khăn khi học một nội dung nào đó. Nói cách khác, phong cách học tập của họ không được đáp ứng, và đó là lý do họ gặp rắc rối ở trường. Một vài sai lầm thường bộc lộ ngay tại điểm này:</p>
+
+<ol>
+<li><p>Sai lầm đầu tiên là sự nhầm lẫn về bản chất thực sự của phong cách học tập. Kịch bản phổ biến nhất mà tôi gặp với tư cách giảng viên là sinh viên cho rằng họ khó tiếp thu thông tin mới bằng việc đọc, bởi vì họ là người học theo kiểu “thị giác” (visual learner) và phải nhìn thấy một khái niệm được minh họa trực tiếp thì mới nắm bắt được. Điều này luôn khiến tôi thấy kỳ lạ, bởi vì bản thân việc đọc vốn dĩ đã là một hoạt động mang tính thị giác (trừ khi người ta đọc bằng chữ nổi Braille). Vấn đề thực sự là sinh viên đó không thành thạo việc rút trích ý tưởng từ văn bản, và đây là một sự khiếm khuyết về kỹ năng đọc (reading deficit). Điều họ thực chất đang khẳng định là họ không thể tự học bất cứ điều gì mới nếu không có người khác chỉ tận tay cho xem. Chuyện này chẳng liên quan gì đến thị giác, mà liên quan hoàn toàn đến khả năng diễn giải ngôn ngữ: một vấn đề hoàn toàn khác.</p></li>
+<li><p>Sai lầm thứ hai nằm ở việc đánh đồng sự dễ dàng trong lúc học với hiệu quả của việc học. Chỉ vì một điều gì đó được làm cho trở nên dễ dàng với bạn không đồng nghĩa (theo bất kỳ cách nào) rằng thành tựu đó sẽ mang lại</p>
+<aside class="footnote"><sup>17</sup>Khái niệm sau này được gọi là giả thuyết tương hợp (mesh hypothesis): rằng việc học được nâng cao khi phong cách học tập của một người khớp tốt với phương pháp giảng dạy được truyền đạt theo phong cách đó.</aside>
+<a class="page-marker" id="p3234" href="../liii.pdf#page=3261" target="_blank" rel="noopener" title="Mở trang gốc PDF 3261 (Trang sách 3234) trong liii.pdf">Trang 3234 ↗ PDF</a>
+<p>lợi ích lớn hơn cho bạn về sau. Thực tế, người ta có thể lập luận rằng một trải nghiệm giáo dục được thiết kế riêng xoay quanh điểm mạnh của một người sẽ chỉ đẩy sinh viên vào thất bại sau này khi họ bước vào những môi trường kém chiều chuộng hơn. Người ta có thể dễ dàng hình dung ra một môi trường giáo dục nơi không có bất cứ thứ gì được truyền đạt cho bạn mà không chiều theo sở trường của bạn, và rồi cú sốc hoàn toàn xảy đến khi bạn bước vào vai trò mới là một nhân viên kỹ thuật chỉ để phát hiện ra rằng bạn phải tiếp tục học tập mà không còn sự hỗ trợ đó nữa.</p></li>
+<li><p>Sai lầm thứ ba là phong cách học tập của sinh viên mặc nhiên bị coi là cố định suốt đời. Tôi chưa từng đọc hay nghe ai đề xuất việc thay đổi phong cách học tập của một người. Làm sao chúng ta biết điều đó là đúng?</p></li>
+</ol>
+
+<p>Một sự thật không thể chối cãi là ngành Đo lường &amp; Điều khiển (Instrumentation) đòi hỏi sự học hỏi và nâng cao kỹ năng liên tục. Điều này đúng với mọi lĩnh vực chịu sự chi phối của quá trình tiến hóa công nghệ và ứng dụng. Cũng là một sự thật không thể chối cãi rằng cuộc sống không tự điều chỉnh để chiều theo sở thích cá nhân của chúng ta, và do đó thật vô lý nếu kỳ vọng phong cách học tập của mình sẽ luôn được đáp ứng trong suốt sự nghiệp.</p>
+
+<p>Giả sử phong cách học tập vừa có thật vừa bất biến: một người đơn giản là không có khả năng học theo nhiều cách khác nhau do đó sẽ không phù hợp với nghề nghiệp này và thậm chí không nên theo đuổi nó ngay từ đầu. Giả sử phong cách học tập có thật nhưng có thể uốn nắn: điều này có nghĩa là chương trình đào tạo có nghĩa vụ thử thách phong cách học tập của sinh viên nhằm rèn luyện họ trở thành một người học linh hoạt hơn. Giả sử phong cách học tập không có thật, mà chỉ đơn thuần là sở thích cá nhân: trong trường hợp này, lựa chọn tốt nhất của chúng ta là phớt lờ chúng hoàn toàn để không làm thui chột tương lai của sinh viên bằng cách chiều chuộng một thứ không hề tồn tại.</p>
+
+<p>Tôi chưa từng gặp một sinh viên nào sẵn sàng từ bỏ sự nghiệp trong ngành Đo lường &amp; Điều khiển chỉ vì họ tin chắc rằng phong cách học tập của mình khiến việc đọc (hoặc bất kỳ hoạt động học tập nào khác) trở nên bất khả thi. Tôi cũng chưa từng gặp một sinh viên nào thất bại trong việc hoàn thành những gì mà phong cách học tập của họ bề ngoài vốn ngăn cấm. Dù có nguy cơ bị cho là hoài nghi quá mức, tôi vẫn tin chắc rằng các phong cách học tập quá thường xuyên bị dùng làm cái cớ để né tránh thử thách.</p>
+
+<h3 id="s-d-7-8">D.7.8 Ngụy biện: thiết kế học phần theo lối giản lược (reductionistic course design)</h3>
+<p>Ngụy biện này ăn sâu vào chính cấu trúc của nền giáo dục đại học Mỹ hiện đại, và trong bối cảnh thảo luận này có thể được định nghĩa là niềm tin rằng việc hiểu các phần cấu thành tất yếu sẽ dẫn đến việc hiểu toàn bộ tổng thể. Các chương trình đào tạo thường được cấu thành từ một chuỗi các học phần rời rạc (discrete courses), mỗi học phần gói gọn một chủ đề cụ thể, và thường do các giảng viên khác nhau giảng dạy với những tiêu chuẩn đạt yêu cầu (standards of achievement) rất khác biệt. Thiết kế này không xuất phát từ mối quan tâm tối đa hóa việc học, mà đúng hơn là kết quả của việc tối ưu hóa công tác tuyển sinh của nhà trường. Nói một cách đơn giản, việc quản lý tuyển sinh tại một trường đại học nơi sinh viên tự do lựa chọn từ một danh sách đa dạng các học phần và giảng viên được xem như những nguồn lực có thể thay thế lẫn nhau (fungible assets) để giảng dạy các học phần đó dễ dàng hơn nhiều so với việc quản lý tuyển sinh bằng các chương trình đào tạo nguyên khối (monolithic programs of study).</p>
+<p>Một số lĩnh vực học tập phù hợp với việc giảng dạy theo lối giản lược (reductionist fashion). Một số chủ đề toán học nhất định (ví dụ: lượng giác (trigonometry)) cũng như một số kỹ năng rời rạc (ví dụ: hiệu chuẩn cảm biến (sensor calibration)) rất thích hợp để dạy trong các học phần chuyên biệt. Tuy nhiên, các lĩnh vực khác thì không như vậy. Khi kiến thức hoặc kỹ năng được đề cập trải rộng trên nhiều ứng dụng và đòi hỏi sự thay đổi thói quen, thì chỉ một học phần về môn học đó hiếm khi đủ.</p>
+<p>Một ví dụ điển hình cho điều này là an toàn (safety). Bạn khó có thể tìm thấy một chương trình đào tạo nghề tại nơi làm việc nào mà không có một học phần về an toàn, thế nhưng đây lại là một cách giảng dạy an toàn rất tệ. Mặc dù có thể truyền đạt một số
+<a class="page-marker" id="p3235" href="../liii.pdf#page=3262" target="_blank" rel="noopener" title="Mở trang gốc PDF 3262 (Trang sách 3235) trong liii.pdf">Trang 3235 ↗ PDF</a>
+quy trình và kiến thức an toàn nhất định trong một học phần duy nhất, nhưng nhiều ứng dụng về an toàn đòi hỏi kiến thức sâu rộng ở các lĩnh vực khác (ví dụ: điện học, hóa học) và do đó phải được đề cập tại nhiều thời điểm trong suốt chương trình học. Hơn nữa, an toàn trước hết là vấn đề thái độ và thói quen, và vì vậy đòi hỏi sự nhấn mạnh bền bỉ trong thời gian dài mới có thể rèn luyện trọn vẹn.</p>
+<p>Một ví dụ điển hình khác là xử lý sự cố (troubleshooting). Giống như an toàn, khả năng chẩn đoán lỗi (fault diagnosis) trong các hệ thống phức tạp đòi hỏi kiến thức chuyên sâu về chính các hệ thống đó, và vì vậy kỹ năng xử lý sự cố phải được giảng dạy tại nhiều thời điểm trong suốt bất kỳ chương trình đào tạo phức hợp nào. Cũng giống như an toàn, xử lý sự cố đòi hỏi phải rèn luyện những thói quen tư duy nhất định và sự chú ý đến từng chi tiết, điều này cần nỗ lực bền bỉ trong một khoảng thời gian dài.</p>
+<p>Tóm lại, những chủ đề như an toàn và xử lý sự cố đơn giản là quá phức tạp và quá quan trọng để có thể đẩy vào các học phần đơn lẻ.</p>
+<p>Một vấn đề khác là tính trừu tượng (abstraction): nghiên cứu nhận thức (cognitive research) cho thấy sinh viên gặp khó khăn như thế nào khi tiếp thu một khái niệm rồi sau đó áp dụng chính khái niệm đó vào vô số ứng dụng khác nhau. Một trong những mối nguy của chủ nghĩa giản lược (reductionism) là các khái niệm có thể được giảng dạy hoàn toàn tách rời khỏi bối cảnh thực tiễn của chúng, với kỳ vọng rằng sinh viên sẽ tự “thực hiện bước nhảy vọt” từ nguyên lý chung sang ứng dụng thực tế, nhưng đây là một đòi hỏi quá cao. Theo kinh nghiệm của tôi, sẽ hiệu quả hơn nhiều nếu lồng ghép các khái niệm quan trọng vào nhiều bài học xuyên suốt chương trình để củng cố các khái niệm đó và giúp sinh viên học cách nhận ra khái niệm trừu tượng ấy được áp dụng như thế nào.</p>
+<p>Một vấn đề nữa của việc thiết kế chương trình theo lối giản lược là sự khó khăn trong việc duy trì các tiêu chuẩn cao một cách nhất quán trên toàn bộ chương trình. Vấn đề này đặc biệt rõ rệt khi đội ngũ giảng viên thỉnh giảng/tạm thời (temporary faculty) được thuê để giảng dạy các học phần này. Nếu sinh viên biết rằng một số giảng viên dạy một môn học nào đó dễ tính hơn những giảng viên khác dạy cùng môn học đó, bạn sẽ tạo ra những con đường ít trở ngại nhất (pathways of least resistance), khiến những sinh viên vốn cần sự giảng dạy đầy thử thách nhất để phát triển tư duy lại không nhận được điều đó.</p>
+<a class="page-marker" id="p3236" href="../liii.pdf#page=3263" target="_blank" rel="noopener" title="Mở trang gốc PDF 3263 (Trang sách 3236) trong liii.pdf">Trang 3236 ↗ PDF</a>
+<h2 id="s-d-8">D.8 Tóm tắt (Summary)</h2>
+<p>Để tóm tắt một số điểm và khái niệm cốt lõi cho việc giảng dạy:</p>
+<ul>
+<li>Không lãng phí thời gian trên lớp để truyền đạt các dữ kiện thông tin (facts) cho sinh viên – hãy để sinh viên tự tra cứu dữ kiện bên ngoài lớp học</li>
+<li>Sử dụng thời gian trên lớp để phát triển các kỹ năng tư duy bậc cao (high-level thinking skills) (ví dụ: giải quyết vấn đề (problem-solving), kỹ thuật chẩn đoán (diagnostic techniques), siêu nhận thức (metacognition))</li>
+<li>Sử dụng đối thoại kiểu Socrates (Socratic dialogue) để thử thách từng sinh viên một về nội dung môn học</li>
+<li>Tập trung vào các nguyên lý chung (general principles), không phải các quy trình cụ thể (specific procedures)</li>
+<li>Thiết kế bài thực hành phòng thí nghiệm (labwork) sát với thực tế nhất có thể</li>
+<li>Xây dựng kỹ năng chẩn đoán bằng cách rèn luyện tư duy diễn dịch (deductive reasoning) trước, làm bước đệm cho tư duy quy nạp (inductive reasoning)</li>
+<li>Lồng ghép thường xuyên các bài tập xử lý sự cố (troubleshooting) trong phòng thí nghiệm, để sinh viên chẩn đoán các lỗi thực tế trong các hệ thống thiết bị đo (instrument systems)</li>
+<li>Đưa vào nhiều chủ đề và khía cạnh thực tiễn đa dạng trong toàn bộ nội dung bài học thay vì rơi vào lối mòn chỉ tập trung vào học thuộc định nghĩa, phát biểu khái niệm và thực hiện các phép tính định lượng (quantitative calculations)</li>
+<li>Đánh giá kết quả học tập của sinh viên một cách có giá trị thực chất (validly) và nghiêm ngặt (rigorously)</li>
+<li>Ôn tập liên tục các mảng kiến thức và kỹ năng quan trọng cho đến khi tốt nghiệp – tích hợp việc ôn tập này ngay vào chính các học phần của chương trình (bài tập về nhà, bài kiểm tra nhanh, bài thi) thay vì dựa vào việc ôn tập tùy hứng (ad hoc review)</li>
+</ul>
+<p>Một lời khuyên cuối cùng dành cho các nhà giáo dục ở mọi cấp độ: thà dạy tốt một vài thứ còn hơn dạy qua loa nhiều thứ! Nếu các ràng buộc bên ngoài buộc bạn phải “bao quát” quá nhiều tài liệu trong khoảng thời gian quá ít ỏi, hãy tập trung thiết kế từng bài tập học tập sao cho có tính tích hợp (integrative) cao nhất có thể, để sinh viên được trải nghiệm các chủ đề khác nhau theo cách giúp chúng củng cố và tạo bối cảnh cho nhau.</p></div><div class="chapter-nav"><a class="btn" href="appC.html">← Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</a><a class="btn" href="appE.html">Phụ lục E: Những người Đóng góp →</a></div></article>
+  </main>
+</body>
+</html>

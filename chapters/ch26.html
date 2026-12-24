@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 26: Đặc tính hóa Tín hiệu — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch26" data-unit-file="ch26.html" data-unit-title="Chương 26: Đặc tính hóa Tín hiệu">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-26">Chương 26: Đặc tính hóa tín hiệu (Signal characterization)</a></li>
+<li class="lvl-3"><a href="#s-26-1">26.1 Đo lưu lượng từ chênh áp (Flow measurement from differential pressure)</a></li>
+<li class="lvl-3"><a href="#s-26-2">26.2 Đo lưu lượng trong kênh hở (Flow measurement in open channels)</a></li>
+<li class="lvl-2"><a href="#s-26-3">26.3 Đo thể tích vật liệu (Material volume measurement)</a></li>
+<li class="lvl-2"><a href="#s-26-4">26.4 Đo nhiệt độ bằng bức xạ (Radiative temperature measurement)</a></li>
+<li class="lvl-2"><a href="#s-26-5">26.5 Đo lường phân tích (Analytical measurements)</a></li>
+<li class="lvl-2"><a href="#s-26-6">26.6 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 2059–2082 (PDF 2086–2109)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=2086" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.2086)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 26: Đặc tính hóa Tín hiệu</h1>  <p class="chapter-subtitle">Signal characterization</p></div><div class="reader-content"><a class="page-marker" id="p2059" href="../liii.pdf#page=2086" target="_blank" rel="noopener" title="Mở trang gốc PDF 2086 (Trang sách 2059) trong liii.pdf">Trang 2059 ↗ PDF</a>
+
+<h2 id="ch-26">Chương 26: Đặc tính hóa tín hiệu (Signal characterization)</h2>
+
+<p>Toán học chứa đầy các nguyên lý bổ trợ và tính đối xứng. Có lẽ không nơi nào điều này thể hiện rõ ràng hơn ở các hàm ngược (inverse functions): những hàm “triệt tiêu lẫn nhau” khi được kết hợp lại. Một vài ví dụ về hàm ngược được trình bày trong bảng sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2086_f01"><img src="../assets/images/ch26/p2086_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2059" /><figcaption>Hình minh họa — Trang sách 2059</figcaption></figure>
+
+<p>Việc nắm vững các hàm ngược là điều cốt yếu nếu muốn biến đổi các biểu thức đại số (biểu thức chữ – literal expressions). Ví dụ, để giải tìm thời gian (\(t\)) trong công thức hàm mũ (exponential formula) dưới đây, bạn phải biết rằng hàm logarit tự nhiên (natural logarithm) trực tiếp “triệt tiêu” hàm mũ \(e^x\). Đây là cách duy nhất để “gỡ rối” phương trình và cô lập \(t\) đứng riêng một mình ở một vế của dấu bằng:</p>
+
+\[V = 12e^{-t}\]
+
+<p>Chia cả hai vế cho 12:</p>
+
+\[\frac{V}{12} = e^{-t}\]
+
+<p>Lấy logarit tự nhiên của cả hai vế:</p>
+
+\[\ln\left(\frac{V}{12}\right) = \ln\left(e^{-t}\right)\]
+
+<a class="page-marker" id="p2060" href="../liii.pdf#page=2087" target="_blank" rel="noopener" title="Mở trang gốc PDF 2087 (Trang sách 2060) trong liii.pdf">Trang 2060 ↗ PDF</a>
+
+<p>Logarit tự nhiên “triệt tiêu” hàm mũ:</p>
+
+\[\ln\left(\frac{V}{12}\right) = -t\]
+
+<p>Nhân cả hai vế với âm một:</p>
+
+\[-\ln\left(\frac{V}{12}\right) = t\]
+
+<p>Trong công nghiệp tồn tại rất nhiều bài toán thực tế mà ở đó các hàm ngược đóng vai trò tương tự. Cũng giống như hàm ngược rất hữu ích trong việc biến đổi các biểu thức chữ trong đại số, chúng cũng rất hữu ích trong việc suy diễn (infer) các phép đo đối với những đại lượng mà chúng ta không thể đo trực tiếp. Nhiều phép đo liên tục trong công nghiệp có bản chất là phép đo suy diễn (inferential measurement), nghĩa là trên thực tế chúng ta đo một biến khác nhằm định lượng biến cần quan tâm. Phần lớn các trường hợp, mối quan hệ giữa biến sơ cấp (primary variable) và biến được suy diễn (inferred variable) là phi tuyến (nonlinear), đòi hỏi một dạng xử lý toán học nào đó để hoàn thành phép đo suy diễn.</p>
+
+<p>Các ví dụ thực tế về phép đo suy diễn bao gồm:</p>
+
+<ul>
+  <li>Đo lưu lượng chất lỏng qua các phần tử thắt dòng trong đường ống</li>
+  <li>Đo lưu lượng chất lỏng trong kênh hở (qua đập tràn – weir)</li>
+  <li>Đo mức chất lỏng trong các bồn chứa không có dạng hình trụ</li>
+  <li>Đo nhiệt độ bằng năng lượng bức xạ</li>
+  <li>Đo thành phần hóa học</li>
+</ul>
+
+<p>Các mục sau đây sẽ mô tả cơ sở toán học đằng sau từng ứng dụng đo lường này.</p>
+
+<h3 id="s-26-1">26.1 Đo lưu lượng từ chênh áp (Flow measurement from differential pressure)</h3>
+
+<p>Hãy lấy ví dụ về bài toán đo lưu lượng lưu chất chảy qua đường ống. Đối với người không chuyên, đây có vẻ là một bài toán tầm thường. Tuy nhiên, không có cách nào thực tế để đo trực tiếp và liên tục lưu lượng của một lưu chất, đặc biệt là khi chúng ta không thể để lưu chất đó tiếp xúc với khí quyển (ví dụ: khi chất lỏng hoặc chất khí đang xét có tính độc hại, dễ cháy, chịu áp suất cao, hoặc bất kỳ sự kết hợp nào của các yếu tố đó).</p>
+
+<p>Một phương pháp tiêu chuẩn để đo lưu lượng lưu chất qua đường ống là chủ động đặt một phần tử cản trở/thắt dòng (restriction) trên đường đi của lưu chất, và đo độ sụt áp (pressure drop) qua phần tử thắt dòng đó. Dạng phần tử thắt dòng chủ động phổ biến nhất được dùng cho mục đích này là một tấm kim loại mỏng được gia công chính xác một lỗ ở tâm, gọi là tấm lỗ (orifice plate).</p>
+
+<a class="page-marker" id="p2061" href="../liii.pdf#page=2088" target="_blank" rel="noopener" title="Mở trang gốc PDF 2088 (Trang sách 2061) trong liii.pdf">Trang 2061 ↗ PDF</a>
+
+<p>Hình chiếu cạnh của cụm tấm lỗ và thiết bị đo áp suất trông như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2088_f01"><img src="../assets/images/ch26/p2088_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2061" /><figcaption>Hình minh họa — Trang sách 2061</figcaption></figure>
+
+<p>Cách tiếp cận này hoàn toàn hợp lý về mặt trực giác: tốc độ dòng chảy của lưu chất càng nhanh thì độ chênh lệch áp suất (pressure difference) sinh ra qua lỗ tiết lưu càng lớn. Cơ chế vật lý thực tế của quá trình này liên quan đến sự chuyển hóa năng lượng giữa dạng thế năng (potential energy) và động năng (kinetic energy), nhưng chi tiết đó không phải trọng tâm của phần thảo luận này. Đặc điểm thú vị về mặt toán học của kỹ thuật đo lưu lượng này chính là tính phi tuyến (nonlinearity) của nó. Áp suất không tăng tuyến tính theo lưu lượng; thay vào đó, nó tăng theo bình phương của lưu lượng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2088_f02"><img src="../assets/images/ch26/p2088_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2061" /><figcaption>Hình minh họa — Trang sách 2061</figcaption></figure>
+
+<p>Để viết điều này dưới dạng một biểu thức tỉ lệ, chúng ta liên hệ lưu lượng (\(Q\)) với áp suất (\(P\)) như sau (hằng số \(k\) tính đến việc quy đổi đơn vị và các đặc trưng hình học của tấm lỗ cũng như đường ống):</p>
+
+\[P = kQ^2\]
+
+<a class="page-marker" id="p2062" href="../liii.pdf#page=2089" target="_blank" rel="noopener" title="Mở trang gốc PDF 2089 (Trang sách 2062) trong liii.pdf">Trang 2062 ↗ PDF</a>
+
+<p>Đây là một vấn đề thực tế đối với chúng ta bởi vì mục đích của ta là sử dụng phép đo áp suất (\(P\)) làm chỉ thị gián tiếp (suy diễn) cho lưu lượng (\(Q\)). Nếu hai biến này không liên hệ tỉ lệ trực tiếp với nhau, chúng ta sẽ không thể coi biến này đại diện trực tiếp cho biến kia. Để làm rõ vấn đề này hơn, hãy tưởng tượng một áp kế (pressure gauge) được nối qua phần tử thắt dòng, với mặt đồng hồ được chia vạch theo phần trăm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2089_f01"><img src="../assets/images/ch26/p2089_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2062" /><figcaption>Hình minh họa — Trang sách 2062</figcaption></figure>
+
+<p>Hãy xét một áp kế như minh họa ở trên, đang chỉ 20 phần trăm trên thang đo tuyến tính (linear scale) tại một mức lưu lượng nào đó qua đường ống. Điều gì sẽ xảy ra nếu lưu lượng qua đường ống đó đột ngột tăng gấp đôi? Một người vận hành hoặc kỹ thuật viên nhìn vào đồng hồ đáng lẽ phải thấy giá trị đọc mới là 40 phần trăm, nếu đồng hồ đó thực sự dùng để chỉ thị lưu lượng. Tuy nhiên, điều này sẽ không xảy ra. Do độ sụt áp qua tấm lỗ trong đường ống tăng theo bình phương của lưu lượng, việc tăng gấp đôi lưu lượng trên thực tế sẽ làm số chỉ trên áp kế tăng gấp bốn lần! Nói cách khác, nó sẽ nhảy từ mức 20% lên mức 80%, điều này chắc chắn không phải là một chỉ thị chính xác về sự gia tăng lưu lượng.</p>
+
+<a class="page-marker" id="p2063" href="../liii.pdf#page=2090" target="_blank" rel="noopener" title="Mở trang gốc PDF 2090 (Trang sách 2063) trong liii.pdf">Trang 2063 ↗ PDF</a>
+
+<p>Có một vài giải pháp đơn giản để giải quyết vấn đề này. Một cách là dán/in lại thang chia độ cho áp kế bằng một “thang đo căn bậc hai” (square root scale). Hãy quan sát bức ảnh chụp một đồng hồ nhận tín hiệu (receiver gauge) 3–15 PSI sau đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2090_f01"><img src="../assets/images/ch26/p2090_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2063" /><figcaption>Hình minh họa — Trang sách 2063</figcaption></figure>
+
+<p>Giờ đây, việc tăng gấp đôi lưu lượng lưu chất vẫn dẫn đến kim đồng hồ dịch chuyển gấp bốn lần, nhưng nhờ thang chia phi tuyến (vòng trong) trên đồng hồ này, chuyển động đó của kim được quy đổi thành sự tăng gấp đôi đơn thuần của lưu lượng chỉ thị, đây chính xác là điều chúng ta cần để thiết bị hoạt động như một bộ chỉ thị lưu lượng chính xác.</p>
+
+<a class="page-marker" id="p2064" href="../liii.pdf#page=2091" target="_blank" rel="noopener" title="Mở trang gốc PDF 2091 (Trang sách 2064) trong liii.pdf">Trang 2064 ↗ PDF</a>
+
+<p>Nếu thiết bị đo chênh áp (differential pressure instrument) xuất ra tín hiệu điện tử tương tự 4–20 mA (analog electronic signal) thay vì tín hiệu khí nén 3–15 PSI (pneumatic signal), chúng ta có thể áp dụng đúng phương pháp “thang chia phi tuyến” tương tự cho bất kỳ đồng hồ đo dòng điện (current meter) nào và đạt được kết quả y hệt:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2091_f01"><img src="../assets/images/ch26/p2091_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2064" /><figcaption>Hình minh họa — Trang sách 2064</figcaption></figure>
+
+<p>Một giải pháp đơn giản khác là sử dụng áp kế cột chất lỏng phi tuyến (nonlinear manometer), với ống quan sát dạng cong<sup>1</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2091_f02"><img src="../assets/images/ch26/p2091_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2064" /><figcaption>Hình minh họa — Trang sách 2064</figcaption></figure>
+
+<p>Thang đo đặt dọc theo ống quan sát dạng cong sẽ là thang tuyến tính, với khoảng cách bằng nhau giữa các vạch chia dọc theo toàn bộ chiều dài. Chiều cao thẳng đứng của cột chất lỏng chuyển đổi áp suất thành các mức độ dịch chuyển khác nhau dọc theo trục của ống nhờ độ cong của ống. Theo đúng nghĩa đen, bất kỳ hàm ngược nào mong muốn cũng có thể được “mã hóa” vào áp kế này bằng cách tạo hình ống quan sát theo đúng hình dạng (tùy chỉnh) mong muốn mà không cần phải in một thang chia phi tuyến.</p>
+
+<aside class="footnote"><sup>1</sup>Giải pháp này hoạt động tốt nhất để đo lưu lượng chất khí, không phù hợp cho chất lỏng, vì áp kế hiển nhiên phải sử dụng một loại chất lỏng riêng của nó để chỉ thị áp suất, và sự pha trộn hoặc các ảnh hưởng qua lại khác giữa chất lỏng quy trình và chất lỏng trong áp kế có thể gây ra sự cố.</aside>
+
+<a class="page-marker" id="p2065" href="../liii.pdf#page=2092" target="_blank" rel="noopener" title="Mở trang gốc PDF 2092 (Trang sách 2065) trong liii.pdf">Trang 2065 ↗ PDF</a>
+
+<p>Dưới đây là bức ảnh chụp một áp kế ống cong (curved-tube manometer) thực tế. Mẫu thiết bị cụ thể này không có thang chia đọc theo đơn vị lưu lượng, nhưng nó hoàn toàn có thể làm được điều đó nếu có đường cong phù hợp cho đặc tính căn bậc hai (square-root characterization):</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2092_f01"><img src="../assets/images/ch26/p2092_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2065" /><figcaption>Hình minh họa — Trang sách 2065</figcaption></figure>
+
+<a class="page-marker" id="p2066" href="../liii.pdf#page=2093" target="_blank" rel="noopener" title="Mở trang gốc PDF 2093 (Trang sách 2066) trong liii.pdf">Trang 2066 ↗ PDF</a>
+
+<p>Một giải pháp tinh vi hơn cho “bài toán căn bậc hai” là sử dụng máy tính để xử lý tín hiệu đi ra từ thiết bị đo chênh áp sao cho tín hiệu đã được đặc tính hóa (characterized signal) trở thành biểu diễn tuyến tính trực tiếp của lưu lượng. Nói cách khác, máy tính thực hiện phép lấy căn bậc hai tín hiệu của cảm biến áp suất để tín hiệu đầu ra cuối cùng trở thành đại diện trực tiếp cho lưu lượng lưu chất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2093_f01"><img src="../assets/images/ch26/p2093_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2066" /><figcaption>Hình minh họa — Trang sách 2066</figcaption></figure>
+
+<p>Cả hai giải pháp đều đạt được mục tiêu bằng cách “triệt tiêu” về mặt toán học hàm phi tuyến (bình phương) vốn có trong bản chất vật lý của tấm lỗ thông qua một hàm bổ trợ (hàm ngược). Việc chủ động ghép nối các hàm ngược này đôi khi được gọi là tuyến tính hóa (linearization), bởi vì nó tạo ra hiệu ứng tổng thể là làm cho đầu ra của hệ thống đo lường tỉ lệ thuận trực tiếp với đầu vào:</p>
+
+\[\text{Output} = k(\text{Input})\]
+
+<a class="page-marker" id="p2067" href="../liii.pdf#page=2094" target="_blank" rel="noopener" title="Mở trang gốc PDF 2094 (Trang sách 2067) trong liii.pdf">Trang 2067 ↗ PDF</a>
+
+<h3 id="s-26-2">26.2 Đo lưu lượng trong kênh hở (Flow measurement in open channels)</h3>
+
+<p>Đo lưu lượng chất lỏng chảy qua một kênh hở (open channel) cũng không khác nhiều so với việc đo lưu lượng chất lỏng qua một đường ống kín: một trong những phương pháp phổ biến hơn để thực hiện điều này là đặt một phần tử cản trở trên đường chảy của chất lỏng và sau đó đo “áp suất” sụt qua phần tử cản trở đó. Cách dễ nhất để làm việc này là lắp đặt một “con đập” thấp ở giữa kênh, rồi đo chiều cao của chất lỏng ở phía thượng lưu (upstream) của đập như một cách để suy ra lưu lượng. Con đập này được gọi theo thuật ngữ kỹ thuật là đập tràn (weir), và ba kiểu đập tràn sau đây thường được sử dụng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2094_f01"><img src="../assets/images/ch26/p2094_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2067" /><figcaption>Hình minh họa — Trang sách 2067</figcaption></figure>
+
+<p>Một loại phần tử thắt dòng kênh hở khác dùng để đo lưu lượng chất lỏng được gọi là máng đo (flume). Hình minh họa một máng Parshall (Parshall flume) được trình bày ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2094_f02"><img src="../assets/images/ch26/p2094_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2067" /><figcaption>Hình minh họa — Trang sách 2067</figcaption></figure>
+
+<p>Có thể hình dung đập tràn và máng đo lần lượt giống như “tấm lỗ” (orifice plate) và “ống Venturi” (venturi tube) dành cho dòng chảy chất lỏng trong kênh hở. Giống như tấm lỗ, một đập tràn hay máng đo tạo ra một độ chênh áp biến thiên theo lưu lượng chảy qua nó. Tuy nhiên, điểm tương đồng chỉ dừng lại ở đây. Việc dòng chất lỏng tiếp xúc với áp suất khí quyển đồng nghĩa với việc độ chênh áp gây ra bởi lưu lượng sẽ biểu hiện thành sự chênh lệch chiều cao mực chất lỏng tại các điểm khác nhau trong kênh. Vì vậy, đập tràn và máng đo cho phép đo gián tiếp lưu lượng chất lỏng bằng cách cảm nhận chiều cao chất lỏng. Một đặc điểm đáng chú ý của đập tràn và máng đo là mặc dù chúng là các phần tử cảm biến sơ cấp (primary sensing elements) phi tuyến, nhưng tính phi tuyến của chúng lại khá khác biệt so với tấm lỗ.</p>
+
+<a class="page-marker" id="p2068" href="../liii.pdf#page=2095" target="_blank" rel="noopener" title="Mở trang gốc PDF 2095 (Trang sách 2068) trong liii.pdf">Trang 2068 ↗ PDF</a>
+
+<p>Lưu ý các hàm truyền (transfer functions) sau đây đối với các loại đập tràn và máng đo khác nhau, liên hệ lưu lượng chất lỏng chảy qua thiết bị (\(Q\)) với mức dâng lên của chất lỏng ở phía thượng lưu của thiết bị (được gọi là “cột áp” – head, hay \(H\)):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Loại thiết bị</th>
+      <th>Hàm truyền</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Đập tràn chữ V (V-notch weir)</td>
+      <td>\(Q = 2.48 \tan\left(\frac{\theta}{2}\right) H^{\frac{5}{2}}\)</td>
+    </tr>
+    <tr>
+      <td>Đập tràn Cippoletti (Cippoletti weir)</td>
+      <td>\(Q = 3.367 L H^{\frac{3}{2}}\)</td>
+    </tr>
+    <tr>
+      <td>Máng Parshall cổ rộng 3 inch (3-inch wide throat Parshall flume)</td>
+      <td>\(Q = 0.992 H^{1.547}\)</td>
+    </tr>
+    <tr>
+      <td>Máng Parshall cổ rộng 9 inch (9-inch wide throat Parshall flume)</td>
+      <td>\(Q = 3.07 H^{1.53}\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Trong đó:</p>
+
+<ul>
+  <li>\(Q\) = Lưu lượng thể tích (volumetric flow rate, đơn vị foot khối trên giây – cubic feet per second, CFS)</li>
+  <li>\(L\) = Bề rộng đỉnh khe tràn hoặc bề rộng cổ thắt (feet)</li>
+  <li>\(\theta\) = Góc khe chữ V (độ – degrees)</li>
+  <li>\(H\) = Cột áp (head, đơn vị feet)</li>
+</ul>
+
+<p>Điều quan trọng cần lưu ý là các hàm này cho kết quả là lưu lượng (\(Q\)) với cột áp (\(H\)) là biến độc lập (independent variable). Nói cách khác, chúng sẽ cho chúng ta biết lượng chất lỏng đang chảy là bao nhiêu khi biết trước một giá trị cột áp nhất định. Tuy nhiên, trong quá trình hiệu chuẩn (calibrating) các thiết bị đo cột áp dùng để suy diễn lưu lượng, điều quan trọng là phải biết được hàm truyền ngược (inverse transfer function): cột áp sẽ bằng bao nhiêu ứng với bất kỳ giá trị lưu lượng cho trước nào. Tại đây, phép biến đổi đại số trở nên quan trọng đối với người kỹ thuật viên. Ví dụ, dưới đây là lời giải tìm \(H\) trong hàm của đập tràn Cippoletti:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2095_f01"><img src="../assets/images/ch26/p2095_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2068" /><figcaption>Hình minh họa — Trang sách 2068</figcaption></figure>
+
+<a class="page-marker" id="p2069" href="../liii.pdf#page=2096" target="_blank" rel="noopener" title="Mở trang gốc PDF 2096 (Trang sách 2069) trong liii.pdf">Trang 2069 ↗ PDF</a>
+
+<p>Bản thân phép tính này có thể gây trở ngại, vì một số máy tính cầm tay không có chức năng \(\sqrt[x]{y}\). Trong những trường hợp như vậy, sẽ rất hữu ích khi ghi nhớ rằng phép lấy căn thực chất chỉ là một lũy thừa nghịch đảo (inverse power). Do đó, chúng ta có thể viết lại dạng cuối cùng của phương trình bằng cách sử dụng \(2\)</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2096_f01"><img src="../assets/images/ch26/p2096_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2069" /><figcaption>Hình minh họa — Trang sách 2069</figcaption></figure>
+
+<h2 id="s-26-3">26.3 Đo thể tích vật liệu (Material volume measurement)</h2>
+
+<p>Có nhiều công nghệ khác nhau để đo lượng vật liệu được lưu trữ trong một bồn chứa (vessel). Đối với các ứng dụng chất lỏng, áp suất thủy tĩnh (hydrostatic pressure), radar (radar), siêu âm (ultrasonic) và thước dây – phao (tape-and-float) chỉ là một vài trong số những công nghệ phổ biến hơn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2096_f02"><img src="../assets/images/ch26/p2096_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2069" /><figcaption>Hình minh họa — Trang sách 2069</figcaption></figure>
+
+<p>Các công nghệ đo lường này có một đặc điểm chung: chúng suy ra lượng vật liệu được lưu trữ trong bồn chứa bằng cách đo chiều cao. Nếu bồn chứa đang xét có diện tích mặt cắt ngang (cross-sectional area) không đổi trên toàn bộ chiều cao làm việc của nó (ví dụ: một hình trụ đứng), thì chiều cao vật liệu sẽ tương ứng trực tiếp với thể tích vật liệu được lưu trữ. Tuy nhiên, nếu bồn chứa không có diện tích mặt cắt ngang không đổi theo chiều cao, mối quan hệ giữa chiều cao vật liệu và thể tích vật liệu sẽ không tuyến tính (linear).</p>
+
+<a class="page-marker" id="p2070" href="../liii.pdf#page=2097" target="_blank" rel="noopener" title="Mở trang gốc PDF 2097 (Trang sách 2070) trong liii.pdf">Trang 2070 ↗ PDF</a>
+
+<p>Ví dụ, có một sự khác biệt rất lớn giữa các hàm chiều cao/thể tích đối với hình trụ đứng (vertical cylinder) so với hình trụ ngang (horizontal cylinder):</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2097_f01"><img src="../assets/images/ch26/p2097_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2070" /><figcaption>Hình minh họa — Trang sách 2070</figcaption></figure>
+
+<p>Hàm thể tích đối với một hình trụ đứng là một bài toán hình học đơn giản – chiều cao (\(h\)) nhân với diện tích mặt cắt ngang của hình trụ (\(\pi r^2\)):</p>
+
+\[V = \pi r^2 h\]
+
+<p>Việc tính toán thể tích vật liệu được lưu trữ bên trong một hình trụ ngang theo hàm của chiều cao vật liệu (\(h\)) phức tạp hơn nhiều, bởi vì diện tích mặt cắt ngang không phải là hằng số. Lời giải cho bài toán này là một bài tập về giải tích tích phân (integral calculus), với kết quả cuối cùng là hàm số khá cồng kềnh sau đây:</p>
+
+\[V = L \left[ (h - r)\sqrt{2hr - h^2} + r^2 \sin^{-1}\left(\frac{h - r}{r}\right) + \frac{\pi r^2}{2} \right]\]
+
+<p>Bất kỳ hệ thống đo lường (instrumentation system) nào suy ra thể tích vật liệu lưu trữ bằng cách đo chiều cao vật liệu trong một bồn trụ ngang đều phải áp dụng công thức này một cách liên tục bằng cách nào đó. Đây là một ví dụ điển hình cho thấy công nghệ máy tính số (digital computer) đóng vai trò thiết yếu như thế nào đối với một số ứng dụng đo lường liên tục!</p>
+
+<a class="page-marker" id="p2071" href="../liii.pdf#page=2098" target="_blank" rel="noopener" title="Mở trang gốc PDF 2098 (Trang sách 2071) trong liii.pdf">Trang 2071 ↗ PDF</a>
+
+<p>Các bồn hình cầu (spherical vessels), chẳng hạn như loại dùng để lưu trữ khí thiên nhiên hóa lỏng (liquefied natural gas - LNG) và butan, cũng đặt ra một thách thức tương tự: hàm chiều cao/thể tích vật liệu phức tạp hơn so với bồn trụ đứng vì diện tích mặt cắt ngang của bồn hình cầu thay đổi theo chiều cao. Một lần nữa, cần đến một bài tập giải tích tích phân để suy ra công thức tính thể tích vật liệu lưu trữ bên trong hình cầu dựa trên chiều cao vật liệu:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2098_f01"><img src="../assets/images/ch26/p2098_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2071" /><figcaption>Hình minh họa — Trang sách 2071</figcaption></figure>
+
+<p>Trong khi hàm thể tích vật liệu đối với hình trụ đứng là một công thức tuyến tính đơn giản (\(V = \pi r^2 h\)), thì công thức thể tích vật liệu đối với hình cầu phức tạp hơn một chút, mặc dù không phức tạp bằng hình trụ ngang:</p>
+
+\[V = \pi h^2 \left( r - \frac{h}{3} \right)\]
+
+<p>Hàm này sẽ “khử” (un-do) tính phi tuyến cố hữu giữa chiều cao và thể tích của bồn hình cầu, cho phép phép đo chiều cao chuyển đổi trực tiếp thành phép đo thể tích. Một hàm “đặc tuyến hóa” (characterizing function) như vậy thường được thực thi trong một máy tính số kết nối với cảm biến mức (level sensor), hoặc đôi khi trong một vi mạch máy tính nằm ngay bên trong thiết bị cảm biến.</p>
+
+<a class="page-marker" id="p2072" href="../liii.pdf#page=2099" target="_blank" rel="noopener" title="Mở trang gốc PDF 2099 (Trang sách 2072) trong liii.pdf">Trang 2072 ↗ PDF</a>
+
+<p>Một phương pháp thay thế thú vị cho một phương trình giải tích chính thức nhằm tuyến tính hóa tín hiệu đo mức là cái được gọi là hàm đặc tuyến hóa đa đoạn (multi-segment characterizer function), thường được triển khai dưới dạng một khối hàm (function block) bên trong bộ điều khiển vòng kín số (digital loop controller) hoặc hệ thống điều khiển phân tán (distributed control system - DCS). Đây là một ví dụ về thứ mà các nhà toán học gọi là hàm từng khúc (piecewise function): một hàm được tạo thành từ các đoạn thẳng. Các hàm đặc tuyến hóa đa đoạn có thể được lập trình để mô phỏng hầu như bất kỳ hàm liên tục nào với độ chính xác hợp lý:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2099_f01"><img src="../assets/images/ch26/p2099_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2072" /><figcaption>Hình minh họa — Trang sách 2072</figcaption></figure>
+
+<p>Máy tính đối chiếu tín hiệu đầu vào (phép đo chiều cao, \(h\)) với một điểm trên hàm từng khúc này, bằng cách nội suy tuyến tính (linearly interpolating) giữa cặp điểm tọa độ đã được lập trình gần nhất. Số lượng điểm khả dụng cho các bộ đặc tuyến hóa đa điểm (multi-point characterizers) dao động từ mười đến một trăm<sup>2</sup> tùy thuộc vào độ chính xác mong muốn và năng lực tính toán sẵn có.</p>
+
+<aside class="footnote"><sup>2</sup> Về mặt lý thuyết, không có giới hạn nào đối với số lượng điểm trong hàm đặc tuyến hóa của máy tính số nếu có đủ năng lực xử lý và bộ nhớ. Tuy nhiên, có một giới hạn đối với sự kiên nhẫn của lập trình viên – người phải nhập tất cả các điểm dữ liệu \(x, y\) cần thiết để định nghĩa hàm này. Hầu hết các hàm đặc tuyến hóa từng khúc mà tôi từng thấy trong các hệ thống đo lường số cung cấp từ 10 đến 20 điểm tọa độ \((x, y)\) để định nghĩa hàm. Ít hơn 10 điểm tọa độ có nguy cơ gây ra sai số nội suy quá lớn, còn nhiều hơn 20 điểm sẽ chỉ gây nhàm chán và tốn công khi cấu hình.</aside>
+
+<a class="page-marker" id="p2073" href="../liii.pdf#page=2100" target="_blank" rel="noopener" title="Mở trang gốc PDF 2100 (Trang sách 2073) trong liii.pdf">Trang 2073 ↗ PDF</a>
+
+<p>Mặc dù những người thực sự đam mê toán học có thể e ngại trước ý tưởng xấp xỉ một hàm ngược cho phép đo mức bằng phương pháp từng khúc thay vì chỉ đơn giản triển khai đúng hàm liên tục, nhưng kỹ thuật đặc tuyến hóa đa điểm thực sự có những ưu điểm thực tế nhất định. Thứ nhất, nó dễ dàng thích ứng với mọi hình dạng bồn chứa, bất kể kỳ lạ đến đâu. Hãy lấy ví dụ về bồn chứa này, được chế tạo từ các đoạn hình trụ riêng biệt hàn lại với nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2100_f01"><img src="../assets/images/ch26/p2100_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2073" /><figcaption>Hình minh họa — Trang sách 2073</figcaption></figure>
+
+<p>Ở đây, bản thân hàm chiều cao/thể tích của bồn chứa về cơ bản đã là hàm từng khúc, và do đó không gì khác ngoài một hàm đặc tuyến hóa từng khúc có thể tuyến tính hóa phép đo mức thành phép đo thể tích!</p>
+
+<p>Hãy xem xét thêm trường hợp một bồn hình cầu có các vật thể hình dạng bất thường được hàn vào thành bồn, và/hoặc lắp đặt vào bên trong lòng bồn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2100_f02"><img src="../assets/images/ch26/p2100_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2073" /><figcaption>Hình minh họa — Trang sách 2073</figcaption></figure>
+
+<p>Không gian thể tích bị chiếm chỗ bởi các kết cấu này sẽ đưa vào đủ loại điểm gián đoạn (discontinuities) trong hàm truyền (transfer function), và một lần nữa chúng ta lại gặp trường hợp mà một hàm đặc tuyến hóa liên tục không thể tuyến tính hóa chính xác tín hiệu mức thành phép đo thể tích. Ở đây, chỉ có hàm từng khúc mới đáp ứng được.</p>
+
+<a class="page-marker" id="p2074" href="../liii.pdf#page=2101" target="_blank" rel="noopener" title="Mở trang gốc PDF 2101 (Trang sách 2074) trong liii.pdf">Trang 2074 ↗ PDF</a>
+
+<p>Để tạo ra các điểm tọa độ tốt nhất cho một hàm đặc tuyến hóa đa điểm chuẩn xác, người ta phải thu thập dữ liệu về bồn chứa dưới dạng một bảng hiệu chuẩn dung tích bồn (strapping table). Công việc này đòi hỏi phải làm rỗng hoàn toàn bồn chứa, sau đó bơm đầy vào nó từng lượng vật liệu đã được đo lường trước, mỗi lần một mẫu, và ghi lại các giá trị đọc mức. Kết quả của quá trình này là một bảng dữ liệu đối chiếu giữa các thể tích vật liệu đã biết bên trong bồn với các chiều cao đo được của lượng vật liệu đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2101_f01"><img src="../assets/images/ch26/p2101_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2074" /><figcaption>Hình minh họa — Trang sách 2074</figcaption></figure>
+
+<p>Mỗi cặp số này sẽ cấu thành các tọa độ để kỹ thuật viên hoặc kỹ sư thiết bị đo lập trình vào máy tính chạy hàm đặc tuyến hóa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2101_f02"><img src="../assets/images/ch26/p2101_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 2074" /><figcaption>Hình minh họa — Trang sách 2074</figcaption></figure>
+
+<p>Với hàm đã được lập trình này, máy tính có thể suy ra thể tích vật liệu một cách khá chính xác từ phép đo chiều cao được báo về bởi một bộ truyền tín hiệu mức (level transmitter).</p>
+
+<a class="page-marker" id="p2075" href="../liii.pdf#page=2102" target="_blank" rel="noopener" title="Mở trang gốc PDF 2102 (Trang sách 2075) trong liii.pdf">Trang 2075 ↗ PDF</a>
+
+<p>Nhiều thiết bị truyền mức “thông minh” (“smart” level transmitter) sở hữu đủ năng lực tính toán để thực hiện trực tiếp việc đặc tuyến hóa từ mức sang thể tích, nhằm truyền đi một tín hiệu tương ứng trực tiếp với thể tích vật liệu thay vì chỉ là mức vật liệu. Điều này loại bỏ nhu cầu cần đến một “máy tính đo mức” (level computer) bên ngoài để thực hiện việc đặc tuyến hóa cần thiết. Ảnh chụp màn hình sau đây được chụp từ một máy tính cá nhân đang chạy phần mềm cấu hình cho một bộ truyền mức radar<sup>3</sup>, hiển thị các trường dữ liệu của bảng hiệu chuẩn dung tích (strapping table) nơi kỹ thuật viên hoặc kỹ sư sẽ lập trình hàm từng khúc biểu diễn mối quan hệ giữa mức và thể tích của bồn chứa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2102_f01"><img src="../assets/images/ch26/p2102_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 2075" /><figcaption>Hình minh họa — Trang sách 2075</figcaption></figure>
+
+<p>Cửa sổ cấu hình này thực ra hiển thị nhiều thông tin hơn chứ không chỉ riêng bảng hiệu chuẩn dung tích. Nó cũng hiển thị tùy chọn tính toán thể tích cho các hình dạng bồn khác nhau (hình trụ đứng – vertical cylinder – là tùy chọn đang được chọn ở đây), bao gồm cả hình trụ ngang và hình cầu. Để sử dụng tùy chọn bảng hiệu chuẩn dung tích, người dùng sẽ phải chọn “Strapping Table” từ danh sách Tank Types (Các loại bồn). Nếu không, máy tính của bộ truyền mức sẽ cố gắng tính toán thể tích từ một hình dạng bồn lý tưởng.</p>
+
+<aside class="footnote"><sup>3</sup> Phần mềm cấu hình là AMS của Emerson, chạy trên một trạm kỹ thuật (engineering workstation) trong mạng hệ thống điều khiển DeltaV. Bộ truyền mức radar là model Rosemount 3301 (loại sóng dẫn hướng – guided-wave).</aside>
+
+<a class="page-marker" id="p2076" href="../liii.pdf#page=2103" target="_blank" rel="noopener" title="Mở trang gốc PDF 2103 (Trang sách 2076) trong liii.pdf">Trang 2076 ↗ PDF</a>
+
+<p>Việc đo thể tích vật liệu rắn (solids material) đặt ra những vấn đề đặc thù so với việc đo thể tích vật liệu lỏng, bởi vì chất rắn – không giống như chất lỏng – không có tính tự san phẳng (self-leveling). Một vấn đề thường gặp khi đo mức của vật liệu rắn (dạng mảnh, dạng hạt hoặc dạng bột) bên trong bồn chứa là góc nghỉ (angle of repose) được tạo thành khi vật liệu đó chất thành đống bên trong bồn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2103_f01"><img src="../assets/images/ch26/p2103_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2076" /><figcaption>Hình minh họa — Trang sách 2076</figcaption></figure>
+
+<p>Từ hình minh họa trên, có thể thấy rõ rằng bất kỳ cảm biến mức nào phát hiện mức vật liệu rắn chỉ tại một điểm duy nhất bên trong bồn thường sẽ cho ra kết quả sai lệch vì nó không thể cảm nhận được sự biến thiên mức vật liệu trên toàn bộ bề mặt. Vấn đề này tồn tại bất kể loại cảm biến mức nào được sử dụng (ví dụ: siêu âm, radar, thước dây) miễn là cảm biến đó chỉ đo mức vật liệu tại một điểm. Các ứng dụng vật liệu lỏng không gặp phải vấn đề này vì chất lỏng tự nhiên có tính tự san phẳng, về bản chất đạt được một bề mặt tương đối phẳng.</p>
+
+<p>Một giải pháp hiện đại cho bài toán đo lường này là sử dụng một mảng các cảm biến dựa trên sóng phản xạ (echo-based sensors) để tạo ra bản đồ ba chiều (three-dimensional map) của bề mặt vật liệu rắn, và sau đó tính toán thể tích vật liệu dựa trên tất cả các phép đo chiều cao trải khắp mặt cắt ngang của bồn chứa. Một thiết bị được thiết kế cho mục đích này là máy quét chất rắn 3D model 5708 của Rosemount (Rosemount model 5708 3D Solids Scanner).</p>
+
+<a class="page-marker" id="p2077" href="../liii.pdf#page=2104" target="_blank" rel="noopener" title="Mở trang gốc PDF 2104 (Trang sách 2077) trong liii.pdf">Trang 2077 ↗ PDF</a>
+
+<h2 id="s-26-4">26.4 Đo nhiệt độ bằng bức xạ (Radiative temperature measurement)</h2>
+
+<p>Các thiết bị đo nhiệt độ (temperature measurement devices) có thể được phân thành hai loại lớn: tiếp xúc (contact) và không tiếp xúc (non-contact). Cảm biến nhiệt độ kiểu tiếp xúc (contact-type temperature sensors) phát hiện nhiệt độ bằng cách chạm trực tiếp vào vật liệu cần đo, và có nhiều biến thể khác nhau trong nhóm này. Cảm biến nhiệt độ không tiếp xúc (non-contact temperature sensors) hoạt động bằng cách phát hiện ánh sáng phát ra từ các vật nóng.</p>
+
+<p>Năng lượng bức xạ dưới dạng sóng điện từ (electromagnetic waves) (photon, hay ánh sáng) liên hệ với nhiệt độ của vật thể theo một phương trình gọi là phương trình Stefan-Boltzmann (Stefan-Boltzmann equation), cho chúng ta biết tốc độ thất thoát nhiệt do phát xạ bức xạ (radiant emission) từ một vật nóng tỉ lệ thuận với lũy thừa bậc bốn của nhiệt độ tuyệt đối (absolute temperature) của vật đó:</p>
+
+\[P = e\sigma A T^4\]
+
+<p>Trong đó,</p>
+
+<p>\(P\) = Công suất năng lượng bức xạ (radiated energy power) (watt)<br/>
+\(e\) = Hệ số phát xạ (emissivity factor) (không thứ nguyên)<br/>
+\(\sigma\) = Hằng số Stefan-Boltzmann (Stefan-Boltzmann constant) (\(5.67 \times 10^{-8}\text{ W / m}^2 \cdot \text{K}^4\))<br/>
+\(A\) = Diện tích bề mặt (surface area) (mét vuông)<br/>
+\(T\) = Nhiệt độ tuyệt đối (absolute temperature) (Kelvin)</p>
+
+<p>Để giải tìm nhiệt độ (\(T\)), cần sử dụng phép khai căn bậc bốn (fourth root) nhằm “triệt tiêu” hàm lũy thừa bậc bốn vốn có trong phương trình ban đầu:</p>
+
+\[T = \sqrt[4]{\frac{P}{e\sigma A}}\]
+
+<p>Bất kỳ cảm biến nhiệt độ quang học (optical temperature sensor) nào đo công suất bức xạ phát ra (\(P\)) đều phải “đặc tính hóa” (characterize) phép đo công suất bằng phương trình trên để suy ra giá trị nhiệt độ. Việc đặc tính hóa này thường được thực hiện bên trong cảm biến nhiệt độ bởi một vi máy tính (microcomputer).</p>
+
+<a class="page-marker" id="p2078" href="../liii.pdf#page=2105" target="_blank" rel="noopener" title="Mở trang gốc PDF 2105 (Trang sách 2078) trong liii.pdf">Trang 2078 ↗ PDF</a>
+
+<h2 id="s-26-5">26.5 Đo lường phân tích (Analytical measurements)</h2>
+
+<p>Rất nhiều phép đo thành phần hóa học (chemical composition measurements) có thể được thực hiện gián tiếp thông qua điện học, nếu các phép đo đó liên quan đến nồng độ của các ion (những phân tử mang điện tích). Những phép đo như vậy bao gồm:</p>
+
+<ul>
+<li>Độ pH của dung dịch nước (aqueous solution)</li>
+<li>Nồng độ oxy (oxygen concentration) trong không khí</li>
+<li>Nồng độ amoniac (ammonia concentration) trong không khí</li>
+<li>Nồng độ chì (lead concentration) trong nước</li>
+</ul>
+
+<p>Nguyên lý cơ bản hoạt động như sau: hai mẫu hóa chất khác nhau được đặt sát cạnh nhau, chỉ ngăn cách bởi một màng chọn lọc ion (ion-selective membrane) có khả năng cho ion cần quan tâm đi qua. Khi hoạt độ ion (ion activity) tìm cách đạt trạng thái cân bằng xuyên qua màng, một điện áp (electrical voltage) sẽ được tạo ra ngang qua màng đó. Nếu đo được điện áp sinh ra, chúng ta có thể suy ra hoạt độ tương đối của các ion ở hai phía của màng.</p>
+
+<p>Không có gì đáng ngạc nhiên khi hàm số liên hệ giữa hoạt độ ion và điện áp sinh ra là hàm phi tuyến (nonlinear). Phương trình tiêu chuẩn mô tả mối quan hệ giữa hoạt độ ion ở hai phía của màng và điện áp tạo thành được gọi là phương trình Nernst (Nernst equation):</p>
+
+\[V = \frac{RT}{nF} \ln\left(\frac{a_1}{a_2}\right)\]
+
+<p>Trong đó,</p>
+
+<p>\(V\) = Điện áp sinh ra ngang qua màng do quá trình trao đổi ion (volt)<br/>
+\(R\) = Hằng số khí lý tưởng (universal gas constant) (\(8.315\text{ J/mol}\cdot\text{K}\))<br/>
+\(T\) = Nhiệt độ tuyệt đối (absolute temperature) (Kelvin)<br/>
+\(n\) = Số electron truyền qua trên mỗi ion trao đổi (không thứ nguyên)<br/>
+\(F\) = Hằng số Faraday (Faraday constant) (\(96485\text{ coulomb trên mol}\))<br/>
+\(a_1\) = Hoạt độ của ion trong mẫu cần đo (measured sample)<br/>
+\(a_2\) = Hoạt độ của ion trong mẫu chuẩn (reference sample) (ở phía bên kia của màng)</p>
+
+<p>Một ứng dụng thực tế của công nghệ này là đo nồng độ oxy trong khí thải (flue gas) của một đầu đốt công nghiệp (industrial burner) cỡ lớn, chẳng hạn loại dùng để đun nước tạo hơi nước (steam). Việc đo nồng độ oxy trong khí xả của lò gia nhiệt đốt nhiên liệu (combustion heater) hoặc nồi hơi (boiler) là cực kỳ quan trọng cả để tối đa hóa hiệu suất nhiên liệu (fuel efficiency) lẫn giảm thiểu ô nhiễm (cụ thể là sự hình thành các phân tử \(\text{NO}_x\)). Lý tưởng nhất, khí xả của một đầu đốt sẽ không chứa oxy, do đã tiêu thụ toàn bộ lượng oxy trong quá trình cháy với hỗn hợp tỷ lượng hoàn hảo (perfect stoichiometric mix) giữa nhiên liệu và không khí. Trong thực tế, khí xả của một đầu đốt được điều khiển hiệu quả sẽ có nồng độ oxy vào khoảng gần \(2\%\), so với mức \(21\%\) thông thường của không khí xung quanh.</p>
+
+<a class="page-marker" id="p2079" href="../liii.pdf#page=2106" target="_blank" rel="noopener" title="Mở trang gốc PDF 2106 (Trang sách 2079) trong liii.pdf">Trang 2079 ↗ PDF</a>
+
+<p>Một cách để đo hàm lượng oxy trong khí xả nóng là sử dụng đầu dò oxit zirconi nhiệt độ cao (high-temperature zirconium oxide detector). Đầu dò này được cấu tạo từ một cấu trúc “kẹp lớp” gồm các điện cực platin (platinum electrodes) đặt ở hai mặt của một chất điện phân rắn oxit zirconi (solid zirconium oxide electrolyte). Một mặt của tế bào điện hóa (electrochemical cell) này tiếp xúc với khí xả (lưu chất quy trình - process), trong khi mặt còn lại tiếp xúc với không khí được gia nhiệt đóng vai trò làm chuẩn (reference):</p>
+
+<figure class="ebook-figure" data-fig-id="ch26_p2106_f01"><img src="../assets/images/ch26/p2106_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 2079" /><figcaption>Hình minh họa — Trang sách 2079</figcaption></figure>
+
+<p>Điện áp tạo ra bởi cấu trúc “kẹp lớp” zirconi và platin này được đưa tới mạch khuếch đại điện tử (electronic amplifier circuit), sau đó chuyển tới một vi máy tính áp dụng hàm nghịch đảo (inverse function) lên điện áp đo được để suy ra giá trị nồng độ oxy. Dạng phân tích hóa học này được gọi là phép đo thế (potentiometric), vì nó thực hiện phép đo (“metric”) dựa trên điện thế (“potential”).</p>
+
+<p>Phương trình Nernst là một biểu thức thú vị để biến đổi ngược nhằm giải tìm hoạt độ ion trong mẫu (\(a_1\)) khi biết điện áp (\(V\)):</p>
+
+\[V = \frac{RT}{nF} \ln\left(\frac{a_1}{a_2}\right)\]
+
+<p>Nhân cả hai vế với \(nF\):</p>
+
+\[nFV = RT \ln\left(\frac{a_1}{a_2}\right)\]
+
+<p>Chia cả hai vế cho \(RT\):</p>
+
+\[\frac{nFV}{RT} = \ln\left(\frac{a_1}{a_2}\right)\]
+
+<a class="page-marker" id="p2080" href="../liii.pdf#page=2107" target="_blank" rel="noopener" title="Mở trang gốc PDF 2107 (Trang sách 2080) trong liii.pdf">Trang 2080 ↗ PDF</a>
+
+<p>Áp dụng quy tắc hiệu của hai logarit bằng logarit của một thương:</p>
+
+\[\frac{nFV}{RT} = \ln a_1 - \ln a_2\]
+
+<p>Cộng \(\ln a_2\) vào cả hai vế:</p>
+
+\[\frac{nFV}{RT} + \ln a_2 = \ln a_1\]
+
+<p>Lấy lũy thừa cơ số \(e\) cho cả hai vế của phương trình:</p>
+
+\[e^{\frac{nFV}{RT} + \ln a_2} = e^{\ln a_1}\]
+
+<p>Triệt tiêu hàm logarit tự nhiên và hàm mũ ở vế phải:</p>
+
+\[e^{\frac{nFV}{RT} + \ln a_2} = a_1\]
+
+<p>Trong đa số trường hợp, hoạt độ ion của \(a_2\) tương đối không đổi, và do đó \(\ln a_2\) cũng tương đối không đổi. Với nhận xét này, ta có thể rút gọn phương trình hơn nữa bằng cách dùng \(k\) làm giá trị hằng số:</p>
+
+<p>Thay \(k\) cho \(\ln a_2\):</p>
+
+\[e^{\frac{nFV}{RT} + k} = a_1\]
+
+<p>Áp dụng quy tắc lũy thừa của một tổng bằng tích các lũy thừa:</p>
+
+\[e^k e^{\frac{nFV}{RT}} = a_1\]
+
+<p>Nếu \(k\) là hằng số thì \(e^k\) cũng là hằng số (đặt hằng số mới này là \(C\)):</p>
+
+\[C e^{\frac{nFV}{RT}} = a_1\]
+
+<p>Các thiết bị phân tích (analytical instruments) dựa trên nguyên lý đo thế (potentiometry) phải tính toán hàm nghịch đảo này để “giải ngược” phương trình Nernst nhằm suy ra phép đo hoạt độ ion trong mẫu từ tín hiệu điện áp nhỏ sinh ra bởi màng cảm biến (sensing membrane). Các thiết bị này thường có thêm cảm biến nhiệt độ (temperature sensors) tích hợp ngay trong cụm màng cảm biến, vì rõ ràng nhiệt độ (\(T\)) cũng đóng vai trò trong việc tạo ra điện áp này. Một lần nữa, hàm toán học này thường được tính toán bên trong một bộ vi xử lý (microprocessor).</p>
+
+<a class="page-marker" id="p2081" href="../liii.pdf#page=2108" target="_blank" rel="noopener" title="Mở trang gốc PDF 2108 (Trang sách 2081) trong liii.pdf">Trang 2081 ↗ PDF</a>
+
+<h2 id="s-26-6">26.6 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách tóm tắt một phần các nguyên lý được áp dụng trong nội dung của chương này, nhằm mục đích mở rộng góc nhìn của người đọc về các khái niệm trong chương và mối liên hệ tổng quát của chúng với những khái niệm ở các phần khác trong sách. Năng lực giải quyết vấn đề và khả năng tự học suốt đời của bạn sẽ được nâng cao đáng kể khi làm chủ việc áp dụng các nguyên lý này vào nhiều chủ đề khác nhau, càng đa dạng càng tốt.</p>
+
+<ul>
+<li><strong>Các hàm toán học nghịch đảo (Inverse mathematical functions):</strong> Một hàm nghịch đảo, khi tác động lên kết quả của hàm tương ứng với nó, sẽ “triệt tiêu” phép toán đó và trả lại cho bạn đại lượng ban đầu. Nguyên lý này liên quan đến mọi kỹ thuật “tuyến tính hóa” (linearization) được thiết kế để giúp một phép đo vốn có bản chất phi tuyến đọc ra theo dạng tuyến tính.</li>
+<li><strong>Phương trình Bernoulli (Bernoulli’s equation):</strong> \(z_1\rho g + \frac{v_1^2\rho}{2} + P_1 = z_2\rho g + \frac{v_2^2\rho}{2} + P_2\), là một ứng dụng của Định luật Bảo toàn Năng lượng (Law of Energy Conservation), phát biểu rằng tổng tất cả các dạng năng lượng trong một dòng lưu chất chuyển động (thế năng độ cao, động năng và năng lượng áp suất) phải không đổi. Nguyên lý này liên quan đến các phép tính sụt áp (pressure drop) và hồi phục áp suất (pressure recovery) qua các phần tử thu hẹp dòng như ống Venturi (venturi tubes), tấm lỗ (orifice plates), v.v.</li>
+<li><strong>Phương trình Nernst (Nernst equation):</strong> \(V = \frac{RT}{nF} \ln\left(\frac{a_1}{a_2}\right)\), dự đoán lượng điện áp hình thành ngang qua màng thấm ion do sự trao đổi ion qua màng đó. Nguyên lý này liên quan đến mọi dạng phân tích hóa học bằng phương pháp đo thế (potentiometric chemical analysis), nơi điện áp cảm biến tỉ lệ thuận với logarit của tỉ số nồng độ qua màng cảm biến.</li>
+</ul>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>Lipták, Béla G. et al., <em>Instrument Engineers’ Handbook – Process Measurement and Analysis Volume I</em>, Fourth Edition, CRC Press, New York, NY, 2003.</p>
+
+<p>Stewart, James, <em>Calculus: Concepts and Contexts</em>, 2nd Edition, Brooks/Cole, Pacific Grove, CA, 2001.</p>
+
+<a class="page-marker" id="p2082" href="../liii.pdf#page=2109" target="_blank" rel="noopener" title="Mở trang gốc PDF 2109 (Trang sách 2082) trong liii.pdf">Trang 2082 ↗ PDF</a></div><div class="chapter-nav"><a class="btn" href="ch25.html">← Chương 25: Đo lường và Điều khiển Công suất Điện</a><a class="btn" href="ch27.html">Chương 27: Van Điều khiển →</a></div></article>
+  </main>
+</body>
+</html>

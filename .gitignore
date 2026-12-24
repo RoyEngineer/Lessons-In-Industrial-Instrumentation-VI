@@ -1,0 +1,6 @@
+# Large binaries hosted in GitHub Releases (exceed/near GitHub 100MB file limit)
+*.epub
+liii.pdf
+
+# Local build scripts & intermediate chunks
+_build/

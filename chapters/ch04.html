@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 4: Điện một chiều (DC) — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch04" data-unit-file="ch04.html" data-unit-title="Chương 4: Điện một chiều (DC)">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-4">Chương 4: Điện một chiều (DC electricity)</a></li>
+<li class="lvl-3"><a href="#s-4-1">4.1 Điện áp (Electrical voltage)</a></li>
+<li class="lvl-2"><a href="#s-4-2">4.2 Dòng điện (Electrical current)</a></li>
+<li class="lvl-3"><a href="#s-4-2-1">4.2.1 Dòng electron so với dòng quy ước (Electron versus conventional flow)</a></li>
+<li class="lvl-2"><a href="#s-4-3">4.3 Nguồn điện và tải điện (Electrical sources and loads)</a></li>
+<li class="lvl-2"><a href="#s-4-4">4.4 Công suất điện (Electrical power)</a></li>
+<li class="lvl-2"><a href="#s-4-5">4.5 Điện trở và Định luật Ohm (Electrical resistance and Ohm’s Law)</a></li>
+<li class="lvl-2"><a href="#s-4-6">4.6 Mạch nối tiếp và mạch song song (Series versus parallel circuits)</a></li>
+<li class="lvl-2"><a href="#s-4-7">4.7 Các định luật Kirchhoff (Kirchhoff’s Laws)</a></li>
+<li class="lvl-2"><a href="#s-4-8">4.8 Phân tích lỗi mạch điện (Circuit fault analysis)</a></li>
+<li class="lvl-2"><a href="#s-4-9">4.9 Mạch cầu (Bridge circuits)</a></li>
+<li class="lvl-3"><a href="#s-4-9-1">4.9.1 Đo lường linh kiện (Component measurement)</a></li>
+<li class="lvl-3"><a href="#s-4-9-2">4.9.2 Điều hòa tín hiệu cảm biến (Sensor signal conditioning)</a></li>
+<li class="lvl-2"><a href="#s-4-10">4.10 Đo điện áp bằng phương pháp cân bằng không (Null-balance voltage measurement)</a></li>
+<li class="lvl-2"><a href="#s-4-11">4.11 Điện từ học (Electromagnetism)</a></li>
+<li class="lvl-2"><a href="#s-4-12">4.12 Tụ điện (Capacitors)</a></li>
+<li class="lvl-2"><a href="#s-4-13">4.13 Cuộn cảm (Inductors)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 291–354 (PDF 318–381)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=318" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.318)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 4: Điện một chiều (DC)</h1>  <p class="chapter-subtitle">DC electricity</p></div><div class="reader-content"><a class="page-marker" id="p291" href="../liii.pdf#page=318" target="_blank" rel="noopener" title="Mở trang gốc PDF 318 (Trang sách 291) trong liii.pdf">Trang 291 ↗ PDF</a>
+
+<h2 id="ch-4">Chương 4: Điện một chiều (DC electricity)</h2>
+
+<a class="page-marker" id="p292" href="../liii.pdf#page=319" target="_blank" rel="noopener" title="Mở trang gốc PDF 319 (Trang sách 292) trong liii.pdf">Trang 292 ↗ PDF</a>
+
+<h3 id="s-4-1">4.1 Điện áp (Electrical voltage)</h3>
+
+<p>Điện áp (voltage) là lượng thế năng riêng (specific potential energy) khả dụng giữa hai điểm trong một mạch điện (electric circuit). Thế năng (potential energy) là năng lượng có khả năng sẵn sàng để thực hiện công (work). Xét dưới góc độ vật lý cổ điển, thế năng là thứ chúng ta tích lũy được khi nâng một vật nặng lên khỏi mặt đất, hoặc khi nén một lò xo:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0319_f01"><img src="../assets/images/ch04/p0319_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 292" /><figcaption>Hình minh họa — Trang sách 292</figcaption></figure>
+
+<p>Trong cả hai trường hợp, thế năng được tính bằng công sinh ra khi tác dụng một lực (force) dọc theo một quãng đường song song với phương của lực. Đối với vật nặng, thế năng (\(E_p\)) đơn giản là tích của trọng lượng (trọng lực \(g\) tác dụng lên khối lượng \(m\)) và độ cao (\(h\)):</p>
+
+\[E_p = mgh\]
+
+<p>Phép tính năng lượng cho lò xo phức tạp hơn so với vật nặng. Lực do lò xo tác dụng ngược lại chuyển động nén tăng lên theo độ nén (\(F = kx\), trong đó \(k\) là hằng số đàn hồi (elastic constant) của lò xo). Nó không giữ nguyên không đổi như trọng lực đối với khối lượng được nâng lên. Do đó, phương trình thế năng có dạng phi tuyến (nonlinear):</p>
+
+\[E_p = \frac{1}{2}kx^2\]
+
+<p>Việc giải phóng thế năng tích trữ trong các hệ cơ học này đơn giản chỉ là thả vật nặng rơi xuống hoặc buông lò xo ra. Thế năng sẽ trở về trạng thái ban đầu (bằng không) khi các vật thể đứng yên tại vị trí gốc của chúng. Nếu vật nặng hoặc lò xo được gắn vào một cỗ máy để khai thác chuyển động quay về đó, phần thế năng tích trữ này có thể được dùng để thực hiện những công việc hữu ích.</p>
+
+<p>Thế năng có thể được định nghĩa và định lượng tương tự cho bất kỳ tình huống nào mà ta tác dụng một lực qua một quãng đường song song, bất kể lực đó hay quãng đường dịch chuyển đó bắt nguồn từ đâu. Chẳng hạn, lực bám tĩnh điện (static cling) mà bạn gặp phải khi kéo một chiếc tất len ra khỏi máy sấy quần áo là một ví dụ về lực. Bằng cách kéo chiếc tất đó ra xa món đồ khác ngược lại với lực “bám tĩnh điện”, bạn đang thực hiện công và tích trữ thế năng trong sức căng giữa chiếc tất đó và phần quần áo còn lại. Tương tự như vậy, nguồn năng lượng tích trữ đó có thể được giải phóng để thực hiện công việc hữu ích nếu chúng ta đặt chiếc tất vào một loại máy móc nào đó khai thác chuyển động của chiếc tất khi nó quay trở về vị trí ban đầu trên đống quần áo, dưới lực hút tĩnh điện.</p>
+
+<a class="page-marker" id="p293" href="../liii.pdf#page=320" target="_blank" rel="noopener" title="Mở trang gốc PDF 320 (Trang sách 293) trong liii.pdf">Trang 293 ↗ PDF</a>
+
+<p>Nếu chúng ta sử dụng các phương tiện phi cơ học để dịch chuyển điện tích (electric charge) từ vị trí này sang vị trí khác, kết quả cũng không có gì khác biệt. Việc tách các điện tích hút nhau ra xa nhau đồng nghĩa với việc thực hiện công (một lực tác dụng dọc theo một quãng đường song song) và tích trữ thế năng trong lực căng vật lý đó. Khi chúng ta dùng phản ứng hóa học để dịch chuyển các electron từ bản cực kim loại này sang bản cực kim loại khác trong dung dịch, hoặc khi chúng ta quay một máy phát điện (generator) và dùng điện từ trường thúc đẩy các electron tìm đến vị trí khác, chúng ta đang truyền thế năng cho các electron đó. Chúng ta có thể biểu thị thế năng này bằng cùng đơn vị như đối với các hệ cơ học (Joule). Tuy nhiên, trong một hệ thống điện, việc biểu thị thế năng theo số joule khả dụng trên mỗi lượng điện tích xác định (một số lượng electron nhất định) thực tế lại hữu ích hơn. Thước đo thế năng riêng này được gọi đơn giản là điện thế (electric potential) hay điện áp (voltage), và chúng ta đo nó bằng đơn vị Volt, nhằm vinh danh nhà vật lý người Ý Alessandro Volta, người phát minh ra pin điện hóa (electrochemical battery) đầu tiên.</p>
+
+\[1\text{ Volt} = \frac{1\text{ Joule thế năng}}{1\text{ Coulomb điện tích}}\]
+
+<p>Nói cách khác, nếu chúng ta đẩy một lượng electron tương đương 1 Coulomb (chính xác là \(6.24 \times 10^{18}\) electron) ra xa một vùng mang điện tích dương, và thực hiện một công bằng 1 Joule trong quá trình đó, thì chúng ta đã tạo ra điện thế 1 Volt.</p>
+
+<a class="page-marker" id="p294" href="../liii.pdf#page=321" target="_blank" rel="noopener" title="Mở trang gốc PDF 321 (Trang sách 294) trong liii.pdf">Trang 294 ↗ PDF</a>
+
+<p>Điện thế (điện áp) và thế năng có chung một tính chất dễ gây nhầm lẫn: cả hai đại lượng về bản chất đều mang tính tương đối giữa hai vị trí vật lý. Thực chất không hề tồn tại khái niệm xác định một lượng thế năng tại một vị trí đơn lẻ. Lượng thế năng trong bất kỳ hệ thống nào luôn mang tính tương đối giữa hai điểm khác nhau. Nếu tôi nhấc một vật nặng lên khỏi mặt đất, tôi có thể xác định thế năng của nó, nhưng chỉ là trong mối tương quan với vị trí trước đó của nó trên mặt đất. Lượng năng lượng mà vật nặng đó có khả năng giải phóng khi rơi tự do phụ thuộc vào việc nó có thể rơi xa đến đâu. Để minh họa, chúng ta sẽ thực hiện một vài “thí nghiệm tư duy”, trong đó ta nhấc một vật nặng khối lượng 1 kilogram lên cao 1 meter khỏi mặt đất rồi thả vật đó xuống để đánh giá năng lượng của nó. Vật nặng 1-kilo đó có trọng lượng 9.81 Newtons trên Trái Đất, và khoảng cách được nâng lên là 1 meter, vậy nên thế năng tích trữ trong vật nặng là 9.81 joules, đúng không? Hãy xem xét tình huống sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0321_f01"><img src="../assets/images/ch04/p0321_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 294" /><figcaption>Hình minh họa — Trang sách 294</figcaption></figure>
+
+<p>Nếu chúng ta thả vật nặng ngay phía trên vị trí ban đầu mà ta đã nhấc nó lên, nó sẽ giải phóng toàn bộ thế năng mà ta đã truyền vào: 9.81 joules. Qua ví dụ này, dường như rất rõ ràng rằng vật nặng sở hữu 9.81 joules thế năng khi được nhấc lên. Tuy nhiên, tình huống trở nên phức tạp hơn nếu chúng ta mang vật nặng sang phía trên chiếc bàn và thả nó ở đó. Vì lúc này vật nặng chỉ có thể rơi nửa meter, nó sẽ chỉ giải phóng 4.9 joules năng lượng trong quá trình rơi. Vậy vật nặng đã có bao nhiêu thế năng khi đang lơ lửng phía trên chiếc bàn đó? Nếu bạn lập luận rằng vật nặng sở hữu trọn vẹn 9.81 joules thế năng tại độ cao ban đầu đó, vậy tại sao chúng ta không thể thu được toàn bộ lượng thế năng đó khi thả xuống mặt bàn? Liệu chúng ta có thể thực sự nói rằng một vật sở hữu thế năng nếu chúng ta không thể khai thác phần thế năng đó hay không?</p>
+
+<p>Tiếp theo, hãy tưởng tượng việc nhấc vật nặng 1 kg lên cao 1 meter khỏi mặt đất, rồi mang nó ra mép một vách đá có độ cao rơi thẳng đứng 300 meter. Nếu chúng ta thả vật nặng ở đây, nó sẽ rơi trọn vẹn 301 meters trước khi chạm đất. Con số này tương ứng với 2.95 kilojoules (kJ) năng lượng! Làm sao chúng ta có thể lập luận rằng vật nặng có thế năng là 9.81 joules khi được nhấc lên 1 meter khỏi mặt đất, thế rồi chẳng cần truyền thêm bất kỳ năng lượng nào cho vật nặng đó mà ta đột nhiên lại có thể thu được lượng năng lượng lớn hơn gấp 300 lần?</p>
+
+<p>Lời giải đáp cho nghịch lý này là thế năng luôn mang tính tương đối giữa độ cao ban đầu của vật và độ cao của nó sau khi rơi. Về mặt kỹ thuật, nói rằng vật nặng sở hữu 9.81 joules thế năng khi được nhấc lên 1 meter khỏi mặt đất như thể thế năng là một đại lượng tuyệt đối là không chính xác.</p>
+
+<a class="page-marker" id="p295" href="../liii.pdf#page=322" target="_blank" rel="noopener" title="Mở trang gốc PDF 322 (Trang sách 295) trong liii.pdf">Trang 295 ↗ PDF</a>
+
+<p>Thay vào đó, sẽ chính xác hơn khi nói rằng vật nặng đã tăng thêm 9.81 joules thế năng sau khi được nhấc lên 1 meter khỏi mặt đất, hàm ý rằng vật nặng vốn dĩ đã có thể sở hữu thế năng (khi lấy đáy vách đá làm mốc quy chiếu) ngay cả khi đang nằm trên mặt đất (phía trên vách đá).</p>
+
+<p>Tương tự như vậy, điện áp (như một biểu hiện của thế năng) là một đại lượng mang tính tương đối giữa hai điểm. Điện áp được ký hiệu bằng biến \(V\) và đo bằng đơn vị Volt. Cũng giống như việc ta phải biết vị trí của vật nặng so với điểm rơi của nó trước khi có thể định lượng thế năng, ta phải biết vị trí của một điện tích so với điểm hồi tiếp (return point) của nó trước khi có thể định lượng điện áp. Hãy xét một chuỗi các viên pin<sup>1</sup> được mắc nối tiếp như hình vẽ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0322_f01"><img src="../assets/images/ch04/p0322_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 295" /><figcaption>Hình minh họa — Trang sách 295</figcaption></figure>
+
+<p>Điện áp đo được giữa bất kỳ hai điểm nào đặt trực tiếp hai đầu một viên pin đơn lẻ sẽ là 1.5 volts:</p>
+
+\[V_{AB} = 1.5\text{ volts} \\ V_{BC} = 1.5\text{ volts} \\ V_{CD} = 1.5\text{ volts}\]
+
+<p>Tuy nhiên, nếu chúng ta mắc các đầu đo của vôn kế (voltmeter) bắc qua nhiều hơn một viên pin, vôn kế sẽ ghi nhận giá trị lớn hơn 1.5 volts:</p>
+
+\[V_{AC} = 3.0\text{ volts} \\ V_{BD} = 3.0\text{ volts} \\ V_{AD} = 4.5\text{ volts}\]
+
+<p>Do đó, chúng ta thấy rằng không hề tồn tại thứ gọi là “điện áp” tại một điểm đơn lẻ trong mạch điện. Khái niệm điện áp chỉ có ý nghĩa giữa các cặp điểm trong một mạch điện, cũng giống như khái niệm thế năng đối với một vật nặng chỉ có ý nghĩa giữa hai vị trí vật lý: nơi vật nặng đang ở, và nơi nó có khả năng rơi xuống.</p>
+
+<aside class="footnote"><p><sup>1</sup> Pin (battery) là một thiết bị điện hóa (electrochemical device) tạo ra điện áp nhờ kết quả của một phản ứng hóa học.</p></aside>
+
+<a class="page-marker" id="p296" href="../liii.pdf#page=323" target="_blank" rel="noopener" title="Mở trang gốc PDF 323 (Trang sách 296) trong liii.pdf">Trang 296 ↗ PDF</a>
+
+<p>Mọi thứ trở nên thú vị khi chúng ta đấu nối các nguồn điện áp (voltage sources) theo những cấu hình khác nhau. Hãy xem xét ví dụ sau đây, giống hệt hình minh họa trước đó ngoại trừ việc viên pin ở giữa đã bị đảo ngược:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0323_f01"><img src="../assets/images/ch04/p0323_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 296" /><figcaption>Hình minh họa — Trang sách 296</figcaption></figure>
+
+<p>Lưu ý các dấu “+” và “−” nằm cạnh hai đầu của các viên pin. Những dấu này biểu thị cực tính (polarity) của điện áp trên mỗi viên pin. Cũng cần lưu ý số chỉ của hai vôn kế đã khác so với trước đây. Ở đây chúng ta thấy một ví dụ về điện thế âm (negative potential) khi viên pin ở giữa được mắc ngược chiều (đấu đối nghịch) với hai viên pin còn lại. Trong khi hai viên pin trên cùng và dưới cùng đều đang “nâng” các điện tích lên mức điện thế cao hơn (đi từ điểm D đến điểm A), thì viên pin ở giữa lại làm giảm điện thế từ điểm C đến điểm B. Việc này giống như bước một bước tiến lên, rồi bước một bước lùi lại, rồi lại bước thêm một bước tiến lên nữa. Hoặc có lẽ sát nghĩa hơn là giống như việc nhấc một vật nặng lên cao 1.5 meters, rồi hạ nó xuống 1.5 meters, sau đó lại nhấc nó lên cao 1.5 meters một lần nữa. Bước đầu tiên và bước cuối cùng tích lũy thế năng, trong khi bước ở giữa giải phóng thế năng.</p>
+
+<p>Điều này giải thích tại sao việc lắp đặt nhiều viên pin theo cùng một chiều vào các thiết bị dùng pin như đài radio và đèn pin lại quan trọng đến vậy. Điện áp của các viên pin được thiết kế để cộng dồn lại tạo thành một tổng điện áp lớn hơn theo yêu cầu của thiết bị. Nếu một hoặc nhiều viên pin bị lắp ngược, điện thế sẽ bị triệt tiêu thay vì được cộng thêm, và thiết bị sẽ không nhận đủ điện áp.</p>
+
+<a class="page-marker" id="p297" href="../liii.pdf#page=324" target="_blank" rel="noopener" title="Mở trang gốc PDF 324 (Trang sách 297) trong liii.pdf">Trang 297 ↗ PDF</a>
+
+<p>Tại đây, chúng ta phải đặc biệt chú ý đến cách sử dụng vôn kế của mình, vì cực tính rất quan trọng. Mọi vôn kế đều được tiêu chuẩn hóa với hai màu cho các dây đo (test leads): đỏ (red) và đen (black). Để hiểu đúng số chỉ của vôn kế, đặc biệt là dấu dương hoặc dấu âm của giá trị hiển thị, chúng ta phải hiểu ý nghĩa của màu dây đo đỏ và đen:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0324_f01"><img src="../assets/images/ch04/p0324_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 297" /><figcaption>Hình minh họa — Trang sách 297</figcaption></figure>
+
+<p>Việc đấu nối các dây đo này vào các điểm khác nhau trong mạch điện sẽ cho bạn biết liệu có sự tăng điện thế (potential gain) hay giảm điện thế (potential loss) từ điểm này (dây đen) sang điểm kia (dây đỏ) hay không.</p>
+
+<a class="page-marker" id="p298" href="../liii.pdf#page=325" target="_blank" rel="noopener" title="Mở trang gốc PDF 325 (Trang sách 298) trong liii.pdf">Trang 298 ↗ PDF</a>
+
+<h2 id="s-4-2">4.2 Dòng điện (Electrical current)</h2>
+
+<p>Dòng điện (current) là tên gọi mà chúng ta đặt cho sự chuyển động của các điện tích (electric charges) từ một điểm có điện thế cao (high potential) đến một điểm có điện thế thấp (low potential). Tất cả những gì chúng ta cần để tạo thành một dòng điện (electric current) là một nguồn thế năng hay điện áp (voltage) và một số điện tích có thể tự do di chuyển giữa các cực (poles) của nguồn thế đó. Chẳng hạn, nếu chúng ta nối một cục pin (battery) vào hai tấm kim loại, chúng ta sẽ tạo ra một điện trường (electric field) giữa hai tấm đó, tương tự như trường hấp dẫn (gravitational field) ngoại trừ việc nó chỉ tác dụng lên các vật mang điện tích, trong khi trọng lực tác dụng lên bất kỳ vật gì có khối lượng. Một điện tích tự do đặt giữa hai tấm đó sẽ “rơi” về phía một trong hai tấm giống hệt như cách một khối lượng rơi về phía một khối lượng lớn hơn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0325_f01"><img src="../assets/images/ch04/p0325_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 298" /><figcaption>Hình minh họa — Trang sách 298</figcaption></figure>
+
+<p>Một số chất rắn, đáng chú ý nhất là kim loại, có các electron (điện tử) rất linh động. Nghĩa là các electron lớp ngoài cùng (electron hóa trị - valence electrons) rất dễ bị tách khỏi nguyên tử mẹ để trôi dạt qua lại khắp vật liệu. Trên thực tế, các electron bên trong kim loại tự do đến mức các nhà vật lý đôi khi ví cấu trúc của kim loại như các hạt nhân nguyên tử “nổi trong một biển electron”. Các electron gần như có tính lưu động như chất lỏng khi di chuyển qua một vật thể kim loại rắn, và tính chất này của kim loại có thể được khai thác để tạo thành các đường dẫn xác định cho dòng điện. Đây là lý do tại sao dây dẫn điện được làm bằng kim loại như đồng hoặc nhôm: những chất có mức độ linh động electron (electron mobility) cao. Bất kỳ chất nào có các electron linh động được gọi là chất dẫn điện (electrical conductor), trong khi bất kỳ chất nào thiếu các electron linh động được gọi là chất cách điện (electrical insulator).</p>
+
+<a class="page-marker" id="p299" href="../liii.pdf#page=326" target="_blank" rel="noopener" title="Mở trang gốc PDF 326 (Trang sách 299) trong liii.pdf">Trang 299 ↗ PDF</a>
+
+<p>Nếu các cực của một nguồn điện áp (voltage source) được nối với nhau bằng một vật dẫn, các electron tự do bên trong vật dẫn đó sẽ trôi dạt về phía cực dương (positive pole) (do electron mang điện tích âm, và các điện tích trái dấu thì hút nhau). Với mỗi electron đi tới cực dương, một electron khác sẽ đi ra từ cực âm (negative pole) của nguồn để bù đắp lại tổng số electron trong dòng chảy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0326_f01"><img src="../assets/images/ch04/p0326_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 299" /><figcaption>Hình minh họa — Trang sách 299</figcaption></figure>
+
+<p>Nếu nguồn điện áp này liên tục được bổ sung bởi năng lượng hóa học, cơ năng, hoặc một dạng năng lượng nào khác, các electron tự do sẽ liên tục tuần hoàn quanh quỹ đạo khép kín này. Chúng ta gọi đường dẫn liền mạch này là một mạch điện (electric circuit). Chuyển động trôi dạt của các electron trong một mạch điện có cùng tốc độ dòng chảy trung bình (cường độ dòng điện - current) tại mọi điểm trong mạch đó, bởi vì chỉ có một đường dẫn duy nhất cho dòng điện. Bạn có thể hình dung điều này giống như chất lỏng chảy qua một vòng ống tròn khép kín: vì chỉ có một đường dẫn duy nhất cho chất lỏng chảy qua, lưu lượng tại mọi điểm trên đường dẫn đó phải như nhau.</p>
+
+<p>Chúng ta thường đo lượng dòng điện trong mạch bằng đơn vị Ampe (Amperes, hay viết tắt là Amps, được đặt tên để vinh danh nhà vật lý người Pháp André Ampère), và ký hiệu trong các công thức bằng biến \(I\). Một ampe dòng điện tương đương với một culông (coulomb) điện tích (\(6.24 \times 10^{18}\) electron) dịch chuyển qua một điểm trong mạch trong mỗi giây thời gian.</p>
+
+<p>Giống như các khối lượng rơi về phía nguồn trọng lực, những electron này liên tục “rơi” về phía cực dương của nguồn điện áp. Sau khi tới được nguồn đó, năng lượng do nguồn cung cấp sẽ “nhấc” các electron lên một trạng thái thế năng cao hơn, nơi chúng một lần nữa lại “rơi xuống” cực dương thông qua mạch điện.</p>
+
+<a class="page-marker" id="p300" href="../liii.pdf#page=327" target="_blank" rel="noopener" title="Mở trang gốc PDF 327 (Trang sách 300) trong liii.pdf">Trang 300 ↗ PDF</a>
+
+<p>Giống như các khối lượng được nâng lên và rơi xuống trong một trường hấp dẫn, những electron này đóng vai trò là các hạt mang năng lượng (carriers of energy) bên trong điện trường của mạch điện. Điều này rất hữu ích, vì chúng ta có thể dùng chúng để truyền tải năng lượng từ nơi này sang nơi khác, sử dụng dây dẫn kim loại làm ống dẫn cho năng lượng này. Đây là ý tưởng cơ bản đằng sau các hệ thống điện lực (electric power systems): một nguồn công suất (máy phát điện - generator) được quay bởi một động cơ cơ học nào đó (cối xay gió, tua-bin nước, động cơ hơi nước, v.v.), tạo ra một điện thế (electric potential). Điện thế này sau đó được sử dụng để thúc đẩy các electron tự do bên trong dây kim loại trôi dạt theo một hướng chung. Dòng trôi dạt electron được truyền đi trong một mạch qua các đường dây dài, nơi chúng có thể thực hiện công hữu ích tại một thiết bị tải (load device) như động cơ điện (electric motor), bóng đèn, hoặc bộ gia nhiệt (heater).</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0327_f01"><img src="../assets/images/ch04/p0327_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 300" /><figcaption>Hình minh họa — Trang sách 300</figcaption></figure>
+
+<p>Nếu chọn được hợp kim kim loại thích hợp, lực ma sát mà các electron gặp phải bên trong dây kim loại có thể được làm cho rất nhỏ, cho phép gần như toàn bộ năng lượng được tiêu thụ tại tải (động cơ), với rất ít năng lượng bị lãng phí dọc theo đường dẫn (dây điện). Điều này làm cho điện năng trở thành phương tiện truyền tải năng lượng hiệu quả nhất từng được biết đến.</p>
+
+<p>Các dòng điện phổ biến trong các đường dây tải điện (electric power lines) có thể dao động từ hàng trăm đến hàng nghìn ampe. Các dòng điện truyền qua ổ cắm điện (power receptacles) trong nhà bạn thường không lớn hơn \(20\text{ A}\) (20 ampe). Các dòng điện trong các mạch nhỏ chạy bằng pin mà bạn sẽ lắp ráp thậm chí còn nhỏ hơn nữa: chỉ bằng một phần nhỏ của một ampe. Vì lý do này, chúng ta thường sử dụng tiền tố hệ mét mili (milli - một phần nghìn) để biểu thị các dòng điện nhỏ này. Ví dụ, \(10\text{ mA}\) (10 miliampe) là \(0.010\text{ A}\) (0.010 ampe), và \(500\text{ mA}\) (500 miliampe) là một nửa ampe.</p>
+
+<a class="page-marker" id="p301" href="../liii.pdf#page=328" target="_blank" rel="noopener" title="Mở trang gốc PDF 328 (Trang sách 301) trong liii.pdf">Trang 301 ↗ PDF</a>
+
+<h3 id="s-4-2-1">4.2.1 Dòng electron so với dòng quy ước (Electron versus conventional flow)</h3>
+
+<p>Khi Benjamin Franklin đề xuất thuyết một chất lưu (single-fluid theory) về điện của mình, ông đã định nghĩa “dương” (positive) và “âm” (negative) lần lượt là trạng thái dư thừa và thiếu hụt điện tích. Những nhãn gọi này phần lớn mang tính tùy ý, vì ông Franklin không có phương tiện nào để xác định bản chất thực sự của các hạt mang điện tích (electric charge carriers) bằng các thiết bị thử nghiệm và kỹ thuật phòng thí nghiệm thô sơ thời bấy giờ. Trớ trêu thay (như một sự rủi ro), giả thuyết của ông lại hoàn toàn trái ngược với sự thật đối với các vật dẫn kim loại, nơi các electron là hạt mang điện chủ yếu.</p>
+
+<p>Điều này có nghĩa là trong một mạch điện gồm một cục pin và một bóng đèn, các electron thực chất di chuyển chậm rãi từ cực âm của pin, qua các dây kim loại, qua bóng đèn, và đi tới cực dương của pin như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0328_f01"><img src="../assets/images/ch04/p0328_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 301" /><figcaption>Hình minh họa — Trang sách 301</figcaption></figure>
+
+<p>Thật không may, các nhà khoa học và kỹ sư đã quen với giả thuyết sai lầm của Franklin từ rất lâu trước khi bản chất thực sự của dòng điện trong vật dẫn kim loại được phát hiện. Ký hiệu ưa thích của họ là thể hiện dòng điện chảy từ cực dương của nguồn, qua tải, và quay trở về cực âm của nguồn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0328_f02"><img src="../assets/images/ch04/p0328_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 301" /><figcaption>Hình minh họa — Trang sách 301</figcaption></figure>
+
+<a class="page-marker" id="p302" href="../liii.pdf#page=329" target="_blank" rel="noopener" title="Mở trang gốc PDF 329 (Trang sách 302) trong liii.pdf">Trang 302 ↗ PDF</a>
+
+<p>Mối liên hệ giữa các dấu cực tính điện áp (voltage polarity marks) và dòng quy ước (conventional flow current) này có xu hướng mang lại cảm giác trực quan hơn so với ký hiệu dòng electron (electron flow notation), bởi vì nó gợi nhớ đến áp suất chất lưu (fluid pressure) và hướng dòng chảy:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0329_f01"><img src="../assets/images/ch04/p0329_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 302" /><figcaption>Hình minh họa — Trang sách 302</figcaption></figure>
+
+<p>Nếu chúng ta coi dấu “\(+\)” đại diện cho áp suất cao hơn và dấu “\(-\)” đại diện cho áp suất thấp hơn, thì hoàn toàn hợp lý khi chất lưu di chuyển từ cổng áp suất cao (cổng đẩy - discharge port) của bơm qua “mạch” thủy lực và quay trở lại cổng áp suất thấp (cổng hút - suction port) của bơm. Cũng hoàn toàn hợp lý khi phía thượng nguồn (upstream side) của van (một điểm tiết lưu chất lưu - fluid restriction) sẽ có áp suất lớn hơn phía hạ nguồn (downstream side) của van. Nói cách khác, ký hiệu dòng quy ước tôn vinh tốt nhất ý định ban đầu của ông Franklin trong việc mô hình hóa dòng điện như thể nó là một chất lưu, mặc dù về sau ông đã được chứng minh là nhầm lẫn trong trường hợp các vật dẫn kim loại nơi electron là hạt mang điện chủ yếu.</p>
+
+<a class="page-marker" id="p303" href="../liii.pdf#page=330" target="_blank" rel="noopener" title="Mở trang gốc PDF 330 (Trang sách 303) trong liii.pdf">Trang 303 ↗ PDF</a>
+
+<p>Quy ước này đã bám rễ sâu chắc trong lĩnh vực kỹ thuật điện (electrical engineering) đến mức nó vẫn giữ nguyên vị thế thống trị bất chấp việc phát hiện ra electron. Các kỹ sư, những người tạo ra các ký hiệu dùng để biểu diễn các linh kiện điện tử mà họ phát minh, đã nhất quán chọn cách vẽ các mũi tên theo hướng của dòng quy ước thay vì dòng electron. Trong mỗi ký hiệu sau đây, đầu mũi tên chỉ theo hướng mà các hạt mang điện dương sẽ di chuyển (ngược với hướng mà các electron thực sự di chuyển):</p>
+
+<p>Điốt (Diode) — SCR — Transistor lưỡng cực NPN (NPN bipolar transistor) — Transistor lưỡng cực PNP (PNP bipolar transistor)</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0330_f01"><img src="../assets/images/ch04/p0330_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 303" /><figcaption>Hình minh họa — Trang sách 303</figcaption></figure>
+
+<p>Điều này trái ngược với các kỹ thuật viên điện tử (electronics technicians), những người mà theo truyền thống vốn được giảng dạy bằng ký hiệu dòng electron. Tôi nhớ hồi còn ngồi trong lớp học ở trường kỹ thuật, tôi đã được giáo viên dặn rằng phải luôn hình dung các electron di chuyển ngược chiều với các mũi tên của linh kiện, và tôi từng tự hỏi tại sao điều đó lại quan trọng đến vậy.</p>
+
+<p>Thật sự là một tình huống đáng buồn khi các thành viên thuộc hai nhánh trong cùng một lĩnh vực lại không thống nhất với nhau về một thứ cơ bản như quy ước dùng để biểu thị chiều dòng chảy trong các sơ đồ. Thậm chí còn tệ hơn khi những người trong ngành tranh cãi xem quy ước nào là tốt nhất. Miễn là một người nhất quán với quy ước của mình và trong tư duy của họ, thì điều đó không hề quan trọng! Nhiều chuyên gia công nghệ giỏi có thể được tìm thấy ở cả hai phía của “hàng rào” này, và một số người đủ thành thạo để chuyển đổi qua lại giữa cả hai mà không bị nhầm lẫn.</p>
+
+<a class="page-marker" id="p304" href="../liii.pdf#page=331" target="_blank" rel="noopener" title="Mở trang gốc PDF 331 (Trang sách 304) trong liii.pdf">Trang 304 ↗ PDF</a>
+
+<p>Sở thích cá nhân của tôi là ký hiệu dòng quy ước. Những lập luận khách quan duy nhất mà tôi có để ủng hộ sở thích này như sau:</p>
+
+<ul>
+  <li>Ký hiệu dòng quy ước là một phép tương tự gần gũi hơn với dòng chất lưu trong các hệ thống khí nén (pneumatic), thủy lực (hydraulic), và dòng công nghệ quy trình (process flow systems). Vì các kỹ thuật viên đo lường (instrument technicians) cần hiểu các mối quan hệ giữa áp suất và lưu lượng trong các hệ thống chất lưu cũng như các mạch điện, việc sử dụng ký hiệu dòng quy ước cho các mạch điện giúp củng cố những khái niệm tương đồng này.</li>
+  <li>Ký hiệu dòng quy ước là tiêu chuẩn cho tài liệu của các nhà sản xuất hiện đại (sổ tay tham khảo, hướng dẫn xử lý sự cố, bảng dữ liệu kỹ thuật - datasheets, v.v.)<sup>2</sup>.</li>
+  <li>Ký hiệu dòng quy ước nhất quán với “quy tắc bàn tay phải” (right-hand rule) đối với tích có hướng của vectơ (vector cross products - vốn thiết yếu để hiểu về điện từ học ở các cấp độ học thuật nâng cao). Cái gọi là “quy tắc bàn tay trái” (left-hand rule) được dạy cho sinh viên học ký hiệu dòng electron là sai về mặt toán học, và sinh viên bắt buộc phải bỏ thói quen đó nếu sau này học lên cấp độ kỹ sư.</li>
+  <li>Ký hiệu dòng quy ước khớp với tất cả các mũi tên trên linh kiện; không cần phải “đi ngược mũi tên” khi dò dòng điện trong một sơ đồ nguyên lý (schematic diagram).</li>
+  <li>Ký hiệu dòng quy ước làm rõ nghĩa cho các thuật ngữ mô tả kiểu nguồn dòng (sourcing) và kiểu nhận dòng (sinking).</li>
+</ul>
+
+<p>Điểm cuối cùng này đáng được tìm hiểu sâu hơn. Các thuật ngữ “cấp dòng” (sourcing) và “hút/nhận dòng” (sinking) thường được sử dụng trong nghiên cứu điện tử số (digital electronics) để mô tả chiều dòng điện trong một mạch đóng cắt (switching circuit). Một mạch “cấp dòng” (sources current) cho một tải là mạch mà hướng của dòng quy ước chỉ từ mạch cấp dòng đi ra ngoài tới thiết bị tải. Các thuật ngữ này cũng được dùng để phân loại đặc tính các mô-đun ngõ vào và ngõ ra DC (DC input and output modules) của một số thiết bị điều khiển công nghiệp như Bộ điều khiển logic khả trình (Programmable Logic Controllers - PLCs), và do đó bất kỳ kỹ thuật viên nào làm việc với các thiết bị như vậy cũng cần phải xác định và đấu nối đúng các loại mô-đun này dựa trên chiều dòng điện mà chúng được thiết kế.</p>
+
+<aside class="footnote"><sup>2</sup>Tôi vẫn chưa từng đọc bất kỳ tài liệu nào dưới mọi hình thức do một nhà sản xuất thiết bị viết mà lại sử dụng ký hiệu dòng electron, và đó là sau khi đã soi xét kỹ lưỡng hàng trăm tài liệu theo đúng nghĩa đen để tìm kiếm chính chi tiết này! Tuy nhiên, nói cho rõ ràng thì hầu hết các tài liệu kỹ thuật chẳng bận tâm vẽ chiều dòng điện chút nào, mà để mặc cho trí tưởng tượng của người đọc. Chỉ khi bắt buộc phải vẽ một chiều dòng điện thì người ta mới thấy sự ưu tiên mạnh mẽ trong công nghiệp dành cho ký hiệu dòng quy ước.</aside>
+
+<a class="page-marker" id="p305" href="../liii.pdf#page=332" target="_blank" rel="noopener" title="Mở trang gốc PDF 332 (Trang sách 305) trong liii.pdf">Trang 305 ↗ PDF</a>
+
+<p>Ví dụ, dưới đây là hai sơ đồ nguyên lý minh họa hai loại công tắc tiệm cận điện tử (electronic proximity switch) khác nhau. Công tắc thứ nhất nhận dòng (sinks current) đi vào từ đèn LED qua cực ngõ ra (output terminal) của nó, đi qua transistor của nó, và xuống đất (ground). Công tắc thứ hai cấp dòng (sources current) từ cực nguồn dương (positive supply terminal) qua transistor của nó và đi ra đèn LED thông qua cực ngõ ra của nó (lưu ý hướng của mũi tên đậm gần cầu đấu vít ngõ ra ở mỗi mạch):</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0332_f01"><img src="../assets/images/ch04/p0332_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 305" /><figcaption>Hình minh họa — Trang sách 305</figcaption></figure>
+
+<p>Những thuật ngữ này đơn giản là trở nên vô nghĩa khi nhìn từ góc độ ký hiệu dòng electron. Nếu bạn thực sự dò theo chiều của các electron, bạn sẽ thấy rằng một thiết bị “cấp dòng” (sourcing) lại có các electron chảy đi vào cực đấu nối của nó, trong khi một thiết bị “nhận dòng” (sinking) lại đẩy các electron đi ra tới thiết bị khác nơi chúng di chuyển (lên) tới một điểm có điện thế dương hơn.</p>
+
+<p>Trên thực tế, mối liên hệ giữa ký hiệu dòng quy ước và các mô tả cấp dòng/nhận dòng (sourcing/sinking) vững chắc đến mức tôi chưa từng thấy một cuốn sách giáo khoa nào được xuất bản chuyên nghiệp về mạch số lại sử dụng dòng electron<sup>3</sup>. Điều này đúng ngay cả đối với các sách giáo khoa viết cho kỹ thuật viên chứ không phải kỹ sư!</p>
+
+<aside class="footnote"><sup>3</sup>Nếu tình cờ tôi có bỏ sót cuốn sách giáo khoa điện tử số nào của ai đó có sử dụng dòng electron, xin hãy chấp nhận</aside>
+
+<a class="page-marker" id="p306" href="../liii.pdf#page=333" target="_blank" rel="noopener" title="Mở trang gốc PDF 333 (Trang sách 306) trong liii.pdf">Trang 306 ↗ PDF</a>
+
+<p>Tuy nhiên, một lần nữa, cần phải hiểu rằng cả hai quy ước ký hiệu dòng điện đều đáp ứng đầy đủ cho việc phân tích mạch (circuit analysis). Tôi thiết tha mong muốn tình trạng rắc rối đáng tiếc này sẽ chấm dứt, nhưng sự thật hiển nhiên là nó sẽ không kết thúc đâu. Ký hiệu dòng electron có thể có lợi thế là tương ứng sát hơn với trạng thái thực tế của sự việc (trong đại đa số các mạch điện), nhưng dòng quy ước lại mang sức nặng của hơn một trăm năm tiền lệ, quán tính văn hóa, và sự tiện lợi. Bất kể bạn chọn tư duy theo cách nào, vào một lúc nào đó bạn cũng sẽ phải đối mặt với quan điểm đối lập.</p>
+
+<p>Hãy chọn ký hiệu nào bạn thích nhất, và chúc bạn sống lâu và thịnh vượng.</p>
+
+<h2 id="s-4-3">4.3 Nguồn điện và tải điện (Electrical sources and loads)</h2>
+
+<p>Theo định nghĩa, nguồn (source) là thiết bị cung cấp năng lượng vào một hệ thống, trong khi tải (load) là thiết bị hấp thụ (lấy ra) năng lượng từ một hệ thống. Các ví dụ về nguồn điện (electrical source) điển hình bao gồm máy phát điện (generator), tế bào quang điện (photovoltaic cell), cặp nhiệt điện nhiều mối nối (thermopile) và pin sơ cấp (primary-cell battery). Những thiết bị này tạo ra điện áp (electrical voltage), từ đó thúc đẩy dòng điện (electrical current) chạy trong mạch. Các ví dụ về tải điện (electrical load) điển hình bao gồm điện trở (resistor), đèn chiếu sáng và động cơ điện (electric motor). Những thiết bị này cản trở dòng điện chạy qua chúng, dẫn đến việc tạo ra sụt áp (voltage drop).</p>
+
+<p>Trong một mạch điện đang hoạt động, nguồn điện và tải điện có thể được phân biệt dễ dàng bằng cách so sánh chiều dòng điện và cực tính điện áp (voltage polarity) của chúng. Một nguồn điện luôn biểu hiện cực tính điện áp theo chiều hỗ trợ cho chiều dịch chuyển của điện tích (charge flow); tức là nguồn đang “đẩy” dòng điện đi tới. Một tải điện luôn biểu hiện cực tính điện áp theo chiều chống lại chiều dịch chuyển của điện tích; tức là tải đang “cản trở” dòng điện.</p>
+
+<p>Cách chúng ta quy ước chiều dòng điện (dòng dịch chuyển điện tích) trở nên rất quan trọng ở đây. Vì có hai ký hiệu quy ước thường được chấp nhận – dòng electron (electron flow) và dòng “quy ước” (“conventional” flow), hoàn toàn ngược chiều nhau – nên rất dễ bị nhầm lẫn.</p>
+
+<p>xin lỗi. Tôi chỉ có thể nói về những gì chính mắt mình đã thấy.</p>
+
+<a class="page-marker" id="p307" href="../liii.pdf#page=334" target="_blank" rel="noopener" title="Mở trang gốc PDF 334 (Trang sách 307) trong liii.pdf">Trang 307 ↗ PDF</a>
+
+<p>Trước tiên, chúng ta xem sơ đồ biểu diễn một nguồn và một tải sử dụng ký hiệu dòng electron (electron flow notation). Các electron, vốn là các hạt mang điện tích âm, bị đẩy bởi cực âm (−) của cả nguồn lẫn tải, và bị hút về cực dương (+) của cả nguồn lẫn tải. Điểm khác biệt giữa nguồn và tải là thiết bị nguồn thúc đẩy dòng electron chuyển động trong khi thiết bị tải cản trở dòng electron:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0334_f01"><img src="../assets/images/ch04/p0334_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 307" /><figcaption>Hình minh họa — Trang sách 307</figcaption></figure>
+
+<p>Trong trường hợp của nguồn (pin), cực tính của điện áp tác động thuận theo chiều chuyển động của điện tích. Trong trường hợp của tải (điện trở), cực tính của sụt áp tác động ngược lại chiều chuyển động của điện tích.</p>
+
+<p>Tiếp theo, chúng ta xem sơ đồ biểu diễn cùng nguồn và tải đó, lần này sử dụng ký hiệu dòng điện “quy ước” (“conventional” flow notation) để chỉ chiều dòng điện. Ở đây chúng ta phải hình dung các hạt mang điện tích dương chuyển động dọc theo dây dẫn thay cho các electron. Các hạt mang điện tích dương này bị đẩy bởi bất kỳ cực dương (+) nào và bị hút về bất kỳ cực âm (−) nào. Nhìn nhận theo cách này, chúng ta thấy nguyên lý hoàn toàn tương tự đang diễn ra: thiết bị nguồn được thấy là thúc đẩy dòng các hạt mang điện tích dương này trong khi thiết bị tải cản trở dòng chảy đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0334_f02"><img src="../assets/images/ch04/p0334_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 307" /><figcaption>Hình minh họa — Trang sách 307</figcaption></figure>
+
+<p>Mặc dù sử dụng ký hiệu khác nhau cho chuyển động của điện tích, khái niệm về nguồn và tải vẫn giữ nguyên. Trong trường hợp của nguồn (pin), cực tính của điện áp tác động thuận theo chiều chuyển động của điện tích. Trong trường hợp của tải (điện trở), cực tính của sụt áp tác động ngược lại chiều chuyển động của điện tích.</p>
+
+<a class="page-marker" id="p308" href="../liii.pdf#page=335" target="_blank" rel="noopener" title="Mở trang gốc PDF 335 (Trang sách 308) trong liii.pdf">Trang 308 ↗ PDF</a>
+
+<p>Một ký hiệu thay thế khác cho điện áp (ngoài việc sử dụng các dấu “+” và “−”) mà nhiều sinh viên thấy đặc biệt trực quan là việc sử dụng mũi tên cong (curved arrow), trong đó đầu nhọn của mũi tên cong là cực dương và đuôi của mũi tên cong là cực âm. Ký hiệu này được thiết kế để sử dụng khi chiều dòng điện (dùng mũi tên “thẳng” hoặc “góc cạnh”) được biểu diễn theo ký hiệu dòng điện quy ước:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0335_f01"><img src="../assets/images/ch04/p0335_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 308" /><figcaption>Hình minh họa — Trang sách 308</figcaption></figure>
+
+<p>Việc sử dụng mũi tên để biểu diễn cực tính điện áp kết hợp với mũi tên biểu diễn chiều dòng điện mang lại tính trực quan rất cao. Nó cho thấy mỗi phần tử trong mạch một chiều (DC circuit) đang “đẩy” theo hướng nào so với dòng chảy của các hạt mang điện. Hãy lưu ý cách mũi tên điện áp của nguồn chỉ cùng chiều với dòng điện: điều này có nghĩa là nguồn đang thúc đẩy dòng điện, làm cho các hạt mang điện chuyển động trong mạch. Hãy lưu ý cách mũi tên điện áp của điện trở chỉ ngược chiều với dòng điện: điều này có nghĩa là điện trở đang chống lại dòng điện, theo một nghĩa nào đó là “đối đầu” với dòng chảy của các hạt mang điện.</p>
+
+<p>Sự so sánh giữa hướng của mũi tên điện áp và hướng của mũi tên dòng điện làm cho việc phân biệt giữa nguồn và tải trở nên khá hiển nhiên: nguồn đẩy cùng chiều dòng điện trong khi tải đẩy ngược chiều dòng điện.</p>
+
+<p>Cá nhân tôi lấy làm tiếc vì ký hiệu “mũi tên cong” cho điện áp này ít được biết đến, bởi nó hỗ trợ rất tốt cho việc hiểu thấu đáo sự phân biệt cực kỳ quan trọng giữa nguồn và tải. Khi các mũi tên điện áp và dòng điện chỉ cùng chiều, điều đó có nghĩa là phần tử đang xét đang thúc đẩy các hạt mang điện đi tới và do đó truyền năng lượng vào mạch. Khi các mũi tên điện áp và dòng điện chỉ ngược chiều nhau, điều đó có nghĩa là phần tử đang xét chống lại chuyển động của các hạt mang điện và do đó đóng vai trò hấp thụ năng lượng từ mạch.</p>
+
+<a class="page-marker" id="p309" href="../liii.pdf#page=336" target="_blank" rel="noopener" title="Mở trang gốc PDF 336 (Trang sách 309) trong liii.pdf">Trang 309 ↗ PDF</a>
+
+<p>Điều này liên hệ trực tiếp đến khái niệm vật lý cơ bản về công (work), cụ thể là về dấu toán học của công vốn là một hàm phụ thuộc vào góc tương đối giữa lực (force) và độ dịch chuyển (displacement). Khi một lực tác dụng cùng chiều với chuyển động, công thực hiện mang giá trị dương; khi một lực tác dụng ngược chiều với chuyển động, công thực hiện mang giá trị âm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0336_f01"><img src="../assets/images/ch04/p0336_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 309" /><figcaption>Hình minh họa — Trang sách 309</figcaption></figure>
+
+<p>Công dương biểu thị sự nạp thêm năng lượng vào hệ thống (nguồn), trong khi công âm biểu thị sự lấy bớt năng lượng ra khỏi hệ thống đó (tải).</p>
+
+<a class="page-marker" id="p310" href="../liii.pdf#page=337" target="_blank" rel="noopener" title="Mở trang gốc PDF 337 (Trang sách 310) trong liii.pdf">Trang 310 ↗ PDF</a>
+
+<p>Nếu chúng ta khảo sát một hệ thống thủy lực (hydraulic system), trong đó một máy bơm (pump) đẩy chất lỏng đi quanh một vòng ống dẫn và một lỗ tiết lưu (orifice, được gọi là “bộ hạn lưu” – “restrictor”) cản trở dòng chảy của chất lỏng này, ta cũng thấy cùng một khái niệm đang vận hành: áp suất của máy bơm tại cửa đẩy (discharge port) và cửa hút (suction port) tác động thuận theo chiều dòng chảy chất lỏng, trong khi áp suất tại cửa thượng lưu (upstream port) và hạ lưu (downstream port) của bộ hạn lưu tác động ngược lại chiều dòng chảy chất lỏng. Máy bơm đóng vai trò là nguồn công suất (power source) trong “mạch” thủy lực này (cung cấp năng lượng vào hệ thống) trong khi bộ hạn lưu đóng vai trò là tải công suất (power load) (lấy năng lượng ra khỏi hệ thống):</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0337_f01"><img src="../assets/images/ch04/p0337_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 310" /><figcaption>Hình minh họa — Trang sách 310</figcaption></figure>
+
+<p>Chúng ta thậm chí có thể thấy khái niệm này bộc lộ trong một hệ thống cơ học (mechanical system) đơn giản nơi công đang được thực hiện. Hãy xem xét trường hợp một cần trục (crane) đang nâng một vật nặng lên không trung, như minh họa bên dưới. Khi cần trục nâng vật nặng đi lên, lực hướng lên của cần trục tác dụng lên vật nặng rõ ràng đang tác động thuận theo chiều chuyển động, trong khi lực hướng xuống của vật nặng tác dụng ngược lại lên cần trục rõ ràng đang tác động ngược lại chiều chuyển động:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0337_f02"><img src="../assets/images/ch04/p0337_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 310" /><figcaption>Hình minh họa — Trang sách 310</figcaption></figure>
+
+<p>Do đó, cần trục đang thực hiện công dương (đóng vai trò là nguồn, truyền thế năng vào vật nặng) trong khi vật nặng đang thực hiện công âm (đóng vai trò là tải, hấp thụ thế năng từ cần trục). Một cách chặt chẽ về mặt toán học để chứng minh điều này là tính công thực hiện bởi mỗi đối tượng bằng công thức \(W = \vec{F} \cdot \vec{x}\) hoặc \(W = Fx \cos \theta\). Vì vectơ lực của cần trục và vectơ chuyển động đều chỉ cùng một hướng, \(\theta = 0\) và công là một đại lượng dương \(Fx\). Tuy nhiên, vectơ lực của vật nặng lại chỉ theo hướng lệch \(180^\circ\) so với vectơ chuyển động, và do đó phép tính công của nó cho kết quả là \(Fx \cos(180^\circ)\) hay \(-Fx\).</p>
+
+<a class="page-marker" id="p311" href="../liii.pdf#page=338" target="_blank" rel="noopener" title="Mở trang gốc PDF 338 (Trang sách 311) trong liii.pdf">Trang 311 ↗ PDF</a>
+
+<p>Một số linh kiện điện có khả năng đóng vai trò vừa là nguồn vừa là tải tại các thời điểm khác nhau. Cả tụ điện (capacitor – xem mục 4.12 bắt đầu từ trang 346) và cuộn cảm (inductor – xem mục 4.13 bắt đầu từ trang 350) đều có khả năng tạm thời đóng góp và hấp thụ năng lượng từ các mạch điện, cả hai đều có khả năng hoạt động như các thiết bị lưu trữ năng lượng (energy storage device). Một trong những khái niệm then chốt cần nắm vững để hiểu khả năng lưu trữ năng lượng của tụ điện và cuộn cảm là khả năng nhận diện nguồn và tải ngay lập tức dựa trên mối quan hệ giữa cực tính điện áp và chuyển động của điện tích. Bộ ba sơ đồ nguyên lý dưới đây cho thấy cách một tụ điện có thể đóng vai trò là nguồn hoặc tải tùy thuộc vào linh kiện mà nó được đấu nối cùng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0338_f01"><img src="../assets/images/ch04/p0338_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 311" /><figcaption>Hình minh họa — Trang sách 311</figcaption></figure>
+
+<p>Pin sạc (rechargeable battery, được gọi là pin “thứ cấp” – “secondary-cell” battery để phân biệt với pin “sơ cấp” – “primary-cell” battery không thể sạc lại) cũng có thể hành xử như nguồn hoặc tải tùy thuộc vào các điều kiện bên ngoài. Nếu một pin thứ cấp được nối với một điện trở, pin sẽ phóng năng lượng của nó (tức là đóng vai trò nguồn) trong khi điện trở sẽ tiêu tán năng lượng đó (tức là đóng vai trò tải). Nếu một pin thứ cấp đã cạn điện được nối với một máy phát điện có điện áp lớn hơn, máy phát sẽ cấp năng lượng cho pin trong khi pin đang được sạc sẽ trở thành tải đối với máy phát (tức là dòng điện quy ước đi vào cực dương của pin và đi ra từ cực âm).</p>
+
+<p>Một lợi ích thực tiễn khác của việc hiểu rõ sự phân biệt giữa nguồn điện và tải điện là khả năng thấu hiểu và xử lý sự cố (troubleshoot) các mạch “vòng lặp” tín hiệu 4–20 mA (4-20 mA signal “loop” circuit) được sử dụng rộng rãi trong đo lường công nghiệp (industrial instrumentation), đặc biệt là các mạch có chứa bộ truyền tín hiệu quy trình 2 dây (2-wire / “loop-powered” process transmitter – cấp nguồn qua vòng dòng). Một “bộ truyền tín hiệu 2 dây” là thiết bị được thiết kế để điều chỉnh cường độ dòng điện chạy qua nó tới một giá trị được xác định bởi một biến vật lý nào đó chẳng hạn như áp suất, nhiệt độ hoặc lưu lượng được đo. Mục đích của thiết bị như vậy là biểu diễn phép đo vật lý đó dưới dạng một dòng điện có thể truyền đi khoảng cách xa qua dây dẫn. Điều khiến thiết bị này trở nên khó hiểu đối với nhiều người là mặc dù chức năng của nó là thiết lập giá trị dòng điện trong mạch, trên thực tế nó lại là một tải điện chứ không phải là một nguồn điện như người ta thường lầm tưởng. Nghĩa là, một bộ truyền tín hiệu 2 dây phụ thuộc hoàn toàn vào một nguồn cấp điện khác trong mạch để hoạt động, mặc dù bản thân bộ truyền tín hiệu là phần tử duy nhất quyết định lượng dòng điện chạy trong mạch nhờ chức năng là một bộ điều tiết dòng (regulator). Để biết thêm thông tin về chủ đề này, hãy tham khảo mục 13.5 bắt đầu từ trang 893.</p>
+
+<a class="page-marker" id="p312" href="../liii.pdf#page=339" target="_blank" rel="noopener" title="Mở trang gốc PDF 339 (Trang sách 312) trong liii.pdf">Trang 312 ↗ PDF</a>
+
+<h2 id="s-4-4">4.4 Công suất điện (Electrical power)</h2>
+
+<p>Vì chúng ta thường sử dụng điện năng để truyền tải năng lượng từ vị trí này sang vị trí khác, nên việc có thể định lượng và tính toán tốc độ mà năng lượng được cung cấp bởi một mạch điện là rất quan trọng. Tốc độ truyền năng lượng từ vị trí này sang vị trí khác về mặt kỹ thuật được gọi là công suất (power, ký hiệu \(P\)), và nó thường<sup>4</sup> được đo bằng đơn vị watt (\(1\text{ watt} = 1\text{ joule}\) năng lượng trên mỗi giây thời gian).</p>
+
+<p>Tổng lượng công suất (năng lượng trên một đơn vị thời gian) được mang bởi một dòng điện tỷ lệ thuận với cường độ của dòng điện đó cũng như lượng thế năng (điện áp) giữa hai cực của nguồn điện. Do đó, công suất bằng tích của dòng điện và điện áp trong một công thức được gọi là Định luật Joule (Joules’ Law):</p>
+
+\[P = IV\]
+
+<p>Trong đó:</p>
+
+<ul>
+  <li>\(P\) = Công suất (Power) tính bằng watt (joule năng lượng trên mỗi giây thời gian)</li>
+  <li>\(I\) = Dòng điện (Current) tính bằng ampere</li>
+  <li>\(V\) = Điện áp (Voltage) tính bằng volt</li>
+</ul>
+
+<p>Chúng ta có thể chứng minh tính đúng đắn của công thức này bằng cách kiểm tra xem tất cả các đơn vị đo lường có khớp nhau hay không:</p>
+
+\[P = IV\]
+
+\[[\text{Watts}] = [\text{Amperes}] \times [\text{Volts}] \quad \text{hoặc} \quad [\text{W}] = [\text{A}][\text{V}]\]
+
+\[\left[\frac{\text{Joules}}{\text{Seconds}}\right] = \left[\frac{\text{Coulombs}}{\text{Seconds}}\right] \times \left[\frac{\text{Joules}}{\text{Coulombs}}\right] \quad \text{hoặc} \quad \left[\frac{\text{J}}{\text{s}}\right] = \left[\frac{\text{C}}{\text{s}}\right]\left[\frac{\text{J}}{\text{C}}\right]\]
+
+<p>Lưu ý rằng các đơn vị cơ bản của công suất (joule trên giây) thực sự bằng tích của điện áp (joule trên coulomb) và dòng điện (coulomb trên giây). Quá trình kiểm tra sự phù hợp giữa các đơn vị đo lường trong một công thức vật lý này được gọi là phân tích thứ nguyên (dimensional analysis).</p>
+
+<aside class="footnote">
+  <p><sup>4</sup> Mặc dù đơn vị “watt” thường được sử dụng cho công suất điện, các đơn vị khác cũng hoàn toàn hợp lệ. Đơn vị mã lực (horsepower) của Anh cũng hợp lệ không kém để biểu thị công suất điện như “watt”, mặc dù cách dùng này ít phổ biến hơn. Tương tự, “watt” cũng có thể được dùng để biểu thị các phép đo công suất phi điện, chẳng hạn như công suất cơ đầu ra của một động cơ. Ví dụ, các nhà sản xuất ô tô châu Âu đánh giá công suất đầu ra của động cơ xe hơi bằng kilowatt, trái ngược với các nhà sản xuất ô tô Mỹ đánh giá động cơ của họ bằng mã lực. Sự lựa chọn đơn vị này thuần túy là một quy ước văn hóa, vì bất kỳ đơn vị hợp lệ nào cho công suất đều có thể được áp dụng cho mọi dạng tốc độ truyền năng lượng.</p>
+</aside>
+
+<a class="page-marker" id="p313" href="../liii.pdf#page=340" target="_blank" rel="noopener" title="Mở trang gốc PDF 340 (Trang sách 313) trong liii.pdf">Trang 313 ↗ PDF</a>
+
+<h2 id="s-4-5">4.5 Điện trở và Định luật Ohm (Electrical resistance and Ohm’s Law)</h2>
+
+<p>Nhắc lại, điện áp (voltage) là thước đo thế năng có sẵn đối với các điện tích. Dòng điện (current) là sự dịch chuyển có hướng đồng đều của các điện tích để đáp ứng với một điện áp. Chúng ta có thể có điện áp mà không có dòng điện, nhưng không thể có dòng điện nếu trước tiên không có điện áp để thúc đẩy nó<sup>5</sup>. Dòng điện không có điện áp sẽ tương đương với chuyển động mà không có lực thúc đẩy.</p>
+
+<p>Khi các điện tích chuyển động qua một vật liệu chẳng hạn như kim loại, tự nhiên chúng sẽ gặp phải một số ma sát, giống như chất lưu chuyển động trong đường ống chắc chắn sẽ gặp phải ma sát<sup>6</sup>. Chúng ta có một tên gọi cho lực cản ma sát đối với chuyển động của điện tích này: điện trở (resistance). Giống như điện áp và dòng điện, điện trở có đơn vị đo lường riêng biệt của nó: ohm, được đặt theo tên để vinh danh nhà vật lý người Đức Georg Simon Ohm.</p>
+
+<p>Tại điểm này, sẽ rất hữu ích khi tóm tắt và so sánh các ký hiệu và đơn vị mà chúng ta sử dụng cho điện áp, dòng điện và điện trở:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0340_f01"><img src="../assets/images/ch04/p0340_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 313" /><figcaption>Hình minh họa — Trang sách 313</figcaption></figure>
+
+<p>Ohm đã định nghĩa điện trở là tỷ số toán học giữa điện áp đặt vào và dòng điện tạo thành. Công thức này trở thành Định luật Ohm (Ohm’s Law), có lẽ là công thức cơ bản nhất trong toàn bộ khoa học điện (được trình bày ở đây dưới ba dạng khác nhau, mỗi dạng giải cho một biến số khác nhau):</p>
+
+\[R = \frac{V}{I}\]
+\[V = IR\]
+\[I = \frac{V}{R}\]
+
+<p>Diễn đạt bằng lời, điện trở là lượng điện áp cần thiết để ép một mức cường độ dòng điện nhất định đi qua một vật liệu dẫn điện. Nhiều vật liệu có điện trở tương đối ổn định, trong khi các vật liệu khác thì không. Các linh kiện được gọi là điện trở (resistors) được bán trên thị trường, được chế tạo để sở hữu một giá trị điện trở rất chính xác, nhằm mục đích giới hạn dòng điện trong các mạch điện (cùng nhiều công dụng khác).</p>
+
+<p>Dưới đây là một ví dụ áp dụng Định luật Ohm vào thực tế: tính cường độ dòng điện trong một mạch có nguồn điện áp \(25\text{ V}\) và tổng điện trở là \(3500\text{ }\Omega\). Lấy \(25\text{ volt}\) chia cho \(3500\text{ ohm}\), bạn sẽ thu được kết quả là \(0.007143\text{ ampere}\), hay \(7.143\text{ milliampere}\) (\(7.143\text{ mA}\)).</p>
+
+<p>Một trong những khía cạnh thử thách nhất của Định luật Ohm là ghi nhớ giữ tất cả các biến số trong đúng ngữ cảnh. Đây cũng là một vấn đề phổ biến đối với nhiều sinh viên khi học vật lý: không một phương trình nào học được trong lớp vật lý sẽ cho ra kết quả đúng trừ khi tất cả các biến số đều liên quan đến cùng một đối tượng hoặc cùng một tình huống. Chẳng hạn, sẽ thật vô nghĩa nếu cố gắng tính động năng của một vật chuyển động (\(E = \frac{1}{2}mv^2\)) bằng cách lấy khối lượng của một vật (\(m\)) nhân với bình phương vận tốc của một vật khác (\(v^2\)). Tương tự như vậy, với Định luật Ohm, chúng ta phải đảm bảo các giá trị điện áp, dòng điện và điện trở mà chúng ta sử dụng đều liên quan đến cùng một phần của cùng một mạch điện.</p>
+
+<aside class="footnote">
+  <p><sup>5</sup> Ngoại trừ trường hợp đáng chú ý của hiện tượng siêu dẫn (superconductivity), một hiện tượng xảy ra ở nhiệt độ cực thấp.</p>
+  <p><sup>6</sup> Ngoại trừ trường hợp đáng chú ý của hiện tượng siêu chảy (superfluidity), một hiện tượng khác xảy ra ở nhiệt độ cực thấp.</p>
+</aside>
+
+<a class="page-marker" id="p314" href="../liii.pdf#page=341" target="_blank" rel="noopener" title="Mở trang gốc PDF 341 (Trang sách 314) trong liii.pdf">Trang 314 ↗ PDF</a>
+
+<p>Nếu mạch đang xét chỉ có một nguồn điện áp, một điện trở và một đường dẫn cho dòng điện, chúng ta không thể áp dụng sai Định luật Ohm. Biểu diễn ví dụ trước đó bằng một sơ đồ nguyên lý (schematic diagram):</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0341_f01"><img src="../assets/images/ch04/p0341_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 314" /><figcaption>Hình minh họa — Trang sách 314</figcaption></figure>
+
+<p>Tuy nhiên, nếu chúng ta xem xét một mạch phức tạp hơn, chúng ta sẽ gặp nguy cơ áp dụng sai Định luật Ohm vì chúng ta có nhiều điện trở trong mạch thay vì chỉ một điện trở:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0341_f02"><img src="../assets/images/ch04/p0341_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 314" /><figcaption>Hình minh họa — Trang sách 314</figcaption></figure>
+
+<a class="page-marker" id="p315" href="../liii.pdf#page=342" target="_blank" rel="noopener" title="Mở trang gốc PDF 342 (Trang sách 315) trong liii.pdf">Trang 315 ↗ PDF</a>
+
+<p>Chúng ta nên dùng điện trở nào để tính dòng điện trong mạch này? Chúng ta chia \(25\text{ volt}\) cho \(3500\text{ ohm}\) như lần trước, hay chia cho \(1500\text{ ohm}\), hay một cách hoàn toàn khác? Câu trả lời cho câu hỏi này nằm ở việc xác định các điện áp và dòng điện. Chúng ta biết rằng hiệu điện thế \(25\text{ volt}\) sẽ đặt lên toàn bộ tổng của hai điện trở \(R_1\) và \(R_2\), và vì chỉ có một đường dẫn cho dòng điện nên chúng phải dùng chung một dòng điện. Do đó, thực tế chúng ta có ba điện áp (\(V_1\), \(V_2\) và \(V_{\text{total}}\)), ba điện trở (\(R_1\), \(R_2\) và \(R_{\text{total}}\)) và chỉ một dòng điện (\(I\)):</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0342_f01"><img src="../assets/images/ch04/p0342_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 315" /><figcaption>Hình minh họa — Trang sách 315</figcaption></figure>
+
+<p>Sử dụng dạng \(V = IR\) của Định luật Ohm để liên hệ ba điện áp này (\(V_1\), \(V_2\) và \(V_{\text{total}}\)) với một dòng điện duy nhất (\(I\)), chúng ta thu được ba phương trình cho mạch điện này:</p>
+
+\[V_1 = IR_1\]
+\[V_2 = IR_2\]
+\[V_{\text{total}} = IR_{\text{total}} = I(R_1 + R_2)\]
+
+<p>Chúng ta chỉ có thể giải cho một biến chưa biết tại một thời điểm trong bất kỳ phương trình nào. Điều này có nghĩa là chúng ta chưa thể giải cho \(V_1\), bởi vì mặc dù chúng ta đã biết giá trị của điện trở \(R_1\) (\(3500\text{ ohm}\)), nhưng chúng ta vẫn chưa biết dòng điện của mạch (\(I\)). Tương tự đối với \(V_2\), vì chúng ta vẫn chưa biết giá trị của \(I\). Tuy nhiên, phương trình thứ ba có thể giải được, vì chúng ta tình cờ đã biết tổng điện áp cũng như giá trị của cả hai điện trở, chỉ còn dòng điện mạch \(I\) là biến số chưa biết duy nhất. Biến đổi phương trình này và giải tìm \(I\):</p>
+
+\[I = \frac{V_{\text{total}}}{R_{\text{total}}} = \frac{V_{\text{total}}}{R_1 + R_2} = \frac{25\text{ V}}{3500\text{ }\Omega + 1500\text{ }\Omega} = 0.005\text{ A} = 5\text{ mA}\]
+
+<p>Bây giờ khi đã biết cường độ dòng điện trong mạch này, chúng ta có thể giải tìm \(V_1\) và \(V_2\) trong các phương trình còn lại để thấy rằng điện áp rơi trên điện trở \(R_1\) là \(17.5\text{ volt}\), và điện áp rơi trên điện trở \(R_2\) là \(7.5\text{ volt}\).</p>
+
+<a class="page-marker" id="p316" href="../liii.pdf#page=343" target="_blank" rel="noopener" title="Mở trang gốc PDF 343 (Trang sách 316) trong liii.pdf">Trang 316 ↗ PDF</a>
+
+<h2 id="s-4-6">4.6 Mạch nối tiếp và mạch song song (Series versus parallel circuits)</h2>
+
+<p>Bên cạnh Định luật Ohm, chúng ta còn có một bộ quy tắc mô tả cách thức liên hệ giữa điện áp, dòng điện và điện trở trong các mạch cấu thành từ nhiều điện trở. Các quy tắc này được chia gọn gàng thành hai loại: mạch nối tiếp (series circuits) và mạch song song (parallel circuits). Hai loại mạch này được minh họa ở đây, với các hình vuông đại diện cho bất kỳ loại linh kiện điện hai cực (two-terminal electrical component) nào:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0343_f01"><img src="../assets/images/ch04/p0343_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 316" /><figcaption>Hình minh họa — Trang sách 316</figcaption></figure>
+
+<p>Đặc tính định nghĩa của một mạch điện nối tiếp là nó chỉ cung cấp duy nhất một đường dẫn cho dòng điện. Điều này có nghĩa là chỉ có thể có một giá trị dòng điện tại bất kỳ đâu trong mạch, tức là cùng một cường độ dòng điện chính xác cho tất cả các linh kiện tại bất kỳ thời điểm nào<sup>7</sup>. Nguyên lý dòng điện giống nhau tại mọi nơi trong một mạch nối tiếp thực chất là một biểu hiện của một định luật vật lý cơ bản hơn: Định luật Bảo toàn Điện tích (Conservation of Charge), phát biểu rằng điện tích không thể tự nhiên sinh ra hoặc mất đi. Để dòng điện có thể mang các giá trị khác nhau tại các điểm khác nhau trong một mạch nối tiếp một cách vô thời hạn, điện tích bằng cách nào đó sẽ phải tự xuất hiện và biến mất nhằm giải thích cho tốc độ dòng điện tích lớn hơn ở một số khu vực so với các khu vực khác. Điều đó sẽ tương đương với việc có các lưu lượng nước chảy khác nhau tại các vị trí khác nhau dọc theo cùng một đoạn ống<sup>8</sup>.</p>
+
+<aside class="footnote">
+  <p><sup>7</sup> Những ngoại lệ thú vị thực sự tồn tại đối với quy tắc này, nhưng chỉ trên thang thời gian rất ngắn, chẳng hạn như trong các trường hợp chúng ta khảo sát tín hiệu quá độ (dạng xung) theo từng nano-giây, và/hoặc khi các tín hiệu xoay chiều tần số rất cao tồn tại trên các chiều dài dây dẫn tương đối lớn.</p>
+  <p><sup>8</sup> Các trường hợp ngoại lệ được đề cập ở chú thích trước chỉ có thể xảy ra vì điện tích có thể được tích trữ và giải phóng tạm thời nhờ một tính chất gọi là điện dung (capacitance). Ngay cả khi đó, định luật bảo toàn điện tích vẫn không bị vi phạm vì các điện tích được tích trữ sẽ tái xuất hiện dưới dạng dòng điện ở các thời điểm sau đó. Điều này tương tự như việc rót nước vào xô: chỉ vì nước được rót vào xô mà không có nước chảy ra khỏi xô không có nghĩa là nước đang biến mất một cách thần kỳ. Nó chỉ đơn thuần đang được tích trữ và có thể chảy ra trở lại vào một thời điểm sau đó.</p>
+</aside>
+
+<a class="page-marker" id="p317" href="../liii.pdf#page=344" target="_blank" rel="noopener" title="Mở trang gốc PDF 344 (Trang sách 317) trong liii.pdf">Trang 317 ↗ PDF</a>
+
+<p>Mạch nối tiếp được định nghĩa là chỉ có một đường dẫn cho dòng điện, và điều này có nghĩa là dòng điện ở trạng thái xác lập (steady-state current) trong mạch nối tiếp phải bằng nhau tại mọi điểm của mạch đó. Nó cũng có nghĩa là tổng tất cả các điện áp sụt áp trên các thiết bị tải (load devices) phải bằng tổng tất cả các điện áp nguồn (source voltages), và tổng điện trở của mạch sẽ bằng tổng tất cả các điện trở thành phần:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0344_f01"><img src="../assets/images/ch04/p0344_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 317" /><figcaption>Hình minh họa — Trang sách 317</figcaption></figure>
+
+<p>Ngược lại, đặc tính định nghĩa của một mạch song song là tất cả các linh kiện dùng chung hai điểm đẳng thế (equipotential points). “Đẳng thế” đơn giản có nghĩa là “có cùng một điện thế”, điều mà mọi điểm dọc theo một dây dẫn liên tục không bị gián đoạn bắt buộc phải tuân theo<sup>9</sup>. Điều này có nghĩa là chỉ có thể có một giá trị điện áp duy nhất tại bất kỳ đâu trong mạch, tức là cùng một điện áp chính xác cho tất cả các linh kiện tại bất kỳ thời điểm nào<sup>10</sup>. Nguyên lý điện áp bằng nhau trên tất cả các linh kiện mắc song song (cũng) là một biểu hiện của một định luật vật lý cơ bản hơn: Định luật Bảo toàn Năng lượng (Conservation of Energy), trong trường hợp này là sự bảo toàn thế năng riêng (specific potential energy) – vốn là định nghĩa của điện áp. Để điện áp khác nhau giữa các linh kiện mắc song song, thế năng của các hạt tải điện bằng cách nào đó sẽ phải tự xuất hiện và biến mất để tạo ra các mức điện áp nhỏ hơn và lớn hơn. Điều đó sẽ tương đương với việc các “điểm cao” và “điểm thấp” của mặt nước xuất hiện một cách bí ẩn trên mặt hồ phẳng lặng, điều mà chúng ta biết là không thể xảy ra vì nước có quyền tự do di chuyển, nghĩa là bất kỳ điểm cao nào cũng sẽ tràn xuống để lấp đầy bất kỳ điểm thấp nào<sup>11</sup>.</p>
+
+<aside class="footnote">
+  <p><sup>9</sup> Một dây dẫn lý tưởng không có điện trở, và do đó không có lý do gì để tồn tại một hiệu điện thế dọc theo một đường dẫn nơi không có gì cản trở chuyển động của điện tích. Nếu từng phát sinh một hiệu điện thế, các hạt tải điện bên trong dây dẫn sẽ đơn giản di chuyển đến các vị trí mới và trung hòa hiệu điện thế đó.</p>
+  <p><sup>10</sup> Một lần nữa, những ngoại lệ thú vị thực sự tồn tại đối với quy tắc này trên thang thời gian rất ngắn, chẳng hạn như trong các trường hợp chúng ta khảo sát tín hiệu quá độ (dạng xung) theo từng nano-giây, và/hoặc khi các tín hiệu xoay chiều tần số rất cao tồn tại trên các chiều dài dây dẫn tương đối lớn.</p>
+  <p><sup>11</sup> Các trường hợp ngoại lệ được đề cập trong chú thích trước chỉ tồn tại vì tính chất điện của độ tự cảm (inductance) cho phép thế năng được tích trữ trong một từ trường, biểu hiện dưới dạng một sự chênh lệch điện áp dọc theo chiều dài của một dây dẫn. Ngay cả khi đó, Định luật Bảo toàn Năng lượng vẫn không bị vi phạm vì năng lượng tích trữ sẽ giải phóng trở lại vào một thời điểm sau đó.</p>
+</aside>
+
+<a class="page-marker" id="p318" href="../liii.pdf#page=345" target="_blank" rel="noopener" title="Mở trang gốc PDF 345 (Trang sách 318) trong liii.pdf">Trang 318 ↗ PDF</a>
+
+<p>Tổng dòng điện qua tất cả các linh kiện thành phần phải bằng tổng dòng điện toàn mạch trong một mạch song song, và tổng điện trở sẽ nhỏ hơn giá trị điện trở thành phần nhỏ nhất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0345_f01"><img src="../assets/images/ch04/p0345_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 318" /><figcaption>Hình minh họa — Trang sách 318</figcaption></figure>
+
+<p>Quy tắc tính tổng điện trở trong một mạch song song làm bối rối nhiều sinh viên với cách ký hiệu phân số nghịch đảo lồng nhau kỳ lạ của nó. Có một cách trực quan hơn để hiểu quy tắc này, và nó liên quan đến một đại lượng khác gọi là độ dẫn điện (conductance), được ký hiệu bằng chữ cái \(G\).</p>
+
+<p>Độ dẫn điện được định nghĩa là nghịch đảo của điện trở; tức là một thước đo mức độ dễ dàng mà các hạt tải điện có thể chuyển động qua một chất. Nếu điện trở của một vật tăng gấp đôi, thì lúc này nó chỉ còn một nửa độ dẫn điện so với trước đây:</p>
+
+\[G = \frac{1}{R}\]
+
+<p>Điều hiển nhiên một cách trực quan là các độ dẫn điện cộng dồn với nhau trong các mạch song song. Nghĩa là, tổng độ dẫn điện đối với một mạch song song phải bằng tổng tất cả các độ dẫn điện thành phần, bởi vì việc bổ sung thêm nhiều nhánh dẫn điện chắc chắn phải giúp các hạt tải điện dễ dàng di chuyển qua mạch hơn về tổng thể. Do đó,</p>
+
+\[G_{\text{total}} = G_1 + G_2 + \cdots + G_n\]
+
+<p>Công thức trình bày ở đây hẳn rất quen thuộc với bạn. Nó có cùng dạng với công thức tính tổng điện trở cho các mạch nối tiếp. Giống như các điện trở cộng dồn khi mắc nối tiếp (càng nhiều điện trở nối tiếp làm tổng trở kháng đối với dòng điện càng tăng), các độ dẫn điện cộng dồn khi mắc song song (càng nhiều nhánh dẫn điện làm tổng độ dẫn điện càng tăng).</p>
+
+<p>Biết rằng điện trở là nghịch đảo của độ dẫn điện, chúng ta có thể thay thế \(\frac{1}{R}\) cho \(G\) ở bất cứ nơi nào nó xuất hiện trong phương trình độ dẫn điện:</p>
+
+\[\frac{1}{R_{\text{total}}} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots + \frac{1}{R_n}\]
+
+<a class="page-marker" id="p319" href="../liii.pdf#page=346" target="_blank" rel="noopener" title="Mở trang gốc PDF 346 (Trang sách 319) trong liii.pdf">Trang 319 ↗ PDF</a>
+
+<p>Bây giờ, để giải tìm \(R_{\text{total}}\), chúng ta cần lấy nghịch đảo cả hai vế:</p>
+
+\[R_{\text{total}} = \frac{1}{\frac{1}{R_1} + \frac{1}{R_2} + \cdots + \frac{1}{R_n}}\]
+
+<p>Đối với cả mạch nối tiếp và mạch song song, tổng công suất tiêu tán bởi tất cả các thiết bị tải bằng với tổng công suất được cung cấp bởi tất cả các thiết bị nguồn. Cấu hình của một mạch điện không ảnh hưởng đến sự cân bằng giữa công suất cung cấp và công suất tổn hao, bởi vì sự cân bằng này là một biểu hiện của Định luật Bảo toàn Năng lượng (Law of Energy Conservation).</p>
+
+<a class="page-marker" id="p320" href="../liii.pdf#page=347" target="_blank" rel="noopener" title="Mở trang gốc PDF 347 (Trang sách 320) trong liii.pdf">Trang 320 ↗ PDF</a>
+
+<h2 id="s-4-7">4.7 Các định luật Kirchhoff (Kirchhoff’s Laws)</h2>
+
+<p>Hai nguyên lý cực kỳ quan trọng trong mạch điện đã được Gustav Robert Kirchhoff hệ thống hóa vào năm 1847, được gọi là Các định luật Kirchhoff (Kirchhoff’s Laws). Hai định luật này lần lượt đề cập đến điện áp (voltages) và dòng điện (currents) trong mạch điện.</p>
+
+<p>Định luật điện áp Kirchhoff (Kirchhoff’s Voltage Law) phát biểu rằng tổng đại số (algebraic sum) của tất cả các điện áp trong một vòng kín (closed loop) bằng không. Một cách phát biểu khác của định luật này là với mỗi mức tăng thế (rise in potential) thì phải có một mức giảm thế (fall) tương đương, nếu chúng ta bắt đầu tại bất kỳ điểm nào trong mạch điện và đi theo một vòng khép kín trở lại đúng điểm xuất phát đó.</p>
+
+<p>Một phép tương tự để hình dung Định luật điện áp Kirchhoff là việc leo núi. Giả sử chúng ta bắt đầu từ chân núi và leo lên độ cao 5000 feet để dựng trại nghỉ qua đêm. Sau đó, ngày hôm sau chúng ta xuất phát từ trại và leo cao thêm 3500 feet nữa. Quyết định rằng hai ngày leo như vậy đã đủ cao, chúng ta lại dựng trại và nghỉ đêm. Ngày tiếp theo, chúng ta đi xuống 6200 feet đến vị trí thứ ba và cắm trại một lần nữa. Vào ngày thứ tư, chúng ta đi bộ trở về điểm xuất phát ban đầu tại chân núi. Chúng ta có thể tóm tắt hành trình leo núi của mình dưới dạng một chuỗi các lần lên và xuống như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0347_f01"><img src="../assets/images/ch04/p0347_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 320" /><figcaption>Hình minh họa — Trang sách 320</figcaption></figure>
+
+<p>Tất nhiên, không ai lại kể với bạn bè rằng họ đã dành bốn ngày đi bộ với tổng độ cao bằng 0 feet, vì vậy mọi người thường nói theo điểm cao nhất đã đạt tới: trong trường hợp này là 8500 feet. Tuy nhiên, nếu chúng ta theo dõi mức tăng hoặc giảm của mỗi ngày theo nghĩa đại số (giữ nguyên dấu toán học, hoặc dương hoặc âm), chúng ta thấy rằng tổng cuối cùng bằng không (và quả thực luôn phải bằng không) nếu chúng ta kết thúc tại đúng điểm xuất phát ban đầu.</p>
+
+<p>Nếu xét kịch bản này dưới góc độ thế năng (potential energy) khi chúng ta nâng một khối lượng không đổi từ điểm này sang điểm khác, chúng ta sẽ kết luận rằng mình đang thực hiện công (work) lên khối lượng đó (tức là nạp năng lượng vào nó bằng cách nâng nó lên cao hơn) vào ngày 1 và ngày 2, nhưng lại để khối lượng đó thực hiện công lên chúng ta (tức là giải phóng năng lượng bằng cách hạ nó xuống) vào ngày 3 và ngày 4. Sau chuyến đi bộ bốn ngày, thế năng ròng (net potential energy) truyền cho khối lượng đó bằng không, vì cuối cùng nó dừng lại ở chính xác cùng độ cao mà nó đã bắt đầu.</p>
+
+<a class="page-marker" id="p321" href="../liii.pdf#page=348" target="_blank" rel="noopener" title="Mở trang gốc PDF 348 (Trang sách 321) trong liii.pdf">Trang 321 ↗ PDF</a>
+
+<p>Hãy áp dụng nguyên lý này vào một mạch điện thực tế, nơi dòng điện tổng (total current) và tất cả các độ sụt áp (voltage drops) đã được tính sẵn cho chúng ta:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0348_f01"><img src="../assets/images/ch04/p0348_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 321" /><figcaption>Hình minh họa — Trang sách 321</figcaption></figure>
+
+<p>Nếu chúng ta dò theo đường đi ABCDEA, chúng ta thấy rằng tổng đại số của điện áp trong vòng này bằng không:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0348_f02"><img src="../assets/images/ch04/p0348_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 321" /><figcaption>Hình minh họa — Trang sách 321</figcaption></figure>
+
+<p>Chúng ta thậm chí có thể dò theo một đường đi không bám theo các dây dẫn của mạch hoặc không bao gồm tất cả các linh kiện, chẳng hạn như EDCBE, và chúng ta sẽ thấy rằng tổng đại số của tất cả các điện áp vẫn bằng không:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0348_f03"><img src="../assets/images/ch04/p0348_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 321" /><figcaption>Hình minh họa — Trang sách 321</figcaption></figure>
+
+<p>Định luật điện áp Kirchhoff thường là một chủ đề khó đối với sinh viên, chính xác là vì bản thân khái niệm điện áp là một khái niệm khó nắm bắt. Hãy nhớ rằng không tồn tại thứ gọi là điện áp tại một điểm đơn lẻ; đúng hơn, điện áp chỉ tồn tại như một đại lượng hiệu (differential quantity). Để nói về điện áp một cách có cơ sở, chúng ta phải đề cập đến sự sụt giảm hoặc gia tăng điện thế giữa hai điểm.</p>
+
+<p>Phép tương tự về độ cao trên núi của chúng ta đặc biệt phù hợp. Chúng ta không thể nói một cách có nghĩa rằng một điểm nào đó trên núi có độ cao cụ thể nếu không giả định một điểm tham chiếu (point of reference) để đo từ đó. Nếu chúng ta nói đỉnh núi cao 9200 feet, thông thường chúng ta có ý nói cao hơn 9200 feet so với mực nước biển, với mực nước biển là điểm tham chiếu chung của chúng ta. Tuy nhiên, hành trình leo núi nơi chúng ta đã leo 8500 feet trong hai ngày không hàm ý rằng chúng ta đã leo lên độ cao tuyệt đối 8500 feet so với mực nước biển. Vì tôi chưa bao giờ nêu rõ độ cao so với mực nước biển tại chân núi,</p>
+
+<a class="page-marker" id="p322" href="../liii.pdf#page=349" target="_blank" rel="noopener" title="Mở trang gốc PDF 349 (Trang sách 322) trong liii.pdf">Trang 322 ↗ PDF</a>
+
+<p>nên không thể tính được độ cao tuyệt đối của chúng ta vào cuối ngày thứ 2. Tất cả những gì bạn có thể biết từ dữ liệu đã cho là chúng ta đã leo cao hơn 8500 feet so với chân núi, bất kể chân núi nằm ở đâu so với mực nước biển.</p>
+
+<p>Đối với điện áp điện học cũng vậy: hầu hết các mạch đều có một điểm được đánh dấu là đất/mass (ground), nơi tất cả các điện áp khác được quy chiếu theo đó. Trong các mạch cấp nguồn một chiều (DC-powered circuits), điểm nối đất này thường là cực âm (negative pole) của nguồn điện một chiều (DC power source)<sup>12</sup>. Về bản chất, điện áp là một đại lượng tương đối giữa hai điểm: một thước đo xem điện thế đã tăng hay giảm bao nhiêu khi di chuyển từ điểm này sang điểm khác.</p>
+
+<p>Định luật dòng điện Kirchhoff (Kirchhoff’s Current Law) là một khái niệm dễ nắm bắt hơn nhiều. Định luật này phát biểu rằng tổng đại số của tất cả các dòng điện tại một điểm nối (junction point, gọi là nút — node) bằng không. Một cách phát biểu khác của định luật này là với mỗi electron đi vào một nút, phải có một electron đi ra ở đâu đó.</p>
+
+<p>Một phép tương tự để hình dung Định luật dòng điện Kirchhoff là nước chảy vào và chảy ra khỏi một khớp nối chữ “T” (“tee” fitting):</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0349_f01"><img src="../assets/images/ch04/p0349_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 322" /><figcaption>Hình minh họa — Trang sách 322</figcaption></figure>
+
+<p>Miễn là không có rò rỉ trong hệ thống đường ống này, mỗi giọt nước đi vào khớp nối chữ T phải được cân bằng bởi một giọt đi ra khỏi khớp nối chữ T. Nếu có sự sai lệch liên tục giữa các lưu lượng (flow rates), điều đó sẽ hàm ý sự vi phạm Định luật bảo toàn khối lượng (Law of Mass Conservation).</p>
+
+<aside class="footnote">
+<p><sup>12</sup>Nhưng không phải lúc nào cũng vậy! Vẫn tồn tại các hệ thống nối đất dương (positive-ground systems), đặc biệt là trong các mạch điện thoại và một số hệ thống điện ô tô đời đầu.</p>
+</aside>
+
+<a class="page-marker" id="p323" href="../liii.pdf#page=350" target="_blank" rel="noopener" title="Mở trang gốc PDF 350 (Trang sách 323) trong liii.pdf">Trang 323 ↗ PDF</a>
+
+<p>Hãy áp dụng nguyên lý này vào một mạch điện thực tế, nơi tất cả các dòng điện đã được tính sẵn cho chúng ta:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0350_f01"><img src="../assets/images/ch04/p0350_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 323" /><figcaption>Hình minh họa — Trang sách 323</figcaption></figure>
+
+<p>Tại các nút chỉ có hai dây nối với nhau (chẳng hạn như các điểm A, B và C), lượng dòng điện đi vào nút đúng bằng lượng dòng điện đi ra (\(4\text{ mA}\) trong mỗi trường hợp). Tại các nút nơi ba dây nối lại (chẳng hạn như các điểm D và E), chúng ta thấy một dòng điện lớn và hai dòng điện nhỏ hơn (một dòng \(4\text{ mA}\) so với hai dòng \(2\text{ mA}\)), với các chiều sao cho tổng của hai dòng điện nhỏ hơn tạo thành dòng điện lớn hơn.</p>
+
+<p>Cũng giống như sự cân bằng lưu lượng nước chảy vào và ra khỏi một khớp nối chữ “T” trong đường ống là hệ quả của Định luật bảo toàn khối lượng, sự cân bằng các dòng điện chảy vào và ra khỏi một điểm nối mạch là hệ quả của Định luật bảo toàn điện tích (Law of Charge Conservation), một định luật bảo toàn cơ bản khác trong vật lý.</p>
+
+<a class="page-marker" id="p324" href="../liii.pdf#page=351" target="_blank" rel="noopener" title="Mở trang gốc PDF 351 (Trang sách 324) trong liii.pdf">Trang 324 ↗ PDF</a>
+
+<h2 id="s-4-8">4.8 Phân tích lỗi mạch điện (Circuit fault analysis)</h2>
+
+<p>Có lẽ kỹ năng giá trị nhất mà một kỹ thuật viên thiết bị đo lường (instrument technician) có thể sở hữu là khả năng chẩn đoán hiệu quả các hệ thống gặp trục trặc: xác định nguyên nhân gây ra sự cố của hệ thống trong thời gian ngắn nhất có thể. Vì hầu hết các hệ thống đo lường và điều khiển (instrumentation and control systems) đều dựa trên điện năng, nên sự hiểu biết vững chắc về các lỗi điện (electrical faults) là nền tảng của bộ kỹ năng này. Trong mục này, chúng ta sẽ tìm hiểu hai loại lỗi điện cơ bản (hở mạch — opens và ngắn mạch — shorts) và phân tích các tác động tương ứng của chúng trong mạch điện một chiều (DC circuits).</p>
+
+<p>Lỗi hở mạch (open) là một lỗi điện trong đó đường đi của dòng điện bị đứt gãy, qua đó ngăn cản dòng điện chạy qua. Lỗi ngắn mạch (short) là một lỗi điện trong đó hai điểm trong mạch vốn được thiết kế tách biệt nhau lại bị nối liền với nhau bởi một đường dẫn điện (conductive pathway). Cần lưu ý rằng định nghĩa này đối với từ “short” (ngắn mạch) vừa mang tính kỹ thuật vừa rất cụ thể. Điều này rất quan trọng để hiểu rõ, vì nhiều người có xu hướng dùng từ “short” (chập/ngắn mạch) để chỉ chung cho bất kỳ sự cố điện nào. Trong thuật ngữ kỹ thuật chuyên ngành, lỗi “ngắn mạch” (short) là điều hoàn toàn trái ngược với lỗi “hở mạch” (open), và tuyệt đối không bao giờ được nhầm lẫn cái này với cái kia.</p>
+
+<p>Hãy cùng xem xét tác động của cả hai loại lỗi trong một mạch DC đơn giản gồm hai điện trở. Chúng ta sẽ bắt đầu với việc phân tích mạch ở trạng thái bình thường (healthy condition), hiển thị tất cả các giá trị điện áp và dòng điện:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0351_f01"><img src="../assets/images/ch04/p0351_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 324" /><figcaption>Hình minh họa — Trang sách 324</figcaption></figure>
+
+<p>Vì là mạch nối tiếp (series circuit), dòng điện chạy qua tất cả các linh kiện là như nhau trong khi độ sụt áp trên hai tải cộng lại bằng điện áp nguồn (source voltage).</p>
+
+<a class="page-marker" id="p325" href="../liii.pdf#page=352" target="_blank" rel="noopener" title="Mở trang gốc PDF 352 (Trang sách 325) trong liii.pdf">Trang 325 ↗ PDF</a>
+
+<p>Bây giờ giả sử điện trở \(R_1\) bị hỏng hở mạch (fails open). Chúng ta biết rằng một dòng điện liên tục chỉ có thể tồn tại khi có một đường dẫn liên tục cho dòng điện đó. Nếu một linh kiện bị hỏng hở mạch, tính liên tục của mạch sẽ bị phá vỡ và dòng điện buộc phải ngừng lại. Vì đây là mạch nối tiếp, nếu dòng điện ngừng ở một vị trí thì nó cũng phải ngừng ở tất cả mọi vị trí:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0352_f01"><img src="../assets/images/ch04/p0352_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 325" /><figcaption>Hình minh họa — Trang sách 325</figcaption></figure>
+
+<p>Chúng ta vẫn kỳ vọng đo được \(15\text{ V}\) giữa các điểm kiểm tra (test points) A và B vì bản chất của một nguồn áp (voltage source) là duy trì một điện áp không đổi trên hai đầu cực của nó (tức là duy trì cùng một mức chênh lệch năng lượng trên mỗi đơn vị điện tích từ cực này sang cực kia). Chúng ta có thể áp dụng Định luật Ohm (Ohm’s Law) để tính điện áp trên điện trở bình thường \(R_2\): vì \(V = IR\) và \(I = 0\), chúng ta có thể kết luận chắc chắn rằng \(V = 0\) đối với điện trở \(R_2\).</p>
+
+<p>Thật không may, chúng ta không thể áp dụng Định luật Ohm cho điện trở \(R_1\) bị hỏng vì điện trở của bất kỳ linh kiện nào bị hỏng hở mạch đều bằng vô cùng (infinite). Các giá trị vô cùng không cho phép thực hiện các phép tính số học (không nhân với vô cùng bằng bao nhiêu?), và vì thế chúng ta phải tìm một cách khác để xác định điện áp rơi trên \(R_1\) đang hở mạch. Tại đây, chúng ta thấy Định luật điện áp Kirchhoff áp dụng rất hiệu quả: nếu chúng ta biết rằng tổng đại số của tất cả các điện áp trong một vòng phải bằng không, và chúng ta biết tất cả ngoại trừ một điện áp trong vòng BACDB, chúng ta có thể tính điện áp cuối cùng đó bằng phép cộng và trừ đơn giản:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0352_f02"><img src="../assets/images/ch04/p0352_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 325" /><figcaption>Hình minh họa — Trang sách 325</figcaption></figure>
+
+<p>Rõ ràng, điện áp giữa điểm A và điểm C (trên điện trở \(R_1\) bị hỏng hở mạch) phải bằng \(-15\text{ V}\) để thỏa mãn Định luật điện áp Kirchhoff. Dấu âm của \(V_{AC}\) cho chúng ta biết rằng điểm C phải ở mức điện thế thấp hơn điểm A (tức là A dương và C âm).</p>
+
+<p>15 V<br>
+R1<br>
+A<br>
+C<br>
+Hỏng hở mạch (Failed open)</p>
+
+<a class="page-marker" id="p326" href="../liii.pdf#page=353" target="_blank" rel="noopener" title="Mở trang gốc PDF 353 (Trang sách 326) trong liii.pdf">Trang 326 ↗ PDF</a>
+
+<p>Bây giờ hãy giả sử điện trở \(R_1\) bị hỏng ngắn mạch (fails shorted). Điều này có nghĩa là hai đầu cực của nó hiện được nối trực tiếp với nhau thay vì được ngăn cách bởi \(1000\text{ }\Omega\) điện trở. Nói cách khác, hai đầu cực của điện trở \(R_1\) đã trở nên đẳng thế (equipotential) do lỗi ngắn mạch. Suy rộng ra, điều này buộc các điểm A và C cũng phải đẳng thế với nhau. Vì các điểm C và D vốn đã đẳng thế với nhau nhờ sợi dây dẫn nối chúng, nên các điểm từ A đến D bây giờ đều phải đẳng thế.</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0353_f01"><img src="../assets/images/ch04/p0353_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 326" /><figcaption>Hình minh họa — Trang sách 326</figcaption></figure>
+
+<p>Nếu các điểm từ A đến D đều đẳng thế, điều đó có nghĩa là đầu cực bên phải của điện trở \(R_2\) được nối trực tiếp với cực dương của nguồn \(15\text{ V}\). Đầu cực bên trái của \(R_2\) vốn đã đẳng thế với cực âm của nguồn. Điều này đồng nghĩa với việc lỗi ngắn mạch tại \(R_1\) đã đặt toàn bộ điện áp nguồn lên hai đầu điện trở \(R_2\). Một phân tích sử dụng Định luật Kirchhoff xác nhận điều này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0353_f02"><img src="../assets/images/ch04/p0353_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 326" /><figcaption>Hình minh họa — Trang sách 326</figcaption></figure>
+
+<p>Dấu âm của \(V_{DB}\) cho chúng ta biết rằng điểm B phải ở mức điện thế thấp hơn điểm D (tức là D dương và B âm). Việc tính toán độ lớn dòng điện trong mạch này giờ đây chỉ là việc áp dụng đơn giản Định luật Ohm cho điện trở \(R_2\). Với điện áp \(15\text{ V}\) đặt trên nó và điện trở \(500\text{ }\Omega\), dòng điện bằng \(30\text{ mA}\) (30 milliamps):</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0353_f03"><img src="../assets/images/ch04/p0353_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 326" /><figcaption>Hình minh họa — Trang sách 326</figcaption></figure>
+
+<p>Mọi phân tích lỗi mạch DC đều quy về các nguyên lý đơn giản sau: lỗi hở mạch tác động trực tiếp đến dòng điện bằng cách ngắt quãng tính liên tục của mạch, trong khi lỗi ngắn mạch tác động trực tiếp đến điện áp bằng cách làm cho các điểm trở nên đẳng thế với nhau dù trước đó chúng không đẳng thế. Phần còn lại chỉ đơn thuần là áp dụng các Định luật Kirchhoff và Định luật Ohm để xác định các hệ quả của lỗi trên toàn bộ mạch.</p>
+
+<a class="page-marker" id="p327" href="../liii.pdf#page=354" target="_blank" rel="noopener" title="Mở trang gốc PDF 354 (Trang sách 327) trong liii.pdf">Trang 327 ↗ PDF</a>
+
+<h2 id="s-4-9">4.9 Mạch cầu (Bridge circuits)</h2>
+<p>Về cơ bản, mạch cầu (bridge circuit) là một cặp mạch phân áp (voltage divider) trong đó đầu ra của mạch được lấy dưới dạng hiệu điện thế giữa hai nhánh phân áp. Mạch cầu có thể được vẽ trên sơ đồ nguyên lý dưới dạng chữ H hoặc dạng hình thoi, mặc dù cấu hình hình thoi phổ biến hơn:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0354_f01"><img src="../assets/images/ch04/p0354_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 327" /><figcaption>Hình minh họa — Trang sách 327</figcaption></figure>
+<p>Nguồn điện áp cấp cho mạch cầu được gọi là nguồn kích thích (excitation source). Nguồn này có thể là điện một chiều (DC) hoặc xoay chiều (AC) tùy thuộc vào ứng dụng của mạch cầu. Các linh kiện cấu thành nên mạch cầu cũng không nhất thiết phải là điện trở: tụ điện (capacitor), cuộn cảm (inductor), các đoạn dây dẫn, phần tử cảm biến (sensing element) và các dạng linh kiện khác đều có thể được sử dụng, tùy thuộc vào ứng dụng.</p>
+<p>Có hai ứng dụng chính đối với mạch cầu và sẽ được giải thích trong các mục nhỏ sau đây.</p>
+<a class="page-marker" id="p328" href="../liii.pdf#page=355" target="_blank" rel="noopener" title="Mở trang gốc PDF 355 (Trang sách 328) trong liii.pdf">Trang 328 ↗ PDF</a>
+<h3 id="s-4-9-1">4.9.1 Đo lường linh kiện (Component measurement)</h3>
+<p>Mạch cầu có thể được dùng để kiểm tra linh kiện. Ở chức năng này, một trong các “nhánh” (arm) của mạch cầu bao gồm linh kiện cần kiểm tra (component under test), trong khi ít nhất một nhánh khác được thiết kế có thể điều chỉnh được. Mạch cầu Wheatstone (Wheatstone bridge) thông dụng dùng để đo điện trở được minh họa như sau:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0355_f01"><img src="../assets/images/ch04/p0355_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 328" /><figcaption>Hình minh họa — Trang sách 328</figcaption></figure>
+<p>Các điện trở cố định \(R_1\) và \(R_2\) có giá trị được biết chính xác và độ chính xác cao. Biến trở (variable resistor) \(R_{\text{adjust}}\) có núm vặn chia vạch cho phép người dùng điều chỉnh và đọc giá trị của nó với độ chính xác cao. Khi tỷ số giữa điện trở biến đổi và điện trở mẫu cần đo bằng với tỷ số của hai điện trở cố định, điện kế (galvanometer) nhạy sẽ chỉ đúng không vôn bất kể giá trị của nguồn kích thích là bao nhiêu. Đây được gọi là trạng thái cân bằng (balanced condition) của mạch cầu:</p>
+\[ \frac{R_1}{R_2} = \frac{R_{\text{adjust}}}{R_{\text{specimen}}} \]
+<p>Khi hai tỷ số điện trở bằng nhau, độ sụt áp (voltage drop) trên các điện trở tương ứng cũng sẽ bằng nhau. Định luật điện áp Kirchhoff (Kirchhoff’s Voltage Law) khẳng định rằng hiệu điện thế giữa hai độ sụt áp bằng nhau và ngược chiều nhau phải bằng không, điều này giải thích cho số chỉ cân bằng của đồng hồ đo.</p>
+<a class="page-marker" id="p329" href="../liii.pdf#page=356" target="_blank" rel="noopener" title="Mở trang gốc PDF 356 (Trang sách 329) trong liii.pdf">Trang 329 ↗ PDF</a>
+<p>Sẽ không hề khập khiễng nếu liên hệ nguyên lý này với hoạt động của một chiếc cân đòn thăng bằng (balance-beam scale) trong phòng thí nghiệm, dùng để so sánh một mẫu vật chưa biết khối lượng với một bộ quả cân đã biết khối lượng. Trong cả hai trường hợp, thiết bị đo đơn thuần chỉ đang so sánh một đại lượng chưa biết với một đại lượng đã biết (có thể điều chỉnh được), qua đó chỉ thị trạng thái bằng nhau giữa hai đại lượng:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0356_f01"><img src="../assets/images/ch04/p0356_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 329" /><figcaption>Hình minh họa — Trang sách 329</figcaption></figure>
+<p>Nhiều thiết bị đo thế hệ cũ được thiết kế dựa trên khái niệm mạch cầu tự cân bằng (self-balancing bridge circuit), trong đó một động cơ servo (servo motor) điện dẫn động một chiết áp (potentiometer) để đạt trạng thái cân bằng đối ứng với điện áp do một cảm biến quá trình (process sensor) tạo ra. Các máy ghi biểu đồ giấy điện tử tương tự (analog electronic paper chart recorder) thường sử dụng nguyên lý này. Hầu hết mọi thiết bị quá trình khí nén (pneumatic process instrument) đều dùng nguyên lý này để chuyển đổi lực của một phần tử cảm biến thành áp suất khí nén biến thiên.</p>
+<p>Các mạch cầu hiện đại ngày nay chủ yếu được sử dụng trong phòng thí nghiệm cho các phép đo linh kiện có độ chính xác cực cao. Bạn sẽ rất hiếm khi bắt gặp mạch cầu Wheatstone được sử dụng trong các ngành công nghiệp quá trình (process industries).</p>
+<a class="page-marker" id="p330" href="../liii.pdf#page=357" target="_blank" rel="noopener" title="Mở trang gốc PDF 357 (Trang sách 330) trong liii.pdf">Trang 330 ↗ PDF</a>
+<h3 id="s-4-9-2">4.9.2 Điều hòa tín hiệu cảm biến (Sensor signal conditioning)</h3>
+<p>Một ứng dụng khác của mạch cầu là chuyển đổi đầu ra của một cảm biến điện (electrical sensor) thành tín hiệu điện áp biểu thị một phép đo vật lý nào đó. Cho đến nay, đây là ứng dụng phổ biến nhất của mạch đo kiểu cầu trong công nghiệp, và ở đây chúng ta thấy cùng một mạch điện lại được sử dụng theo một cách thức hoàn toàn khác so với mạch cầu Wheatstone cân bằng.</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0357_f01"><img src="../assets/images/ch04/p0357_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 330" /><figcaption>Hình minh họa — Trang sách 330</figcaption></figure>
+<p>Ở đây, mạch cầu sẽ chỉ cân bằng khi \(R_{\text{sensor}}\) đạt một giá trị điện trở cụ thể duy nhất. Khác với cầu Wheatstone vốn dùng để đo giá trị của linh kiện khi mạch ở trạng thái cân bằng, mạch cầu này có lẽ sẽ hoạt động phần lớn thời gian ở trạng thái mất cân bằng (unbalanced condition). Điện áp đầu ra thay đổi như một hàm số theo điện trở cảm biến, khiến điện áp đó phản ánh trạng thái vật lý của cảm biến. Trong mạch điện ở trên, ta thấy điện áp đầu ra tăng lên (dương ở dây trên, âm ở dây dưới) khi điện trở của \(R_{\text{sensor}}\) tăng lên.</p>
+<a class="page-marker" id="p331" href="../liii.pdf#page=358" target="_blank" rel="noopener" title="Mở trang gốc PDF 358 (Trang sách 331) trong liii.pdf">Trang 331 ↗ PDF</a>
+<p>Một trong những ứng dụng phổ biến nhất của loại mạch cầu này là trong phép đo biến dạng (strain measurement), nơi biến dạng cơ học (mechanical strain) của một vật thể được chuyển đổi thành tín hiệu điện. Cảm biến được sử dụng ở đây là một thiết bị gọi là cảm biến biến dạng (strain gauge): một sợi dây dẫn uốn gấp được thiết kế để giãn ra và nén lại cùng với vật thể đang kiểm tra, qua đó làm thay đổi điện trở của nó một cách tương ứng. Các cảm biến biến dạng thường có kích thước khá nhỏ, như thể hiện trong bức ảnh sau:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0358_f01"><img src="../assets/images/ch04/p0358_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 331" /><figcaption>Hình minh họa — Trang sách 331</figcaption></figure>
+<p>Cảm biến biến dạng phát huy tác dụng khi được dán chặt lên các mẫu kim loại, cung cấp phương tiện để cảm nhận bằng điện độ biến dạng (sự “giãn” hoặc “nén” của mẫu vật đó). Mạch cầu sau đây là một ứng dụng điển hình cho cảm biến biến dạng:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0358_f02"><img src="../assets/images/ch04/p0358_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 331" /><figcaption>Hình minh họa — Trang sách 331</figcaption></figure>
+<p>Khi mẫu vật bị kéo giãn dọc theo trục dài của nó, các sợi dây kim loại trong cảm biến biến dạng cũng giãn theo, làm tăng chiều dài và giảm tiết diện ngang của dây; cả hai yếu tố này đều góp phần</p>
+<a class="page-marker" id="p332" href="../liii.pdf#page=359" target="_blank" rel="noopener" title="Mở trang gốc PDF 359 (Trang sách 332) trong liii.pdf">Trang 332 ↗ PDF</a>
+<p>làm tăng điện trở của dây. Độ giãn này ở quy mô vi mô, nhưng sự thay đổi điện trở có thể đo được và có tính lặp lại trong giới hạn đàn hồi (elastic limit) của mẫu vật. Trong ví dụ mạch điện ở trên, việc kéo giãn mẫu vật sẽ làm cho vôn kế (voltmeter) chỉ thị tăng lên phía trên thang đo (upscale) (theo các dấu cực tính đã quy định). Việc nén mẫu vật dọc theo trục dài có tác dụng ngược lại, làm giảm điện trở của cảm biến biến dạng và kéo kim đồng hồ xuống phía dưới thang đo (downscale).</p>
+<p>Cảm biến biến dạng được dùng để đo chính xác độ biến dạng (chuyển động kéo giãn hoặc nén) của các phần tử cơ khí. Một ứng dụng của cảm biến biến dạng là đo biến dạng trên các bộ phận máy móc, chẳng hạn như các bộ phận khung gầm của ô tô hoặc máy bay đang trong quá trình thử nghiệm phát triển thiết kế. Một ứng dụng khác là đo lực trong một thiết bị gọi là cảm biến lực (load cell). Một “cảm biến lực” bao gồm một hoặc nhiều cảm biến biến dạng được dán lên bề mặt của một kết cấu kim loại có các đặc tính đàn hồi được biết chính xác. Kết cấu kim loại này sẽ giãn ra và nén lại một cách rất chính xác theo lực tác dụng, tựa như một chiếc lò xo cực kỳ cứng. Các cảm biến biến dạng gắn trên kết cấu này đo độ biến dạng, chuyển đổi lực tác dụng thành các biến thiên điện trở.</p>
+<a class="page-marker" id="p333" href="../liii.pdf#page=360" target="_blank" rel="noopener" title="Mở trang gốc PDF 360 (Trang sách 333) trong liii.pdf">Trang 333 ↗ PDF</a>
+<p>Bạn có thể thấy hình dáng của một cảm biến lực trong bức ảnh sau:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0360_f01"><img src="../assets/images/ch04/p0360_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 333" /><figcaption>Hình minh họa — Trang sách 333</figcaption></figure>
+<p>Cảm biến biến dạng không phải là phần tử động duy nhất có thể áp dụng cho mạch cầu. Trên thực tế, bất kỳ cảm biến dựa trên điện trở (resistance-based sensor) nào cũng có thể được sử dụng trong mạch cầu để chuyển đổi một phép đo vật lý thành tín hiệu điện (điện áp). Nhiệt điện trở (thermistor) (thay đổi điện trở theo nhiệt độ) và tế bào quang điện (photocell) (thay đổi điện trở theo mức độ chiếu sáng) chỉ là hai trong số các lựa chọn thay thế cho cảm biến biến dạng.</p>
+<p>Cần lưu ý rằng lượng điện áp đầu ra của mạch cầu này phụ thuộc vào cả mức độ thay đổi điện trở của cảm biến lẫn giá trị của nguồn kích thích. Sự phụ thuộc vào giá trị điện áp nguồn này là một điểm khác biệt lớn giữa mạch cầu cảm biến (sensing bridge circuit) và mạch cầu Wheatstone (cân bằng). Trong một mạch cầu cân bằng hoàn toàn, điện áp kích thích không có ảnh hưởng gì: điện áp đầu ra bằng không bất kể bạn sử dụng giá trị điện áp nguồn nào. Tuy nhiên, trong một mạch cầu mất cân bằng, giá trị điện áp nguồn lại đóng vai trò quan trọng! Vì lý do này, các mạch cầu này thường được định mức theo số milivôn (millivolt) đầu ra mà chúng tạo ra trên mỗi vôn điện áp kích thích và trên mỗi đơn vị đo lường vật lý (micrômet biến dạng, niutơn ứng suất, v.v.).</p>
+<a class="page-marker" id="p334" href="../liii.pdf#page=361" target="_blank" rel="noopener" title="Mở trang gốc PDF 361 (Trang sách 334) trong liii.pdf">Trang 334 ↗ PDF</a>
+<p>Một đặc tính thú vị của mạch cầu cảm biến là khả năng triệt tiêu các biến số không mong muốn. Chẳng hạn, trong trường hợp của cảm biến biến dạng, biến dạng cơ học không phải là biến số duy nhất ảnh hưởng đến điện trở của cảm biến. Nhiệt độ cũng làm ảnh hưởng đến điện trở của cảm biến. Vì chúng ta không muốn cảm biến biến dạng của mình kiêm luôn vai trò của một nhiệt kế (điều này sẽ khiến phép đo trở nên rất thiếu chắc chắn – làm sao chúng ta phân biệt được ảnh hưởng của sự thay đổi nhiệt độ với ảnh hưởng của sự thay đổi biến dạng?), ta phải tìm cách triệt tiêu những thay đổi điện trở chỉ do nhiệt độ gây ra, sao cho mạch cầu chỉ đáp ứng với các thay đổi về biến dạng. Giải pháp là sử dụng một cách sáng tạo một cảm biến biến dạng “giả” (“dummy” strain gauge) làm một nhánh khác của mạch cầu:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0361_f01"><img src="../assets/images/ch04/p0361_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 334" /><figcaption>Hình minh họa — Trang sách 334</figcaption></figure>
+<p>Cảm biến “giả” này được gắn lên mẫu vật theo cách sao cho nó duy trì cùng nhiệt độ với cảm biến biến dạng chủ động (active strain gauge), nhưng không chịu bất kỳ biến dạng nào. Do đó, mọi sự chênh lệch về điện trở giữa các cảm biến chắc chắn chỉ là do biến dạng của mẫu vật gây ra. Bản chất vi sai (differential) của mạch cầu sẽ tự nhiên chuyển đổi sự chênh lệch điện trở của hai cảm biến thành một tín hiệu điện áp duy nhất biểu thị độ biến dạng.</p>
+<p>Nếu sử dụng nhiệt điện trở thay cho cảm biến biến dạng, mạch điện này sẽ trở thành một cảm biến nhiệt độ vi sai (differential temperature sensor). Các mạch cảm biến nhiệt độ vi sai được dùng trong các hệ thống điều khiển gia nhiệt bằng năng lượng mặt trời (solar heating control system) để phát hiện thời điểm bộ thu nhiệt mặt trời (solar collector) nóng hơn căn phòng hoặc khối tích trữ nhiệt (heat storage mass) đang được làm nóng.</p>
+<p>Các mạch cầu cảm biến cũng có thể có nhiều hơn một “nhánh” chủ động (active arm). Tất cả các ví dụ bạn đã thấy cho đến nay trong mục này đều là các mạch cầu một phần tư (quarter-active bridge circuit). Tuy nhiên, hoàn toàn có thể tích hợp nhiều hơn một cảm biến vào cùng một mạch cầu. Miễn là sự thay đổi điện trở của các cảm biến được phối hợp đồng bộ, tác động kết hợp của chúng sẽ làm tăng độ nhạy (sensitivity) (và thường cũng tăng cả độ tuyến tính (linearity)) của phép đo.</p>
+<a class="page-marker" id="p335" href="../liii.pdf#page=362" target="_blank" rel="noopener" title="Mở trang gốc PDF 362 (Trang sách 335) trong liii.pdf">Trang 335 ↗ PDF</a>
+<p>Ví dụ, các mạch cầu toàn phần (full-active bridge circuit) đôi khi được chế tạo từ bốn cảm biến biến dạng, trong đó mỗi cảm biến biến dạng tạo thành một nhánh của mạch cầu. Hai trong số các cảm biến biến dạng phải bị nén lại và hai cảm biến còn lại phải bị kéo giãn ra dưới tác dụng của cùng một lực cơ học, để mạch cầu trở nên mất cân bằng theo độ biến dạng:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0362_f01"><img src="../assets/images/ch04/p0362_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 335" /><figcaption>Hình minh họa — Trang sách 335</figcaption></figure>
+<p>Mạch cầu toàn phần không chỉ mang lại độ nhạy và độ tuyến tính cao hơn so với mạch cầu một phần tư, mà nó còn tự nhiên thực hiện bù nhiệt (temperature compensation) mà không cần đến các cảm biến biến dạng “giả”, vì điện trở của cả bốn cảm biến biến dạng sẽ thay đổi theo cùng một tỷ lệ nếu nhiệt độ của mẫu vật thay đổi.</p>
+<a class="page-marker" id="p336" href="../liii.pdf#page=363" target="_blank" rel="noopener" title="Mở trang gốc PDF 363 (Trang sách 336) trong liii.pdf">Trang 336 ↗ PDF</a>
+
+<h2 id="s-4-10">4.10 Đo điện áp bằng phương pháp cân bằng không (Null-balance voltage measurement)</h2>
+<p>Một số loại cảm biến khác nhau được sử dụng trong đo lường và điều khiển tạo ra các tín hiệu điện áp một chiều (DC voltage signals) tỷ lệ thuận với biến quá trình (process variable) cần quan tâm. Chúng ta gọi những cảm biến như vậy là cảm biến điện thế (potentiometric), nghĩa đen là “đo điện áp” (“voltage-measuring”). Cặp nhiệt điện (thermocouples) là một loại cảm biến điện thế, dùng để đo nhiệt độ. Điốt quang (photodiodes) là một loại khác, dùng để đo cường độ ánh sáng. Điện cực pH thủy tinh (glass pH electrodes) lại là một loại khác nữa, dùng để đo hoạt độ ion hydro (hydrogen ion activity) trong dung dịch lỏng. Rõ ràng việc đo điện áp chính xác là yếu tố tối quan trọng đối với bất kỳ thiết bị đo nào dựa trên cảm biến điện thế, bởi nếu phép đo điện áp đầu ra của cảm biến đó không chính xác, chắc chắn chúng ta sẽ gặp sai số khi đo bất kỳ biến quá trình nào tỷ lệ với điện áp ấy (ví dụ: nhiệt độ, ánh sáng, pH).</p>
+<p>Một trở ngại phổ biến đối với việc đo chính xác điện áp cảm biến là điện trở nội (internal resistance) của chính cảm biến đó. Chúng ta sẽ tìm hiểu khái niệm này thông qua một ví dụ thực tế: thử đo điện áp đầu ra của một cặp điện cực pH (pH electrode pair) bằng một vôn kế số (digital voltmeter) tiêu chuẩn. Một sơ đồ minh họa (pictorial diagram) thể hiện khái niệm cơ bản này, trong đó vôn kế được nối với một cặp điện cực pH nhúng trong dung dịch lỏng:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0363_f01"><img src="../assets/images/ch04/p0363_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 336" /><figcaption>Hình minh họa — Trang sách 336</figcaption></figure>
+<p>Các ion hydro (hydrogen ions) trong dung dịch lỏng thấm vào bầu thủy tinh tròn của điện cực đo (measurement electrode), tạo ra một hiệu điện thế (potential difference) xấp xỉ 59 millivolt trên mỗi đơn vị pH sai lệch so với mức 7 pH (trung tính). Điện cực so sánh (reference electrode) thực hiện nhiệm vụ đơn giản là khép kín mạch điện từ các cực của vôn kế đến cả hai phía của bầu thủy tinh (bên trong và bên ngoài).</p>
+<p>Công việc tưởng chừng rất cơ bản này lại trở nên phức tạp do bầu thủy tinh của điện cực đo có điện trở rất cao, thường vào cỡ hàng trăm mega-ohm. Khi nối với một đồng hồ vạn năng số (digital multimeter) thông thường có điện trở đầu vào (input resistance) cỡ hàng chục mega-ohm, vôn kế đóng vai trò như một tải điện khá “nặng” (“heavy” electrical load), khiến điện áp đo được thấp hơn rất nhiều so với giá trị thực tế mà điện cực thủy tinh đang tạo ra.</p>
+<a class="page-marker" id="p337" href="../liii.pdf#page=364" target="_blank" rel="noopener" title="Mở trang gốc PDF 364 (Trang sách 337) trong liii.pdf">Trang 337 ↗ PDF</a>
+<p>Nếu chúng ta phác thảo một sơ đồ mạch điện tương đương (equivalent electrical schematic) của các thành phần này, vấn đề sẽ trở nên rõ ràng hơn. Các mũi tên màu đỏ trong sơ đồ này biểu thị chiều dòng điện (theo quy ước dòng điện quy ước – conventional notation):</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0364_f01"><img src="../assets/images/ch04/p0364_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 337" /><figcaption>Hình minh họa — Trang sách 337</figcaption></figure>
+<p>Chỉ một phần nhỏ điện áp của điện cực thủy tinh (\(V_{\text{pH}}\)) thực sự xuất hiện tại các đầu cực của vôn kế do hiệu ứng tải (loading effect) này. Chúng ta có thể coi điện trở nội \(10\text{ M}\Omega\) của vôn kế như một điện trở trong mạch phân áp (voltage divider network), với hai điện trở của đầu dò (probe resistances) là hai điện trở phân áp còn lại:</p>
+\[V_{\text{meter}} = V_{\text{pH}} \left( \frac{10\text{ M}\Omega}{300\text{ M}\Omega + 10\text{ M}\Omega + 3\text{ k}\Omega} \right)\]
+<p>Giả sử bầu thủy tinh cảm biến pH phát ra 100 millivolt, vôn kế trong mạch này sẽ chỉ ghi nhận giá trị đọc là 3.226 millivolt: chỉ bằng vài phần trăm so với đầu ra điện thế thực tế của cảm biến. Mặc dù đây là một ví dụ khá cực đoan, có thể thấy rõ rằng bất kỳ mạch điện thế nào có cấu trúc tương tự cũng sẽ chịu một mức độ sai số đo lường nhất định do hiệu ứng này – vấn đề chỉ là sai số nhiều hay ít.</p>
+<p>Cốt lõi của vấn đề này nằm ở thực tế là các vôn kế nhất thiết phải rút một lượng dòng điện nhất định trong quá trình thực hiện phép đo điện áp. Chính dòng điện tiêu thụ này, dù nhỏ đến đâu, cũng khiến vôn kế ghi nhận một giá trị không phải là bản sao hoàn hảo của tín hiệu điện áp cảm biến. Do đó, giải pháp cho vấn đề này là giảm thiểu hoặc loại bỏ hoàn toàn dòng điện rút vào vôn kế. Nói cách khác, chúng ta cần vôn kế có điện trở nội lớn nhất có thể (lý tưởng nhất là điện trở nội vô hạn).</p>
+<p>Các mạch khuếch đại dùng transistor hiệu ứng trường (field-effect transistor – FET) hiện đại đã tiến một bước dài trong việc giải quyết vấn đề này bằng cách cho phép chế tạo các vôn kế có điện trở nội lên tới hàng nghìn tỷ ohm. Miễn là điện trở nội của vôn kế vượt trội hoàn toàn (tức “áp đảo” – “swamps”) điện trở của nguồn tín hiệu, sai số do tải sẽ được giữ ở mức tối thiểu.</p>
+<p>Vào thời kỳ trước khi có các mạch khuếch đại bán dẫn điện trở cao, các vôn kế chuyên dụng gọi là vôn kế đèn điện tử chân không (vacuum-tube voltmeters – VTVMs) đã được sử dụng bất cứ khi nào cần đo điện áp từ các cảm biến điện thế có điện trở cao.</p>
+<a class="page-marker" id="p338" href="../liii.pdf#page=365" target="_blank" rel="noopener" title="Mở trang gốc PDF 365 (Trang sách 338) trong liii.pdf">Trang 338 ↗ PDF</a>
+<p>Tuy nhiên, trước khi đèn điện tử chân không (electronic vacuum tubes) ra đời, không thể khắc phục vấn đề sụt áp do tải của vôn kế chỉ bằng cách chọn một vôn kế có chất lượng tốt hơn. Các vôn kế không khuếch đại (un-amplified voltmeters) dựa vào một dòng điện nhỏ đi qua từ nguồn đang kiểm tra để dẫn động cơ cấu chỉ thị (indicating mechanisms) của chúng. Nếu không có dòng điện nhỏ rút từ mạch này, vôn kế đơn giản là không thể hoạt động được. Vậy các nhà thực nghiệm và các nhà đo lường học điện (electrical metrologists) thuở ban đầu đã vượt qua vấn đề tải này như thế nào?</p>
+<p>Một giải pháp tài tình cho vấn đề tải của vôn kế là phương pháp đo điện áp gọi là cân bằng không (null-balance method). Kỹ thuật này bổ sung hai thành phần vào mạch đo: một ampe kế cực kỳ nhạy gọi là điện kế (galvanometer) và một nguồn điện áp một chiều biến thiên (variable DC voltage source). Lấy mạch đo pH của chúng ta làm ví dụ, một cấu hình cân bằng không sẽ trông như sau:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0365_f01"><img src="../assets/images/ch04/p0365_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 338" /><figcaption>Hình minh họa — Trang sách 338</figcaption></figure>
+<ul>
+<li>Điều chỉnh nguồn điện áp một chiều biến thiên cho đến khi điện kế chỉ chính xác bằng không (tức là không có dòng điện).</li>
+<li>Đọc giá trị trên vôn kế để biết điện áp của cảm biến pH là bao nhiêu.</li>
+</ul>
+<p>Miễn là điện kế chỉ bằng không (trạng thái “cân bằng không” – “null” condition), sẽ không có dòng điện nào chạy qua các điện trở lớn của hai điện cực cảm biến pH vì điện áp của cảm biến pH được cân bằng hoàn toàn với điện áp của nguồn biến thiên. Khi không có dòng điện chạy qua các điện trở cao đó, chúng sẽ không gây ra bất kỳ sụt áp nào. Do vậy, \(V_{\text{pH}}\) phải bằng với điện áp của nguồn DC biến thiên, và vôn kế đo chính xác giá trị này vì nhu cầu dòng điện của vôn kế được đáp ứng bởi nguồn biến thiên chứ không phải bởi cảm biến pH. Cách duy nhất khiến kỹ thuật đo này không đạt được mục tiêu là khi điện kế không thể phát hiện chính xác trạng thái dòng điện bằng không. Miễn là điện kế báo cho chúng ta một cách trung thực thời điểm đạt được trạng thái không dòng điện, chúng ta có thể đo điện áp của cảm biến pH bằng bất kỳ vôn kế DC nào bất kể điện trở nội của nó là bao nhiêu.</p>
+<a class="page-marker" id="p339" href="../liii.pdf#page=366" target="_blank" rel="noopener" title="Mở trang gốc PDF 366 (Trang sách 339) trong liii.pdf">Trang 339 ↗ PDF</a>
+<p>Các thiết bị vôn kế cân bằng không chuyên dụng đã được chế tạo với các nguồn điện áp biến thiên chính xác tích hợp sẵn bên trong, gọi là vôn kế vi sai (differential voltmeters). Một thiết bị như vậy là Fluke model 801, với phiên bản mạ vàng được trưng bày tại bảo tàng đo lường của Fluke như hình dưới đây:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0366_f01"><img src="../assets/images/ch04/p0366_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 339" /><figcaption>Hình minh họa — Trang sách 339</figcaption></figure>
+<p>Lưu ý đồng hồ kim có điểm không ở giữa (center-zero analog meter) trên mặt thiết bị này, thực hiện chức năng của điện kế nhạy trong sơ đồ nguyên lý của chúng ta. Một bộ gồm năm núm vặn bố trí theo chiều dọc trên mặt thiết bị, mỗi núm hiển thị một chữ số của số có 5 chữ số, dùng để điều chỉnh điện áp DC xuất ra bởi nguồn điện áp nội bộ. Khi đồng hồ “null” chỉ về không, điều đó có nghĩa là điện áp của nguồn hoặc mạch đang kiểm tra bằng chính xác giá trị điện áp đã vặn trên năm núm này. Các vôn kế vi sai như Fluke 801 sử dụng các mạch khuếch đại để làm cho bộ dò “không” (“null” detector) này siêu nhạy, nhằm đạt được trạng thái cân bằng chính xác nhất có thể giữa nguồn điện áp DC biến thiên và nguồn đang kiểm tra.</p>
+<a class="page-marker" id="p340" href="../liii.pdf#page=367" target="_blank" rel="noopener" title="Mở trang gốc PDF 367 (Trang sách 340) trong liii.pdf">Trang 340 ↗ PDF</a>
+<h2 id="s-4-11">4.11 Điện từ học (Electromagnetism)</h2>
+<p>Nguyên lý cơ bản của điện từ học (electromagnetism) là một dòng điện sẽ tạo ra một từ trường (magnetic field) vuông góc với phương của dòng điện đó. Nếu dòng điện đi theo một đường thẳng, các đường sức từ thông (lines of magnetic flux) sẽ tạo thành các vòng tròn đồng tâm xung quanh đường đi đó. Nếu dòng điện đi theo một đường tròn (tức là qua một vòng dây hoặc cuộn dây – loop or coil of wire), các đường sức từ thông sẽ tạo thành các đường thẳng xuyên qua tâm cuộn dây, rồi uốn vòng ở hai đầu để tự khép thành một vòng kín riêng:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0367_f01"><img src="../assets/images/ch04/p0367_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 340" /><figcaption>Hình minh họa — Trang sách 340</figcaption></figure>
+<aside class="footnote"><sup>13</sup> Cả trong hệ đo lường Anh (British system) lẫn hệ mét SI (SI metric system)! Hệ mét cũ hơn (gọi là “CGS” – viết tắt của Centimeter-Gram-Second) từng có một đơn vị đo đặc biệt gọi là Gilbert để biểu thị cường độ từ trường (magnetic field strength), với 1 Gilbert (Gb) bằng 0.7958 Ampe-vòng (Amp-turns – At).</aside>
+<a class="page-marker" id="p341" href="../liii.pdf#page=368" target="_blank" rel="noopener" title="Mở trang gốc PDF 368 (Trang sách 341) trong liii.pdf">Trang 341 ↗ PDF</a>
+<p>Mối quan hệ tỷ lệ thuận trực tiếp giữa cường độ dòng điện (current intensity) và cường độ từ trường (magnetic field strength) được khai thác bởi các ampe kìm (clamp-on ammeters), vốn có khả năng đo dòng điện mà không cần tiếp xúc với dây dẫn:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0368_f01"><img src="../assets/images/ch04/p0368_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 341" /><figcaption>Hình minh họa — Trang sách 341</figcaption></figure>
+<p>Bức ảnh sau đây cho thấy các mạt thép sắp xếp dọc theo từ trường tròn bao quanh một trong các dây cáp điện của máy hàn hồ quang điện (electric arc welder) tại một công trường:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0368_f02"><img src="../assets/images/ch04/p0368_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 341" /><figcaption>Hình minh họa — Trang sách 341</figcaption></figure>
+<p>Có thể tạo ra từ trường rất mạnh bằng các cuộn dây, vì các từ trường bao quanh mỗi “vòng” dây trong cuộn có xu hướng chồng lấn tăng cường lẫn nhau, hỗ trợ nhau để tạo thành một từ trường tổng mạnh hơn. Từ trường từ một cuộn dây thực tế có thể mạnh đến mức hữu ích để tạo ra lực hút lên một vật nhiễm từ chứa sắt<sup>14</sup> (gọi là phần ứng / lõi chuyển động – armature) đủ mạnh để làm dịch chuyển các cơ cấu. Cấu trúc gồm một cuộn dây và một lõi sắt chuyển động này được gọi là cuộn hút điện từ (solenoid)<sup>15</sup>.</p>
+<aside class="footnote"><sup>14</sup> Thuật ngữ “ferrous” (chứa sắt) đơn giản chỉ bất kỳ chất nào có chứa nguyên tố sắt. Điều này bao gồm cả thép, vốn là hợp kim của sắt và carbon.</aside>
+<aside class="footnote"><sup>15</sup> Từ “solenoid” cũng có thể được dùng để mô tả một cuộn dây không có lõi chuyển động, nhưng cách dùng phổ biến hơn trong công nghiệp của từ này dùng để chỉ toàn bộ cụm gồm cuộn dây và lõi chuyển động.</aside>
+<a class="page-marker" id="p342" href="../liii.pdf#page=369" target="_blank" rel="noopener" title="Mở trang gốc PDF 369 (Trang sách 342) trong liii.pdf">Trang 342 ↗ PDF</a>
+<p>Một ví dụ thực tế của solenoid là van điện từ (solenoid valve): một van cơ khí được mở và/hoặc đóng bằng cách cấp dòng điện qua cuộn dây:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0369_f01"><img src="../assets/images/ch04/p0369_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 342" /><figcaption>Hình minh họa — Trang sách 342</figcaption></figure>
+<p>Khi cuộn dây được cấp điện (energized) bởi một nguồn dòng điện bên ngoài, từ trường sẽ hút lõi chuyển động, nhờ đó tác động mở hoặc đóng van. Một lò xo thường đưa cơ cấu van trở về vị trí ban đầu khi ngắt điện (de-energization) cuộn dây.</p>
+<p>Một ứng dụng rất thực tế khác của điện từ học là động cơ điện (electric motors), sử dụng từ trường tạo ra bởi các cuộn dây để làm quay một trục cơ khí (mechanical shaft) và thực hiện công có ích.</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0369_f02"><img src="../assets/images/ch04/p0369_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 342" /><figcaption>Hình minh họa — Trang sách 342</figcaption></figure>
+<p>Trong thiết kế động cơ điện một chiều (DC motor), dòng điện tạo ra một từ trường trong cuộn dây phần ứng (armature coil), từ trường này tương tác với từ trường của các nam châm vĩnh cửu (permanent magnets) để làm xoắn phần ứng quanh trục của nó. Sau mỗi nửa vòng quay, các chổi than (brushes) ngắt và tái tiếp xúc với các phiến cổ góp (commutator bars), đảo chiều dòng điện qua cuộn dây phần ứng để giữ cho nó quay tiếp theo cùng một chiều.</p>
+<p>Trong thiết kế động cơ điện xoay chiều (AC motor), dòng điện xoay chiều (alternating current – liên tục đảo chiều nhiều lần mỗi giây) tạo ra một từ trường biến thiên xoay chiều trong một bộ cuộn dây đứng yên gọi là cuộn dây stato (stator windings).</p>
+<a class="page-marker" id="p343" href="../liii.pdf#page=370" target="_blank" rel="noopener" title="Mở trang gốc PDF 370 (Trang sách 343) trong liii.pdf">Trang 343 ↗ PDF</a>
+<p>Từ trường biến thiên xoay chiều này làm cho rôto (rotor) quay với tốc độ tỷ lệ thuận với tần số (frequency) đảo chiều của từ trường.</p>
+<p>Cả dòng điện và đường sức từ đều là các đại lượng vectơ (vectors), có cả độ lớn và phương hướng. Như chúng ta đã thấy, có một mối quan hệ vuông góc giữa hai vectơ này. Mối quan hệ này có thể được hình dung bằng một quy tắc đơn giản gọi là quy tắc bàn tay phải (right-hand rule), trong đó các ngón tay và ngón cái của bàn tay phải biểu thị phương hướng vectơ của dòng điện và từ trường (hoặc ngược lại). Khi sử dụng quy tắc bàn tay phải, các ngón biểu thị chiều dòng điện giả định theo chiều dòng điện quy ước (conventional flow) thay vì chiều dòng electron (electron flow)<sup>16</sup>, còn các ngón biểu thị từ tính sẽ chỉ về hướng cực “Bắc” (“North”).</p>
+<p>Để sử dụng quy tắc này, hãy khum bốn ngón tay của bàn tay phải sao cho chúng hướng về phía lòng bàn tay đó, và duỗi ngón tay cái bên phải sao cho nó vuông góc với bốn ngón tay đang khum. Bàn tay phải của bạn sẽ trông như thế này:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0370_f01"><img src="../assets/images/ch04/p0370_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 343" /><figcaption>Hình minh họa — Trang sách 343</figcaption></figure>
+<p>Các ngón tay khum sẽ biểu thị một tập hợp vectơ, trong khi ngón tay cái chỉ theo hướng của tập hợp vectơ còn lại. Việc các ngón tay biểu thị dòng điện và ngón cái biểu thị từ trường, hay các ngón tay biểu thị từ trường và ngón cái biểu thị dòng điện, đều không thành vấn đề: quy tắc này đúng theo cả hai chiều.</p>
+<aside class="footnote"><sup>16</sup> Cũng có quy tắc bàn tay trái (left-hand rule) dành cho những người ưa thích dòng electron, nhưng trong cuốn sách này tôi sẽ mặc định sử dụng dòng điện quy ước. Để biết thêm thảo luận chi tiết về vấn đề này, xem mục 4.2.1 bắt đầu ở trang 301.</aside>
+<a class="page-marker" id="p344" href="../liii.pdf#page=371" target="_blank" rel="noopener" title="Mở trang gốc PDF 371 (Trang sách 344) trong liii.pdf">Trang 344 ↗ PDF</a>
+<figure class="ebook-figure" data-fig-id="ch04_p0371_f01"><img src="../assets/images/ch04/p0371_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 344" /><figcaption>Hình minh họa — Trang sách 344</figcaption></figure>
+<a class="page-marker" id="p345" href="../liii.pdf#page=372" target="_blank" rel="noopener" title="Mở trang gốc PDF 372 (Trang sách 345) trong liii.pdf">Trang 345 ↗ PDF</a>
+<p>Các nhà vật lý đã đặt ra một quy ước để minh họa rõ ràng phương hướng của các vectơ vuông góc (perpendicular vectors – các mũi tên) mà không cần phải dùng đến hình vẽ phối cảnh 3 chiều (3-dimensional perspective). Hình minh họa hai chiều dưới đây cho thấy từ trường bao quanh một dây dẫn thẳng mang dòng điện. Tất nhiên, từ trường bao quanh dây dẫn. Điều này được thể hiện bằng các ký hiệu “chấm tròn” (“dot”) và “chữ thập” (“cross”) xen kẽ phía trên và phía dưới dây dẫn, trong đó hình tròn có chấm ở giữa biểu thị đầu mũi tên hướng “ra” khỏi trang giấy thẳng về phía người đọc, còn hình tròn có chữ thập biểu thị đuôi mũi tên hướng thẳng vào trong trang giấy ra xa người đọc:</p>
+<p>Từ trường (Magnetic field)<br>Dòng điện (Current) — dây dẫn thẳng (straight wire)</p>
+<p>Cùng ký hiệu này có thể được dùng để biểu thị mối quan hệ vuông góc giữa dòng điện và các đường sức từ thông đối với một dây dẫn quấn thành cuộn (coiled conductor). Ở đây, “đầu” và “đuôi” mũi tên biểu thị dòng điện (dòng điện quy ước) đi vào và đi ra khỏi trang giấy, trong khi mũi tên nằm ngang biểu thị chiều của từ trường:</p>
+<figure class="ebook-figure" data-fig-id="ch04_p0372_f01"><img src="../assets/images/ch04/p0372_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 345" /><figcaption>Hình minh họa — Trang sách 345</figcaption></figure>
+<p>Lưu ý cách các từ trường riêng lẻ bao quanh từng sợi dây trong cuộn dây đều có mũi tên chỉ sang phải ở phía bên trong cuộn dây, và chỉ sang trái ở phía bên ngoài cuộn dây. Điều này cho thấy các vòng từ trường riêng lẻ cộng hưởng tăng cường lẫn nhau như thế nào để tạo ra một từ trường lớn xuyên qua tâm cuộn dây, rồi vòng ngược trở lại đầu kia của cuộn dây.</p>
+<a class="page-marker" id="p346" href="../liii.pdf#page=373" target="_blank" rel="noopener" title="Mở trang gốc PDF 373 (Trang sách 346) trong liii.pdf">Trang 346 ↗ PDF</a>
+
+<h2 id="s-4-12">4.12 Tụ điện (Capacitors)</h2>
+
+<p>Bất kỳ hai vật dẫn điện (electrical conductors) nào được ngăn cách bởi một môi trường cách điện (insulating medium) đều sở hữu một đặc tính gọi là điện dung (capacitance): khả năng tích trữ năng lượng dưới dạng điện trường (electric field) được tạo ra bởi điện áp (voltage) đặt giữa hai vật dẫn đó. Điện dung được ký hiệu bằng chữ cái viết hoa \(C\) và được đo bằng đơn vị Farad (F). Mối quan hệ giữa điện dung, điện tích (electric charge) tích trữ (\(Q\)) và điện áp (\(V\)) như sau:</p>
+
+\[Q = CV\]
+
+<p>Ví dụ, một tụ điện có điện dung 33 microfarad được nạp tới điện áp 5 volt sẽ tích trữ được một lượng điện tích là 165 microcoulomb.</p>
+
+<p>Tụ điện (capacitors) là các linh kiện được thiết kế và chế tạo chuyên biệt để tạo ra điện dung. Chúng được cấu tạo từ một kết cấu xếp lớp (sandwich) gồm các bản cực dẫn điện (conductive plates) được ngăn cách bởi lớp điện môi (dielectric) cách điện. Tụ điện có các thông số định mức về điện áp cực đại (maximum voltage ratings) cũng như thông số định mức về điện dung (capacitance ratings). Dưới đây là một số ký hiệu sơ đồ mạch (schematic symbols) của tụ điện:</p>
+
+<p>Không phân cực (Nonpolarized)<br>Phân cực (Polarized)</p>
+
+<p>Mặc dù bất kỳ hai vật dẫn nào được ngăn cách với nhau bởi một môi trường cách điện đều có điện dung, chúng ta có thể tối ưu hóa giá trị điện dung bằng cách bố trí các vật dẫn sao cho tạo ra nhiều thông lượng điện (electric flux) hơn với bất kỳ mức điện áp đặt vào nào. Đặt hai vật dẫn gần nhau hơn (nhờ đó tạo ra điện trường mạnh hơn giữa chúng, đo bằng đơn vị volt trên inch) là một cách để tăng điện dung. Tăng diện tích chồng lấp (overlapping area) của các vật dẫn (nhờ đó cung cấp nhiều diện tích hơn cho các đường sức thông lượng điện song song hình thành) là một cách khác. Chèn một vật liệu điện môi mạnh (tức là một vật liệu cách điện đặc biệt tốt) vào giữa các vật dẫn là cách thứ ba để tăng điện dung.</p>
+
+<p>Ba yếu tố này có thể được biểu diễn trong một công thức toán học duy nhất cho điện dung:</p>
+
+\[C = \frac{\epsilon A}{d}\]
+
+<p>Trong đó:</p>
+<ul>
+<li>\(C\) = Điện dung tính bằng Farad</li>
+<li>\(A\) = Diện tích chồng lấp của các bản cực dẫn điện tính bằng mét vuông</li>
+<li>\(\epsilon\) = Hằng số điện môi tuyệt đối / độ điện thẩm (permittivity) của chất điện môi</li>
+<li>\(d\) = Khoảng cách ngăn cách giữa các bản cực dẫn điện tính bằng mét</li>
+</ul>
+
+<a class="page-marker" id="p347" href="../liii.pdf#page=374" target="_blank" rel="noopener" title="Mở trang gốc PDF 374 (Trang sách 347) trong liii.pdf">Trang 347 ↗ PDF</a>
+
+<p>Điện dung là một đại lượng không tiêu tán năng lượng (non-dissipative quantity). Không giống như điện trở (resistance), một điện dung thuần túy không tiêu tán năng lượng dưới dạng nhiệt; thay vào đó, nó tích trữ và giải phóng năng lượng từ và ra phần còn lại của mạch điện. Chúng ta có thể minh họa đặc tính tích trữ năng lượng của một tụ điện bằng mạch điện đơn giản gồm nguồn áp (voltage source), công tắc (switch) và điện trở (resistor) sau đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0374_f01"><img src="../assets/images/ch04/p0374_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 347" /><figcaption>Hình minh họa — Trang sách 347</figcaption></figure>
+
+<p>Lưu ý cách tụ điện luân phiên đóng vai trò như một nguồn (source) và như một tải (load), tùy thuộc vào việc nó đang được nối với phần tử nào. Khi được nối với một nguồn áp, tụ điện hấp thụ (tích trữ) năng lượng dưới dạng điện trường giữa các bản cực của nó. Dòng điện chạy qua nguồn áp theo cùng chiều như thể nguồn đang cấp điện cho một tải (ví dụ: một điện trở). Khi điện áp của tụ điện bằng với điện áp nguồn, dòng điện trong mạch sẽ ngừng lại. Chuyển công tắc sang vị trí “xả” (discharge) sẽ nối tụ điện với một điện trở, nơi tụ điện xả lượng năng lượng tích trữ của mình, đóng vai trò như một nguồn cấp cho tải điện trở.</p>
+
+<p>Cũng cần lưu ý rằng tụ điện luôn duy trì cùng một cực tính điện áp (polarity of voltage) trong suốt cả ba bước. Vì năng lượng được tích trữ bên trong điện trường ở phía trong tụ điện, và điện trường là một hàm của điện áp, nên năng lượng tích trữ biểu hiện dưới dạng một điện áp có cực tính không đổi. Định luật Bảo toàn Năng lượng (Law of Energy Conservation) – phát biểu rằng năng lượng không thể tự nhiên biến mất hoặc tự nhiên sinh ra mà phải luôn được bảo toàn – cho chúng ta biết điện áp của tụ điện không thể tự nhiên biến mất, xuất hiện hay đổi cực tính. Nói cách khác, điện áp là đại lượng được bảo toàn (conserved quantity) trong tụ điện khi nó chuyển đổi qua lại giữa vai trò nguồn và vai trò tải. Tuy nhiên, dòng điện chạy qua tụ điện lại đảo chiều tùy thuộc vào việc tụ điện đang nạp (charging – đóng vai trò như một tải) hay đang xả (discharging – đóng vai trò như một nguồn).</p>
+
+<a class="page-marker" id="p348" href="../liii.pdf#page=375" target="_blank" rel="noopener" title="Mở trang gốc PDF 375 (Trang sách 348) trong liii.pdf">Trang 348 ↗ PDF</a>
+
+<p>Điện dung được cộng dồn khi các tụ điện được mắc song song (connected in parallel), và giảm đi khi các tụ điện được mắc nối tiếp (connected in series):</p>
+
+\[C_{\text{parallel}} = C_1 + C_2 + \cdots + C_n\]
+
+\[C_{\text{series}} = \frac{1}{\frac{1}{C_1} + \frac{1}{C_2} + \cdots + \frac{1}{C_n}}\]
+
+<p>Hãy nhớ lại rằng điện dung tích trữ năng lượng dưới dạng điện trường, như một hàm của điện áp đặt vào nó. Nếu chúng ta muốn tăng điện dung bằng cách ghép nhiều tụ điện với nhau, chúng ta cần thực hiện sao cho mỗi tụ điện đều nhận được cùng một mức điện áp đặt vào (toàn phần), để mỗi lượng điện dung bổ sung thêm vào mạng mạch sẽ đóng góp một lượng năng lượng tích trữ tỷ lệ thuận cho toàn mạng. Chúng ta biết rằng điện áp chỉ được đảm bảo bằng nhau giữa các linh kiện mắc song song. Nếu chúng ta mắc nhiều tụ điện nối tiếp với nhau, điện áp riêng trên mỗi tụ sẽ chỉ là một phần của điện áp tổng (các điện áp mắc nối tiếp luôn cộng lại bằng điện áp tổng), do đó làm giảm năng lượng tích trữ trong mỗi tụ điện và tương ứng làm giảm điện dung tổng.</p>
+
+<p>Một cách khác để hiểu tại sao điện dung tăng lên khi mắc song song và giảm đi khi mắc nối tiếp là xem một mạng các tụ điện như một tụ điện tương đương (equivalent capacitor) xét theo tổng diện tích bản cực và khoảng cách ngăn cách. Khi xem xét chiều thay đổi của các biến số tương ứng trong công thức độ điện thẩm/diện tích/khoảng cách của điện dung, ta thấy rõ tại sao các điện dung mắc song song phải cộng lại trong khi các điện dung mắc nối tiếp phải giảm đi:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0375_f01"><img src="../assets/images/ch04/p0375_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 348" /><figcaption>Hình minh họa — Trang sách 348</figcaption></figure>
+
+<a class="page-marker" id="p349" href="../liii.pdf#page=376" target="_blank" rel="noopener" title="Mở trang gốc PDF 376 (Trang sách 349) trong liii.pdf">Trang 349 ↗ PDF</a>
+
+<p>Mối quan hệ giữa điện áp và dòng điện đối với một tụ điện như sau:</p>
+
+\[I = C\frac{dV}{dt}\]
+
+<p>Do đó, tụ điện chống lại sự thay đổi điện áp theo thời gian bằng cách cho dòng điện đi qua. Đặc tính này làm cho tụ điện hữu ích trong việc ổn định điện áp trong các mạch điện một chiều (DC circuits). Một cách để hình dung về tụ điện trong mạch DC là coi nó như một nguồn áp tạm thời, luôn “muốn” duy trì điện áp trên hai đầu cực của nó theo lượng năng lượng được tích trữ bên trong điện trường của nó.</p>
+
+<p>Lượng thế năng (potential energy, \(E_p\), tính bằng đơn vị joule) được tích trữ bởi một tụ điện có thể được xác định bằng cách biến đổi phương trình điện áp/dòng điện/điện dung để biểu diễn công suất (\(P = IV\)) và sau đó áp dụng một số phép tính vi tích phân (nhớ lại rằng công suất được định nghĩa là đạo hàm theo thời gian của công hoặc năng lượng, \(P = \frac{dW}{dt} = \frac{dE}{dt}\)):</p>
+
+\[I = C\frac{dV}{dt}\]
+
+\[P = IV = CV\frac{dV}{dt}\]
+
+\[\frac{dE_p}{dt} = CV\frac{dV}{dt}\]
+
+\[\frac{dE_p}{dt}\,dt = CV\,dV\]
+
+\[\int \frac{dE_p}{dt}\,dt = \int CV\,dV\]
+
+\[\int dE_p = C \int V\,dV\]
+
+\[E_p = \frac{1}{2}CV^2\]
+
+<p>Trong mạch điện xoay chiều (AC circuit), giá trị dung kháng (capacitive reactance, \(X_C\)) do tụ điện tạo ra tỷ lệ nghịch với cả điện dung và tần số (frequency):</p>
+
+\[X_C = \frac{1}{2\pi f C}\]
+
+<p>Điều này có nghĩa là tín hiệu AC sẽ “dễ dàng” đi qua tụ điện hơn (tức là có giá trị ohm của dung kháng nhỏ hơn) ở các tần số cao hơn so với ở các tần số thấp hơn.</p>
+
+<a class="page-marker" id="p350" href="../liii.pdf#page=377" target="_blank" rel="noopener" title="Mở trang gốc PDF 377 (Trang sách 350) trong liii.pdf">Trang 350 ↗ PDF</a>
+
+<h2 id="s-4-13">4.13 Cuộn cảm (Inductors)</h2>
+
+<p>Bất kỳ vật dẫn nào cũng sở hữu một đặc tính gọi là độ tự cảm (inductance): khả năng tích trữ năng lượng dưới dạng từ trường (magnetic field) được tạo ra bởi dòng điện chạy qua vật dẫn đó. Độ tự cảm được ký hiệu bằng chữ cái viết hoa \(L\) và được đo bằng đơn vị Henry (H).</p>
+
+<p>Cuộn cảm (inductors) là các linh kiện được thiết kế và chế tạo chuyên biệt để tạo ra độ tự cảm. Chúng thường được cấu tạo từ một cuộn dây quấn quanh một vật liệu lõi sắt từ (ferromagnetic)<sup>17</sup>. Cuộn cảm có các thông số định mức về dòng điện (current ratings) cũng như thông số định mức về độ tự cảm (inductance ratings). Do hiệu ứng bão hòa từ (magnetic saturation), độ tự cảm có xu hướng giảm khi dòng điện tiến gần đến giá trị định mức cực đại trong một cuộn cảm lõi sắt (iron-core inductor). Dưới đây là một số ký hiệu sơ đồ mạch của cuộn cảm:</p>
+
+<p>Độ tự cảm của một cuộn cảm liên quan đến độ từ thẩm (magnetic permeability) của vật liệu lõi (\(\mu\)), số vòng dây trong cuộn dây (\(N\)), diện tích mặt cắt ngang của cuộn dây (\(A\)) và chiều dài của cuộn dây (\(l\)):</p>
+
+\[L = \frac{\mu N^2 A}{l}\]
+
+<aside class="footnote">
+<p><sup>17</sup> Thuật ngữ “có chứa sắt” (ferrous) dùng để chỉ bất kỳ chất nào có chứa nguyên tố sắt. Thép là một chất như vậy, vốn là sự kết hợp giữa sắt và cacbon.</p>
+</aside>
+
+<a class="page-marker" id="p351" href="../liii.pdf#page=378" target="_blank" rel="noopener" title="Mở trang gốc PDF 378 (Trang sách 351) trong liii.pdf">Trang 351 ↗ PDF</a>
+
+<p>Độ tự cảm là một đại lượng không tiêu tán năng lượng (non-dissipative quantity). Không giống như điện trở, một độ tự cảm thuần túy không tiêu tán năng lượng dưới dạng nhiệt; thay vào đó, nó tích trữ và giải phóng năng lượng từ và ra phần còn lại của mạch điện. Chúng ta có thể minh họa đặc tính tích trữ năng lượng của một cuộn cảm lý tưởng<sup>18</sup> bằng mạch điện đơn giản gồm nguồn dòng (current source), công tắc và điện trở sau đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch04_p0378_f01"><img src="../assets/images/ch04/p0378_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 351" /><figcaption>Hình minh họa — Trang sách 351</figcaption></figure>
+
+<p>Lưu ý cách cuộn cảm luân phiên đóng vai trò như một nguồn và như một tải, tùy thuộc vào việc nó đang được nối với phần tử nào. Khi được nối với một nguồn dòng, cuộn cảm hấp thụ (tích trữ) năng lượng dưới dạng từ trường bên trong lõi của nó. Một điện áp rơi xuất hiện trên nguồn dòng theo cùng cực tính như thể nguồn đang cấp điện cho một tải (ví dụ: một điện trở). Khi dòng điện qua cuộn cảm bằng với dòng điện định mức của nguồn, sẽ không còn sụt áp nữa (giả sử cuộn cảm hoàn hảo có điện trở dây dẫn bên trong bằng không). Chuyển công tắc sang vị trí “xả” (discharge) sẽ nối cuộn cảm với một điện trở, nơi cuộn cảm xả lượng năng lượng tích trữ của mình, đóng vai trò như một nguồn cấp cho tải điện trở.</p>
+
+<p>Cũng cần lưu ý rằng cuộn cảm luôn duy trì cùng một chiều dòng điện. Vì năng lượng được tích trữ bên trong từ trường ở phía trong cuộn cảm, và từ trường là một hàm của dòng điện, nên năng lượng tích trữ biểu hiện dưới dạng một dòng điện có chiều không đổi. Định luật Bảo toàn Năng lượng – phát biểu rằng năng lượng không thể tự nhiên biến mất hoặc tự nhiên sinh ra mà phải luôn được bảo toàn – cho chúng ta biết dòng điện của cuộn cảm không thể tự nhiên biến mất, xuất hiện hay đổi chiều. Nói cách khác, dòng điện là đại lượng được bảo toàn (conserved quantity) trong cuộn cảm khi nó chuyển đổi qua lại giữa vai trò nguồn và vai trò tải. Tuy nhiên, điện áp trên hai đầu cuộn cảm lại đổi cực tính tùy thuộc vào việc cuộn cảm đang nạp (đóng vai trò như một tải) hay đang xả (đóng vai trò như một nguồn).</p>
+
+<aside class="footnote">
+<p><sup>18</sup> Không giống như mạch nạp/giữ/xả của tụ điện, mạch minh họa cuộn cảm này sẽ không hoạt động tốt như vậy trong thực tế. Các cuộn cảm thực tế có điện trở (\(R\)) đáng kể bên cạnh độ tự cảm (\(L\)), điều đó có nghĩa là các cuộn cảm thực tế có khả năng tự tiêu tán lượng năng lượng dự trữ của chính chúng. Nếu đặt một cuộn cảm thực tế vào một mạch như thế này, nó sẽ không duy trì năng lượng dự trữ vô thời hạn ở vị trí “trung tính” (neutral) của công tắc như tụ điện. Trên thực tế, năng lượng của cuộn cảm có khả năng sẽ tiêu tán chỉ trong vài mili giây sau khi chuyển công tắc sang vị trí “trung tính”.</p>
+</aside>
+
+<a class="page-marker" id="p352" href="../liii.pdf#page=379" target="_blank" rel="noopener" title="Mở trang gốc PDF 379 (Trang sách 352) trong liii.pdf">Trang 352 ↗ PDF</a>
+
+<p>Độ tự cảm được cộng dồn khi các cuộn cảm được mắc nối tiếp, và giảm đi khi các cuộn cảm được mắc song song:</p>
+
+\[L_{\text{series}} = L_1 + L_2 + \cdots + L_n\]
+
+\[L_{\text{parallel}} = \frac{1}{\frac{1}{L_1} + \frac{1}{L_2} + \cdots + \frac{1}{L_n}}\]
+
+<p>Hãy nhớ lại rằng độ tự cảm tích trữ năng lượng dưới dạng từ trường (magnetic field), như một hàm của dòng điện chạy qua nó. Nếu chúng ta muốn tăng độ tự cảm bằng cách ghép nhiều cuộn cảm với nhau, chúng ta cần thực hiện sao cho mỗi cuộn cảm đều nhận được cùng một dòng điện (toàn phần), để mỗi lượng độ tự cảm bổ sung thêm vào mạng mạch sẽ đóng góp một lượng năng lượng tích trữ tỷ lệ thuận cho toàn mạng. Chúng ta biết rằng dòng điện chỉ được đảm bảo bằng nhau giữa các linh kiện mắc nối tiếp. Nếu chúng ta mắc nhiều cuộn cảm song song với nhau, dòng điện riêng qua mỗi cuộn sẽ chỉ là một phần của dòng điện tổng (các dòng điện mắc song song luôn cộng lại bằng dòng điện tổng), do đó làm giảm năng lượng tích trữ trong mỗi cuộn cảm và tương ứng làm giảm độ tự cảm tổng.</p>
+
+<p>Mối quan hệ giữa điện áp và dòng điện đối với một cuộn cảm như sau:</p>
+
+\[V = L\frac{dI}{dt}\]
+
+<p>Do đó, cuộn cảm chống lại sự thay đổi dòng điện theo thời gian bằng cách tạo ra một điện áp rơi. Đặc tính này làm cho cuộn cảm hữu ích trong việc ổn định dòng điện trong các mạch điện một chiều (DC circuits). Một cách để hình dung về cuộn cảm trong mạch DC là coi nó như một nguồn dòng tạm thời, luôn “muốn” duy trì dòng điện chạy qua cuộn dây của nó theo lượng năng lượng được tích trữ bên trong từ trường của nó.</p>
+
+<a class="page-marker" id="p353" href="../liii.pdf#page=380" target="_blank" rel="noopener" title="Mở trang gốc PDF 380 (Trang sách 353) trong liii.pdf">Trang 353 ↗ PDF</a>
+
+<p>Lượng thế năng (\(E_p\), tính bằng đơn vị joule) được tích trữ bởi một cuộn cảm có thể được xác định bằng cách biến đổi phương trình điện áp/dòng điện/độ tự cảm để biểu diễn công suất (\(P = IV\)) và sau đó áp dụng một số phép tính vi tích phân (nhớ lại rằng công suất được định nghĩa là đạo hàm theo thời gian của công hoặc năng lượng, \(P = \frac{dW}{dt} = \frac{dE}{dt}\)):</p>
+
+\[V = L\frac{dI}{dt}\]
+
+\[P = IV = LI\frac{dI}{dt}\]
+
+\[\frac{dE_p}{dt} = LI\frac{dI}{dt}\]
+
+\[\frac{dE_p}{dt}\,dt = LI\,dI\]
+
+\[\int \frac{dE_p}{dt}\,dt = \int LI\,dI\]
+
+\[\int dE_p = L \int I\,dI\]
+
+\[E_p = \frac{1}{2}LI^2\]
+
+<p>Trong mạch điện xoay chiều (AC circuit), giá trị cảm kháng (inductive reactance, \(X_L\)) do cuộn cảm tạo ra tỷ lệ thuận với cả độ tự cảm và tần số:</p>
+
+\[X_L = 2\pi f L\]
+
+<p>Điều này có nghĩa là tín hiệu AC sẽ “khó” đi qua cuộn cảm hơn (tức là có giá trị ohm của cảm kháng lớn hơn) ở các tần số cao hơn so với ở các tần số thấp hơn.</p>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>Boylestad, Robert L., <em>Introductory Circuit Analysis</em>, 9th Edition, Prentice Hall, Upper Saddle River, NJ, 2000.</p>
+
+<a class="page-marker" id="p354" href="../liii.pdf#page=381" target="_blank" rel="noopener" title="Mở trang gốc PDF 381 (Trang sách 354) trong liii.pdf">Trang 354 ↗ PDF</a></div><div class="chapter-nav"><a class="btn" href="ch03.html">← Chương 3: Hóa học</a><a class="btn" href="ch05.html">Chương 5: Điện xoay chiều (AC) →</a></div></article>
+  </main>
+</body>
+</html>

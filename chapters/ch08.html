@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 8: Kết nối Thiết bị Đo lường — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="ch08" data-unit-file="ch08.html" data-unit-title="Chương 8: Kết nối Thiết bị Đo lường">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit active" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+<ul class="toc-sub">
+<li class="lvl-2"><a href="#ch-8">Chương 8: Kết nối thiết bị đo (Instrument connections)</a></li>
+<li class="lvl-2"><a href="#s-8-1">8.1 Đường ống cứng và phụ kiện đường ống (Pipe and pipe fittings)</a></li>
+<li class="lvl-3"><a href="#s-8-1-1">8.1.1 Phụ kiện đường ống mặt bích (Flanged pipe fittings)</a></li>
+<li class="lvl-3"><a href="#s-8-1-2">8.1.2 Phụ kiện ống ren côn (Tapered thread pipe fittings)</a></li>
+<li class="lvl-3"><a href="#s-8-1-3">8.1.3 Phụ kiện ống ren song song (Parallel thread pipe fittings)</a></li>
+<li class="lvl-3"><a href="#s-8-1-4">8.1.4 Phụ kiện ống vi sinh (Sanitary pipe fittings)</a></li>
+<li class="lvl-2"><a href="#s-8-2">8.2 Ống dẫn nhỏ và phụ kiện nối ống dẫn nhỏ (Tube and tube fittings)</a></li>
+<li class="lvl-3"><a href="#s-8-2-1">8.2.1 Đầu nối ống kiểu nén (Compression tube fittings)</a></li>
+<li class="lvl-3"><a href="#s-8-2-2">8.2.2 Các loại và tên gọi đầu nối ống phổ biến (Common tube fitting types and names)</a></li>
+<li class="lvl-3"><a href="#s-8-2-3">8.2.3 Uốn ống thiết bị đo (Bending instrument tubing)</a></li>
+<li class="lvl-3"><a href="#s-8-2-4">8.2.4 Dụng cụ làm ống chuyên dụng (Special tubing tools)</a></li>
+<li class="lvl-2"><a href="#s-8-3">8.3 Đi dây tín hiệu điện và điều khiển (Electrical signal and control wiring)</a></li>
+<li class="lvl-3"><a href="#s-8-3-1">8.3.1 Đấu nối và bấm đầu dây dẫn (Connections and wire terminations)</a></li>
+<li class="lvl-3"><a href="#s-8-3-2">8.3.2 Thanh ray DIN (DIN rail)</a></li>
+<li class="lvl-3"><a href="#s-8-3-3">8.3.3 Đi dây cáp (Cable routing)</a></li>
+<li class="lvl-3"><a href="#s-8-3-4">8.3.4 Ghép nối tín hiệu và tách biệt cáp (Signal coupling and cable separation)</a></li>
+<li class="lvl-3"><a href="#s-8-3-5">8.3.5 Khử ghép nối điện trường (điện dung) (Electric field (capacitive) de-coupling)</a></li>
+<li class="lvl-3"><a href="#s-8-3-6">8.3.6 Khử ghép nối từ trường (cảm ứng) (Magnetic field (inductive) de-coupling)</a></li>
+<li class="lvl-3"><a href="#s-8-3-7">8.3.7 Cáp tín hiệu tần số cao (High-frequency signal cables)</a></li>
+<li class="lvl-2"><a href="#s-8-4">8.4 Quang học sợi (Fiber optics)</a></li>
+<li class="lvl-3"><a href="#s-8-4-1">8.4.1 Truyền thông dữ liệu bằng cáp quang (Fiber optic data communication)</a></li>
+<li class="lvl-3"><a href="#s-8-4-2">8.4.2 Các ứng dụng cảm biến dùng sợi quang (Fiber optic sensing applications)</a></li>
+<li class="lvl-3"><a href="#s-8-4-3">8.4.3 Cấu tạo cáp quang (Fiber optic cable construction)</a></li>
+<li class="lvl-3"><a href="#s-8-4-4">8.4.4 Sợi quang đa mode và đơn mode (Multi-mode and single-mode optical fibers)</a></li>
+<li class="lvl-3"><a href="#s-8-4-5">8.4.5 Đầu nối, đi dây và an toàn cáp quang (Fiber optic cable connectors, routing, and safety)</a></li>
+<li class="lvl-3"><a href="#s-8-4-6">8.4.6 Kiểm tra cáp quang (Fiber optic cable testing)</a></li>
+<li class="lvl-2"><a href="#s-8-5">8.5 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</a></li>
+<li class="lvl-2"><a href="#references">Tài liệu tham khảo (References)</a></li>
+</ul>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <article class="reader-card"><div class="chapter-header">  <div class="chapter-header-top">    <div class="chapter-kicker">Trang sách 563–654 (PDF 590–681)</div>    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">      <a class="btn" href="../liii.pdf#page=590" target="_blank" rel="noopener" title="Mở chương này trong file PDF gốc">📄 PDF gốc (p.590)</a>      <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>    </div>  </div>  <h1>Chương 8: Kết nối Thiết bị Đo lường</h1>  <p class="chapter-subtitle">Instrument connections</p></div><div class="reader-content"><a class="page-marker" id="p563" href="../liii.pdf#page=590" target="_blank" rel="noopener" title="Mở trang gốc PDF 590 (Trang sách 563) trong liii.pdf">Trang 563 ↗ PDF</a>
+
+<h2 id="ch-8">Chương 8: Kết nối thiết bị đo (Instrument connections)</h2>
+
+<p>Tất cả các thiết bị đo (instruments) đều kết nối với quy trình công nghệ (process) tương ứng và kết nối với nhau thông qua đường ống cứng (pipe), ống dẫn nhỏ (tube) và/hoặc dây dẫn (wires). Việc lắp đặt sai các đường kết nối này có thể tạo nên sự khác biệt giữa thành công và thất bại trong một hệ thống lắp đặt. An toàn cũng bị ảnh hưởng bởi các kết nối không đúng cách giữa thiết bị đo với quy trình và giữa thiết bị đo này với thiết bị đo khác.</p>
+
+<h2 id="s-8-1">8.1 Đường ống cứng và phụ kiện đường ống (Pipe and pipe fittings)</h2>
+
+<p>Đường ống cứng (pipe) là một cấu trúc rỗng được thiết kế để tạo ra một tuyến dẫn kín cho lưu chất (fluid) chảy qua, thường được chế tạo từ kim loại đúc (mặc dù nhựa cũng là vật liệu làm ống phổ biến trong nhiều ứng dụng công nghiệp). Phần này trình bày một số phương pháp phổ biến để nối các đoạn ống với nhau (và nối đầu ống vào các thiết bị như thiết bị đo áp suất (pressure instruments)).</p>
+
+<a class="page-marker" id="p564" href="../liii.pdf#page=591" target="_blank" rel="noopener" title="Mở trang gốc PDF 591 (Trang sách 564) trong liii.pdf">Trang 564 ↗ PDF</a>
+
+<h3 id="s-8-1-1">8.1.1 Phụ kiện đường ống mặt bích (Flanged pipe fittings)</h3>
+
+<p>Tại Hoa Kỳ, hầu hết các đường ống công nghiệp cỡ lớn được nối với nhau bằng mặt bích (flanges). Một “mặt bích” ống là một vòng kim loại, thường được hàn vào đầu ống, trên đó có khoan các lỗ song song với đường tâm ống (pipe centerline) để lắp nhiều bu-lông (bolts):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0591_f01"><img src="../assets/images/ch08/p0591_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 564" /><figcaption>Hình minh họa — Trang sách 564</figcaption></figure>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0591_f02"><img src="../assets/images/ch08/p0591_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 564" /><figcaption>Hình minh họa — Trang sách 564</figcaption></figure>
+
+<p>Các mối nối mặt bích (flange joints) được làm kín áp suất (pressure-tight) bằng cách đặt một miếng đệm làm kín (gasket) hình vành khuyên vào giữa cặp mặt bích trước khi siết chặt các bu-lông. Miếng đệm làm kín được chế tạo từ vật liệu mềm hơn vật liệu của mặt bích. Khi bị kẹp giữa một cặp mặt bích, miếng đệm sẽ bị “ép nén” giữa hai bề mặt để bịt kín mọi đường rò rỉ tiềm ẩn.</p>
+
+<p>Trong các sơ đồ thiết bị đo như lưu đồ công nghệ và thiết bị đo (P&amp;IDs - Piping and Instrumentation Diagrams), mặt bích được ký hiệu bằng hai đường thẳng ngắn song song, cả hai đều vuông góc với đường ống. Kích thước đường ống của mặt bích thường được ghi gần ký hiệu mặt bích, như trường hợp ký hiệu mặt bích 8-inch dưới đây:</p>
+
+<pre><code>Mặt bích (Flange)
+
+Đường ống (Pipe)
+
+Đường ống (Pipe)
+
+8"</code></pre>
+
+<a class="page-marker" id="p565" href="../liii.pdf#page=592" target="_blank" rel="noopener" title="Mở trang gốc PDF 592 (Trang sách 565) trong liii.pdf">Trang 565 ↗ PDF</a>
+
+<p>Dưới đây là bức ảnh chụp một lưu lượng kế điện từ (magnetic flowmeter) của hãng Rosemount được lắp đặt bằng phụ kiện mặt bích 4 bu-lông:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0592_f01"><img src="../assets/images/ch08/p0592_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 565" /><figcaption>Hình minh họa — Trang sách 565</figcaption></figure>
+
+<p>Nếu bạn quan sát kỹ các kết nối mặt bích, bạn có thể thấy khe hở giữa các bề mặt mặt bích (flange faces) được tạo ra bởi độ dày của vật liệu đệm làm kín được “kẹp” giữa hai cặp mặt bích.</p>
+
+<a class="page-marker" id="p566" href="../liii.pdf#page=593" target="_blank" rel="noopener" title="Mở trang gốc PDF 593 (Trang sách 566) trong liii.pdf">Trang 566 ↗ PDF</a>
+
+<p>Trong bức ảnh tiếp theo này, chúng ta thấy một cặp kết nối mặt bích đường ống cỡ lớn ở hai đầu của một đoạn ống nối ngắn (“spool” pipe section). Số lượng lớn thanh ren (studs) giữ chặt mỗi bộ mặt bích cho bạn thấy phần nào mức áp suất của lưu chất bên trong, trong trường hợp này lên tới hơn 1000 PSI!</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0593_f01"><img src="../assets/images/ch08/p0593_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 566" /><figcaption>Hình minh họa — Trang sách 566</figcaption></figure>
+
+<p>Giống như các mặt bích của lưu lượng kế đã trình bày trước đó, các khe hở giữa bề mặt vòng mặt bích cho thấy khoảng không gian do miếng đệm làm kín chiếm giữ để ép kín hai bề mặt mặt bích với nhau, tạo thành một mối làm kín chịu áp suất.</p>
+
+<a class="page-marker" id="p567" href="../liii.pdf#page=594" target="_blank" rel="noopener" title="Mở trang gốc PDF 594 (Trang sách 567) trong liii.pdf">Trang 567 ↗ PDF</a>
+
+<p>Một phương pháp phổ biến để lắp đặt miếng đệm mặt bích như vậy là trước tiên chỉ lắp một nửa số bu-lông (vào các lỗ nằm thấp hơn đường tâm của đường ống), thả miếng đệm vào giữa hai mặt bích, lắp các bu-lông còn lại vào, sau đó tiến hành siết chặt tất cả các bu-lông đến đúng mô-men siết (torque) quy định:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0594_f01"><img src="../assets/images/ch08/p0594_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 567" /><figcaption>Hình minh họa — Trang sách 567</figcaption></figure>
+
+<p>Các loại mặt bích khác nhau về thiết kế làm kín và loại đệm làm kín yêu cầu. Tại Hoa Kỳ, một trong những thiết kế “bề mặt” mặt bích phổ biến nhất là mặt bích mặt lồi (raised-face flange - RF), được thiết kế để làm kín với miếng đệm thông qua một tập hợp các rãnh đồng tâm được gia công trên bề mặt mặt bích. Các rãnh này tạo ra một bề mặt làm kín có chiều dài đường rò rỉ lớn hơn nhiều so với khi bề mặt nhẵn phẳng, qua đó ngăn chặn sự rò rỉ của lưu chất công nghệ đang chịu áp suất.</p>
+
+<p>Một thiết kế bề mặt mặt bích khác được gọi là khớp nối vòng kim loại (ring-type joint - RTJ). Trong thiết kế này, một vòng kim loại đặc biệt nằm bên trong một rãnh được gia công trên bề mặt của cả hai mặt bích ghép nối, bị ép biến dạng và lấp đầy rãnh đó khi hai mặt bích được siết chặt đúng cách với nhau. Mặt bích RTJ thường được sử dụng trong các ứng dụng áp suất cao, nơi việc kiểm soát rò rỉ khó khăn hơn. Các rãnh trên mặt bích RTJ phải hoàn toàn sạch tạp chất lạ và có hình dạng chuẩn (không bị biến dạng) để đạt được độ kín khít đúng yêu cầu.</p>
+
+<p>Tại Hoa Kỳ, mặt bích thường được phân cấp theo một hệ thống “cấp áp suất” (pressure classes) được định nghĩa trong tiêu chuẩn ANSI (American National Standards Institute - Viện Tiêu chuẩn Quốc gia Hoa Kỳ) 16.5. Các cấp áp suất này được ký hiệu bằng các giá trị số theo sau là “pound”, “lb” hoặc “#”. Các cấp định mức ANSI phổ biến bao gồm các cấp áp suất 150#, 300#, 400#, 600#, 900#, 1500# và 2500#. Cần lưu ý rằng các con số cấp này không chỉ trực tiếp mức áp suất định mức theo đơn vị PSI, nhưng chúng tỷ lệ thuận theo áp suất (tức là một mặt bích 600# sẽ có định mức áp suất lớn hơn mặt bích 300#, nếu các yếu tố khác như nhau). Định mức áp suất (pressure rating) không chỉ thay đổi theo “cấp” của mặt bích mà còn thay đổi theo nhiệt độ vận hành, vì kim loại có xu hướng suy giảm độ bền ở nhiệt độ cao.</p>
+
+<p>Ban đầu, các ký hiệu cấp ANSI dựa trên định mức của các mặt bích này khi làm việc trong đường ống hơi nước (steam line service). Ví dụ, một mặt bích 250# được định mức như vậy vì nó được thiết kế để sử dụng trong hệ thống đường ống nơi lưu chất là hơi nước bão hòa (saturated steam) ở 250 PSI (và 400 độ F). Khi ngành luyện kim phát triển, các mặt bích này trở nên có khả năng chịu được áp suất cao hơn ở nhiệt độ cao hơn, nhưng mức định mức “pound” ban đầu vẫn được giữ nguyên<sup>1</sup>. Tình trạng này cũng không khác gì định mức “trọng tải” (tonnage rating) của xe tải nhẹ ở Mỹ: một chiếc xe tải “một tấn” thực tế có thể chở nhiều hơn rất nhiều so với 2000 pound hàng hóa. Ký hiệu “một tấn” đề cập đến một thiết kế cụ thể trước đây được định mức cho</p>
+
+<aside class="footnote"><p><sup>1</sup> EBAA Iron Sales, Inc đã xuất bản một báo cáo dài hai trang vào năm 1994 (“Connections” FL-01 2-94) tóm tắt lịch sử của các mức định mức “pound” mặt bích, từ các tiêu chuẩn ASME/ANSI B16.</p></aside>
+
+<a class="page-marker" id="p568" href="../liii.pdf#page=595" target="_blank" rel="noopener" title="Mở trang gốc PDF 595 (Trang sách 568) trong liii.pdf">Trang 568 ↗ PDF</a>
+
+<p>xấp xỉ 2000 pound, nhưng nhờ những tiến bộ trong luyện kim và chế tạo nên hiện nay có thể chở vượt xa mức định mức đó.</p>
+
+<p>Các mặt bích đường ống và các thành phần thiết bị phải có cấp định mức mặt bích và kích thước khớp nhau để hoạt động đúng cách. Ví dụ, một van điều khiển (control valve) có thân dạng mặt bích định mức 4-inch ANSI cấp 300# chỉ có thể được nối đúng cách với một mặt bích đường ống 4-inch ANSI cấp 300# khác. Tính toàn vẹn vật lý của hệ thống đường ống sẽ bị đe dọa nếu các mặt bích không khớp cấp áp suất được nối với nhau. Loại đệm làm kín phù hợp cũng phải được lựa chọn để đồng bộ với cấp áp suất của các mặt bích ghép nối. Do đó, mỗi mối nối mặt bích phải được xem như một hệ thống hoàn chỉnh, mà tính toàn vẹn chỉ được đảm bảo nếu tất cả các thành phần cấu thành hệ thống đó được thiết kế để làm việc cùng nhau.</p>
+
+<p>Một quy trình rất quan trọng cần tuân thủ khi siết các bu-lông giữ hai mặt bích lại với nhau là phân bố đều lực ép của bu-lông, sao cho không có vùng nào trên mặt bích chịu lực ép lớn hơn đáng kể so với các vùng khác. Trong điều kiện lý tưởng, bạn sẽ siết tất cả các bu-lông đến cùng một giới hạn mô-men siết đồng thời. Tuy nhiên, vì điều này là bất khả thi khi chỉ dùng một chiếc cờ lê, giải pháp thay thế tốt nhất là siết các bu-lông theo trình tự xen kẽ, qua từng giai đoạn tăng dần mô-men siết. Một trình tự siết lực minh họa được trình bày trong sơ đồ dưới đây (các con số biểu thị thứ tự các bu-lông cần được siết):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0595_f01"><img src="../assets/images/ch08/p0595_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 568" /><figcaption>Hình minh họa — Trang sách 568</figcaption></figure>
+
+<p>Với một chiếc cờ lê, bạn sẽ siết từng bu-lông đến một mô-men siết sơ bộ theo đúng trình tự đã chỉ ra. Sau đó, bạn lặp lại trình tự siết đó với mức mô-men tăng thêm qua một số chu kỳ nữa cho đến khi tất cả các bu-lông được siết đạt giá trị mô-men khuyến nghị. Lưu ý cách trình tự siết xen kẽ giữa bốn góc phần tư của mặt bích, đảm bảo hai mặt bích được ép chặt đều đặn với nhau khi tất cả các bu-lông được siết dần lên. Kỹ thuật xen kẽ các góc phần tư quanh vòng tròn này thường được gọi là siết chéo đối xứng (cross-torquing).</p>
+
+<p>Có những loại cờ lê chuyên dụng gọi là cờ lê lực (torque wrenches) dùng để đo mô-men tác dụng trong quá trình siết. Trong các ứng dụng áp suất cao mang tính thiết yếu, độ giãn dài thực tế của từng bu-lông mặt bích được đo làm chỉ dấu trực tiếp của lực siết bu-lông (bolting force). Một loại bu-lông đặc biệt được bán dưới thương hiệu Rotabolt có tích hợp sẵn bộ chỉ báo biến dạng (strain indicator), giúp thợ cơ khí biết khi nào bu-lông đã được siết đủ lực bất kể loại dụng cụ nào được sử dụng để siết.</p>
+
+<p>Một quy trình quan trọng khác cần tuân thủ khi thao tác với các kết nối đường ống mặt bích là nới lỏng các bu-lông ở phía xa của mặt bích trước khi nới lỏng các bu-lông ở phía mặt bích gần bạn nhất. Đây hoàn toàn là một biện pháp phòng ngừa nhằm tránh lưu chất công nghệ phun vào mặt hoặc cơ thể bạn trong trường hợp vẫn còn áp suất tích tụ bên trong đường ống mặt bích. Bằng cách với tay qua đường ống để nới lỏng các bu-lông ở phía xa trước, nếu có bất kỳ áp suất nào còn tồn dư trong đường ống, nó sẽ rò rỉ ra ở phía đó trước, xả áp theo hướng ra xa khỏi bạn.</p>
+
+<a class="page-marker" id="p569" href="../liii.pdf#page=596" target="_blank" rel="noopener" title="Mở trang gốc PDF 596 (Trang sách 569) trong liii.pdf">Trang 569 ↗ PDF</a>
+
+<p>Một tính năng đặc biệt của các kết nối đường ống mặt bích là khả năng lắp đặt một tấm kim loại đặc gọi là bích mù (blind) phủ lên hoặc kẹp giữa các bề mặt mặt bích, qua đó ngăn chặn dòng chảy. Điều này rất hữu ích khi cần chặn một đường ống theo kiểu bán cố định, chẳng hạn như khi đoạn ống đó đã ngừng hoạt động, hoặc khi đoạn ống phải được bịt kín vì lý do an toàn trong quá trình bảo trì.</p>
+
+<p>Để lắp đặt một bích mù, trước tiên phải tháo rời mối nối mặt bích, sau đó nạy tách hai mặt bích ra để tạo khoảng trống cần thiết cho bích mù. Sau khi lắp các miếng đệm làm kín mới cùng với bích mù, các bu-lông mặt bích có thể được lắp lại và siết theo đúng thông số kỹ thuật. Dưới đây là bức ảnh chụp một bích mù bằng thép không gỉ (chưa lắp lên đường ống), có thể thấy rõ hai tai nâng (lifting tabs) được hàn vào để thuận tiện cho việc thao tác với chi tiết nặng này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0596_f01"><img src="../assets/images/ch08/p0596_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 569" /><figcaption>Hình minh họa — Trang sách 569</figcaption></figure>
+
+<p>Trong các ứng dụng thường xuyên phải “bịt mù” (blinding), một dạng bích mù lắp cố định gọi là bích mù số 8 (spectacle blind) có thể được lắp đặt để đơn giản hóa công việc. Bích mù số 8 bao gồm một đĩa bích mù thông thường nối với một vòng rỗng có cùng đường kính thông qua một thanh nối ngắn, tạo thành đường nét bên ngoài trông giống như một cặp mắt kính:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0596_f02"><img src="../assets/images/ch08/p0596_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 569" /><figcaption>Hình minh họa — Trang sách 569</figcaption></figure>
+
+<p>Vì phần vòng rỗng của bích mù số 8 có độ dày hoàn toàn bằng với phần đĩa đặc của nó, hệ thống đường ống có thể được thiết kế và chế tạo có tính sẵn độ dày của bích mù, giúp khe hở giữa hai mặt bích giữ nguyên không đổi ở cả trạng thái “mở” (open) và trạng thái “bịt mù” (blinded). Điều này đặc biệt hữu ích trong các hệ thống đường ống rất lớn, nơi lực cần thiết để tách rời hai bề mặt mặt bích đã ghép nối trước đó có thể rất lớn.</p>
+
+<a class="page-marker" id="p570" href="../liii.pdf#page=597" target="_blank" rel="noopener" title="Mở trang gốc PDF 597 (Trang sách 570) trong liii.pdf">Trang 570 ↗ PDF</a>
+
+<p>Có thể quan sát một bích mù số 8 trong bức ảnh tiếp theo này, trong đó bích mù được lắp theo cách sao cho nửa “bịt mù” sơn màu vàng lộ ra ngoài còn nửa “mở” được kẹp giữa hai mặt bích đường ống để cho phép dòng chảy đi qua đường ống đó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0597_f01"><img src="../assets/images/ch08/p0597_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 570" /><figcaption>Hình minh họa — Trang sách 570</figcaption></figure>
+
+<p>Bức ảnh tiếp theo này cho thấy một bích mù số 8 được lắp theo chiều ngược lại, trong đó nửa “mở” lộ ra ngoài còn nửa “bịt mù” đang chặn hoàn toàn mọi lưu chất di chuyển qua đường ống:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0597_f02"><img src="../assets/images/ch08/p0597_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 570" /><figcaption>Hình minh họa — Trang sách 570</figcaption></figure>
+
+<a class="page-marker" id="p571" href="../liii.pdf#page=598" target="_blank" rel="noopener" title="Mở trang gốc PDF 598 (Trang sách 571) trong liii.pdf">Trang 571 ↗ PDF</a>
+
+<h3 id="s-8-1-2">8.1.2 Phụ kiện ống ren côn (Tapered thread pipe fittings)</h3>
+<p>Đối với các cỡ ống nhỏ hơn, phụ kiện nối ren (threaded fittings) thường được sử dụng phổ biến hơn để tạo mối nối giữa các đoạn ống với nhau và giữa ống với thiết bị (bao gồm một số thiết bị đo). Một kiểu thiết kế phụ kiện ống ren rất phổ biến là thiết kế ren ống côn (tapered pipe thread). Mục đích của ren côn là cho phép ống và phụ kiện “chêm” (wedge) chặt vào nhau khi ăn khớp, tạo ra một mối nối vừa chắc chắn về mặt cơ học vừa kín khít, không rò rỉ.</p>
+<p>Khi ren ống côn ngoài (male) và ren ống côn trong (female) bắt đầu ăn khớp với nhau, chúng tạo thành một mối ghép lỏng:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0598_f01"><img src="../assets/images/ch08/p0598_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 571" /><figcaption>Hình minh họa — Trang sách 571</figcaption></figure>
+<p>Tuy nhiên, sau khi siết chặt, biên dạng côn (tapered profile) của các vòng ren sẽ có tác dụng chêm chặt cả hai chi tiết ren ngoài và ren trong vào nhau như sau:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0598_f02"><img src="../assets/images/ch08/p0598_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 571" /><figcaption>Hình minh họa — Trang sách 571</figcaption></figure>
+<p>Có nhiều tiêu chuẩn khác nhau cho phụ kiện ống ren côn. Đối với mỗi tiêu chuẩn, góc đỉnh ren (angle of the thread) và góc côn (angle of taper) đều cố định. Bước ren (thread pitch — số vòng ren trên một đơn vị chiều dài)</p>
+<a class="page-marker" id="p572" href="../liii.pdf#page=599" target="_blank" rel="noopener" title="Mở trang gốc PDF 599 (Trang sách 572) trong liii.pdf">Trang 572 ↗ PDF</a>
+<p>thay đổi theo đường kính của phụ kiện ống<sup>2</sup>.</p>
+<p>Tại Hoa Kỳ, tiêu chuẩn ren côn phổ biến nhất cho đường ống đa dụng là NPT, viết tắt của National Pipe Taper (Ren ống côn Quốc gia). Ren NPT có góc đỉnh ren là \(60^\circ\) và độ côn (taper) là \(1^\circ 47'\) (\(1.7833^\circ\)):</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0599_f01"><img src="../assets/images/ch08/p0599_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 572" /><figcaption>Hình minh họa — Trang sách 572</figcaption></figure>
+<p>Ren ống NPT bắt buộc phải được bôi một dạng chất làm kín (sealant) trước khi lắp ráp để đảm bảo độ kín chịu áp giữa các vòng ren. Băng tan Teflon (Teflon tape) và các hợp chất keo bôi ren ống dạng lỏng khác nhau (pipe “dope” compounds) đều hoạt động tốt cho mục đích này. Chất làm kín là cần thiết đối với ren NPT vì hai lý do: để bôi trơn hai chi tiết ren ngoài và ren trong (nhằm chống hiện tượng kẹt xước dính bề mặt kim loại — galling), đồng thời để lấp đầy khe hở xoắn ốc hình thành giữa chân ren trong (root of the female thread) và đỉnh ren ngoài (crest of the male thread) (và ngược lại).</p>
+<p>Ren ống NPTF (National Pipe Thread — cũng thường gọi là ren khô) được chế tạo với cùng góc đỉnh ren và bước ren như ren NPT, nhưng được gia công cẩn thận hơn để loại bỏ đường rò rỉ xoắn ốc vốn có của ren NPT. Thiết kế này – ít nhất là về mặt lý thuyết – giúp không cần sử dụng chất làm kín với ren NPTF mà vẫn đạt được độ kín chịu áp giữa chi tiết ren ngoài và ren trong, đó là lý do ren NPTF thường được gọi là ren tự kín khô (dryseal). Tuy nhiên, trong thực tế vẫn khuyến cáo nên sử dụng một dạng chất làm kín nào đó (hoặc ít nhất là một loại chất bôi trơn ren) để đạt được độ kín đáng tin cậy.</p>
+<p>ANPT (Aeronautical National Pipe Tapered — Ren ống côn Quốc gia ngành Hàng không) giống hệt như NPT, ngoại trừ mức độ chính xác và chất lượng cao hơn để phục vụ mục đích sử dụng trong các ứng dụng hàng không vũ trụ và quân sự.</p>
+<aside class="footnote"><sup>2</sup>Ví dụ, phụ kiện ống NPT 1/8 inch có bước ren là 27 vòng ren trên mỗi inch (threads per inch). Phụ kiện NPT 1/4 inch và 3/8 inch có 18 vòng ren trên mỗi inch, phụ kiện NPT 1/2 inch và 3/4 inch có 14 vòng ren trên mỗi inch, và phụ kiện NPT từ 1 inch đến 2 inch có 11.5 vòng ren trên mỗi inch.</aside>
+<a class="page-marker" id="p573" href="../liii.pdf#page=600" target="_blank" rel="noopener" title="Mở trang gốc PDF 600 (Trang sách 573) trong liii.pdf">Trang 573 ↗ PDF</a>
+<p>Một tiêu chuẩn ren côn khác là BSPT, viết tắt của British Standard Pipe Tapered (Ren ống côn Tiêu chuẩn Anh). Ren BSPT có góc đỉnh ren hẹp hơn so với ren NPT (\(55^\circ\) thay vì \(60^\circ\)) nhưng có cùng góc côn là \(1^\circ 47'\) (\(1.7833^\circ\)):</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0600_f01"><img src="../assets/images/ch08/p0600_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 573" /><figcaption>Hình minh họa — Trang sách 573</figcaption></figure>
+<a class="page-marker" id="p574" href="../liii.pdf#page=601" target="_blank" rel="noopener" title="Mở trang gốc PDF 601 (Trang sách 574) trong liii.pdf">Trang 574 ↗ PDF</a>
+<h3 id="s-8-1-3">8.1.3 Phụ kiện ống ren song song (Parallel thread pipe fittings)</h3>
+<p>Một giải pháp thay thế cho ren côn trong các mối nối ống là sử dụng ren song song (parallel threads / ren trụ), tương tự như ren của vít máy và bu lông. Vì ren song song không có khả năng tự tạo thành mối nối kín chịu áp, nên tác dụng làm kín của phụ kiện ống ren song song phải được thực hiện bằng một cách khác. Chức năng này thường được đáp ứng bằng một vòng đệm chữ O (O-ring) hoặc gioăng đệm (gasket).</p>
+<p>Tại Hoa Kỳ, một kiểu thiết kế phổ biến của phụ kiện ống ren song song là ren thẳng SAE (SAE straight thread), được đặt theo tên của Hiệp hội Kỹ sư Ô tô (Society of Automotive Engineers):</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0601_f01"><img src="../assets/images/ch08/p0601_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 574" /><figcaption>Hình minh họa — Trang sách 574</figcaption></figure>
+<p>Việc làm kín đạt được khi vòng O-ring bị ép chặt vào vai tựa (shoulder) của phụ kiện ren trong. Các vòng ren chỉ đóng vai trò tạo lực siết (không làm kín lưu chất), tương tự như ren của chi tiết kẹp chặt thông thường (fastener).</p>
+<p>Một tiêu chuẩn ống ren song song khác là BSPP, viết tắt của British Standard Pipe Parallel (Ren ống song song Tiêu chuẩn Anh). Tương tự như tiêu chuẩn BSPT (ren côn), góc đỉnh ren của BSPP là \(55^\circ\). Tương tự như tiêu chuẩn ren song song SAE, việc làm kín được thực hiện nhờ một vòng O-ring ép chặt vào vai tựa của phụ kiện ren trong tương ứng:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0601_f02"><img src="../assets/images/ch08/p0601_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 574" /><figcaption>Hình minh họa — Trang sách 574</figcaption></figure>
+<a class="page-marker" id="p575" href="../liii.pdf#page=602" target="_blank" rel="noopener" title="Mở trang gốc PDF 602 (Trang sách 575) trong liii.pdf">Trang 575 ↗ PDF</a>
+<h3 id="s-8-1-4">8.1.4 Phụ kiện ống vi sinh (Sanitary pipe fittings)</h3>
+<p>Các quy trình chế biến thực phẩm, sản xuất dược phẩm và nghiên cứu sinh học vốn dĩ rất nhạy cảm với sự hiện diện của vi sinh vật (micro-organisms) như vi khuẩn, nấm và tảo. Trong các quy trình này, việc đảm bảo không có vi sinh vật gây hại là vô cùng quan trọng, vì cả lý do sức khỏe con người lẫn kiểm soát chất lượng. Vì lý do đó, hệ thống đường ống và bồn chứa công nghệ (process piping and vessels) trong các ngành công nghiệp này trước hết phải được thiết kế để có thể làm sạch triệt để mà không cần tháo rời. Các chu trình vệ sinh và tiệt trùng định kỳ được lên kế hoạch và thực hiện giữa các lịch sản xuất (theo từng mẻ — batches) để đảm bảo không có khuẩn lạc vi sinh vật gây hại nào có thể phát triển.</p>
+<p>Một quy trình Vệ sinh tại chỗ (Clean-In-Place - CIP) phổ biến bao gồm việc xả cạn toàn bộ lưu chất công nghệ ra khỏi đường ống và bồn chứa, sau đó súc rửa chúng theo trình tự bằng nước tráng, dung dịch chất tẩy rửa, dung dịch kiềm (caustic solution) và đôi khi là dung dịch axit, rồi kết thúc bằng một lần tráng nước cuối cùng. Để tăng cường mức độ vệ sinh khử khuẩn, chu trình Tiệt trùng bằng hơi nước tại chỗ (Steam-In-Place - SIP) cũng có thể được kết hợp thêm, tiệt trùng toàn bộ đường ống và bồn chứa công nghệ bằng hơi nước nóng để đảm bảo tiêu diệt mọi vi sinh vật.</p>
+<p>Một đặc điểm thiết kế quan trọng của bất kỳ quy trình vi sinh (sanitary process) nào là loại bỏ hoàn toàn các “đoạn cụt” (dead ends — thường được gọi trong ngành là dead legs), các khe kẽ hoặc hốc rỗng nơi lưu chất có thể tích tụ và tù đọng. Điều này bao gồm mọi thiết bị đo tiếp xúc với lưu chất công nghệ. Ví dụ, sẽ rất mất an toàn nếu nối trực tiếp một thiết bị đơn giản như áp kế ống Bourdon (bourdon-tube pressure gauge) vào đường ống dẫn (các) lưu chất nhạy cảm về mặt sinh học, bởi vì thể tích bên trong của ống Bourdon sẽ đóng vai trò như một nơi trú ẩn tù đọng cho các khuẩn lạc vi sinh vật sinh sôi phát triển:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0602_f01"><img src="../assets/images/ch08/p0602_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 575" /><figcaption>Hình minh họa — Trang sách 575</figcaption></figure>
+<a class="page-marker" id="p576" href="../liii.pdf#page=603" target="_blank" rel="noopener" title="Mở trang gốc PDF 603 (Trang sách 576) trong liii.pdf">Trang 576 ↗ PDF</a>
+<p>Thay vào đó, mọi áp kế phải sử dụng một màng ngăn cách ly (isolating diaphragm), trong đó áp suất lưu chất công nghệ được truyền tới cơ cấu đồng hồ đo thông qua một “dầu truyền áp vô trùng” (sterile “fill fluid”) không bao giờ tiếp xúc với lưu chất công nghệ:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0603_f01"><img src="../assets/images/ch08/p0603_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 576" /><figcaption>Hình minh họa — Trang sách 576</figcaption></figure>
+<p>Với màng ngăn cách ly được lắp đặt, sẽ không còn vị trí tù đọng nào để lưu chất công nghệ tích tụ và tránh bị cuốn trôi bởi các chu trình CIP hoặc SIP.</p>
+<a class="page-marker" id="p577" href="../liii.pdf#page=604" target="_blank" rel="noopener" title="Mở trang gốc PDF 604 (Trang sách 577) trong liii.pdf">Trang 577 ↗ PDF</a>
+<p>Các phụ kiện ống ren tiêu chuẩn gây ra vấn đề trong hệ thống vi sinh, vì những khoảng trống siêu nhỏ giữa các vòng ren ăn khớp của phụ kiện ren ngoài và ren trong có thể trở thành nơi trú ẩn cho vi sinh vật. Để tránh vấn đề này, người ta sử dụng các phụ kiện vi sinh (sanitary fittings) chuyên dụng thay thế. Các phụ kiện này gồm một cặp mặt bích (flanges) khớp nhau, được giữ chặt với nhau bằng một vòng kẹp bên ngoài (external clamp). Một loạt phụ kiện vi sinh trên bàn thử nghiệm thiết bị đo được minh họa trong bức ảnh sau:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0604_f01"><img src="../assets/images/ch08/p0604_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 577" /><figcaption>Hình minh họa — Trang sách 577</figcaption></figure>
+<p>Bức ảnh tiếp theo cho thấy việc lắp đặt một bộ truyền áp suất (pressure transmitter) trên đường ống nước siêu tinh khiết (ultra-pure water line) bằng một trong các phụ kiện vi sinh này. Vòng kẹp bên ngoài giữ hai mặt bích lại với nhau có thể nhìn thấy rõ trong bức ảnh này:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0604_f02"><img src="../assets/images/ch08/p0604_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 577" /><figcaption>Hình minh họa — Trang sách 577</figcaption></figure>
+<a class="page-marker" id="p578" href="../liii.pdf#page=605" target="_blank" rel="noopener" title="Mở trang gốc PDF 605 (Trang sách 578) trong liii.pdf">Trang 578 ↗ PDF</a>
+<p>Phụ kiện ống vi sinh cũng không chỉ giới hạn ở các mối nối thiết bị đo. Dưới đây là hai bức ảnh về thiết bị công nghệ (một van bi — ball valve ở bên trái, và một bơm — pump ở bên phải) được kết nối vào đường ống công nghệ bằng phụ kiện vi sinh:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0605_f01"><img src="../assets/images/ch08/p0605_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 578" /><figcaption>Hình minh họa — Trang sách 578</figcaption></figure>
+<a class="page-marker" id="p579" href="../liii.pdf#page=606" target="_blank" rel="noopener" title="Mở trang gốc PDF 606 (Trang sách 579) trong liii.pdf">Trang 579 ↗ PDF</a>
+<h2 id="s-8-2">8.2 Ống dẫn nhỏ và phụ kiện nối ống dẫn nhỏ (Tube and tube fittings)</h2>
+<p>Ống dẫn nhỏ (tube), tương tự như ống công nghệ (pipe), là một kết cấu rỗng được thiết kế nhằm cung cấp một đường dẫn khép kín cho lưu chất chảy qua. Đối với ống dẫn nhỏ (tubing), nó thường được chế tạo từ kim loại cán hoặc đùn (mặc dù nhựa cũng là một vật liệu ống dẫn nhỏ phổ biến cho nhiều ứng dụng công nghiệp). Mục này trình bày một số phương pháp phổ biến hơn để nối các đoạn ống dẫn nhỏ lại với nhau (và nối đầu ống dẫn nhỏ vào các thiết bị như thiết bị đo áp suất).</p>
+<p>Một trong những điểm khác biệt cơ bản giữa ống dẫn nhỏ (tube) và ống công nghệ (pipe) là đầu ống dẫn nhỏ không bao giờ được tiện ren để tạo mối nối. Thay vào đó, một thiết bị gọi là phụ kiện nối ống dẫn nhỏ (tube fitting / đầu nối ống) phải được sử dụng để ghép nối một đoạn ống dẫn nhỏ với một đoạn ống dẫn nhỏ khác, hoặc với một đoạn ống công nghệ (pipe), hoặc với một thiết bị (chẳng hạn như thiết bị đo). Không giống như ống công nghệ vốn có thành dày theo bản chất, ống dẫn nhỏ là kết cấu thành mỏng (thin-walled structures). Chiều dày thành của một ống dẫn nhỏ điển hình đơn giản là quá mỏng để có thể tiện ren.</p>
+<p>Ống dẫn nhỏ thường được ưa chuộng hơn ống công nghệ đối với các ứng dụng đường kính nhỏ. Khả năng giúp người thợ lành nghề dễ dàng cắt và uốn ống dẫn nhỏ bằng các dụng cụ cầm tay đơn giản, cũng như khả năng tháo rời và lắp lại nhiều lần các mối nối ống dẫn nhỏ mà không làm ảnh hưởng đến độ kín của gioăng đệm, khiến ống dẫn nhỏ trở thành lựa chọn ưu tiên để kết nối thiết bị đo với đường ống công nghệ. Khi được sử dụng làm các đoạn kết nối giữa thiết bị đo và đường ống hoặc bồn chứa công nghệ, ống dẫn nhỏ thường được gọi là ống xung áp (impulse tube) hoặc đường xung áp (impulse line)<sup>3</sup>.</p>
+<aside class="footnote"><sup>3</sup>Đường xung áp (impulse lines) còn được gọi với tên khác là đường đồng hồ đo (gauge lines) hoặc đường cảm biến (sensing lines).</aside>
+<a class="page-marker" id="p580" href="../liii.pdf#page=607" target="_blank" rel="noopener" title="Mở trang gốc PDF 607 (Trang sách 580) trong liii.pdf">Trang 580 ↗ PDF</a>
+
+<h3 id="s-8-2-1">8.2.1 Đầu nối ống kiểu nén (Compression tube fittings)</h3>
+<p>Cho đến nay, loại đầu nối ống (tube fitting) phổ biến nhất cho các đường ống xung tín hiệu của thiết bị đo (instrument impulse lines) là đầu nối kiểu nén (compression-style fitting), sử dụng một vòng siết có thể biến dạng nén (compressible ferrule) để thực hiện nhiệm vụ làm kín áp suất lưu chất. Các bộ phận cốt lõi của một đầu nối ống kiểu nén gồm thân đầu nối (body), vòng siết (ferrule) và đai ốc (nut). Phần vòng siết và thân đầu nối có biên dạng hình nón (conical profiles) ăn khớp với nhau, được thiết kế để lắp khít chặt chẽ, tạo thành mối làm kín kim loại với kim loại (metal-to-metal seal) kín áp suất. Một số thiết kế đầu nối kiểu nén sử dụng cụm vòng siết hai mảnh (two-piece ferrule assembly), chẳng hạn như đầu nối ống được minh họa ở đây<sup>4</sup> (trước khi lắp ráp hoàn chỉnh):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0607_f01"><img src="../assets/images/ch08/p0607_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 580" /><figcaption>Hình minh họa — Trang sách 580</figcaption></figure>
+
+<p>Ngay trước khi lắp ráp, chúng ta thấy cách đai ốc bao phủ các bộ phận của vòng siết và đẩy chúng vào miệng côn của thân đầu nối:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0607_f02"><img src="../assets/images/ch08/p0607_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 580" /><figcaption>Hình minh họa — Trang sách 580</figcaption></figure>
+
+<p>Sau khi siết chặt đai ốc đúng cách, (các) vòng siết sẽ nén chặt vào chu vi bên ngoài của ống, làm biến dạng nhẹ (crimp) thành ống trong quá trình này và qua đó khóa chặt các vòng siết tại chỗ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0607_f03"><img src="../assets/images/ch08/p0607_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 580" /><figcaption>Hình minh họa — Trang sách 580</figcaption></figure>
+
+<aside class="footnote"><sup>4</sup> Đây là một đầu nối ống thiết bị đo bằng đồng thau (brass) hiệu Swagelok đang được lắp đặt trên ống đồng 3/8 inch.</aside>
+
+<a class="page-marker" id="p581" href="../liii.pdf#page=608" target="_blank" rel="noopener" title="Mở trang gốc PDF 608 (Trang sách 581) trong liii.pdf">Trang 581 ↗ PDF</a>
+
+<p>Khi lắp ráp ban đầu các đầu nối ống kiểu nén, bạn phải luôn tuân thủ chính xác hướng dẫn của nhà sản xuất để đảm bảo độ nén chính xác. Đối với đầu nối ống thiết bị đo hiệu Swagelok có kích thước từ 1 inch trở xuống, quy trình chung để “ép vòng siết” (swage) một đầu nối mới vào ống là siết đai ốc thêm 1-1/4 vòng sau khi đã vặn chặt bằng tay (finger-tight). Siết đai ốc chưa đủ vòng sẽ không thể nén chặt vòng siết quanh ống đúng cách, còn siết quá mức sẽ làm vòng siết bị nén quá độ, dẫn đến rò rỉ. Sau lần “ép vòng siết” ban đầu này, đầu nối có thể được tháo rời bằng cách nới lỏng đai ốc cho đến khi nó không còn ăn ren với thân đầu nối nữa, sau đó có thể lắp lại mối nối bằng cách vặn đai ốc trở lại thân cho đến khi vừa khít bằng tay rồi dùng cờ-lê siết nhẹ cho đến khi chắc tay (snug) (không siết thêm 1-1/4 vòng nữa!!!).</p>
+<p>Swagelok cung cấp các dưỡng kiểm tra (gauges) chuyên dụng có thể dùng để đo độ nén thích hợp của vòng siết trong quá trình lắp ráp. Thiết kế của dưỡng sao cho bề dày của nó sẽ lọt vào khe hở giữa đai ốc và vai thân đầu nối (fitting shoulder) nếu đai ốc chưa được siết đủ chặt, nhưng sẽ không lọt vào được nếu đã siết đủ chặt. Do đó, dưỡng này có khả năng phát hiện đầu nối bị siết non (under-tightened), nhưng không phát hiện được đầu nối bị siết quá lực (over-tightened). Những chiếc dưỡng này nằm gọn dễ dàng trong lòng bàn tay:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0608_f01"><img src="../assets/images/ch08/p0608_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 581" /><figcaption>Hình minh họa — Trang sách 581</figcaption></figure>
+
+<p>Trong ngành, loại dưỡng này được gọi là dưỡng kiểm khe hở không lọt (no-go gap gauges), vì việc dưỡng không thể lọt vào giữa đai ốc và vai thân đầu nối của đầu nối ống cho thấy đầu nối đã được siết đúng cách. Nói cách khác, dưỡng sẽ ở trạng thái “không lọt” (no-go) nếu đầu nối ống đã được lắp ráp đúng tiêu chuẩn.</p>
+
+<a class="page-marker" id="p582" href="../liii.pdf#page=609" target="_blank" rel="noopener" title="Mở trang gốc PDF 609 (Trang sách 582) trong liii.pdf">Trang 582 ↗ PDF</a>
+
+<p>Các bức ảnh chụp một trong những chiếc dưỡng này đang kiểm tra đầu nối được siết đúng cách (bên trái) so với đầu nối bị siết non (bên phải) được trình bày ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0609_f01"><img src="../assets/images/ch08/p0609_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 582" /><figcaption>Hình minh họa — Trang sách 582</figcaption></figure>
+
+<p>Parker là một nhà sản xuất lớn khác<sup>5</sup> chuyên về đầu nối ống thiết bị đo, và dòng sản phẩm của họ sử dụng vòng siết một mảnh (single-piece ferrule) thay vì thiết kế hai mảnh mà Swagelok ưa chuộng. Giống như đầu nối Swagelok, đầu nối thiết bị đo của Parker có kích thước từ 1/4 inch đến 1 inch yêu cầu siết 1-1/4 vòng sau khi vặn chặt bằng tay để nén đúng mức vòng siết quanh chu vi ống. Parker cũng bán các dưỡng kiểm tra có thể dùng để xác định chính xác khi nào đạt được mức độ nén vòng siết phù hợp.</p>
+
+<aside class="footnote"><sup>5</sup> Cũng như Gyrolok, Hoke và nhiều hãng khác nữa. Tôi không có ý định quảng cáo cho các nhà sản xuất khác nhau trong giáo trình này, mà chỉ nêu ra một số thương hiệu phổ biến hơn mà kỹ thuật viên thiết bị đo công nghiệp có thể bắt gặp trong công việc thực tế.</aside>
+
+<a class="page-marker" id="p583" href="../liii.pdf#page=610" target="_blank" rel="noopener" title="Mở trang gốc PDF 610 (Trang sách 583) trong liii.pdf">Trang 583 ↗ PDF</a>
+
+<p>Điều mà dưỡng kiểm khe hở không thể chỉ ra là tình trạng siết quá lực (over-tightening). Việc siết quá lực đối với đầu nối kiểu nén cũng tệ hại không kém gì siết non, vì đầu nối không thể tạo thành mối làm kín bền vững một khi vòng siết và ống đã bị biến dạng quá mức. Một ví dụ về vòng siết hai mảnh của Swagelok bị siết quá lực (bên trái) trên ống nhựa xuất hiện trong bức ảnh sau đây, đặt cạnh một vòng siết được ép đúng chuẩn (bên phải):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0610_f01"><img src="../assets/images/ch08/p0610_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 583" /><figcaption>Hình minh họa — Trang sách 583</figcaption></figure>
+
+<p>Hãy lưu ý đến việc không còn khe hở đáng kể giữa hai mảnh vòng siết trong mẫu bị siết quá lực. Cũng cần lưu ý đến độ côn dốc hơn (steeper cone taper) của vòng siết trước (front ferrule) bị siết quá lực, do bị đẩy quá sâu vào bên trong thân đầu nối.</p>
+
+<a class="page-marker" id="p584" href="../liii.pdf#page=611" target="_blank" rel="noopener" title="Mở trang gốc PDF 611 (Trang sách 584) trong liii.pdf">Trang 584 ↗ PDF</a>
+
+<p>Bất kể thương hiệu nào, đầu nối ống thiết bị đo kiểu nén đều cực kỳ bền chắc và linh hoạt. Khác với phụ kiện ống ren (pipe fittings), đầu nối ống (tube fittings) có thể được tháo rời và nối lại dễ dàng. Không cần quy trình đặc biệt nào để “lắp lại” một mối nối đầu nối thiết bị đo đã tháo rời: chỉ cần siết đai ốc “vừa chắc tay” (snug) để duy trì đủ lực giữ vòng siết áp sát vào thân đầu nối, nhưng không chặt đến mức làm vòng siết bị nén sâu thêm vào ống so với lần lắp ráp ban đầu.</p>
+<p>Một minh họa rất trực quan về độ bền của một đầu nối ống thiết bị đo điển hình được thể hiện trong bức ảnh dưới đây, khi một đoạn ngắn ống thiết bị đo bằng thép không gỉ (stainless steel) 3/8 inch chịu áp suất chất lỏng cao cho đến khi vỡ toác. Không có đầu nối kiểu nén nào ở cả hai đầu ống bị rò rỉ trong suốt quá trình thử nghiệm, mặc dù áp suất chất lỏng đã đạt đỉnh 23000 PSI trước khi làm vỡ ống<sup>6</sup>:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0611_f01"><img src="../assets/images/ch08/p0611_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 584" /><figcaption>Hình minh họa — Trang sách 584</figcaption></figure>
+
+<aside class="footnote"><sup>6</sup> Cần lưu ý rằng các đai ốc đầu nối đã bị kẹt cứng (seized) vào ống do ống bị phồng giãn. Các đầu nối ống tuy không bị rò rỉ trong quá trình thử nghiệm, nhưng các bộ phận cấu thành của chúng lúc này đã bị hư hỏng và tuyệt đối không bao giờ được đưa vào sử dụng lại nữa.</aside>
+
+<a class="page-marker" id="p585" href="../liii.pdf#page=612" target="_blank" rel="noopener" title="Mở trang gốc PDF 612 (Trang sách 585) trong liii.pdf">Trang 585 ↗ PDF</a>
+
+<h3 id="s-8-2-2">8.2.2 Các loại và tên gọi đầu nối ống phổ biến (Common tube fitting types and names)</h3>
+<p>Các đầu nối ống được thiết kế để nối một ống (tube) với ren ống (pipe threads) được gọi là đầu nối chuyển tiếp (connectors). Các đầu nối ống được thiết kế để nối một ống này với một ống khác được gọi là rắc-co / khớp nối thẳng (unions):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0612_f01"><img src="../assets/images/ch08/p0612_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 585" /><figcaption>Hình minh họa — Trang sách 585</figcaption></figure>
+
+<p>Nếu một khớp nối ống nối liền hai kích thước ống khác nhau thay vì hai ống cùng kích thước, nó được gọi là khớp nối giảm / rắc-co giảm (reducing union).</p>
+<p>Một biến thể dựa trên nguyên lý của đầu nối chuyển tiếp và khớp nối thẳng là đầu nối xuyên vách (bulkhead fitting). Đầu nối xuyên vách được thiết kế để lắp xuyên qua các lỗ khoan trên bảng điều khiển (panels) hoặc vỏ tủ (enclosures) nhằm tạo đường dẫn cho đường ống lưu chất đi xuyên qua thành bảng hoặc vỏ tủ. Về bản chất, điểm khác biệt duy nhất giữa đầu nối xuyên vách và đầu nối thông thường là phần thân trụ (fitting “barrel”) dài hơn và một đai ốc đặc biệt dùng để khóa chặt đầu nối vào đúng vị trí trong lỗ khoan. Hình minh họa sau đây cho thấy ba loại đầu nối xuyên vách:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0612_f02"><img src="../assets/images/ch08/p0612_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 585" /><figcaption>Hình minh họa — Trang sách 585</figcaption></figure>
+
+<a class="page-marker" id="p586" href="../liii.pdf#page=613" target="_blank" rel="noopener" title="Mở trang gốc PDF 613 (Trang sách 586) trong liii.pdf">Trang 586 ↗ PDF</a>
+
+<p>Cút nối ống (tubing elbows) là các đầu nối ống có góc uốn cong. Chúng rất hữu ích để chuyển hướng các tuyến ống mà không cần phải uốn chính đoạn ống đó. Giống như các đầu nối tiêu chuẩn, chúng có thể kết thúc bằng ren ống ngoài (male pipe thread), ren ống trong (female pipe threads) hoặc một đầu nối ống khác:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0613_f01"><img src="../assets/images/ch08/p0613_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 586" /><figcaption>Hình minh họa — Trang sách 586</figcaption></figure>
+
+<p>Các cút nối trong hình minh họa trên đều là góc 90°, nhưng đây không phải là góc duy nhất hiện có. Các cút nối góc 45° cũng rất phổ biến.</p>
+<p>Đầu nối chữ T (tee fittings) kết nối ba đường lưu chất lại với nhau. Đầu nối chữ T có thể có một đầu ren ống và hai đầu ống (chữ T rẽ nhánh – branch tees và chữ T chạy thẳng – run tees), hoặc ba đầu ống (chữ T nối ống – union tees). Điểm khác biệt duy nhất giữa chữ T rẽ nhánh và chữ T chạy thẳng là hướng của đầu ren ống so với hai đầu ống:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0613_f02"><img src="../assets/images/ch08/p0613_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 586" /><figcaption>Hình minh họa — Trang sách 586</figcaption></figure>
+
+<a class="page-marker" id="p587" href="../liii.pdf#page=614" target="_blank" rel="noopener" title="Mở trang gốc PDF 614 (Trang sách 587) trong liii.pdf">Trang 587 ↗ PDF</a>
+
+<p>Tất nhiên, các loại đầu nối chữ T rẽ nhánh và chạy thẳng cũng có phiên bản ren ống trong (female pipe thread). Một biến thể của chữ T nối ống là đầu nối chữ thập (cross), dùng để nối bốn ống lại với nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0614_f01"><img src="../assets/images/ch08/p0614_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 587" /><figcaption>Hình minh họa — Trang sách 587</figcaption></figure>
+
+<p>Các đầu nối ống chuyên dụng được chế tạo để bịt kín đầu cuối của mối nối ống, giúp chúng được đóng kín thay vì để hở. Chi tiết được thiết kế để bịt kín đầu hở của một đầu nối ống được gọi là nút bịt (plug), trong khi chi tiết được thiết kế để bịt kín đầu hở của một đoạn ống được gọi là nắp chụp (cap):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0614_f02"><img src="../assets/images/ch08/p0614_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 587" /><figcaption>Hình minh họa — Trang sách 587</figcaption></figure>
+
+<a class="page-marker" id="p588" href="../liii.pdf#page=615" target="_blank" rel="noopener" title="Mở trang gốc PDF 615 (Trang sách 588) trong liii.pdf">Trang 588 ↗ PDF</a>
+
+<h3 id="s-8-2-3">8.2.3 Uốn ống thiết bị đo (Bending instrument tubing)</h3>
+<p>Uốn ống (tube bending) là một công việc đòi hỏi sự khéo léo như một nghệ thuật, đặc biệt khi thực hiện với ống thép không gỉ. Thật sự rất ấn tượng khi chiêm ngưỡng một dàn ống thiết bị đo bằng thép không gỉ được chế tác chuyên nghiệp: mọi khúc uốn đều chuẩn xác hoàn hảo, mọi đầu nối đều vuông vức, các ống song song đều tăm tắp khi đặt cạnh nhau và vuông góc hoàn hảo khi giao chéo.</p>
+<p>Nếu có thể, một mục tiêu quan trọng trong uốn ống là loại bỏ càng nhiều mối nối càng tốt. Mối nối là nơi dễ phát sinh rò rỉ, và rò rỉ luôn gây ra vấn đề. Tuy nhiên, các tuyến ống thiết bị đo dài được lắp ghép từ những đoạn ống tiêu chuẩn dài 20 foot bắt buộc phải có điểm nối ở đâu đó, thường ở dạng khớp nối thẳng (tube unions). Khi nhiều khớp nối ống phải đặt trên các tuyến ống chạy song song, nên bố trí các khớp nối so le nhau (offset the unions) để dễ dàng đưa cờ-lê vào ôm lấy đai ốc ống mà vặn. Triết lý ở đây, như mọi khi, là thi công hệ thống ống với tầm nhìn hướng tới công tác bảo trì về sau. Bức ảnh chụp một số điểm nối ống cho thấy một cách thực hiện điều này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0615_f01"><img src="../assets/images/ch08/p0615_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 588" /><figcaption>Hình minh họa — Trang sách 588</figcaption></figure>
+
+<a class="page-marker" id="p589" href="../liii.pdf#page=616" target="_blank" rel="noopener" title="Mở trang gốc PDF 616 (Trang sách 589) trong liii.pdf">Trang 589 ↗ PDF</a>
+
+<p>Nếu một ống thiết bị đo phải nối giữa một vật thể đứng yên và một vật thể rung động, một đoạn ống đi thẳng (vuông góc) thực chất lại không được mong muốn, vì nó sẽ không có nhiều độ linh hoạt để hấp thụ rung động. Thay vào đó, cần tạo một vòng chống rung (vibration loop) trên ống, mang lại độ đàn hồi cần thiết để chịu được các ứng suất rung động (vibrational stresses). Một ví dụ về vòng chống rung được bố trí trên đường ống cấp khí nén đi vào van điều khiển (control valve) được minh họa trong bức ảnh này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0616_f01"><img src="../assets/images/ch08/p0616_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 589" /><figcaption>Hình minh họa — Trang sách 589</figcaption></figure>
+
+<p>Khi uốn một vòng như vậy, việc tận dụng chu vi của một đường ống cỡ lớn làm trục uốn khuôn (mandrel) để định hình ống sẽ hữu ích hơn nhiều so với việc cố gắng uốn vòng hoàn toàn bằng tay.</p>
+
+<a class="page-marker" id="p590" href="../liii.pdf#page=617" target="_blank" rel="noopener" title="Mở trang gốc PDF 617 (Trang sách 590) trong liii.pdf">Trang 590 ↗ PDF</a>
+
+<h3 id="s-8-2-4">8.2.4 Dụng cụ làm ống chuyên dụng (Special tubing tools)</h3>
+
+<p>Có nhiều loại dụng cụ chuyên dụng hỗ trợ kỹ thuật viên lắp đặt ống làm việc với các đầu nối ống kiểu ép nén (compression-style tube fittings). Một trong những thiết bị đặc biệt này là dụng cụ điện tử cầm tay do hãng American Power Tool sản xuất chuyên dùng cho các đầu nối ống thiết bị đo (instrument tube fittings):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0617_f01"><img src="../assets/images/ch08/p0617_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 590" /><figcaption>Hình minh họa — Trang sách 590</figcaption></figure>
+
+<p>Thiết bị Aeroswage SX-1 sử dụng động cơ điện điều khiển bằng vi xử lý (microprocessor-controlled electric motor) được lập trình để xoay đai ốc của đầu nối ống đến một góc chính xác, nhằm ép nong (swage) đầu nối đúng quy cách. Dụng cụ đi kèm với một ngàm giữ (holding jig) để ngậm chặt vào thân đầu nối ống, nhờ đó toàn bộ mô-men xoắn siết (tightening torque) do chính dụng cụ chịu chứ không tác động lên người vận hành:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0617_f02"><img src="../assets/images/ch08/p0617_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 590" /><figcaption>Hình minh họa — Trang sách 590</figcaption></figure>
+
+<p>Tính năng này không chỉ giúp giảm áp lực lên bàn tay và cổ tay của thợ lắp ống, mà còn cho phép sử dụng dụng cụ trong môi trường khắc nghiệt không trọng lực (zero gravity), chẳng hạn như trên trạm vũ trụ. Trong môi trường như vậy, mô-men xoắn tác động ngược lên người vận hành có thể gây hậu quả nghiêm trọng, vì người thao tác không có trọng lượng để giữ thăng bằng cho bản thân.</p>
+
+<a class="page-marker" id="p591" href="../liii.pdf#page=618" target="_blank" rel="noopener" title="Mở trang gốc PDF 618 (Trang sách 591) trong liii.pdf">Trang 591 ↗ PDF</a>
+
+<p>Cặp ảnh tiếp theo cho thấy cách dụng cụ có thể tự đỡ trên một đoạn ống cứng (ống thép không gỉ \(\frac{1}{2}\) inch), và thực tế thậm chí có thể vận hành rảnh tay:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0618_f01"><img src="../assets/images/ch08/p0618_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 591" /><figcaption>Hình minh họa — Trang sách 591</figcaption></figure>
+
+<p>Góc xoay là thông số có thể lập trình được, cho phép sử dụng dụng cụ với nhiều loại đầu nối khác nhau. Đối với các cỡ đầu nối ép nén Swagelok công nghiệp tiêu chuẩn (\(\frac{1}{4}\) inch, \(\frac{3}{8}\) inch và \(\frac{1}{2}\) inch), mức xoay ép nong khuyến nghị là 1-1/4 vòng có thể được nhập vào dụng cụ dưới dạng góc siết 450 độ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0618_f02"><img src="../assets/images/ch08/p0618_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 591" /><figcaption>Hình minh họa — Trang sách 591</figcaption></figure>
+
+<p>Là một thiết bị điều khiển bằng vi xử lý, SX-1 có khả năng ghi dữ liệu số (digitally record) toàn bộ các thao tác. Điều này rất hữu ích trong các môi trường sản xuất đòi hỏi độ tin cậy cao (ví dụ: lắp đặt ống trong ngành hàng không vũ trụ), nơi dữ liệu của từng đầu nối ống riêng lẻ được lưu trữ phục vụ mục đích an toàn và kiểm soát chất lượng (quality control). Dữ liệu này có thể được tải xuống máy tính cá nhân thông qua cổng nối tiếp (serial port) ở bên hông dụng cụ. Ở đây bạn có thể thấy màn hình hiển thị số (digital display) của dụng cụ thể hiện số thứ tự thao tác đã ghi, góc siết, ngày và giờ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0618_f03"><img src="../assets/images/ch08/p0618_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 591" /><figcaption>Hình minh họa — Trang sách 591</figcaption></figure>
+
+<p>Đối với các đầu nối ép nén kích thước lớn dùng cho thiết bị đo, hiện cũng có các dụng cụ ép nong thủy lực (hydraulic swaging tools) để tạo ra lực cần thiết nhằm ép chặt vòng đệm (ferrule) vào ống đúng cách. Các nhà sản xuất ống thiết bị đo sẽ cung cấp khuyến nghị cụ thể cho việc lắp đặt các loại ống, kích thước và vật liệu phi tiêu chuẩn, đồng thời đề xuất các dụng cụ ép nong chuyên biệt phù hợp với đầu nối của họ.</p>
+
+<a class="page-marker" id="p592" href="../liii.pdf#page=619" target="_blank" rel="noopener" title="Mở trang gốc PDF 619 (Trang sách 592) trong liii.pdf">Trang 592 ↗ PDF</a>
+
+<h2 id="s-8-3">8.3 Đi dây tín hiệu điện và điều khiển (Electrical signal and control wiring)</h2>
+
+<p>Có rất nhiều điều đáng nói về tính gọn gàng khi lắp đặt trong hệ thống đi dây tín hiệu điện (electrical signal wiring). Mặc dù các electron không “quan tâm” dây dẫn được bố trí gọn gàng đến mức nào, nhưng những con người phải bảo trì hệ thống chắc chắn có quan tâm. Một hệ thống lắp đặt gọn gàng không chỉ dễ dò tìm và khắc phục sự cố (troubleshoot) hơn, mà còn có xu hướng truyền cảm hứng giữ vững tiêu chuẩn gọn gàng tương tự khi thực hiện các thay đổi về sau<sup>7</sup>.</p>
+
+<p>Các bức ảnh sau đây minh họa kỹ thuật đi dây mẫu mực. Hãy quan sát kỹ và cố gắng noi theo cùng mức độ chuyên nghiệp đó trong công việc của chính bạn.</p>
+
+<p>Ở đây chúng ta thấy hệ thống đi dây phân phối nguồn xoay chiều 120 volt (120 volt AC power distribution wiring). Hãy lưu ý cách các dây “cầu nối” (jumper wires) hình vòng cung đều được cắt với chiều dài (gần như) bằng nhau, và cách mỗi nhãn dây (wire label) được xoay hướng sao cho chữ in rất dễ đọc:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0619_f01"><img src="../assets/images/ch08/p0619_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 592" /><figcaption>Hình minh họa — Trang sách 592</figcaption></figure>
+
+<aside class="footnote">
+<p><sup>7</sup>Không ai muốn bị mang tiếng là người đã “làm rối tung” công trình đi dây gọn gàng của người khác cả!</p>
+</aside>
+
+<a class="page-marker" id="p593" href="../liii.pdf#page=620" target="_blank" rel="noopener" title="Mở trang gốc PDF 620 (Trang sách 593) trong liii.pdf">Trang 593 ↗ PDF</a>
+
+<p>Bức ảnh tiếp theo cho thấy một cách rất hay để đấu nối đầu cáp tín hiệu nhiều lõi (multi-conductor signal cable) vào các cầu đấu dây (terminal blocks). Từng cặp dây được xoắn lại với nhau bằng máy khoan cầm tay đặt ở tốc độ rất chậm. Hãy lưu ý cách đầu vỏ cáp được bọc bằng một đoạn ống co nhiệt (heat-shrink tubing) ngắn để tạo vẻ ngoài gọn gàng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0620_f01"><img src="../assets/images/ch08/p0620_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 593" /><figcaption>Hình minh họa — Trang sách 593</figcaption></figure>
+
+<p>Vượt ra ngoài yếu tố thẩm mỹ đối với việc đi dây tín hiệu thiết bị đo là một số nguyên tắc thực hành dựa trên lý thuyết điện vững chắc. Các mục nhỏ sau đây mô tả và giải thích những nguyên tắc đi dây này.</p>
+
+<h3 id="s-8-3-1">8.3.1 Đấu nối và bấm đầu dây dẫn (Connections and wire terminations)</h3>
+
+<p>Có nhiều kỹ thuật khác nhau để nối các dây dẫn điện (electrical conductors) lại với nhau: xoắn dây, hàn thiếc (soldering), bấm cốt (crimping - sử dụng đầu nối ép nén), và kẹp chặt (clamping - bằng lực căng của lò xo hoặc dưới lực ép của vít) là những ví dụ phổ biến. Phần lớn các mối nối dây hiện trường trong công nghiệp sử dụng kết hợp các đầu cốt ép nén (compression-style crimp “lugs” - thường được gọi là ống bọc đầu dây/ferrule hoặc đầu cốt ép nén/compression terminals) và kẹp vít (screw clamps) để gắn dây vào thiết bị đo cũng như nối với các dây khác.</p>
+
+<a class="page-marker" id="p594" href="../liii.pdf#page=621" target="_blank" rel="noopener" title="Mở trang gốc PDF 621 (Trang sách 594) trong liii.pdf">Trang 594 ↗ PDF</a>
+
+<p>Bức ảnh sau đây cho thấy một dãy cầu đấu (terminal strip hoặc terminal block array) điển hình, nơi các cáp tín hiệu đôi xoắn (twisted-pair signal cables) nối với các cáp tín hiệu đôi xoắn khác. Các thanh kim loại bên trong mỗi khối cầu đấu bằng nhựa tạo ra kết nối theo phương ngang, sao cho các dây được siết ở phía bên trái sẽ thông mạch với các dây được siết ở phía bên phải:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0621_f01"><img src="../assets/images/ch08/p0621_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 594" /><figcaption>Hình minh họa — Trang sách 594</figcaption></figure>
+
+<p>Nếu nhìn kỹ bức ảnh này, bạn có thể thấy phần chân của các đầu cốt ống kiểu bấm (crimp-style ferrules) ở đầu các sợi dây, ngay tại vị trí chúng cắm vào các mô-đun cầu đấu. Các cầu đấu này sử dụng vít để tạo lực giữ cho dây tiếp xúc điện chặt chẽ với thanh kim loại bên trong mỗi khối, nhưng các đầu ống kim loại (metal ferrules) đã được bấm vào đầu mỗi dây nhằm tạo ra phần đầu dây cứng cáp hơn để vít của cầu đấu siết vào. Ảnh chụp cận cảnh cho thấy hình dạng của một trong những đầu cốt ống này khi gắn ở đầu dây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0621_f02"><img src="../assets/images/ch08/p0621_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 594" /><figcaption>Hình minh họa — Trang sách 594</figcaption></figure>
+
+<p>Cũng thấy rõ trong bức ảnh trên là các điểm đấu nối hai tầng (dual-level connection points) ở phía bên trái của mỗi cầu đấu. Có hai cặp dây tín hiệu xoắn được đấu ở phía bên trái của mỗi cặp cầu đấu, trong khi chỉ có một cặp dây xoắn được đấu ở phía bên phải. Điều này cũng giải thích tại sao mỗi khối cầu đấu có hai lỗ vít ở bên trái nhưng chỉ có một lỗ vít ở bên phải.</p>
+
+<a class="page-marker" id="p595" href="../liii.pdf#page=622" target="_blank" rel="noopener" title="Mở trang gốc PDF 622 (Trang sách 595) trong liii.pdf">Trang 595 ↗ PDF</a>
+
+<p>Ảnh chụp cận cảnh một khối cầu đấu đơn cho thấy cơ cấu kẹp vít (screw-clamp system) hoạt động như thế nào. Vào phía bên phải của khối này, một sợi dây đơn (được gắn đầu cốt ống ép nén thẳng) được kẹp chặt. Không có dây nào được cắm vào phía bên trái:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0622_f01"><img src="../assets/images/ch08/p0622_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 595" /><figcaption>Hình minh họa — Trang sách 595</figcaption></figure>
+
+<p>Nếu một sợi dây khác được kẹp vít giữ ở phía bên trái của cầu đấu này, nó sẽ được nối chung về mặt điện (electrically common) với sợi dây ở phía bên phải nhờ thanh kim loại nối liền hai phía.</p>
+
+<a class="page-marker" id="p596" href="../liii.pdf#page=623" target="_blank" rel="noopener" title="Mở trang gốc PDF 623 (Trang sách 596) trong liii.pdf">Trang 596 ↗ PDF</a>
+
+<p>Một số cầu đấu không dùng vít (screwless terminal blocks), mà sử dụng kẹp lò xo (spring clip) để tạo tiếp xúc cơ khí và điện chắc chắn với đầu dây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0623_f01"><img src="../assets/images/ch08/p0623_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 596" /><figcaption>Hình minh họa — Trang sách 596</figcaption></figure>
+
+<p>Để rút hoặc cắm đầu dây khỏi/vào cầu đấu “không vít”, bạn phải chọc một chiếc tua-vít dẹt nhỏ vào lỗ trên cầu đấu gần điểm cắm dây, sau đó bẩy tua-vít (như một đòn bẩy) để tác động lực lên kẹp lò xo. Cầu đấu không vít thường giúp đấu dây và tháo dây nhanh hơn so với cầu đấu bắt vít, và thao tác đẩy của dụng cụ mở ngàm cũng nhẹ nhàng cho cơ thể<sup>8</sup> hơn so với động tác xoay cổ tay cần thiết để nới lỏng và siết chặt vít.</p>
+
+<aside class="footnote">
+<p><sup>8</sup>Một bệnh nghề nghiệp đối với các kỹ thuật viên thực hiện công việc đấu nối kiểu bắt vít là hội chứng ống cổ tay (carpal tunnel syndrome), trong đó chuyển động cổ tay lặp đi lặp lại (chẳng hạn như các động tác cần thiết để nới lỏng và siết chặt cầu đấu bắt vít) gây tổn thương các phần ở cổ tay nơi các gân đi qua.</p>
+</aside>
+
+<a class="page-marker" id="p597" href="../liii.pdf#page=624" target="_blank" rel="noopener" title="Mở trang gốc PDF 624 (Trang sách 597) trong liii.pdf">Trang 597 ↗ PDF</a>
+
+<p>Nhiều kiểu cầu đấu mô-đun (modular terminal blocks) khác nhau được chế tạo để đáp ứng các nhu cầu đi dây đa dạng. Chẳng hạn, một số mô-đun cầu đấu có nhiều “tầng” (levels) thay vì chỉ một tầng. Bức ảnh sau đây cho thấy một cầu đấu hai tầng (two-level terminal block) sử dụng kẹp dây không vít:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0624_f01"><img src="../assets/images/ch08/p0624_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 597" /><figcaption>Hình minh họa — Trang sách 597</figcaption></figure>
+
+<p>Một số cầu đấu nhiều tầng cung cấp tùy chọn cầu nối nội bộ (internal jumpers) để kết nối hai hoặc nhiều tầng lại với nhau sao cho chúng thông mạch chung (electrically common) thay vì cách ly điện (electrically isolated) với nhau. Việc sử dụng cầu đấu nhiều tầng theo cách này được ưu tiên hơn so với việc nhét nhiều dây vào cùng một lỗ đấu nối, khi cần nối chung các dây với nhau.</p>
+
+<a class="page-marker" id="p598" href="../liii.pdf#page=625" target="_blank" rel="noopener" title="Mở trang gốc PDF 625 (Trang sách 598) trong liii.pdf">Trang 598 ↗ PDF</a>
+
+<p>Các cầu đấu mô-đun khác còn tích hợp những tính năng như đèn báo LED (LED indicator lamps), công tắc, cầu chì (fuses), và thậm chí cả cầu dao tự động có thể khôi phục (resettable circuit breakers) ngay trong bề rộng hẹp của chúng, cho phép bố trí các linh kiện mạch thực tế ngay gần các điểm đấu nối. Bức ảnh sau đây cho thấy một mô-đun cầu đấu có cầu chì dạng mở lật (swing-open fused terminal block module), đang ở trạng thái mở:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0625_f01"><img src="../assets/images/ch08/p0625_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 598" /><figcaption>Hình minh họa — Trang sách 598</figcaption></figure>
+
+<p>Các cầu đấu mô-đun rất hữu ích để đấu nối cả dây lõi đặc (solid-core wires) lẫn dây lõi bện (stranded metal wires). Lực kẹp tác động lên đầu dây bởi cơ cấu vít bên trong loại cầu đấu này là lực ép trực tiếp, không có chuyển động trượt hay chuyển động nào khác kèm theo. Tuy nhiên, một số cầu đấu có thiết kế kém tinh vi hơn. Bức ảnh tiếp theo cho thấy một cặp cực đấu “đẳng nhiệt” (isothermal terminals) được thiết kế để nối dây cặp nhiệt điện (thermocouple wires) với nhau. Ở đây bạn có thể thấy đầu trần của con vít ép trực tiếp áp lực lên sợi dây được luồn vào khối:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0625_f02"><img src="../assets/images/ch08/p0625_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 598" /><figcaption>Hình minh họa — Trang sách 598</figcaption></figure>
+
+<p>Lực xoay (rotary force) tác động lên đầu mỗi sợi dây bởi các con vít này bắt buộc phải sử dụng dây lõi đặc (solid wire). Dây lõi bện (stranded wire) sẽ bị tưa xơ (frayed) do sự kết hợp của các lực này.</p>
+
+<a class="page-marker" id="p599" href="../liii.pdf#page=626" target="_blank" rel="noopener" title="Mở trang gốc PDF 626 (Trang sách 599) trong liii.pdf">Trang 599 ↗ PDF</a>
+
+<p>Tuy nhiên, nhiều thiết bị đo hiện trường hoàn toàn không có các điểm đấu nối kiểu “khối cầu đấu” (block-style connection points). Thay vào đó, chúng được trang bị các vít máy đầu dù (pan-head machine screws) được thiết kế để ép trực tiếp đầu dây vào giữa mũ vít và một tấm kim loại bên dưới.</p>
+
+<p>Dây lõi đặc có thể được đấu nối đạt yêu cầu vào điểm đấu dạng mũ vít như vậy bằng cách uốn một phần đầu dây trần ôm quanh chu vi thân vít rồi siết chặt mũ vít lên trên dây, giống như hai đoạn dây ngắn được đấu trên thiết bị đo này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0626_f01"><img src="../assets/images/ch08/p0626_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 599" /><figcaption>Hình minh họa — Trang sách 599</figcaption></figure>
+
+<p>Vấn đề của việc ép trực tiếp đầu dây bên dưới mũ vít là đầu dây phải chịu cả lực nén (compressive force) lẫn lực cắt (shear force). Kết quả là đầu dây có xu hướng bị dập nát sau nhiều lần tháo lắp. Hơn nữa, lực căng trên dây sẽ có xu hướng làm xoay con vít, tiềm ẩn nguy cơ làm lỏng vít theo thời gian.</p>
+
+<p>Kỹ thuật đấu nối này hoàn toàn không phù hợp với dây lõi bện<sup>9</sup>, vì lực cắt gây ra bởi chuyển động xoay của mũ vít có xu hướng làm “tưa” từng sợi đồng mảnh bên trong. Cách tốt nhất để gắn đầu dây lõi bện trực tiếp vào điểm đấu dạng vít là trước tiên bấm một đầu cốt ép nén (compression-style terminal) vào đầu dây. Phần “tai” kim loại phẳng (lug/ferrule) của đầu cốt sau đó được luồn vào bên dưới mũ vít, nơi nó có thể chịu đựng dễ dàng các lực cắt và lực nén do mũ vít tạo ra.</p>
+
+<aside class="footnote">
+<p><sup>9</sup>Một ngoại lệ là khi vít được trang bị vòng đệm vuông (square washer) bên dưới mũ vít, được thiết kế để ép đầu dây lõi bện mà không tạo ra lực cắt. Nhiều thiết bị đo công nghiệp có các điểm đấu nối dạng này, với mục đích rõ ràng là giúp đấu nối thuận tiện cho cả đầu dây lõi đặc lẫn dây lõi bện.</p>
+</aside>
+
+<a class="page-marker" id="p600" href="../liii.pdf#page=627" target="_blank" rel="noopener" title="Mở trang gốc PDF 627 (Trang sách 600) trong liii.pdf">Trang 600 ↗ PDF</a>
+
+<p>Bức ảnh tiếp theo cho thấy năm sợi dây đồng lõi bện như vậy được đấu nối vào các điểm đấu dạng vít trên một thiết bị đo hiện trường bằng các đầu cốt ép nén:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0627_f01"><img src="../assets/images/ch08/p0627_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 600" /><figcaption>Hình minh họa — Trang sách 600</figcaption></figure>
+
+<p>Đầu cốt ép nén có hai chủng loại cơ bản: đầu cốt chữ Y / chĩa (fork) và đầu cốt tròn (ring). Hình minh họa của từng loại được thể hiện ở đây:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0627_f02"><img src="../assets/images/ch08/p0627_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 600" /><figcaption>Hình minh họa — Trang sách 600</figcaption></figure>
+
+<p>Đầu cốt chữ Y dễ lắp đặt và tháo ra hơn, vì chúng chỉ đòi hỏi nới lỏng vít nối chứ không cần tháo hẳn vít ra. Đầu cốt tròn thì chắc chắn và an toàn hơn, vì chúng không thể bị “tuột rơi” khỏi điểm đấu nối nếu con vít vô tình bị lỏng ra.</p>
+
+<p>Cũng giống như việc đấu trực tiếp dưới mũ vít hoàn toàn không phù hợp cho dây lõi bện, các đầu cốt ép nén hoàn toàn không phù hợp cho dây lõi đặc. Mặc dù mối bấm ban đầu có vẻ chắc chắn, đầu cốt ép nén sẽ mất lực giữ rất nhanh trên dây lõi đặc, đặc biệt khi có bất kỳ chuyển động hoặc rung động (vibration) nào tác động ứng suất lên mối nối. Đầu cốt ép nén chỉ nên được bấm vào dây lõi bện!</p>
+
+<a class="page-marker" id="p601" href="../liii.pdf#page=628" target="_blank" rel="noopener" title="Mở trang gốc PDF 628 (Trang sách 601) trong liii.pdf">Trang 601 ↗ PDF</a>
+
+<p>Việc lắp đặt đúng chuẩn một đầu cốt kiểu ép nén vào đầu dây đòi hỏi phải sử dụng một kìm bấm cốt (crimping tool) chuyên dụng. Bức ảnh tiếp theo cho thấy một trong những dụng cụ này đang được sử dụng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0628_f01"><img src="../assets/images/ch08/p0628_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 601" /><figcaption>Hình minh họa — Trang sách 601</figcaption></figure>
+
+<p>Hãy lưu ý các vị trí khác nhau trên kìm bấm cốt, được đánh nhãn cho các cỡ dây (gauges) khác nhau. Một vị trí được dùng cho dây cỡ 16 gauge đến 10 gauge, trong khi vị trí đang được sử dụng trong bức ảnh là dành cho các cỡ dây từ 22 đến 18 (sợi dây bên trong đầu cốt được bấm tình cờ là dây cỡ 18 gauge).</p>
+
+<p>Phiên bản kìm “bấm cốt” đặc biệt này thực hiện phần lớn lực ép ở mặt dưới của ống trụ đầu cốt (terminal barrel), giữ nguyên phần mặt trên không bị biến dạng. Đầu cốt sau khi bấm hoàn chỉnh sẽ trông như thế này khi nhìn từ phía trên:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0628_f02"><img src="../assets/images/ch08/p0628_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 601" /><figcaption>Hình minh họa — Trang sách 601</figcaption></figure>
+
+<a class="page-marker" id="p602" href="../liii.pdf#page=629" target="_blank" rel="noopener" title="Mở trang gốc PDF 629 (Trang sách 602) trong liii.pdf">Trang 602 ↗ PDF</a>
+
+<h3 id="s-8-3-2">8.3.2 Thanh ray DIN (DIN rail)</h3>
+<p>Một kết cấu tiêu chuẩn công nghiệp để gắn các cầu đấu dây (terminal block) và các linh kiện điện cỡ nhỏ lên các tấm bảng kim loại phẳng được gọi là thanh ray DIN (DIN rail). Đây là một thanh máng kim loại hẹp – làm từ thép tấm chấn (bent sheet steel) hoặc nhôm đùn (extruded aluminum) – với các mép được thiết kế để các linh kiện bằng nhựa có thể “gài” (clip) vào. Bức ảnh sau đây cho thấy các cầu đấu dây, đế rơ-le (relay socket), cầu chì (fuse) và nhiều cầu đấu dây khác được lắp trên một đoạn thanh ray DIN nằm ngang bên trong tủ điện của hệ thống điều khiển (control system enclosure):</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0629_f01"><img src="../assets/images/ch08/p0629_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 602" /><figcaption>Hình minh họa — Trang sách 602</figcaption></figure>
+<p>Hai bức ảnh chụp một cụm cầu đấu dây được gài lên một đoạn thanh ray DIN – một ảnh nhìn từ phía trên và một ảnh nhìn từ phía dưới – cho thấy cách các ngàm được tạo hình đặc biệt trên từng mô-đun cầu đấu dây khớp với các mép của thanh ray DIN để cố định chắc chắn:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0629_f02"><img src="../assets/images/ch08/p0629_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 602" /><figcaption>Hình minh họa — Trang sách 602</figcaption></figure>
+<p>Bản thân thanh ray DIN được gắn lên bất kỳ bề mặt phẳng nào bằng vít xuyên qua các khe (slot) trên phần đế của nó. Trong hầu hết các trường hợp, bề mặt phẳng đó chính là tấm lắp thiết bị bằng kim loại (metal subpanel) của tủ điện, nơi gắn toàn bộ các linh kiện điện bên trong tủ.</p>
+<p>Một ưu điểm rõ rệt của việc sử dụng thanh ray DIN để cố định linh kiện điện so với việc gắn riêng lẻ từng linh kiện lên tấm lắp thiết bị bằng bộ vít riêng của chúng là tính tiện lợi: việc lắp đặt và tháo dỡ một linh kiện gắn trên thanh ray DIN tốn ít nhân công hơn nhiều so với linh kiện được bắt bằng bộ vít chuyên dụng riêng. Sự tiện lợi này giúp đơn giản hóa đáng kể việc thay đổi cấu hình bảng tủ điện (panel configuration). Với rất nhiều thiết bị khác nhau được sản xuất để lắp trên thanh ray DIN, việc
+<a class="page-marker" id="p603" href="../liii.pdf#page=630" target="_blank" rel="noopener" title="Mở trang gốc PDF 630 (Trang sách 603) trong liii.pdf">Trang 603 ↗ PDF</a>
+nâng cấp hoặc thay đổi bố cục bảng tủ trở nên dễ dàng chỉ bằng cách tháo ngàm linh kiện, trượt chúng sang vị trí mới trên thanh ray, hoặc thay thế bằng các loại hay kiểu thiết bị khác.</p>
+<p>Bức ảnh tiếp theo cho thấy phần nào sự đa dạng của các linh kiện lắp trên thanh ray DIN hiện có. Từ trái sang phải, chúng ta thấy bốn rơ-le (relay), một bộ nguồn (power supply) và ba bộ chuyển đổi giao thức HART (HART protocol converter), tất cả đều được gài trên cùng một thanh ray DIN bằng nhôm đùn:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0630_f01"><img src="../assets/images/ch08/p0630_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 603" /><figcaption>Hình minh họa — Trang sách 603</figcaption></figure>
+<p>Như đã đề cập trước đó, thanh ray DIN có cả hai dạng là thép tấm dập (stamped sheet-steel) và nhôm đùn (extruded aluminum). Bức ảnh dưới đây so sánh hai loại vật liệu này, với thép tấm ở bên trái và nhôm ở bên phải:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0630_f02"><img src="../assets/images/ch08/p0630_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 603" /><figcaption>Hình minh họa — Trang sách 603</figcaption></figure>
+<p>Dạng thanh ray DIN xuất hiện trong tất cả các bức ảnh từ đầu đến giờ được gọi là thanh ray DIN kiểu “mũ chóp” (“top hat” DIN rail). Một biến thể khác trong thiết kế thanh ray DIN là loại được gọi là thanh ray chữ “G” (“G” rail), với hình dạng khác biệt rõ rệt:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0630_f03"><img src="../assets/images/ch08/p0630_f03.png" loading="lazy" alt="Hình minh họa — Trang sách 603" /><figcaption>Hình minh họa — Trang sách 603</figcaption></figure>
+<a class="page-marker" id="p604" href="../liii.pdf#page=631" target="_blank" rel="noopener" title="Mở trang gốc PDF 631 (Trang sách 604) trong liii.pdf">Trang 604 ↗ PDF</a>
+<p>May mắn là nhiều cầu đấu dây dạng mô-đun (modular terminal block) được tạo hình với khả năng gài vào cả hai kiểu thanh ray DIN, chẳng hạn như hai cầu đấu dây chuyên dụng này: mẫu bên trái là cầu đấu dây tích hợp công tắc ngắt mạch (disconnect switch), còn mẫu bên phải là cầu đấu dây “nối đất” (grounding terminal block) mà các điểm đấu nối của nó thông mạch về điện với chính thanh ray DIN:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0631_f01"><img src="../assets/images/ch08/p0631_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 604" /><figcaption>Hình minh họa — Trang sách 604</figcaption></figure>
+<p>Nếu quan sát kết cấu phía dưới của mỗi khối cầu đấu, bạn sẽ thấy các cấu trúc tạo hình được thiết kế để gài vào các mép của thanh ray DIN tiêu chuẩn (kiểu “top hat”) hoặc vào thanh ray DIN hình chữ “G”.</p>
+<p>Các tiêu chuẩn thanh ray DIN kích thước nhỏ hơn cũng tồn tại, mặc dù chúng ít phổ biến hơn nhiều so với kích thước tiêu chuẩn 35 mm:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0631_f02"><img src="../assets/images/ch08/p0631_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 604" /><figcaption>Hình minh họa — Trang sách 604</figcaption></figure>
+<a class="page-marker" id="p605" href="../liii.pdf#page=632" target="_blank" rel="noopener" title="Mở trang gốc PDF 632 (Trang sách 605) trong liii.pdf">Trang 605 ↗ PDF</a>
+<p>Một tính năng hữu ích của nhiều cầu đấu dây kiểu thanh ray DIN là khả năng gắn các thẻ số đầu nối in sẵn (pre-printed terminal numbers). Điều này giúp việc lập tài liệu đấu dây trở nên dễ dàng hơn nhiều, khi mỗi điểm đấu nối đầu cực đều có mã số nhận dạng duy nhất riêng:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0632_f01"><img src="../assets/images/ch08/p0632_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 605" /><figcaption>Hình minh họa — Trang sách 605</figcaption></figure>
+<h3 id="s-8-3-3">8.3.3 Đi dây cáp (Cable routing)</h3>
+<p>Vì mục đích an toàn và tuổi thọ thiết bị, người ta không thể chỉ đi dây cáp nguồn và cáp tín hiệu một cách tùy tiện giữa các vị trí khác nhau. Cáp điện phải được đỡ đúng cách để giảm ứng suất cơ học (mechanical stress) lên các lõi dẫn, đồng thời được bảo vệ khỏi các điều kiện khắc nghiệt như mài mòn có thể làm suy giảm lớp cách điện (insulation).</p>
+<p>Một kỹ thuật đi dây truyền thống và bền chắc là sử dụng ống luồn dây (conduit), bằng kim loại hoặc nhựa (PVC). Ống luồn dây có hình dáng giống đường ống dùng để dẫn lưu chất, ngoại trừ việc thành ống mỏng hơn nhiều so với ống dẫn lưu chất và không được thiết kế để chịu áp suất bên trong như ống dẫn lưu chất. Thực tế, ống luồn dây có ren sử dụng cùng tiêu chuẩn bước ren và đường kính như các đầu nối ống dẫn lưu chất chuẩn NPT (National Pipe Taper – ren ống côn tiêu chuẩn Mỹ).</p>
+<p>Ống luồn dây kim loại tự nhiên tạo thành một lớp vỏ bao bọc được nối đất liên tục (continuously-grounded enclosure) cho các dây dẫn, không chỉ mang lại mức độ bảo vệ nhất định chống điện giật (tất cả tủ vỏ và thiết bị gắn vào ống luồn dây đều được nối đất an toàn thông qua ống) mà còn chống nhiễu tĩnh điện (electrostatic interference). Điều này đặc biệt quan trọng đối với dây nguồn đi đến và đi ra từ các thiết bị như bộ chỉnh lưu (rectifier) và bộ biến tần điều khiển động cơ (variable-frequency motor drive - VFD), vốn có xu hướng phát tán lượng lớn nhiễu điện từ (electromagnetic noise).</p>
+<p>Tất nhiên, ống luồn dây bằng nhựa không có khả năng nối đất hay chống nhiễu điện từ vì nhựa là vật liệu không dẫn điện. Tuy nhiên, nó vượt trội hơn ống kim loại về khả năng chống ăn mòn hóa học, đó là lý do tại sao nó được dùng để đi dây ở những khu vực có nước, axit, kiềm (caustic) và các hóa chất lỏng khác.</p>
+<a class="page-marker" id="p606" href="../liii.pdf#page=633" target="_blank" rel="noopener" title="Mở trang gốc PDF 633 (Trang sách 606) trong liii.pdf">Trang 606 ↗ PDF</a>
+<p>Ống luồn dây thành mỏng (thin-wall conduit) được làm bằng kim loại mỏng đến mức không thể tiện ren lên nó được. Thay vào đó, các đầu nối (connector) chuyên dụng được sử dụng để ghép các đoạn ống thành mỏng lại với nhau và để nối ống thành mỏng vào các tủ vỏ điện. Nhiều tuyến ống luồn dây thành mỏng xuất hiện trong bức ảnh tiếp theo. Hai trong số các tuyến ống đó đã bị cắt bỏ sau một lần thay đổi hệ thống dây dẫn, làm lộ các dây dẫn bên trong:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0633_f01"><img src="../assets/images/ch08/p0633_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 606" /><figcaption>Hình minh họa — Trang sách 606</figcaption></figure>
+<p>Công việc luồn cáp vào bên trong ống luồn dây điện được gọi là kéo cáp (cable pulling), và nó đòi hỏi sự khéo léo chẳng khác nào một nghệ thuật. Những lần “kéo” cáp có thể trở nên đặc biệt thách thức nếu tuyến ống có nhiều đoạn uốn cong, và/hoặc gần đạt giới hạn sức chứa xét về số lượng và tiết diện dây dẫn đã có bên trong. Một quy tắc thực hành tốt là luôn để sẵn một đoạn dây mồi bằng ni-lông (nylon pull string) bên trong mỗi đoạn ống, sẵn sàng sử dụng để kéo dây hoặc cáp mới đi qua. Khi thực hiện một lần “kéo” dây, một đoạn dây mồi ni-lông mới sẽ được kéo vào ống cùng với các dây mới để thay thế cho dây mồi cũ khi nó được kéo ra khỏi ống. Có thể bôi loại “mỡ” bôi trơn chuyên dụng được pha chế cho dây điện lên các dây dẫn trước khi kéo vào ống nhằm giảm ma sát giữa các dây mới này với những dây dẫn đã nằm sẵn bên trong ống.</p>
+<a class="page-marker" id="p607" href="../liii.pdf#page=634" target="_blank" rel="noopener" title="Mở trang gốc PDF 634 (Trang sách 607) trong liii.pdf">Trang 607 ↗ PDF</a>
+<p>Khi đấu nối ống luồn dây điện với các thiết bị đầu cuối (end-point device), người ta thường sử dụng ống ruột gà mềm kín nước (flexible liquid-tight conduit) làm đoạn nối giữa ống kim loại (hoặc nhựa) cứng và thiết bị cuối. Điều này giúp giảm ứng suất cho ống trong trường hợp thiết bị dịch chuyển hoặc rung động, đồng thời cho phép linh hoạt hơn khi định vị thiết bị so với đường ống. Ở đây, chúng ta thấy một van điều khiển dẫn động bằng động cơ (motor-operated control valve) với hai tuyến ống mềm kín nước dẫn dây tới nó:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0634_f01"><img src="../assets/images/ch08/p0634_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 607" /><figcaption>Hình minh họa — Trang sách 607</figcaption></figure>
+<p>Ống mềm kín nước có hai chủng loại chính: loại có lõi kim loại (metallic) và loại phi kim loại (non-metallic). Loại có lõi kim loại chứa một lớp vỏ kim loại xoắn ốc ngay bên dưới lớp phủ nhựa bên ngoài để tạo thành một lớp che chắn nối đất liên tục
+<a class="page-marker" id="p608" href="../liii.pdf#page=635" target="_blank" rel="noopener" title="Mở trang gốc PDF 635 (Trang sách 608) trong liii.pdf">Trang 608 ↗ PDF</a>
+tương tự như ống luồn dây kim loại cứng. Ống mềm kín nước phi kim loại thực chất chỉ là ống nhựa mềm, cung cấp khả năng bảo vệ vật lý chống thấm chất lỏng và chống mài mòn, nhưng không có khả năng nối đất hay chống nhiễu điện từ.</p>
+<p>Một kỹ thuật đi dây cáp khác là sử dụng máng cáp (cable tray). Máng cáp có thể được làm từ dây thép đặc (solid steel wire) cho các ứng dụng tải nhẹ như đi cáp tín hiệu thiết bị đo hoặc cáp mạng máy tính, hoặc có thể làm từ thanh thép hay nhôm định hình cho các ứng dụng tải nặng như đi dây nguồn động lực. Không giống như ống luồn dây, máng cáp có kết cấu hở, khiến cáp tiếp xúc trực tiếp với môi trường xung quanh. Điều này thường đòi hỏi loại vỏ cách điện cáp chuyên dụng được thiết kế để chịu được tia cực tím (ultraviolet light), độ ẩm và các yếu tố hao mòn môi trường khác. Một ưu điểm rõ rệt của máng cáp là sự dễ dàng khi lắp đặt cáp, đặc biệt là khi so sánh với ống luồn dây điện.</p>
+<p>Mặc dù máng cáp vẫn cung cấp một bề mặt nối đất liên tục để đảm bảo an toàn điện tương tự như ống luồn dây kim loại, nhưng máng cáp tự nhiên không cung cấp khả năng chống nhiễu cho các dây dẫn vì nó không bao bọc hoàn toàn các dây dẫn như cách ống kim loại thực hiện.</p>
+<p>Một ví dụ về máng cáp tải nhẹ xuất hiện ở đây, được dùng để đỡ hệ thống cáp Ethernet gần trần của một căn phòng trong khuôn viên trường đại học. Máng cáp được làm từ dây thép đặc, uốn tạo thành dạng “lưới giỏ” (basket) để đỡ hàng chục sợi cáp Ethernet màu vàng:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0635_f01"><img src="../assets/images/ch08/p0635_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 608" /><figcaption>Hình minh họa — Trang sách 608</figcaption></figure>
+<a class="page-marker" id="p609" href="../liii.pdf#page=636" target="_blank" rel="noopener" title="Mở trang gốc PDF 636 (Trang sách 609) trong liii.pdf">Trang 609 ↗ PDF</a>
+<p>Máng cáp tải nặng (heavy-duty cable tray) xuất hiện xuyên suốt bức ảnh tiếp theo, đỡ các dây dẫn động lực tiết diện lớn cho các máy phát điện tại một nhà máy điện tua-bin khí (gas turbine power plant). Ở đây, máng cáp có hình dạng giống một chiếc thang nhôm (ladder cable tray), với các thanh ray và bậc thang kim loại đùn làm giá đỡ vật lý cho cáp:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0636_f01"><img src="../assets/images/ch08/p0636_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 609" /><figcaption>Hình minh họa — Trang sách 609</figcaption></figure>
+<a class="page-marker" id="p610" href="../liii.pdf#page=637" target="_blank" rel="noopener" title="Mở trang gốc PDF 637 (Trang sách 610) trong liii.pdf">Trang 610 ↗ PDF</a>
+<p>Các máng cáp tương tự xuất hiện trong bức ảnh kế tiếp, đỡ các cáp cấp nguồn (feeder cable) từ một máy biến áp cố định (stationary transformer) và các tủ thiết bị đóng cắt (switchgear cabinet):</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0637_f01"><img src="../assets/images/ch08/p0637_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 610" /><figcaption>Hình minh họa — Trang sách 610</figcaption></figure>
+<a class="page-marker" id="p611" href="../liii.pdf#page=638" target="_blank" rel="noopener" title="Mở trang gốc PDF 638 (Trang sách 611) trong liii.pdf">Trang 611 ↗ PDF</a>
+<p>Một dạng đi dây đặc biệt thường thấy trong các cơ sở công nghiệp để phân phối điện năng là thanh dẫn bọc vỏ (busway), còn gọi là máng thanh cái (bus duct). Đây là các ống kim loại tấm hình chữ nhật chứa các thanh cái đồng (copper busbar) được chế tạo sẵn để dẫn điện xoay chiều ba pha (three-phase AC power). Các hộp đấu nối (junction box), khớp chữ “T” (“tee”) và hộp chia nhánh (tap box) chuyên dụng cho phép hệ thống thanh dẫn bọc vỏ kéo dài và rẽ nhánh sang các tuyến thanh dẫn bọc vỏ khác và/hoặc sang hệ thống dây dẫn thông thường.</p>
+<p>Thanh dẫn bọc vỏ được sử dụng cho các ứng dụng trong nhà, thường là trong phòng trung tâm điều khiển động cơ (motor control center - MCC) và phòng trung tâm phân phối điện để dẫn điện năng đến và đi từ các cầu dao ngắt mạch (disconnect switch), cầu chì và máy cắt mạch (circuit breaker) cỡ lớn. Trong bức ảnh này, chúng ta thấy thanh dẫn bọc vỏ được dùng để phân phối điện dọc theo trần của một phòng MCC, nằm song song với các ống luồn dây cứng thông thường:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0638_f01"><img src="../assets/images/ch08/p0638_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 611" /><figcaption>Hình minh họa — Trang sách 611</figcaption></figure>
+<p>Dù thanh dẫn bọc vỏ rất hữu ích và gọn gàng về mặt hình thức, chúng chắc chắn bị giới hạn về mục đích sử dụng. Thanh dẫn bọc vỏ chỉ được dùng để phân phối điện năng; không dùng cho mục đích đo lường, điều khiển hay truyền tín hiệu.</p>
+<p>Hai loại vật tư hữu ích để đi các dây dẫn nguồn, tín hiệu và thiết bị đo một cách gọn gàng bên trong tủ điện là máng đi dây răng lược (wire duct) và ống bọc dây xoắn (wire loom). Máng đi dây răng lược là một máng nhựa có các rãnh xẻ dọc hai bên thành, được thiết kế để gắn lên tấm lắp thiết bị của tủ cùng với tất cả các thiết bị điện bên trong tủ đó. Dây dẫn đi từ các thiết bị vào máng thông qua các khe hở (rãnh) ở hai bên thành máng, và được che kín bằng một nắp nhựa có thể tháo rời gài vào mặt trên của máng. Một tên thương hiệu phổ biến của máng đi dây trong ngành là Panduit, vì vậy bạn sẽ thường nghe mọi người gọi máng đi dây là “Panduit” bất kể sản phẩm đang dùng có thực sự thuộc thương hiệu đó hay không<sup>10</sup>. Ống bọc dây xoắn là một ống xoắn lỏng
+<a class="page-marker" id="p612" href="../liii.pdf#page=639" target="_blank" rel="noopener" title="Mở trang gốc PDF 639 (Trang sách 612) trong liii.pdf">Trang 612 ↗ PDF</a>
+bằng nhựa, được dùng để giữ một nhóm các dây đơn lẻ lại với nhau thành một bó gọn gàng. Ống bọc dây xoắn thường được sử dụng khi một nhóm dây dẫn phải uốn cong lặp đi lặp lại, như trường hợp bó dây nối các thiết bị bên trong tủ với các thiết bị khác được gắn trên cánh cửa bản lề của tủ đó.</p>
+<aside class="footnote"><p><sup>10</sup> Điều này tương tự như việc mọi người gọi băng dán cá nhân là “Band-Aid” hay gọi kìm mỏ quạ trượt khớp (tongue-and-groove joint pliers) là “Channelock”, bởi vì các thương hiệu cụ thể đó đã trở nên đủ phổ biến để đại diện cho cả một dòng sản phẩm.</p></aside>
+<p>Bức ảnh sau đây cho thấy cả máng đi dây răng lược và ống bọc dây xoắn bên trong một tủ thiết bị đo. Máng đi dây là các máng nhựa hình chữ nhật màu xám được lắp theo phương đứng và phương ngang bên trong tủ, trong khi ống bọc dây xoắn là ống xoắn nhựa màu xám bao quanh bó dây gần bản lề cửa tủ:</p>
+<figure class="ebook-figure" data-fig-id="ch08_p0639_f01"><img src="../assets/images/ch08/p0639_f01.jpg" loading="lazy" alt="Hình minh họa — Trang sách 612" /><figcaption>Hình minh họa — Trang sách 612</figcaption></figure>
+<a class="page-marker" id="p613" href="../liii.pdf#page=640" target="_blank" rel="noopener" title="Mở trang gốc PDF 640 (Trang sách 613) trong liii.pdf">Trang 613 ↗ PDF</a>
+
+<h3 id="s-8-3-4">8.3.4 Ghép nối tín hiệu và tách biệt cáp (Signal coupling and cable separation)</h3>
+
+<p>Nếu các bó dây dẫn nằm quá gần nhau, các tín hiệu điện có thể bị “ghép nối” (couple) từ dây dẫn (hoặc bó dây) này sang dây dẫn (hoặc bó dây) khác. Điều này đặc biệt gây hại cho tính toàn vẹn tín hiệu (signal integrity) khi hiện tượng ghép nối xảy ra giữa các dây dẫn nguồn điện xoay chiều (AC power conductors) và hệ thống dây tín hiệu thiết bị đo mức thấp (low-level instrument signal wiring) như cáp cặp nhiệt điện (thermocouple) hoặc cáp cảm biến pH.</p>
+
+<p>Tồn tại hai cơ chế “ghép nối” điện: ghép nối điện dung (capacitive coupling) và ghép nối cảm ứng (inductive coupling). Điện dung (capacitance) là một tính chất nội tại của bất kỳ cặp dây dẫn nào được ngăn cách bởi một chất điện môi (dielectric — tức vật liệu cách điện), qua đó năng lượng được tích trữ trong điện trường (electric field) hình thành bởi điện áp giữa hai dây. Điện dung tự nhiên tồn tại giữa các dây dẫn được cách điện với nhau tạo thành một “cầu nối” cho phép tín hiệu xoay chiều (AC) truyền qua lại giữa các dây đó, với mức độ mạnh yếu của “cầu nối” này tỷ lệ nghịch với dung kháng (capacitive reactance) (\(X_C = \frac{1}{2\pi f C}\)). Độ tự cảm (inductance) là một tính chất nội tại của bất kỳ dây dẫn nào, qua đó năng lượng được tích trữ trong từ trường (magnetic field) hình thành bởi dòng điện chạy qua dây. Hỗ cảm (mutual inductance) tồn tại giữa các dây dẫn song song tạo thành một “cầu nối” khác, qua đó một dòng điện xoay chiều chạy qua một dây có thể cảm ứng nên một điện áp xoay chiều dọc theo chiều dài của dây kia.</p>
+
+<p>Hiện tượng ghép nối điện dung giữa một dây dẫn nguồn AC và một dây dẫn tín hiệu cảm biến DC được minh họa trong sơ đồ sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0640_f01"><img src="../assets/images/ch08/p0640_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 613" /><figcaption>Hình minh họa — Trang sách 613</figcaption></figure>
+
+<p>Nếu cảm biến tạo điện áp tình cờ là một cặp nhiệt điện và thiết bị nhận tín hiệu là một bộ chỉ thị nhiệt độ (temperature indicator), kết quả của phép ghép nối điện dung này sẽ là một tín hiệu nhiệt độ bị “nhiễu” (noisy) được thiết bị diễn giải. Nhiễu này sẽ tỷ lệ thuận với cả điện áp và tần số của nguồn điện AC.</p>
+
+<a class="page-marker" id="p614" href="../liii.pdf#page=641" target="_blank" rel="noopener" title="Mở trang gốc PDF 641 (Trang sách 614) trong liii.pdf">Trang 614 ↗ PDF</a>
+
+<p>Hiện tượng ghép nối cảm ứng giữa một dây dẫn nguồn AC và một dây dẫn tín hiệu cảm biến DC được minh họa trong sơ đồ sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0641_f01"><img src="../assets/images/ch08/p0641_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 614" /><figcaption>Hình minh họa — Trang sách 614</figcaption></figure>
+
+<p>Trong khi lượng nhiễu cảm ứng vào tín hiệu mức thấp thông qua ghép nối điện dung là một hàm của điện áp và tần số, thì lượng nhiễu cảm ứng vào tín hiệu thông qua ghép nối cảm ứng lại là một hàm của dòng điện và tần số<sup>11</sup>.</p>
+
+<p>Một cách hiệu quả để giảm thiểu ghép nối tín hiệu là đơn giản tách biệt các dây dẫn mang những loại tín hiệu không tương thích với nhau. Đây là lý do vì sao dây dẫn nguồn điện và cáp tín hiệu thiết bị đo hầu như không bao giờ được đi chung trong cùng một ống luồn dây (conduit) hoặc cùng một máng cáp (ductwork). Việc tách khoảng cách làm giảm điện dung giữa các dây dẫn (hãy nhớ rằng \(C = \frac{A\epsilon}{d}\), trong đó \(d\) là khoảng cách giữa các bề mặt dẫn điện). Việc tách khoảng cách cũng làm giảm hệ số ghép nối (coupling coefficient) giữa các cuộn cảm, từ đó làm giảm hỗ cảm (hãy nhớ rằng \(M = k\sqrt{L_1 L_2}\), trong đó \(k\) là hệ số ghép nối và \(M\) là hỗ cảm giữa hai độ tự cảm \(L_1\) và \(L_2\)). Trong đi dây tủ điều khiển (control panel wiring), người ta thường đi tuyến dây nguồn AC sao cho chúng không chạy song song với dây tín hiệu mức thấp, nhằm giảm thiểu cả hai dạng ghép nối.</p>
+
+<aside class="footnote"><sup>11</sup> Nguyên lý hoạt động ở đây nằm ở cường độ trường do dây dẫn phát nhiễu tạo ra: cường độ điện trường (electric field strength — liên quan đến ghép nối điện dung) tỷ lệ thuận trực tiếp với điện áp, trong khi cường độ từ trường (magnetic field strength — liên quan đến ghép nối cảm ứng) tỷ lệ thuận trực tiếp với dòng điện.</aside>
+
+<a class="page-marker" id="p615" href="../liii.pdf#page=642" target="_blank" rel="noopener" title="Mở trang gốc PDF 642 (Trang sách 615) trong liii.pdf">Trang 615 ↗ PDF</a>
+
+<p>Nếu các dây dẫn mang tín hiệu không tương thích buộc phải giao cắt nhau, nên định hướng các dây dẫn vuông góc với nhau thay vì song song, như thế này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0642_f01"><img src="../assets/images/ch08/p0642_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 615" /><figcaption>Hình minh họa — Trang sách 615</figcaption></figure>
+
+<p>Việc định hướng dây dẫn vuông góc làm giảm cả điện dung giữa các dây dẫn (inter-conductor capacitance) lẫn hỗ cảm thông qua hai cơ chế. Điện dung giữa các dây dẫn giảm đi nhờ tối thiểu hóa diện tích chồng lấp (\(A\)) do sự giao cắt vuông góc tạo ra. Hỗ cảm giảm đi nhờ đưa hệ số ghép nối (\(k\)) xuống gần bằng không, bởi vì từ trường sinh ra vuông góc với dây mang dòng điện sẽ song song chứ không vuông góc với dây “nhận”. Vì vector điện áp cảm ứng vuông góc với từ trường (tức là song song với vector dòng điện trong dây “sơ cấp”), sẽ không có điện áp nào được cảm ứng dọc theo chiều dài của dây “nhận”.</p>
+
+<p>Vấn đề ghép nối từ đường nguồn sang đường tín hiệu nghiêm trọng nhất khi tín hiệu đang xét là tín hiệu tương tự (analog) chứ không phải tín hiệu số (digital). Trong truyền tín hiệu tương tự, ngay cả một lượng “nhiễu” ghép nối nhỏ nhất cũng làm sai lệch tín hiệu. Ngược lại, một tín hiệu số sẽ chỉ bị sai lệch nếu nhiễu ghép nối lớn đến mức đẩy mức tín hiệu vượt lên trên hoặc tụt xuống dưới một ngưỡng phát hiện (detection threshold) mà lẽ ra nó không được phép vượt qua. Sự khác biệt này được mô tả rõ nhất thông qua hình minh họa.</p>
+
+<a class="page-marker" id="p616" href="../liii.pdf#page=643" target="_blank" rel="noopener" title="Mở trang gốc PDF 643 (Trang sách 616) trong liii.pdf">Trang 616 ↗ PDF</a>
+
+<p>Hình dưới đây cho thấy hai tín hiệu cùng bị ghép nối bởi một lượng điện áp nhiễu như nhau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0643_f01"><img src="../assets/images/ch08/p0643_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 616" /><figcaption>Hình minh họa — Trang sách 616</figcaption></figure>
+
+<p>Biên độ đỉnh-đến-đỉnh (peak-to-peak amplitude) của nhiễu trên tín hiệu tương tự chiếm gần 20% toàn bộ dải tín hiệu (khoảng cách giữa giá trị dải dưới và giá trị dải trên), thể hiện sự suy giảm đáng kể về tính toàn vẹn tín hiệu. Tín hiệu tương tự có độ phân giải vô hạn (infinite resolution), nghĩa là bất kỳ sự thay đổi nào về biên độ tín hiệu đều mang ý nghĩa. Do đó, bất kỳ nhiễu nào xâm nhập vào tín hiệu tương tự đều sẽ bị diễn giải thành sự biến thiên của đại lượng mà tín hiệu đó đại diện.</p>
+
+<p>Tuy nhiên, cũng chính lượng nhiễu đó khi áp lên tín hiệu số lại không gây ra sự suy giảm nào cho tín hiệu, ngoại trừ tại một thời điểm duy nhất khi tín hiệu cố gắng chuyển xuống trạng thái “thấp” (low) nhưng không thể vượt qua ngưỡng do tác động của nhiễu. Ngoài sự cố duy nhất được thể hiện trên dạng sóng xung đó ra, phần còn lại của tín hiệu hoàn toàn không bị ảnh hưởng bởi nhiễu, vì tín hiệu số chỉ mang ý nghĩa ở phía trên ngưỡng trạng thái “cao” (high) và phía dưới ngưỡng trạng thái “thấp”. Những thay đổi mức điện áp tín hiệu do nhiễu cảm ứng gây ra sẽ không làm thay đổi ý nghĩa của dữ liệu số trừ khi và cho đến khi biên độ nhiễu đủ nghiêm trọng để ngăn tín hiệu vượt qua ngưỡng (khi lẽ ra nó phải vượt qua), hoặc khiến tín hiệu vượt qua ngưỡng (khi lẽ ra nó không được vượt qua).</p>
+
+<p>Từ những gì chúng ta vừa thấy ở đây, tín hiệu số có khả năng chống chịu nhiễu cảm ứng tốt hơn nhiều so với tín hiệu tương tự khi mọi yếu tố khác là như nhau. Nếu bạn rơi vào tình huống bắt buộc phải đi dây tín hiệu gần các dây dẫn nguồn AC và bạn có quyền lựa chọn giữa tín hiệu tương tự (ví dụ: 4-20 mA, 0-10 V) hoặc tín hiệu số (ví dụ: EIA/TIA-485, Ethernet), lựa chọn tốt nhất của bạn là chọn tín hiệu số để đi cùng với các dây nguồn AC.</p>
+
+<a class="page-marker" id="p617" href="../liii.pdf#page=644" target="_blank" rel="noopener" title="Mở trang gốc PDF 644 (Trang sách 617) trong liii.pdf">Trang 617 ↗ PDF</a>
+
+<h3 id="s-8-3-5">8.3.5 Khử ghép nối điện trường (điện dung) (Electric field (capacitive) de-coupling)</h3>
+
+<p>Nguyên lý cơ bản được áp dụng để che chắn (shielding) các dây dẫn tín hiệu khỏi điện trường bên ngoài là không thể tồn tại một điện trường đáng kể nào bên trong một vật dẫn đặc (solid conductor). Điện trường tồn tại do sự mất cân bằng điện tích. Nếu sự mất cân bằng điện tích như vậy từng xuất hiện bên trong một vật dẫn, các hạt tải điện (charge carriers — thường là electron) trong vật dẫn đó sẽ nhanh chóng di chuyển để cân bằng lại sự chênh lệch, qua đó triệt tiêu điện trường. Nói cách khác, điện trường chỉ tồn tại giữa các điểm có điện thế khác nhau, và do đó không thể tồn tại giữa các điểm đẳng thế (equipotential points). Vì vậy, các đường sức điện thông (electric flux lines) chỉ có thể xuất hiện trong chất điện môi (môi trường cách điện) giữa các vật dẫn, chứ không nằm bên trong một vật dẫn đặc:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0644_f01"><img src="../assets/images/ch08/p0644_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 617" /><figcaption>Hình minh họa — Trang sách 617</figcaption></figure>
+
+<p>Điều này cũng có nghĩa là các đường sức điện thông không thể bắc ngang qua đường kính bên trong của một vật dẫn rỗng (hollow conductor):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0644_f02"><img src="../assets/images/ch08/p0644_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 617" /><figcaption>Hình minh họa — Trang sách 617</figcaption></figure>
+
+<p>Độ dẫn điện của thành quả cầu rỗng đảm bảo rằng mọi điểm trên chu vi của quả cầu đều đẳng thế với nhau. Điều này đến lượt nó ngăn cản sự hình thành của bất kỳ đường sức điện thông nào trong khoảng không gian không khí bên trong quả cầu rỗng. Nhờ vậy, mọi điểm nằm bên trong quả cầu rỗng đều được che chắn khỏi bất kỳ điện trường nào bắt nguồn từ bên ngoài quả cầu.</p>
+
+<a class="page-marker" id="p618" href="../liii.pdf#page=645" target="_blank" rel="noopener" title="Mở trang gốc PDF 645 (Trang sách 618) trong liii.pdf">Trang 618 ↗ PDF</a>
+
+<p>Cách duy nhất để cho phép một điện trường bên ngoài xuyên vào bên trong một vật dẫn rỗng từ phía ngoài là khi lớp vỏ dẫn điện đó bị để “nổi” (floating) so với một vật dẫn khác đặt bên trong vỏ. Trong trường hợp này, các đường sức điện thông không tồn tại giữa các điểm khác nhau trên quả cầu dẫn điện, mà tồn tại giữa lớp vỏ quả cầu và vật dẫn ở tâm quả cầu vì đó là những điểm có hiệu điện thế (điện áp) tồn tại giữa chúng. Để minh họa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0645_f01"><img src="../assets/images/ch08/p0645_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 618" /><figcaption>Hình minh họa — Trang sách 618</figcaption></figure>
+
+<p>Tuy nhiên, nếu ta nối chung về mặt điện giữa lớp vỏ rỗng với cực âm của nguồn điện áp cao, các đường sức bên trong quả cầu sẽ biến mất, bởi vì không còn hiệu điện thế nào giữa vật dẫn bên trong và lớp vỏ dẫn điện nữa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0645_f02"><img src="../assets/images/ch08/p0645_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 618" /><figcaption>Hình minh họa — Trang sách 618</figcaption></figure>
+
+<a class="page-marker" id="p619" href="../liii.pdf#page=646" target="_blank" rel="noopener" title="Mở trang gốc PDF 646 (Trang sách 619) trong liii.pdf">Trang 619 ↗ PDF</a>
+
+<p>Nếu vật dẫn bên trong quả cầu rỗng được nâng lên một mức điện thế khác với cực âm của nguồn điện áp cao, các đường sức điện thông sẽ một lần nữa xuất hiện bên trong quả cầu, nhưng chúng sẽ phản ánh mức điện thế thứ hai này chứ không phải điện thế của nguồn điện áp cao ban đầu. Nói cách khác, một điện trường sẽ tồn tại bên trong quả cầu rỗng, nhưng nó hoàn toàn bị cô lập khỏi điện trường bên ngoài quả cầu. Một lần nữa, vật dẫn bên trong được che chắn khỏi nhiễu tĩnh điện (electrostatic interference) từ bên ngoài:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0646_f01"><img src="../assets/images/ch08/p0646_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 619" /><figcaption>Hình minh họa — Trang sách 619</figcaption></figure>
+
+<p>Nếu các dây dẫn nằm bên trong lớp vỏ rỗng được che chắn khỏi điện trường bên ngoài như vậy, điều đó có nghĩa là không thể tồn tại bất kỳ điện dung nào giữa các dây dẫn bên ngoài và các dây dẫn bên trong (được bọc chống nhiễu). Nếu không có điện dung giữa các dây dẫn, sẽ không bao giờ có hiện tượng ghép nối điện dung tín hiệu giữa các dây dẫn đó — đây chính xác là điều chúng ta mong muốn đối với cáp tín hiệu công nghiệp nhằm bảo vệ tín hiệu khỏi nhiễu bên ngoài<sup>12</sup>.</p>
+
+<aside class="footnote"><sup>12</sup> Nhân tiện, lớp bọc chống nhiễu (cable shielding) cũng đồng thời ngăn chặn các điện trường mạnh bên trong cáp ghép nối điện dung với các dây dẫn bên ngoài cáp. Điều này có nghĩa là chúng ta có thể chọn bọc chống nhiễu cho các cáp nguồn “nhiễu” thay vì (hoặc song song với) việc bọc chống nhiễu cho các cáp tín hiệu mức thấp. Dù theo cách nào, lớp bọc chống nhiễu tốt sẽ ngăn chặn ghép nối điện dung giữa các dây dẫn ở hai phía của lớp chắn.</aside>
+
+<a class="page-marker" id="p620" href="../liii.pdf#page=647" target="_blank" rel="noopener" title="Mở trang gốc PDF 647 (Trang sách 620) trong liii.pdf">Trang 620 ↗ PDF</a>
+
+<p>Toàn bộ phần thảo luận về các quả cầu kim loại rỗng này chỉ là bước dẫn nhập để đi vào chủ đề cáp chống nhiễu (shielded cable), trong đó cáp điện được chế tạo với một lớp lá kim loại dẫn điện (conductive metal foil) quấn quanh hoặc một lớp lưới bện kim loại dẫn điện (conductive metal braid) bao bọc các ruột dẫn bên trong. Như vậy, lớp lá kim loại hoặc lưới bện tạo thành một ống dẫn điện có thể nối xuống điện thế đất (ground potential — điểm “chung” giữa các nguồn áp bên ngoài và bên trong) để ngăn ngừa ghép nối điện dung giữa bất kỳ nguồn áp bên ngoài nào với các ruột dẫn bên trong cáp:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0647_f01"><img src="../assets/images/ch08/p0647_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 620" /><figcaption>Hình minh họa — Trang sách 620</figcaption></figure>
+
+<a class="page-marker" id="p621" href="../liii.pdf#page=648" target="_blank" rel="noopener" title="Mở trang gốc PDF 648 (Trang sách 621) trong liii.pdf">Trang 621 ↗ PDF</a>
+
+<p>Bức ảnh dưới đây cho thấy một nhóm cáp tín hiệu có các dây thoát nhiễu/lớp lưới chống nhiễu (braided shield conductors) đều được đấu vào một “thanh cái nối đất” (ground bus) bằng đồng dùng chung. Ứng dụng cụ thể này nằm trong tủ điều khiển của một máy cắt (circuit breaker) 500 kV, đặt tại một trạm biến áp công suất lớn nơi có rất nhiều điện trường mạnh:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0648_f01"><img src="../assets/images/ch08/p0648_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 621" /><figcaption>Hình minh họa — Trang sách 621</figcaption></figure>
+
+<p>Bức ảnh tiếp theo cho thấy một sợi cáp USB bốn lõi được tuốt vỏ ở một đầu, để lộ lớp lá kim loại chống nhiễu cũng như các sợi dây màu bạc tiếp xúc trực tiếp với lớp lá này, tất cả cùng bọc quanh bốn ruột dẫn nguồn và tín hiệu nhiều màu:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0648_f02"><img src="../assets/images/ch08/p0648_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 621" /><figcaption>Hình minh họa — Trang sách 621</figcaption></figure>
+
+<p>Tại đầu đấu nối, chúng ta thường xoắn các sợi dây chống nhiễu rời lại với nhau để tạo thành một dây dẫn, sau đó gắn vào một điểm nối đất nhằm cố định lớp chống nhiễu của cáp ở điện thế đất (Earth potential).</p>
+
+<a class="page-marker" id="p622" href="../liii.pdf#page=649" target="_blank" rel="noopener" title="Mở trang gốc PDF 649 (Trang sách 622) trong liii.pdf">Trang 622 ↗ PDF</a>
+
+<p>Điều rất quan trọng là chỉ nối đất ở một đầu duy nhất của lớp chống nhiễu cáp, nếu không bạn sẽ tạo ra nguy cơ hình thành vòng lặp đất (ground loop): một đường dẫn cho dòng điện chạy qua lớp chống nhiễu của cáp do sự chênh lệch điện thế đất tại hai đầu cáp. Vòng lặp đất không chỉ có thể cảm ứng nhiễu vào (các) ruột dẫn của cáp, mà trong những trường hợp nghiêm trọng thậm chí có thể làm quá nhiệt cáp và do đó gây ra nguy cơ hỏa hoạn:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0649_f01"><img src="../assets/images/ch08/p0649_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 622" /><figcaption>Hình minh họa — Trang sách 622</figcaption></figure>
+
+<p>Một đặc điểm quan trọng của điện áp nhiễu ghép nối điện dung là nó có bản chất đồng pha / chế độ chung (common-mode): nhiễu xuất hiện đồng đều trên mọi ruột dẫn bên trong cáp vì các ruột dẫn đó nằm rất gần nhau (tức là vì lượng điện dung tồn tại giữa từng ruột dẫn với nguồn nhiễu là như nhau). Một cách mà chúng ta có thể khai thác đặc điểm này để giúp tránh những tác động không mong muốn của ghép nối điện dung là sử dụng truyền tín hiệu vi sai (differential signaling). Thay vì lấy đất làm chuẩn tham chiếu cho điện áp tín hiệu, chúng ta để điện áp tín hiệu “nổi” (float). Sơ đồ nguyên lý sau đây minh họa cách thức hoạt động của phương pháp này:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0649_f02"><img src="../assets/images/ch08/p0649_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 622" /><figcaption>Hình minh họa — Trang sách 622</figcaption></figure>
+
+<p>Việc không có kết nối đất trong mạch tín hiệu DC ngăn không cho hiện tượng ghép nối điện dung với điện áp AC làm sai lệch tín hiệu đo mà thiết bị “nhìn thấy”. Điện áp nhiễu vẫn sẽ xuất hiện giữa mỗi dây tín hiệu với đất dưới dạng điện áp chế độ chung (common-mode voltage), nhưng điện áp nhiễu sẽ không xuất hiện giữa hai dây tín hiệu — nơi chứa tín hiệu cần quan tâm của chúng ta. Nói cách khác, chúng ta
+<a class="page-marker" id="p623" href="../liii.pdf#page=650" target="_blank" rel="noopener" title="Mở trang gốc PDF 650 (Trang sách 623) trong liii.pdf">Trang 623 ↗ PDF</a>
+né tránh được vấn đề điện áp nhiễu chế độ chung bằng cách làm cho điện áp chế độ chung trở nên không liên quan đối với cảm biến và bộ thu tín hiệu (signal receiver).</p>
+
+<p>Một số chuẩn truyền thông dữ liệu công nghiệp như EIA/TIA-485 (RS-485) sử dụng kỹ thuật này để giảm thiểu các tác động gây sai lệch của nhiễu điện. Để xem một ví dụ thực tế về cách kỹ thuật này hoạt động trong mạch truyền thông dữ liệu, hãy tham khảo hình minh họa trong mục 15.6.2 bắt đầu từ trang 1057 của cuốn sách này.</p>
+
+<h3 id="s-8-3-6">8.3.6 Khử ghép nối từ trường (cảm ứng) (Magnetic field (inductive) de-coupling)</h3>
+
+<p>Khác với điện trường (electric fields), từ trường (magnetic fields) cực kỳ khó để che chắn hoàn toàn. Các đường sức từ (magnetic flux lines) không có điểm kết thúc mà luôn tạo thành các vòng khép kín. Do đó, người ta không thể “chặn đứng” một từ trường mà chỉ có thể chuyển hướng đường đi của nó. Một phương pháp phổ biến để che chắn từ trường cho một thiết bị đo nhạy cảm là bọc kín nó trong một vỏ bảo vệ làm bằng vật liệu có độ từ thẩm (magnetic permeability, \(\mu\)) cực kỳ cao: một lớp vỏ tạo điều kiện cho các đường sức từ đi qua dễ dàng hơn nhiều so với không khí. Một vật liệu thường được sử dụng cho ứng dụng này là mu-metal, hay \(\mu\)-metal, được đặt tên như vậy vì độ từ thẩm tuyệt vời của nó:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0650_f01"><img src="../assets/images/ch08/p0650_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 623" /><figcaption>Hình minh họa — Trang sách 623</figcaption></figure>
+
+<p>Kiểu che chắn này không thực tế để bảo vệ cáp tín hiệu khỏi hiện tượng ghép nối cảm ứng (inductive coupling), vì vật liệu mu-metal khá đắt đỏ và phải được bọc thành nhiều lớp tương đối dày để tạo ra một đường dẫn có từ trở thấp (low-reluctance path) đủ mức nhằm phân dòng (shunt) hầu hết các đường sức từ bên ngoài.</p>
+
+<p>Phương pháp thực tế nhất để tạo khả năng miễn nhiễm từ trường cho cáp tín hiệu tuân theo phương pháp truyền tín hiệu vi sai (differential signaling) đã thảo luận trong phần khử ghép nối điện trường, kèm theo một “cú xoắn” (theo đúng nghĩa đen). Nếu chúng ta xoắn một đôi dây lại với nhau thay vì để chúng nằm dọc theo hai đường thẳng song song, các ảnh hưởng của hiện tượng cảm ứng điện từ (electromagnetic induction) sẽ được giảm thiểu đáng kể.</p>
+
+<a class="page-marker" id="p624" href="../liii.pdf#page=651" target="_blank" rel="noopener" title="Mở trang gốc PDF 651 (Trang sách 624) trong liii.pdf">Trang 624 ↗ PDF</a>
+
+<p>Lý do cơ chế này hoạt động hiệu quả được minh họa rõ nhất bằng cách vẽ một mạch tín hiệu vi sai với hai sợi dây dày, thoạt đầu được vẽ hoàn toàn không xoắn. Giả sử từ trường được minh họa ở đây (với ba đường sức từ đi xuyên qua vòng dây) đang có cường độ tăng dần tại thời điểm được ghi lại trong hình vẽ:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0651_f01"><img src="../assets/images/ch08/p0651_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 624" /><figcaption>Hình minh họa — Trang sách 624</figcaption></figure>
+
+<p>Theo Định luật Lenz (Lenz’s Law), một dòng điện sẽ được cảm ứng trong vòng dây theo cực tính sao cho chống lại sự gia tăng cường độ của từ trường bên ngoài. Nói cách khác, dòng điện cảm ứng cố gắng “chống cự” từ trường áp đặt để duy trì sự thay đổi ròng bằng không. Theo quy tắc bàn tay phải (right-hand rule) của điện từ học (lần theo chiều dòng điện theo quy ước dòng điện dương – conventional flow notation), dòng điện cảm ứng phải chạy theo hướng ngược chiều kim đồng hồ khi nhìn từ phía trên vòng dây để tạo ra một từ trường chống lại sự tăng lên của từ trường bên ngoài. Dòng điện cảm ứng này chạy ngược chiều với dòng điện một chiều (DC) do cảm biến tạo ra, làm suy giảm tín hiệu thu được tại thiết bị đo.</p>
+
+<p>Khi cường độ từ trường bên ngoài suy giảm, rồi sau đó tăng lên theo hướng ngược lại, dòng điện cảm ứng sẽ đảo chiều. Như vậy, khi từ trường xoay chiều (AC) dao động, dòng điện cảm ứng cũng sẽ dao động trong mạch, gây ra điện áp “nhiễu” xoay chiều (AC “noise” voltage) xuất hiện tại thiết bị đo. Đây chính xác là hiệu ứng mà chúng ta muốn giảm thiểu.</p>
+
+<p>Ngay lập tức, chúng ta nhận thấy một sự khác biệt đáng chú ý giữa điện áp nhiễu cảm ứng bởi từ trường so với điện áp nhiễu cảm ứng bởi điện trường: trong khi nhiễu ghép nối điện dung (capacitively-coupled noise) luôn là nhiễu chế độ chung (common-mode), thì ở đây chúng ta thấy nhiễu ghép nối cảm ứng (inductively-coupled noise) là nhiễu vi sai (differential)<sup>13</sup>.</p>
+
+<aside class="footnote"><p><sup>13</sup>Điều này không có nghĩa là từ trường không thể cảm ứng ra điện áp nhiễu chế độ chung: ngược lại, từ trường có khả năng cảm ứng điện áp trong bất kỳ vòng mạch dẫn điện nào. Vì lý do này, cả tín hiệu vi sai và tín hiệu tham chiếu đất (ground-referenced signals) đều dễ bị nhiễu bởi từ trường.</p></aside>
+
+<a class="page-marker" id="p625" href="../liii.pdf#page=652" target="_blank" rel="noopener" title="Mở trang gốc PDF 652 (Trang sách 625) trong liii.pdf">Trang 625 ↗ PDF</a>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0652_f01"><img src="../assets/images/ch08/p0652_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 625" /><figcaption>Hình minh họa — Trang sách 625</figcaption></figure>
+
+<p>Không phải tất cả các đường sức từ đều đi qua cùng một vòng xoắn. Mỗi vòng xoắn đại diện cho một sự đảo chiều của dòng điện trong mạch tín hiệu thiết bị đo, và do đó chiều của dòng điện cảm ứng từ trường trong một vòng xoắn trực tiếp triệt tiêu chiều của dòng điện cảm ứng từ trường trong vòng kế tiếp. Miễn là số lượng vòng xoắn đủ nhiều và được bố trí sát nhau, hiệu ứng tổng hợp sẽ là sự triệt tiêu hoàn toàn và tuyệt đối giữa tất cả các dòng điện cảm ứng, dẫn đến kết quả là không có dòng điện cảm ứng ròng và do đó không có điện áp “nhiễu” AC nào xuất hiện tại thiết bị đo.</p>
+
+<p>Để tận dụng được ưu điểm loại bỏ cả từ trường và điện trường, cáp thiết bị đo (instrument cables) thường được chế tạo dưới dạng cáp đôi xoắn có bọc chống nhiễu (twisted, shielded pairs). Các vòng xoắn bảo vệ khỏi nhiễu từ trường (cảm ứng), trong khi lớp bọc chống nhiễu nối đất (grounded shield) bảo vệ khỏi nhiễu điện trường (điện dung). Nếu nhiều đôi dây được xoắn trong cùng một sợi cáp, bước xoắn (twist rates) của mỗi đôi có thể được chế tạo khác nhau để tránh hiện tượng ghép nối từ trường từ đôi này sang đôi khác<sup>14</sup>.</p>
+
+<aside class="footnote"><p><sup>14</sup>Một ví dụ cho điều này là cáp UTP (Unshielded, Twisted Pair – cáp đôi xoắn không bọc chống nhiễu) được sử dụng cho mạng số Ethernet, trong đó bốn đôi dây có bước xoắn khác nhau được bọc chung trong cùng một vỏ cáp.</p></aside>
+
+<a class="page-marker" id="p626" href="../liii.pdf#page=653" target="_blank" rel="noopener" title="Mở trang gốc PDF 653 (Trang sách 626) trong liii.pdf">Trang 626 ↗ PDF</a>
+
+<h3 id="s-8-3-7">8.3.7 Cáp tín hiệu tần số cao (High-frequency signal cables)</h3>
+
+<p>Các tín hiệu điện tử được sử dụng trong các mạch đo lường truyền thống có bản chất là dòng một chiều (DC) hoặc xoay chiều (AC) tần số thấp. Các giá trị đo lường và điều khiển được biểu diễn ở dạng tương tự (analog) bằng các tín hiệu này, thường thông qua biên độ của tín hiệu điện tử (bao nhiêu volt, bao nhiêu miliampe, v.v.). Tuy nhiên, các thiết bị đo điện tử hiện đại thường truyền thông dữ liệu quá trình và điều khiển ở dạng số (digital) thay vì dạng tương tự. Dữ liệu số này có dạng các xung điện áp và/hoặc xung dòng điện tần số cao truyền dọc theo các dây dẫn của thiết bị đo. Những thiết bị bus trường (fieldbus) tiên tiến nhất loại bỏ hoàn toàn việc truyền tín hiệu tương tự, truyền thông toàn bộ dữ liệu ở dạng số với tốc độ tương đối cao.</p>
+
+<p>Nếu khoảng thời gian của một xung điện áp hoặc xung dòng điện nhỏ hơn thời gian cần thiết để tín hiệu truyền hết chiều dài của sợi cáp (với tốc độ gần bằng tốc độ ánh sáng!), những hiệu ứng rất thú vị có thể xảy ra. Khi một xung lan truyền dọc theo cáp hai dây và đi đến cuối sợi cáp đó, năng lượng chứa trong xung đó phải được hấp thụ bởi mạch thu, nếu không nó sẽ bị phản xạ ngược trở lại dọc theo sợi cáp. Thành thật mà nói, điều này xảy ra trong mọi mạch điện bất kể xung dài hay ngắn đến đâu, nhưng các ảnh hưởng của một xung “phản xạ” (reflected pulse) chỉ trở nên rõ rệt khi thời gian xung ngắn so với thời gian lan truyền tín hiệu. Trong các ứng dụng xung ngắn như vậy, người ta thường gọi sợi cáp là một đường dây truyền sóng (transmission line)<sup>15</sup> và coi nó như một linh kiện mạch điện với các đặc tính riêng (cụ thể là một trở kháng liên tục như được “nhìn thấy” bởi xung đang di chuyển). Để biết thêm chi tiết về chủ đề này, hãy tham khảo mục 5.10 bắt đầu từ trang 475.</p>
+
+<p>Vấn đề này có một phép tương đồng quen thuộc: hiện tượng “tiếng vang” (echo) trong một căn phòng. Nếu bạn bước vào một căn phòng lớn có bề mặt tường, sàn và trần cứng, bạn sẽ ngay lập tức nhận thấy tiếng vang phát ra từ bất kỳ âm thanh nào bạn tạo ra. Việc duy trì một cuộc trò chuyện trong căn phòng như vậy có thể khá khó khăn, vì các âm thanh bị dội lại chồng lấp lên những âm thanh vừa được nói ra gần nhất, khiến việc phân biệt những gì đang được nói trở nên khó khăn. Căn phòng càng lớn thì độ trễ tiếng vang càng lâu và sự rối loạn trong cuộc trò chuyện càng lớn.</p>
+
+<p>Tiếng vang cũng xảy ra trong các căn phòng nhỏ, nhưng nhìn chung chúng quá ngắn nên không đáng lo ngại. Nếu (các) âm thanh phản xạ quay trở lại đủ nhanh sau khi được nói ra, độ trễ thời gian giữa âm thanh nói ra (âm tới – incident) và tiếng vang (âm phản xạ – reflected) sẽ quá ngắn để nhận ra, và cuộc trò chuyện sẽ diễn ra suôn sẻ mà không bị cản trở.</p>
+
+<p>Chúng ta có thể giải quyết vấn đề “tiếng vang” theo hai cách hoàn toàn khác nhau. Một cách là loại bỏ hoàn toàn tiếng vang bằng cách thêm các lớp phủ tiêu âm (thảm, tấm trần cách âm) và/hoặc các vật dụng (ghế sofa, ghế tựa, gối) vào phòng. Một cách khác để giải quyết vấn đề tiếng vang làm gián đoạn cuộc trò chuyện là nói chậm lại. Nếu các từ được nói đủ chậm, độ trễ thời gian của tiếng vang sẽ tương đối ngắn so với chu kỳ của mỗi âm thanh được nói ra, và cuộc trò chuyện có thể diễn ra mà không bị nhiễu<sup>16</sup> (mặc dù với tốc độ chậm hơn).</p>
+
+<p>Cả vấn đề lẫn các giải pháp cho tín hiệu phản xạ trong cáp điện đều tuân theo cùng một quy luật như vấn đề và các giải pháp cho tiếng vang âm thanh trong một căn phòng có bề mặt cứng. Nếu một mạch điện tử nhận các xung gửi dọc theo sợi cáp nhận được cả xung tới (incident pulse) lẫn tiếng vang (xung phản xạ – reflected pulse) với một khoảng thời gian trễ đáng kể ngăn cách hai xung đó, “cuộc trò chuyện” kỹ thuật số sẽ bị cản trở theo cách tương tự như một cuộc trò chuyện bằng lời nói giữa hai hay nhiều người bị cản trở bởi tiếng vang trong phòng. Chúng ta có thể giải quyết vấn đề này bằng cách loại bỏ hoàn toàn các xung phản xạ (bằng cách đảm bảo toàn bộ năng lượng xung được hấp thụ bởi một tải thích hợp đặt ở cuối sợi cáp) hoặc bằng cách làm chậm tốc độ truyền dữ liệu (tức là xung dài hơn, tần số thấp hơn) sao cho tín hiệu xung phản xạ và xung tới gần như chồng khít lên nhau tại bộ thu.</p>
+
+<aside class="footnote"><p><sup>15</sup>Cách dùng thuật ngữ này hoàn toàn khác với cách dùng của chính thuật ngữ đó trong ngành điện lực, nơi một “đường dây truyền tải” (transmission line) là một tập hợp các dây dẫn dùng để truyền tải một lượng lớn năng lượng điện đi những khoảng cách xa.</p></aside>
+
+<aside class="footnote"><p><sup>16</sup>Một sinh viên của tôi từng lưu ý rằng cậu ấy luôn làm điều này theo thói quen bất cứ khi nào trò chuyện với ai đó trong sân bóng quần (racquetball court). Tất cả các bề mặt cứng (sàn, tường) trong sân bóng quần tạo ra tiếng vang rất nặng, buộc người chơi phải nói chậm lại để tránh bị nhầm lẫn do tiếng vang.</p></aside>
+
+<a class="page-marker" id="p627" href="../liii.pdf#page=654" target="_blank" rel="noopener" title="Mở trang gốc PDF 654 (Trang sách 627) trong liii.pdf">Trang 627 ↗ PDF</a>
+
+<p>Các mạng thiết bị “fieldbus” tốc độ cao áp dụng giải pháp đầu tiên (loại bỏ phản xạ) trong khi chuẩn tín hiệu thiết bị đo HART kế thừa (legacy) áp dụng giải pháp thứ hai (tốc độ dữ liệu chậm). Phản xạ được loại bỏ trong các mạng dữ liệu tốc độ cao bằng cách đảm bảo hai đầu xa nhất của sợi cáp đều được “đấu đầu cuối” (terminated) bằng một giá trị điện trở có kích thước phù hợp (khớp với trở kháng đặc tính – characteristic impedance của cáp). Các nhà thiết kế chuẩn lai tương tự-số (analog-digital hybrid) HART đã chọn sử dụng tốc độ dữ liệu chậm để thay thế, nhờ đó các thiết bị của họ có thể hoạt động thỏa đáng trên các loại cáp tín hiệu cũ mà trở kháng đặc tính chưa được chuẩn hóa.</p>
+
+<p>Khả năng xuất hiện xung phản xạ trong hệ thống cáp fieldbus tốc độ cao là một nguyên nhân đáng lo ngại đối với các kỹ thuật viên thiết bị đo, vì nó đại diện cho một hiện tượng mới có khả năng gây ra lỗi trong hệ thống đo lường. Việc có các mối nối chặt chẽ, đầu dây sạch sẽ, lớp cách điện tốt và bọc chống nhiễu đúng cách không còn đủ để một sợi cáp tín hiệu truyền tải trung thực tín hiệu thiết bị đo 4–20 mA DC từ thiết bị này sang thiết bị khác nữa. Giờ đây, kỹ thuật viên phải đảm bảo việc đấu điện trở đầu cuối đúng cách và không có bất kỳ điểm gián đoạn (discontinuities) nào<sup>17</sup> (các đoạn uốn gắt hoặc bị bóp méo/gấp nếp) dọc theo toàn bộ chiều dài sợi cáp, bên cạnh tất cả các tiêu chí truyền thống, để có thể truyền tải trung thực một tín hiệu fieldbus số từ thiết bị này sang thiết bị khác.</p>
+
+<p>Các vấn đề về phản xạ tín hiệu có thể được khảo sát bằng một thiết bị chẩn đoán được gọi là máy đo phản xạ miền thời gian, hay TDR (Time-Domain Reflectometer). Những thiết bị này là sự kết hợp giữa máy phát xung và máy hiện sóng lưu trữ số (digital-storage oscilloscope), tạo ra các xung điện ngắn và phân tích các tín hiệu phản hồi (dội lại) ở một đầu của sợi cáp. Nếu một máy TDR được sử dụng để ghi lại “dấu hiệu” xung (pulse “signature”) của một sợi cáp mới lắp đặt, dữ liệu đó có thể được so sánh với các phép đo TDR trong tương lai trên cùng sợi cáp đó để phát hiện sự xuống cấp của cáp hoặc các thay đổi trong đấu nối dây.</p>
+
+<aside class="footnote"><p><sup>17</sup>Trở kháng đặc tính (characteristic impedance), hay “trở kháng sóng” (“surge” impedance), của một sợi cáp là một hàm phụ thuộc vào hình học dây dẫn (đường kính dây và khoảng cách giữa các dây) và hằng số điện môi (dielectric value) của lớp cách điện giữa các dây dẫn. Bất cứ khi nào một tín hiệu gặp phải sự thay đổi đột ngột về trở kháng, một phần (hoặc toàn bộ) năng lượng của nó sẽ bị phản xạ theo hướng ngược lại. Đây là lý do tại sao phản xạ xảy ra tại đầu hở (unterminated end) của một sợi cáp: một mạch “hở” có trở kháng vô cùng lớn, là một sự thay đổi khổng lồ so với trở kháng hữu hạn mà tín hiệu “nhìn thấy” khi truyền dọc theo sợi cáp. Điều này cũng có nghĩa là bất kỳ sự thay đổi đột ngột nào về hình học cáp như vết bóp méo (crimp), vết khứa (nick), vết xoắn gập (twist) hoặc chỗ uốn gắt (sharp bend) đều có khả năng phản xạ một phần tín hiệu. Do đó, cáp dữ liệu số tốc độ cao phải được lắp đặt cẩn thận hơn so với cáp tín hiệu tương tự tần số thấp hoặc DC.</p></aside>
+
+<a class="page-marker" id="p628" href="../liii.pdf#page=655" target="_blank" rel="noopener" title="Mở trang gốc PDF 655 (Trang sách 628) trong liii.pdf">Trang 628 ↗ PDF</a>
+
+<h2 id="s-8-4">8.4 Quang học sợi (Fiber optics)</h2>
+
+<p>Ánh sáng từ lâu<sup>18</sup> đã được sử dụng làm môi trường truyền tín hiệu tầm xa. Mặc dù việc truyền thông bằng ánh sáng qua không khí tự do vẫn khả thi khi sử dụng công nghệ hiện đại, nhưng trong hầu hết các trường hợp, việc dẫn truyền tín hiệu ánh sáng qua một sợi vật liệu trong suốt về mặt quang học đặc biệt — gọi là sợi quang (optical fiber) — sẽ thiết thực hơn nhiều. Khi được bọc trong một lớp vỏ bảo vệ, nó được gọi là cáp quang (fiber optic cable).</p>
+
+<p>Việc truyền ánh sáng qua một “ống dẫn sáng” (light pipe) đã được Daniel Colladon và Jacques Babinet trình diễn từ năm 1842 tại Paris, sử dụng dòng nước chảy để dẫn hướng một chùm tia sáng. Nhiều ngôi nhà hiện đại tại Hoa Kỳ được trang bị các ống dẫn sáng<sup>19</sup> để dẫn ánh sáng mặt trời tự nhiên vào các phòng nhằm mục đích chiếu sáng mà không cần sử dụng cửa sổ trần “giếng trời” (skylight). Các loại cáp quang hiện đại áp dụng những nguyên lý quang học tương tự trên các sợi vật liệu trong suốt có đường kính rất nhỏ (thường là thủy tinh siêu tinh khiết), có khả năng truyền tải năng lượng quang học và thông tin được mã hóa quang học.</p>
+
+<aside class="footnote">
+<p><sup>18</sup>Tín hiệu khói là một hình thức truyền thông dựa trên ánh sáng có từ thời cổ đại!</p>
+<p><sup>19</sup>Đây là các ống nhựa mỏng hoặc ống kim loại tấm có bề mặt bên trong tráng gương, kéo dài từ một vòm thu sáng (collector dome) (làm bằng thủy tinh hoặc nhựa) ở bên ngoài ngôi nhà đến một thấu kính khuếch tán (diffusion lens) bên trong ngôi nhà.</p>
+</aside>
+
+<a class="page-marker" id="p629" href="../liii.pdf#page=656" target="_blank" rel="noopener" title="Mở trang gốc PDF 656 (Trang sách 629) trong liii.pdf">Trang 629 ↗ PDF</a>
+
+<h3 id="s-8-4-1">8.4.1 Truyền thông dữ liệu bằng cáp quang (Fiber optic data communication)</h3>
+
+<p>Nói một cách đơn giản, sợi quang là một “ống dẫn” mà ánh sáng truyền qua đó. Tất nhiên, đây chỉ là một phép so sánh tương đồng để mô tả cách hoạt động của sợi quang, nhưng nó truyền đạt được ý tưởng cơ bản. Giao diện (interface) giữa một thiết bị điện tử và sợi quang bao gồm một nguồn phát quang (optical source) (thường là đèn LED hoặc laser bán dẫn (semiconductor laser)) để tạo ra tín hiệu ánh sáng từ tín hiệu điện, và một bộ thu quang (optical detector) (thường là điốt quang (photodiode) hoặc transistor quang (phototransistor)) để tạo ra tín hiệu điện từ tín hiệu ánh sáng thu được.</p>
+
+<p>Công dụng chủ yếu của sợi quang trong công nghiệp hiện đại là làm môi trường truyền thông dữ liệu giữa các thiết bị điện tử số, thay thế cho cáp tín hiệu và cáp mạng dây đồng. Hình minh họa dưới đây cho thấy hai thiết bị điện tử số đang giao tiếp với nhau qua một cặp sợi quang, mỗi sợi “dẫn truyền” các xung ánh sáng (biểu diễn dữ liệu số nối tiếp (serial digital data)) từ nguồn phát LED tới bộ thu điốt quang:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0656_f01"><img src="../assets/images/ch08/p0656_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 629" /><figcaption>Hình minh họa — Trang sách 629</figcaption></figure>
+
+<p>Bức ảnh sau đây cho thấy một bộ chuyển đổi nối tiếp (serial converter) (hộp nhựa hình chữ nhật màu đen có nhãn màu xanh lam) được dùng để chuyển đổi các xung dữ liệu quang đi vào và đi ra qua các cáp quang có vỏ bọc màu cam (ở bên trái) thành tín hiệu điện tuân thủ chuẩn EIA/TIA-232 thông qua đầu nối DB-9 (ở bên phải) và ngược lại, cho phép thiết bị dữ liệu nối tiếp điện tử ở phía bên phải bức ảnh giao tiếp qua hệ thống cáp quang:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0656_f02"><img src="../assets/images/ch08/p0656_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 629" /><figcaption>Hình minh họa — Trang sách 629</figcaption></figure>
+
+<p>Hãy lưu ý cách hai cổng sợi quang trên thân bộ chuyển đổi được dán nhãn là “R” và “T”, tương ứng với Thu (Receive) và Phát (Transmit). Các thiết bị nối tiếp có tích hợp sẵn bộ chuyển đổi điện/quang cũng sẽ dán nhãn các cổng quang của chúng theo cách tương tự.</p>
+
+<a class="page-marker" id="p630" href="../liii.pdf#page=657" target="_blank" rel="noopener" title="Mở trang gốc PDF 657 (Trang sách 630) trong liii.pdf">Trang 630 ↗ PDF</a>
+
+<p>Đối với thiết bị này, việc kết nối với mỗi sợi quang được thực hiện bằng đầu nối kiểu “ST”, với vòng khóa xoay một phần tư vòng (quarter-turn locking ring) giữ cố định từng đầu nối (rất giống với thân khóa xoay một phần tư vòng của đầu nối điện kiểu “BNC”). Bức ảnh tiếp theo cho thấy một cặp sợi quang được bấm đầu nối kiểu ST. Các nắp nhựa màu trắng chụp lên đầu nối giúp bảo vệ đầu sợi thủy tinh khỏi bụi bẩn và trầy xước:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0657_f01"><img src="../assets/images/ch08/p0657_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 630" /><figcaption>Hình minh họa — Trang sách 630</figcaption></figure>
+
+<p>Với vai trò là một đường truyền dữ liệu, sợi quang sở hữu những ưu điểm nhất định so với cáp điện, bao gồm:</p>
+
+<ul>
+<li>Băng thông (bandwidth) (khả năng mang dữ liệu) lớn hơn rất nhiều, ước tính nằm trong dải terahertz</li>
+<li>Suy hao công suất tín hiệu tương đương trên mỗi đơn vị chiều dài cáp nhỏ hơn rất nhiều (dưới 1 dB trên mỗi kilômét so với 25 dB trên mỗi kilômét đối với cáp đồng trục (coaxial cable))</li>
+<li>Miễn nhiễm hoàn toàn với các nguồn “nhiễu” (noise) bên ngoài</li>
+<li>Không phát xạ năng lượng hoặc dữ liệu ra khỏi cáp, do đó sẽ không gây nhiễu cũng như không dễ bị nghe lén</li>
+<li>Không dẫn điện, cho phép đi dây cáp an toàn gần các dây dẫn điện áp cao</li>
+<li>Cách ly điện hoàn toàn (total galvanic isolation) (tức là không có kết nối dẫn điện) giữa các thiết bị dữ liệu, cho phép vận hành ở các mức điện thế khác nhau</li>
+<li>An toàn khi sử dụng trong các khu vực có hơi, bụi và/hoặc xơ sợi dễ cháy nổ</li>
+</ul>
+
+<p>Những ưu điểm này đáng được phân tích kỹ hơn. Băng thông vượt trội của cáp quang ấn tượng đến mức giới hạn hiện nay (năm 2015) đối với tốc độ truyền dữ liệu ở hầu hết các hệ thống lắp đặt cáp quang nằm ở chính các thiết bị điện tử ở hai đầu, chứ không phải bản thân sợi quang! Điều này, kết hợp với suy hao công suất vốn có rất thấp của sợi quang, khiến nó trở thành môi trường lý tưởng cho truyền thông dữ liệu tầm xa như điện thoại và internet. Hàng nghìn dặm cáp quang đã</p>
+
+<a class="page-marker" id="p631" href="../liii.pdf#page=658" target="_blank" rel="noopener" title="Mở trang gốc PDF 658 (Trang sách 631) trong liii.pdf">Trang 631 ↗ PDF</a>
+
+<p>được chôn trong các rãnh ngầm dưới đất, đặt dưới đáy biển, kéo thành đường dây trên không, và sử dụng làm cáp “đấu nối” (patch cable) trong các ứng dụng quy mô phòng kể từ khi cáp quang giá thành phải chăng ra đời vào thập niên 1980. Sự “bùng nổ công nghệ” của thập niên 1990 đã chứng kiến một khối lượng lắp đặt cáp quang xuyên lục địa và liên lục địa đầy ấn tượng, mở đường cho sự mở rộng toàn cầu của các dịch vụ internet sang thế kỷ 21. Những giới hạn của thiết bị điện tử ở mỗi đầu của các sợi quang đường dài này cũng đồng nghĩa với việc chúng ta thậm chí còn chưa bắt đầu khai thác hết khả năng mang dữ liệu tối đa của chúng. Việc truyền tải dữ liệu dưới dạng quang tử (photonic) — trái ngược với dạng điện tử — có nghĩa là hoàn toàn không tồn tại hiện tượng ghép điện dung (capacitive coupling) hay ghép điện cảm (inductive coupling) với các hệ thống bên ngoài như đối với cáp dây dẫn điện; điều này không chỉ có nghĩa là truyền thông cáp quang miễn nhiễm với nhiễu từ bên ngoài mà các tín hiệu quang cũng không thể gây nhiễu cho bất kỳ hệ thống nào khác. Vì sợi quang thường được chế tạo từ thủy tinh không dẫn điện, nên có thể đi cáp quang dọc theo các đường dây điện cao thế, đồng thời kết nối các thiết bị ở những mức điện thế khác biệt nhau rất lớn mà không có nguy cơ làm thông mạch các mức điện thế chênh lệch đó. Cuối cùng, mức công suất thấp gắn liền với tín hiệu sợi quang cũng làm cho công nghệ này hoàn toàn an toàn trong các khu vực có các hợp chất dễ cháy nổ trong khí quyển mà nếu dùng cáp truyền thông điện, các sự cố cáp có thể kích nổ chúng.</p>
+
+<p>Sợi quang cũng có một số hạn chế đặc thù khi so sánh với cáp điện, bao gồm:</p>
+
+<ul>
+<li>Cần tránh bán kính uốn cong (bend radius) quá hẹp đối với cáp quang</li>
+<li>Các điểm kết nối phải cực kỳ sạch sẽ</li>
+<li>Cần có dụng cụ và kỹ năng chuyên dụng để lắp đặt và bảo trì</li>
+<li>Thiết bị kiểm tra đắt tiền</li>
+</ul>
+
+<p>Mặc dù các loại cáp tín hiệu “đường dây truyền dẫn” (transmission line) bằng điện cũng phải tránh các khúc uốn gắt và các điểm gián đoạn khác do lắp đặt chật hẹp, yêu cầu này đặc biệt khắt khe đối với sợi quang (vì những lý do sẽ được giải thích sau trong mục này). Vì các mối nối sợi-với-sợi bao gồm thủy tinh ép sát vào thủy tinh, sự hiện diện của dù chỉ những tạp chất cực nhỏ như hạt bụi cũng có thể làm hỏng đầu nối cáp quang nếu chúng không được làm sạch<sup>20</sup> trước khi cắm vào. Việc cắt, chuẩn bị và bấm đầu (terminating) cáp quang đòi hỏi bộ dụng cụ và kỹ năng chuyên biệt riêng, và không phải không có những mối nguy hiểm đặc thù<sup>21</sup>. Cuối cùng, thiết bị thử nghiệm cần thiết để kiểm tra tính toàn vẹn của một đường truyền quang cũng mang tính chuyên dụng tương tự và thường khá đắt đỏ.</p>
+
+<aside class="footnote">
+<p><sup>20</sup>Kỹ thuật viên làm việc với sợi quang thường mang theo bình khí nén thổi bụi hoặc khí khác để làm sạch đầu nối và ổ cắm trước khi ghép hai bộ phận này lại với nhau.</p>
+<p><sup>21</sup>Nguy hiểm hàng đầu là khả năng các mảnh sợi quang đâm vào cơ thể, nơi những “mảnh dăm” trong suốt như vậy gần như không thể tìm thấy và gắp ra được.</p>
+</aside>
+
+<a class="page-marker" id="p632" href="../liii.pdf#page=659" target="_blank" rel="noopener" title="Mở trang gốc PDF 659 (Trang sách 632) trong liii.pdf">Trang 632 ↗ PDF</a>
+
+<h3 id="s-8-4-2">8.4.2 Các ứng dụng cảm biến dùng sợi quang (Fiber optic sensing applications)</h3>
+
+<p>Tuy nhiên, sợi quang còn tìm thấy nhiều ứng dụng vượt ra ngoài việc thay thế cáp dữ liệu điện tử, điều này có nghĩa là chúng sẽ ngày càng hiện diện nhiều hơn trong lĩnh vực đo lường công nghiệp, vượt xa vai trò chỉ là cáp truyền thông dữ liệu nối tiếp. Một số bộ chuyển đổi tín hiệu quá trình công nghiệp (industrial process transmitter) sử dụng sợi quang để truyền và nhận ánh sáng giữa mạch điện tử của bộ chuyển đổi và một phần tử cảm biến sơ cấp dựa trên nguyên lý quang học (optically-based primary sensing element). Thiết bị này có thể đơn giản như một công tắc tiệm cận không tiếp xúc (non-contact proximity switch) sử dụng ánh sáng để phát hiện sự có mặt của một vật thể trong khe hở giữa hai đầu sợi quang, hoặc tinh vi như một máy phân tích hóa chất (chemical analyzer) dựa vào sự hấp thụ các bước sóng ánh sáng cụ thể để phát hiện sự có mặt của một chất hóa học trong dung dịch.</p>
+
+<a class="page-marker" id="p633" href="../liii.pdf#page=660" target="_blank" rel="noopener" title="Mở trang gốc PDF 660 (Trang sách 633) trong liii.pdf">Trang 633 ↗ PDF</a>
+
+<h4>Cảm biến lưu lượng kế tuabin (Turbine flowmeter sensing)</h4>
+
+<p>Một ví dụ về ứng dụng chuyên biệt của sợi quang được minh họa trong bức ảnh dưới đây về một lưu lượng kế chất lỏng kiểu bánh guồng (paddlewheel-style liquid flowmeter) sử dụng một cặp sợi quang để dẫn ánh sáng tới và đi khỏi cụm bánh guồng, trong đó bánh guồng đang quay đóng vai trò “cắt” (chop) chùm tia sáng và qua đó biểu diễn lưu lượng chất lỏng dưới dạng tần số của các xung ánh sáng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0660_f01"><img src="../assets/images/ch08/p0660_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 633" /><figcaption>Hình minh họa — Trang sách 633</figcaption></figure>
+
+<p>Góc nhìn từ đầu mút của hai sợi quang được thể hiện trong bức ảnh tiếp theo. Khi được lắp đặt thành một hệ thống hoàn chỉnh, hai sợi quang này sẽ cắm vào một thiết bị truyền tín hiệu lưu lượng (flow transmitter), thiết bị này phát một chùm ánh sáng liên tục qua một sợi và thu nhận tín hiệu ánh sáng dạng xung phản hồi từ bánh guồng qua sợi còn lại:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0660_f02"><img src="../assets/images/ch08/p0660_f02.png" loading="lazy" alt="Hình minh họa — Trang sách 633" /><figcaption>Hình minh họa — Trang sách 633</figcaption></figure>
+
+<a class="page-marker" id="p634" href="../liii.pdf#page=661" target="_blank" rel="noopener" title="Mở trang gốc PDF 661 (Trang sách 634) trong liii.pdf">Trang 634 ↗ PDF</a>
+
+<h4>Đo nhiệt độ bằng giao thoa kế Fabry-Perot (Fabry-Perot interferometry temperature measurement)</h4>
+
+<p>Một ví dụ khác về ứng dụng chuyên biệt của sợi quang là đo nhiệt độ cao bằng phương pháp giao thoa kế Fabry-Perot (Fabry-Perot interferometry). Công nghệ này sử dụng một đĩa nhỏ, mỏng bằng tinh thể sapphire làm cảm biến nhiệt độ. Độ dày của đĩa này cũng như tốc độ ánh sáng truyền qua sapphire đều phụ thuộc vào nhiệt độ, có nghĩa là một photon<sup>22</sup> ánh sáng chiếu vào mặt trước của đĩa sẽ phản xạ từ mặt sau của đĩa và quay trở lại nguồn phát tại các thời điểm khác nhau tùy thuộc vào nhiệt độ của đĩa. Trong một thiết bị giao thoa kế Fabry-Perot, “độ dày quang học” (optical thickness) của đĩa sapphire được đo bằng cách phát một chùm ánh sáng trắng liên tục tới đĩa và thu nhận ánh sáng phản xạ từ đĩa thông qua một sợi quang duy nhất; sự giao thoa quang học (optical interference) tạo ra từ chùm tia tới và chùm tia phản xạ biểu thị nhiệt độ của đĩa. Phương pháp đo nhiệt độ mới mẻ này cho thấy nhiều triển vọng đối với một số ứng dụng quá trình công nghiệp đầy thách thức, chẳng hạn như đo nhiệt độ cao bên trong các lò khí hóa than tạo xỉ (slagging coal gasifier) được sử dụng để chiết xuất hiệu quả năng lượng và nguyên liệu hóa chất từ than đá:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0661_f01"><img src="../assets/images/ch08/p0661_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 634" /><figcaption>Hình minh họa — Trang sách 634</figcaption></figure>
+
+<aside class="footnote">
+<p><sup>22</sup>Một “photon” là một lượng tử năng lượng ánh sáng được biểu diễn dưới dạng hạt, có quy mô tương đương như một electron. Không hoàn toàn thỏa đáng nếu mô tả ánh sáng chỉ gồm các sóng hoặc chỉ gồm các hạt, bởi vì ánh sáng có xu hướng biểu hiện tính chất của cả hai. Thực tế, điều này cũng đúng với bất kỳ hạt hạ nguyên tử nào (chẳng hạn như electron): trong những điều kiện nhất định, các hạt này hành xử như những khối vật chất, và trong những điều kiện khác, chúng có xu hướng hành xử như sóng năng lượng điện từ. Lưỡng tính sóng-hạt (particle-wave duality) này nằm ở trọng tâm của vật lý lượng tử, và tiếp tục là một bí ẩn mang tính triết học đơn giản vì hành vi này thách thức các khái niệm vĩ mô mà chúng ta vốn quen sử dụng khi mô hình hóa thế giới tự nhiên.</p>
+</aside>
+
+<a class="page-marker" id="p635" href="../liii.pdf#page=662" target="_blank" rel="noopener" title="Mở trang gốc PDF 662 (Trang sách 635) trong liii.pdf">Trang 635 ↗ PDF</a>
+
+<h4>Đo oxy hòa tan (Dissolved oxygen measurement)</h4>
+
+<p>Một ví dụ nữa về ứng dụng chuyên biệt của sợi quang là đo oxy hòa tan (dissolved oxygen) trong dung dịch nước bằng phương pháp dập tắt phát quang động (dynamic luminescence quenching) hay dập tắt huỳnh quang (fluorescence quenching). Công nghệ này sử dụng một lớp vật liệu rắn mỏng chứa các phân tử có khả năng phát huỳnh quang<sup>23</sup> ánh sáng đỏ khi được chiếu sáng bởi ánh sáng khả kiến có bước sóng ngắn hơn (thường là màu xanh lục hoặc xanh lam). Các phân tử oxy có mặt trong dung dịch lỏng có xu hướng liên kết với các phân tử phát huỳnh quang trong cảm biến và ức chế hiện tượng huỳnh quang đó, từ đó cung cấp một phương thức để đo nồng độ oxy gần cảm biến: lượng \(\text{O}_2\) hòa tan trong dung dịch càng ít thì cường độ huỳnh quang càng mạnh (tức là thu được nhiều ánh sáng đỏ hơn, trong khoảng thời gian dài hơn); lượng \(\text{O}_2\) càng nhiều thì huỳnh quang càng yếu. Sợi quang dẫn truyền cả ánh sáng tới (xanh lục hoặc xanh lam) và ánh sáng phản hồi (đỏ) giữa phần tử cảm biến ngâm ướt và mạch điện tử xử lý tín hiệu.</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0662_f01"><img src="../assets/images/ch08/p0662_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 635" /><figcaption>Hình minh họa — Trang sách 635</figcaption></figure>
+
+<p>Trong cả hai loại cảm biến giao thoa kế Fabry-Perot và dập tắt huỳnh quang, chức năng của cáp quang là tách biệt về mặt vật lý phần tử cảm biến khỏi bộ chuyển đổi tín hiệu điện tử tinh vi và dễ hư hỏng vốn cần thiết để diễn giải tín hiệu quang thành phép đo biến quá trình (process variable).</p>
+
+<aside class="footnote">
+<p><sup>23</sup>Huỳnh quang (fluorescence) là hiện tượng một chất phát ra photon có bước sóng dài (năng lượng thấp) khi bị “kích thích” bởi một photon có bước sóng ngắn (năng lượng cao). Có lẽ ví dụ quen thuộc nhất về huỳnh quang là khi một số vật liệu phát ra ánh sáng khả kiến khi tiếp xúc với tia cực tím vốn vô hình đối với mắt người. Ví dụ về huỳnh quang được đề cập ở đây trong cảm biến oxy hòa tan tình cờ sử dụng hai màu (bước sóng) khác nhau của ánh sáng khả kiến, nhưng nguyên lý cơ bản là hoàn toàn giống nhau.</p>
+</aside>
+
+<a class="page-marker" id="p636" href="../liii.pdf#page=663" target="_blank" rel="noopener" title="Mở trang gốc PDF 663 (Trang sách 636) trong liii.pdf">Trang 636 ↗ PDF</a>
+
+<h4>Phát hiện hồ quang điện (Arc flash detection)</h4>
+
+<p>Có ít nhất một ứng dụng mà trong đó bản thân sợi quang chính là phần tử cảm biến: phát hiện hồ quang điện (arc flash detection) bên trong các tủ thiết bị đóng cắt cao thế (high-voltage switchgear cabinet). “Hồ quang điện” (arc flash) là hiện tượng phát sinh nhiệt và ánh sáng cường độ cực lớn tại một tia hồ quang điện dòng lớn, đặc biệt là hồ quang pha-với-pha giữa các dây dẫn điện lực nơi có rất ít điện trở mạch để giới hạn dòng sự cố. Thiết bị đóng cắt cao thế được chế tạo sao cho có thể dập tắt hồ quang vốn phát sinh bình thường tại các tiếp điểm trong mỗi chu kỳ “mở” mạch, nhưng một số sự cố nhất định bên trong thiết bị đóng cắt có thể làm vô hiệu hóa chức năng dập hồ quang này. Trong những trường hợp như vậy, nguy cơ hư hại thiết bị cũng như mối đe dọa đối với sức khỏe và tính mạng con người là vô cùng nghiêm trọng.</p>
+
+<p>Nếu một sợi quang trần (bare optical fiber, không có lớp vỏ bọc) được bố trí thích hợp bên trong một tủ thiết bị đóng cắt, sự cố hồ quang điện sẽ truyền vào sợi quang một lượng ánh sáng đủ lớn để một phần ánh sáng đó được phát hiện ở đầu xa, nơi sợi quang nối vào bộ thu nhạy sáng (light-sensitive receiver). Vì bản thân sợi quang không dẫn điện, nên hoàn toàn không có nguy cơ dẫn tia hồ quang cao thế ngược về bộ thu này. Trong khi đó, bộ thu có nhiệm vụ ra lệnh cho bất kỳ thiết bị đóng cắt “phía thượng nguồn” (upstream switchgear) nào tác động cắt mạch khi phát hiện sự cố hồ quang. Việc phát hiện sớm hồ quang điện bằng phương pháp quang học thay vì phát hiện trễ theo thời gian đối với cùng sự cố đó bằng bảo vệ quá dòng (overcurrent) hoặc mất cân bằng dòng (current-imbalance) giúp cô lập tủ đóng cắt bị sự cố khỏi lưới điện nhanh hơn rất nhiều, vừa hạn chế hư hỏng thiết bị vừa hạn chế nguy cơ thương tích hoặc tử vong.</p>
+
+<a class="page-marker" id="p637" href="../liii.pdf#page=664" target="_blank" rel="noopener" title="Mở trang gốc PDF 664 (Trang sách 637) trong liii.pdf">Trang 637 ↗ PDF</a>
+
+<h3 id="s-8-4-3">8.4.3 Cấu tạo cáp quang (Fiber optic cable construction)</h3>
+
+<p>Các sợi quang cấp truyền thông (communication-grade optical fibers) được chế tạo từ thủy tinh silica nung chảy (fused silica - SiO<sub>2</sub>) có độ tinh khiết đặc biệt cao<sup>24</sup>. Một sợi thủy tinh đơn lẻ như vậy được gọi là “lõi” (core), đóng vai trò như một ống dẫn sóng (waveguide) cho ánh sáng. Lõi được bao quanh bởi một lớp thủy tinh khác gọi là “lớp bọc” (cladding) có chiết suất (index of refraction)<sup>25</sup> khác biệt, cần thiết để “định hướng” phần lớn năng lượng quang đi qua lõi và ngăn chặn sự “rò rỉ” công suất quang (optical power) ra khỏi cáp. Các lớp nhựa và vật liệu bổ sung khác bao quanh cụm lõi/lớp bọc tạo màu sắc (để nhận diện từng sợi trong cáp nhiều sợi), bảo vệ chống mài mòn và tăng độ bền kéo (tensile strength) để cáp không bị hư hại khi kéo qua ống luồn cáp (conduit).</p>
+
+<p>Mục đích của việc chế tạo cáp quang có lõi và lớp bọc với chiết suất khác nhau (tức là tốc độ ánh sáng khác nhau) là để khai thác hiện tượng gọi là phản xạ toàn phần (total internal reflection), qua đó các tia sáng phản xạ lại tại mặt phân cách giữa lõi và lớp bọc nhằm ngăn chúng thoát ra ngoài lõi một cách ngoài ý muốn tại bất kỳ điểm nào dọc theo chiều dài sợi quang.</p>
+
+<p>Khi ánh sáng đi qua mặt phân cách giữa hai vật liệu có tốc độ truyền sáng khác nhau, chùm tia sáng sẽ bị khúc xạ theo hàm của hai tốc độ đó, được mô tả bởi Định luật Snell (Snell’s Law):</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0664_f01"><img src="../assets/images/ch08/p0664_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 637" /><figcaption>Hình minh họa — Trang sách 637</figcaption></figure>
+
+<p>Định luật Snell liên hệ giữa sin của góc tới (incident angle) và sin của góc khúc xạ (refracted angle) theo tỷ lệ tốc độ ánh sáng trong mỗi vật liệu; vật liệu có tốc độ ánh sáng lớn nhất (tức giá trị chiết suất thấp nhất) sẽ tạo ra góc lớn nhất khi đo từ đường pháp tuyến vuông góc với mặt phân cách:</p>
+
+\[\frac{\sin \theta_1}{v_1} = \frac{\sin \theta_2}{v_2}\]
+
+<aside class="footnote">
+<p><sup>24</sup>Các tạp chất như kim loại và nước được kiểm soát ở mức nhỏ hơn 1 phần tỷ (part per billion - ppb) trong thủy tinh cấp sợi quang hiện đại.</p>
+<p><sup>25</sup>“Chiết suất” (index of refraction, ký hiệu \(n\)) của bất kỳ chất nào là tỷ số giữa tốc độ ánh sáng trong chân không (\(c\)) so với tốc độ ánh sáng truyền qua chất đó (\(v\)): \(n = \frac{c}{v}\). Đối với mọi vật chất, giá trị này luôn lớn hơn 1 (nghĩa là tốc độ ánh sáng luôn lớn nhất trong chân không, ở mức 299792458 mét/giây hoặc 186282.4 dặm/giây). Do đó, chiết suất đối với một chất trong suốt về mặt quang học tương tự như nghịch đảo của hệ số vận tốc (velocity factor) ở đường dây truyền tải điện (electrical transmission line), nơi độ điện thẩm (permittivity) và độ từ thẩm (permeability) của vật liệu cáp làm chậm sự lan truyền của điện trường và từ trường dọc theo cáp.</p>
+</aside>
+
+<a class="page-marker" id="p638" href="../liii.pdf#page=665" target="_blank" rel="noopener" title="Mở trang gốc PDF 665 (Trang sách 638) trong liii.pdf">Trang 638 ↗ PDF</a>
+
+<p>Theo Định luật Snell, sẽ tồn tại một góc tới hạn (critical angle) mà tại đó tia sáng tới sẽ khúc xạ theo phương song song với mặt phân cách. Vượt quá góc tới hạn này, tia sáng lý tưởng sẽ phản xạ hoàn toàn khỏi mặt phân cách và không bao giờ đi vào vật liệu thứ hai. Đây chính là điều kiện phản xạ toàn phần, và là điều chúng ta mong muốn ở một sợi quang trong đó lõi là vật liệu thứ nhất và lớp bọc là vật liệu thứ hai:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0665_f01"><img src="../assets/images/ch08/p0665_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 638" /><figcaption>Hình minh họa — Trang sách 638</figcaption></figure>
+
+<p>Cả lõi và lớp bọc của sợi quang đều được chế tạo từ cùng một vật liệu nền là silica nung chảy siêu tinh khiết, nhưng được “pha tạp” (doped) bằng các tạp chất chuyên biệt nhằm làm thay đổi chiết suất của từng phần (tăng chiết suất của lõi để giảm vận tốc ánh sáng trong lõi và giảm chiết suất của lớp bọc để tăng vận tốc ánh sáng trong lớp bọc).</p>
+
+<p>Đường kính của lõi và lớp bọc thay đổi tùy theo loại sợi quang, nhưng một số kích thước tiêu chuẩn đã hình thành trong ngành công nghiệp, mỗi loại được quy định bằng đường kính lõi đứng trước đường kính lớp bọc tính theo đơn vị micron (phần triệu mét). Một tiêu chuẩn sợi quang phổ biến tại Hoa Kỳ là 62.5/125 (đường kính lõi 62.5 micron, đường kính lớp bọc 125 micron), và tại châu Âu là 50/125. Một số đường kính lõi/lớp bọc tiêu chuẩn ít phổ biến hơn<sup>26</sup> bao gồm 85/125 và 100/140.</p>
+
+<aside class="footnote">
+<p><sup>26</sup>Tất cả các kích thước này đều đề cập đến sợi thủy tinh. Sợi quang nền nhựa cũng được sản xuất, với đường kính lõi lớn hơn nhiều để bù lại suy hao quang học lớn hơn nhiều khi truyền qua nhựa so với qua thủy tinh siêu tinh khiết. Một tiêu chuẩn sợi quang nhựa (plastic optical fiber - POF) điển hình được quy định với đường kính lõi 980 micron và đường kính lớp bọc 1000 micron (1 milimét)!</p>
+</aside>
+
+<a class="page-marker" id="p639" href="../liii.pdf#page=666" target="_blank" rel="noopener" title="Mở trang gốc PDF 666 (Trang sách 639) trong liii.pdf">Trang 639 ↗ PDF</a>
+
+<p>Để dễ hình dung về kích thước vật lý của lõi sợi quang, bức ảnh dưới đây cho thấy mặt đầu của một đầu nối cáp quang kiểu “ST” dùng cho cáp 50/125 micron, được cầm trên tay tôi. Một nguồn sáng LED xanh lục đang chiếu vào đầu kia của sợi cáp này, chấm nhỏ màu xanh lục nhìn thấy ở chính giữa đầu nối ST cho thấy đường kính của lõi 50 micron:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0666_f01"><img src="../assets/images/ch08/p0666_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 639" /><figcaption>Hình minh họa — Trang sách 639</figcaption></figure>
+
+<p>Một số lớp vật liệu khác phải được bọc thêm bên ngoài lõi và lớp bọc để tạo thành một sợi quang bền chắc. Một lớp vỏ nhựa (plastic jacket) có đường kính điển hình 250 micron (0.25 mm) bao phủ lớp bọc và đóng vai trò làm nền để mã hóa màu cho sợi quang. Cấu trúc ba lớp gồm lõi, lớp bọc và lớp vỏ nhựa này được biết đến trong ngành với tên gọi Sợi quang phủ sơ cấp (Primary Coated Optical Fiber - PCOF).</p>
+
+<p>PCOF vẫn còn quá mỏng manh cho các ứng dụng của người dùng cuối, vì vậy một lớp nhựa khác thường được bọc thêm (đường kính 900 micron) để tạo thành Sợi quang phủ thứ cấp (Secondary Coated Optical Fiber - SCOF). Khi được quấn thêm sợi thủy tinh hoặc sợi Kevlar quanh lớp vỏ thứ cấp để tăng độ bền kéo, cùng một lớp vỏ ngoài bằng nhựa PVC bảo vệ chống mài mòn, sợi cáp trở nên phù hợp để sử dụng trong nhà. Các loại cáp dùng ngoài trời, chôn trực tiếp dưới đất (direct burial) và cáp ngầm dưới biển thường có dạng các bó sợi PCOF được đóng gói bên trong một lớp vỏ bọc cực kỳ chắc chắn kèm các sợi kim loại chịu lực kéo. Đôi khi một vật liệu dạng gel được sử dụng để đệm giữa các sợi quang bên trong vỏ bọc cáp.</p>
+
+<a class="page-marker" id="p640" href="../liii.pdf#page=667" target="_blank" rel="noopener" title="Mở trang gốc PDF 667 (Trang sách 640) trong liii.pdf">Trang 640 ↗ PDF</a>
+
+<h3 id="s-8-4-4">8.4.4 Sợi quang đa mode và đơn mode (Multi-mode and single-mode optical fibers)</h3>
+
+<p>Trong bất kỳ loại ống dẫn sóng nào – quang học, điện học, hay thậm chí âm học (âm thanh) – năng lượng tín hiệu đều có thể lan truyền dọc theo ống dẫn sóng theo nhiều phương hướng khác nhau. Điều này đúng đối với các sợi quang có đường kính lõi tương đối lớn<sup>27</sup> so với bước sóng ánh sáng: sẽ có nhiều đường đi thay thế để ánh sáng truyền dọc theo chiều dài lõi sợi. Các sợi quang có đường kính lõi từ 50 micron trở lên được gọi là sợi quang đa mode (multi-mode fibers), bởi vì nhiều đường truyền độc lập, hay các “mode” ánh sáng, có thể tồn tại trong bề rộng của lõi.</p>
+
+<p>Nếu lõi của sợi quang được chế tạo đủ nhỏ so với bước sóng ánh sáng sử dụng, sợi quang sẽ chỉ hỗ trợ một “mode” hoặc một đường truyền duy nhất dọc theo lõi của nó. Sợi như vậy được gọi là sợi đơn mode (single-mode). Lõi sợi đơn mode thường có đường kính dao động từ 4 đến 10 micron, trong đó phổ biến là 8 micron.</p>
+
+<p>Mục đích của sợi quang đơn mode là tránh một vấn đề gọi là tán sắc mode (modal dispersion). Khi nhiều “mode” ánh sáng lan truyền dọc theo chiều dài sợi quang, chúng không có cùng quãng đường đi. Nói cách khác, một số mode thực tế đi theo đường thẳng hơn (và trực tiếp hơn) dọc theo lõi sợi so với các mode khác. Lý do khiến điều này trở thành vấn đề là vì hiện tượng đó làm sai lệch tính toàn vẹn của các xung tốc độ cao (tức là xung có chu kỳ ngắn). Một minh họa phóng đại về vấn đề này được trình bày dưới đây, cho thấy chiều dài đường đi tương đối của ba tia sáng khác nhau, mỗi tia đi vào lõi sợi ở một góc hơi khác nhau. Tia sáng gần song song nhất với đường tâm lõi tìm được “mode” ngắn nhất tới đầu kia của sợi và đến nơi trong khoảng thời gian ngắn nhất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0667_f01"><img src="../assets/images/ch08/p0667_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 640" /><figcaption>Hình minh họa — Trang sách 640</figcaption></figure>
+
+<p>Thời gian (Time)</p>
+
+<p>Thời gian (Time)</p>
+
+<p>Với việc các “mode” ánh sáng khác nhau từ cùng một xung tới lại đến nơi vào các thời điểm khác nhau, xung ánh sáng thu được ở đầu ra của sợi quang sẽ không còn giữ được dạng “sóng vuông” (square-wave) sắc nét nữa. Thay vào đó, xung sẽ bị “trải rộng” (smeared) theo thời gian, chiếm một khoảng thời gian lớn hơn. Điều này tạo ra một giới hạn băng thông (bandwidth limit) trên sợi quang, vì sẽ có một tần số xung tối đa mà tại đó các xung liền kề bắt đầu hòa lẫn vào nhau và không thể phân biệt được nữa. Chiều dài sợi quang càng lớn thì sự tán sắc này càng rõ rệt. Vấn đề này thể hiện rõ nhất trong các ứng dụng có chiều dài sợi quang rất lớn (hàng trăm dặm) và tốc độ dữ liệu rất cao (hàng trăm megahertz). Vì vậy, đây là một vấn đề đáng kể đối với các tuyến cáp trục truyền dữ liệu (data trunk cables) đường dài như loại dùng cho lưu lượng internet xuyên lục địa và liên lục địa.</p>
+
+<aside class="footnote">
+<p><sup>27</sup>Một kích thước lõi phổ biến cho sợi quang “đa mode” là 50 micron, tức 50 micrômét. Nếu sử dụng bước sóng 1310 nanômét (1.31 micron), đường kính của lõi sẽ bằng \(\frac{50}{1.31}\) hay lớn hơn 38 lần bước sóng.</p>
+</aside>
+
+<a class="page-marker" id="p641" href="../liii.pdf#page=668" target="_blank" rel="noopener" title="Mở trang gốc PDF 668 (Trang sách 641) trong liii.pdf">Trang 641 ↗ PDF</a>
+
+<p>Sợi quang đơn mode khắc phục hoàn toàn vấn đề này bằng cách loại bỏ<sup>28</sup> nhiều mode bên trong lõi sợi. Khi chỉ có một mode (đường truyền) duy nhất để ánh sáng đi qua, sẽ chỉ có duy nhất một khoảng cách truyền ánh sáng từ đầu này sang đầu kia của sợi quang. Do đó, mọi phần của xung ánh sáng tới đều có thời gian truyền như nhau, và xung ánh sáng đến đầu xa của cáp mà không bị tán sắc mode:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0668_f01"><img src="../assets/images/ch08/p0668_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 641" /><figcaption>Hình minh họa — Trang sách 641</figcaption></figure>
+
+<p>Thời gian (Time)</p>
+
+<p>Thời gian (Time)</p>
+
+<p>Như bạn có thể hình dung, sợi quang đơn mode khó hàn nối (splice) hơn sợi đa mode, vì đường kính lõi nhỏ hơn khiến dung sai cho sai số căn chỉnh ít đi.</p>
+
+<p>Một giải pháp dung hòa cho vấn đề tán sắc mode ở sợi đa mode là chế tạo thủy tinh lõi có chiết suất biến thiên (graded index of refraction) thay vì chiết suất đồng nhất. Điều này có nghĩa là nồng độ chất pha tạp trong thủy tinh thay đổi từ tâm lõi ra đến đường kính ngoài của lõi nơi tiếp giáp với lớp bọc. Kết quả của sự biến thiên này là các mode truyền gần đường tâm lõi nhất sẽ gặp tốc độ ánh sáng chậm hơn (tức chiết suất lớn hơn) so với các mode gần mép ngoài của lõi, nghĩa là sự chênh lệch thời gian truyền từ mode này sang mode khác sẽ ít rõ rệt hơn so với sợi “chiết suất bậc” (step-index) thông thường. Tất nhiên, điều này cũng đồng nghĩa với việc sợi quang chiết suất biến thiên (graded-index) có chi phí sản xuất đắt hơn sợi quang chiết suất bậc.</p>
+
+<aside class="footnote">
+<p><sup>28</sup>Cách trực tiếp nhất để chế tạo sợi quang đơn mode là sản xuất nó với lõi mảnh hơn. Tuy nhiên, điều này cũng có thể đạt được bằng cách tăng bước sóng của ánh sáng sử dụng! Hãy nhớ rằng yếu tố khiến sợi quang đơn mode chỉ có một mode là đường kính lõi của nó tương quan với bước sóng ánh sáng. Đối với bất kỳ sợi quang nào đều tồn tại một bước sóng cắt (cutoff wavelength) mà trên mức đó nó sẽ hoạt động ở chế độ đơn mode và dưới mức đó nó sẽ hoạt động ở chế độ đa mode. Tuy nhiên, có những giới hạn thực tế về việc bước sóng ánh sáng có thể kéo dài đến mức nào trước khi gặp phải các vấn đề khác, do đó sợi quang đơn mode cho các bước sóng ánh sáng tiêu chuẩn được chế tạo bằng cách làm cáp có đường kính lõi đặc biệt nhỏ.</p>
+</aside>
+
+<a class="page-marker" id="p642" href="../liii.pdf#page=669" target="_blank" rel="noopener" title="Mở trang gốc PDF 669 (Trang sách 642) trong liii.pdf">Trang 642 ↗ PDF</a>
+
+<h3 id="s-8-4-5">8.4.5 Đầu nối, đi dây và an toàn cáp quang (Fiber optic cable connectors, routing, and safety)</h3>
+
+<p>Một trong những kiểu đầu nối sợi quang đơn (single-fiber connector) phổ biến nhất là loại được gọi là kiểu “ST”, sử dụng ống khóa xoay một phần tư vòng (quarter-turn locking barrel) để cố định đầu nối vào ổ cắm tương ứng:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0669_f01"><img src="../assets/images/ch08/p0669_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 642" /><figcaption>Hình minh họa — Trang sách 642</figcaption></figure>
+
+<p>Các dây nhảy truyền thông (communication patch cable) như loại minh họa ở trên đi theo cặp sợi quang, một sợi để thu (receiving) và một sợi để phát (transmitting). Lưu ý cách các ống bọc nhựa giảm lực căng (strain-relief grip) nằm giữa thân kim loại của mỗi đầu nối và từng sợi cáp vỏ màu cam được mã hóa màu (một màu trắng, một màu đen) để dễ dàng nhận biết tại mỗi đầu cáp.</p>
+
+<p>Một kiểu đầu nối cũ hơn, dựa trên loại dùng để nối các cáp đồng trục (coaxial cable) cỡ nhỏ với nhau, là kiểu “SMA”, sử dụng ống có ren (threaded barrel) để khóa cố định từng sợi quang. Các đầu nối kiểu SMA rất chắc chắn, nhưng việc lắp vào và tháo ra rất tốn công do bước ren của ống khóa rất mịn và theo đó đòi hỏi phải xoay ống khóa nhiều vòng (so với chỉ một phần tư vòng xoay của ống khóa ở đầu nối ST).</p>
+
+<p>Do các dây nhảy truyền thông thường có hai sợi quang (một sợi cho mỗi chiều truyền dữ liệu), nhiều kiểu đầu nối đã ra đời để phù hợp với các cặp sợi quang. Một trong số đó là đầu nối gọi là “SC”, với một cặp phích cắm đặt cạnh nhau chứa hai sợi quang song đôi (twin optical fibers).</p>
+
+<p>Việc bấm đầu (terminating) một đoạn cáp quang trần gồm nhiều sợi bằng các đầu nối riêng lẻ là một quy trình tốn nhiều thời gian, đòi hỏi kỹ thuật viên phải tách bó từng sợi riêng biệt, tuốt lớp vỏ bọc ngoài (jacketing) của mỗi sợi để lộ phần lõi (core) và lớp bọc phản xạ (cladding), cắt vát chính xác (cleave) từng sợi thủy tinh để tạo mặt đầu phẳng, và cuối cùng là đưa vào rồi cố định từng sợi vào đầu nối tương ứng của nó. Các đầu nối sợi quang điển hình sử dụng hệ thống gắn kết bằng keo nóng chảy (“hot-melt”) hoặc keo epoxy hóa học (chemical epoxy), trong đó keo bám vào các sợi gia cường chịu kéo (strain-relief fiber) của cáp để đảm bảo độ bền kéo (tensile strength), còn sợi thủy tinh ở tâm nhô ra qua một lỗ nhỏ tại chính giữa mũi đầu nối. Phần sợi thủy tinh nhô ra này phải được cắt gọn cẩn thận và đánh bóng (polished) để tạo thành một mặt đầu phẳng phù hợp cho việc tiếp xúc với một sợi quang khác được căn thẳng hàng vào tâm của nó.</p>
+
+<p>Các sợi quang có thể được nối (spliced) ở khoảng giữa của một tuyến cáp, mặc dù cần tránh thực hành này bất cứ khi nào có thể. Nếu là sợi quang đa chế độ (multi-mode), việc nối có thể được thực hiện bằng các đầu nối đối đầu (“butt” connector)</p>
+
+<a class="page-marker" id="p643" href="../liii.pdf#page=670" target="_blank" rel="noopener" title="Mở trang gốc PDF 670 (Trang sách 643) trong liii.pdf">Trang 643 ↗ PDF</a>
+
+<p>nhưng suy hao công suất (power loss) có thể ở mức không thể chấp nhận được. Một cách khác, các sợi quang đã tuốt vỏ có thể được luồn vào hai đầu của một ống đường kính nhỏ chứa đầy gel có cùng chiết suất (index of refraction) với thủy tinh làm lõi, nhằm “dẫn” ánh sáng từ lõi sợi quang này sang lõi sợi quang kia với mức suy hao nhỏ nhất có thể.</p>
+
+<p>Một kỹ thuật rất tốt thường được áp dụng cho sợi quang đơn chế độ (single-mode fiber) là hàn nối nóng chảy (fusion splicing), trong đó hai đầu sợi quang đơn chế độ thực sự được nung chảy dính liền với nhau bằng hồ quang điện (electric arc) sao cho chúng tạo thành một sợi thủy tinh liền mạch duy nhất. Việc căn chỉnh các sợi quang trước khi hàn được thực hiện dưới kính hiển vi, và thường có sự hỗ trợ của một nguồn sáng ở một đầu và một máy đo công suất quang (optical power meter) ở đầu kia để đưa ra phép đo định lượng về độ chính xác căn chỉnh. Khi hai sợi quang đã được căn chỉnh sát nhất có thể, hồ quang điện được phóng ra để làm nóng chảy hai sợi lại với nhau, tạo thành một sợi duy nhất. Hàn nối nóng chảy là phương pháp được lựa chọn hàng đầu cho các tuyến cáp sợi quang đơn chế độ đi xa, nơi suy hao công suất thấp và độ toàn vẹn cao của mối nối là những yếu tố tối quan trọng.</p>
+
+<p>Khi rải sợi quang trong máng cáp (wire tray), kéo qua ống luồn dây cứng (rigid conduit), hoặc sắp xếp trong các tủ/bảng đấu nối (connection panel), một yếu tố vật lý quan trọng cần xem xét là phải duy trì bán kính uốn cong tối thiểu (minimum bend radius)<sup>29</sup> tại mọi điểm dọc theo chiều dài sợi quang. Điều này rất quan trọng vì các đoạn uốn gắt sẽ làm ánh sáng bị “rò rỉ” ra khỏi lõi sợi quang vào lớp cladding, nơi ánh sáng sau đó có thể thoát hẳn ra ngoài cáp. Một đoạn uốn cong gắt trên sợi quang sẽ làm góc giữa tia sáng và mặt phân cách lõi/cladding đạt tới điểm tới hạn (critical point) mà tại đó hiện tượng phản xạ toàn phần (total internal reflection) không còn xảy ra nữa:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0670_f01"><img src="../assets/images/ch08/p0670_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 643" /><figcaption>Hình minh họa — Trang sách 643</figcaption></figure>
+
+<p>Sự rò rỉ ánh sáng từ sợi quang có thể rất rõ rệt nếu chỗ uốn đủ gắt. Trên loại cáp lắp đặt trong nhà, khi sử dụng ánh sáng laser nhìn thấy được (visible laser light), bạn thực sự có thể nhìn thấy ánh sáng “rò rỉ” xuyên qua lớp vỏ PVC bên ngoài của sợi cáp!</p>
+
+<p>Các hộp đấu nối (junction box) và bảng đấu nối nơi cuộn phần cáp quang dư thừa thường được trang bị sẵn các khuôn nhựa để uốn các vòng cáp quanh đó, với bán kính của khuôn nhựa lớn hơn giá trị bán kính uốn cong tối thiểu theo thông số kỹ thuật của nhà sản xuất.</p>
+
+<p>Một lỗi phổ biến làm vi phạm yêu cầu về bán kính uốn cong tối thiểu là khi dùng dây thít nhựa (cable tie) để neo giữ cáp quang vào một bề mặt cứng nào đó chẳng hạn như máng cáp hoặc trụ tủ điện. Chỗ gập gắt do lực căng của dây thít nhựa siết chặt vào cáp quang tạo ra sẽ dễ dàng vượt quá giới hạn bán kính uốn cong tối thiểu của sợi cáp đó, gây rò rỉ ánh sáng và dẫn đến các sự cố về hiệu năng. Vì vậy, một quy tắc lắp đặt tốt đối với cáp quang là luôn để dây thít nhựa đủ lỏng sao cho chúng không bóp chặt vào cáp.</p>
+
+<aside class="footnote">
+<p><sup>29</sup> Thông thường khoảng vài inch đối với sợi quang đa chế độ (multi-mode fiber).</p>
+</aside>
+
+<a class="page-marker" id="p644" href="../liii.pdf#page=671" target="_blank" rel="noopener" title="Mở trang gốc PDF 671 (Trang sách 644) trong liii.pdf">Trang 644 ↗ PDF</a>
+
+<p>Có nhiều mối lo ngại về an toàn khi làm việc với sợi quang, cả trong quá trình lắp đặt lẫn khi thực hiện công tác bảo trì. Các mối nguy hiểm khi lắp đặt tập trung vào sự nguy hiểm từ chính bản thân sợi thủy tinh, trong khi các mối nguy hiểm khi bảo trì tập trung vào các nguồn sáng dùng để “cấp nguồn” cho sợi quang.</p>
+
+<p>Việc lắp đặt cáp quang đòi hỏi các sợi thủy tinh riêng lẻ trong một sợi cáp nhiều lõi phải được tách rời nhau ra và mỗi sợi được bấm một đầu nối, và đến một công đoạn nào đó, kỹ thuật viên phải tuốt từng sợi xuống đến phần lõi thủy tinh và lớp cladding của nó. Cả phần lõi lẫn lớp cladding đều có đường kính cực kỳ nhỏ và được làm từ thủy tinh siêu tinh khiết (ultra-pure glass). Nếu một mẩu lõi/cladding bị gãy rời khỏi sợi và đâm xuyên qua da, “dằm” (sliver) tạo thành sẽ gần như vô hình do độ trong suốt đặc biệt của nó. Bề mặt ngoài của nó cũng rất nhẵn, khiến việc gắp ra trở nên khó khăn. Các mảnh sợi quang không được lấy ra hết, nếu nằm lại trong cơ thể, thực sự có thể dịch chuyển qua mô thịt của nạn nhân và chui sâu hơn nữa đến mức có thể gây ra các vấn đề sức khỏe nghiêm trọng.</p>
+
+<p>Các kỹ thuật viên làm việc với sợi quang thường trải một đoạn băng dính, ngửa mặt dính lên trên, ngay trên bàn thao tác hoặc mặt bàn mà họ dùng để chuẩn bị cáp, như một công cụ để hứng bất kỳ mẩu đầu sợi thừa nào họ cắt bỏ. Khi kết thúc công việc, đoạn băng dính này được cuộn tròn lại cẩn thận và sau đó được xử lý thải bỏ theo cách giống như xử lý “vật sắc nhọn y tế” (sharps) trong môi trường y khoa.</p>
+
+<p>Các kỹ thuật viên bảo trì làm việc trên các hệ thống cáp quang đang hoạt động cần phải cẩn trọng khi ngắt kết nối các sợi quang đang “có nguồn” (“hot” fiber), do cường độ ánh sáng được sử dụng trong một số hệ thống. Điều này đặc biệt đúng đối với các tuyến cáp quang viễn thông đường dài sử dụng nguồn laser thay vì đèn LED thông thường, vốn có thể có mức công suất đạt tới khoảng một nửa watt (half watt) hoặc xấp xỉ mức đó. Một nửa watt nghe có vẻ không phải là công suất lớn lắm, nhưng khi bạn xét đến việc mức công suất này tập trung trên một diện tích hình tròn có đường kính nhỏ hơn 10 micron (đối với sợi quang đơn chế độ), thì giá trị công suất trên một mét vuông (watt-per-square-meter) thực sự đủ lớn để gây tăng nhiệt độ đáng kể tại bất cứ nơi nào chùm tia sáng chiếu trúng. Trên thực tế, bạn thậm chí có thể làm hỏng một đầu nối sợi quang trên hệ thống như vậy nếu ngắt kết nối khi sợi quang đang “được cấp nguồn”, vì tia sáng laser đủ mạnh để làm cháy xém và rỗ bề mặt ống đệm nhôm (aluminum ferrule) của đầu nối!</p>
+
+<p>Ngay cả các nguồn sáng LED tiêu chuẩn cũng có thể gây nguy hiểm nếu kỹ thuật viên nhìn trực tiếp bằng mắt vào đầu sợi cáp, do tính chất hội tụ cao của chùm tia sáng. Võng mạc (retina) mắt của bạn cực kỳ nhạy cảm với ánh sáng và có thể dễ dàng bị tổn thương khi nhìn vào một chùm tia hội tụ cường độ mạnh như vậy phát ra từ sợi quang, nơi toàn bộ lượng ánh sáng đầu ra của đèn LED được dẫn dồn vào một lõi có đường kính chỉ bằng một phần nhỏ của milimét. Mối nguy hại quang học còn lớn hơn nữa khi sử dụng các nguồn sáng hồng ngoại (infra-red light source), bởi vì không có bất kỳ dấu hiệu khả kiến nào cho thấy sự hiện diện của ánh sáng. Kỹ thuật viên thậm chí sẽ không thể nhìn thấy ánh sáng phát ra, nhưng nó vẫn có thể đủ mạnh để làm tổn thương võng mạc của họ.</p>
+
+<p>Tuyệt đối không bao giờ được rút các sợi quang dùng nguồn laser ra khỏi thiết bị khi chưa xử lý an toàn. Cần đối xử với một sợi quang dùng nguồn laser với cùng mức độ tôn trọng an toàn như đối với một mạch điện đang “mang điện” (“live” electrical circuit), và áp dụng cùng các quy trình khóa/gắn thẻ an toàn (lockout/tagout) để đảm bảo an toàn cho nhân sự. Trong các hệ thống sử dụng bước sóng ánh sáng khả kiến, một cách an toàn để kiểm tra ánh sáng phát ra ở đầu sợi quang là hướng đầu sợi vào một tờ giấy và quan sát chấm màu hiện lên trên giấy. Bề mặt thô ráp của tờ giấy sẽ làm tán xạ ánh sáng để nó không còn là một chùm tia hội tụ nữa.</p>
+
+<p>Thời điểm duy nhất thực sự an toàn để nhìn thẳng vào đầu sợi quang nhằm kiểm tra ánh sáng là khi nguồn sáng là một nguồn khuếch tán (diffuse) nào đó chẳng hạn như ánh sáng mặt trời tự nhiên hoặc đèn pin. Kỹ thuật viên thường dùng đèn pin để nhận dạng các sợi quang từ đầu này sang đầu kia của một sợi cáp nhiều lõi: một kỹ thuật viên chiếu đèn pin vào đầu của một sợi quang trong khi một kỹ thuật viên khác quan sát tất cả các sợi ở đầu bên kia của cáp để xem sợi nào sáng lên.</p>
+
+<a class="page-marker" id="p645" href="../liii.pdf#page=672" target="_blank" rel="noopener" title="Mở trang gốc PDF 672 (Trang sách 645) trong liii.pdf">Trang 645 ↗ PDF</a>
+
+<p>Một số thiết bị truyền thông quang học được trang bị sẵn tính năng gọi là hệ thống an toàn Điều khiển Sợi quang Hở (Open Fiber Control - OFC), có tác dụng tắt toàn bộ các nguồn sáng trên một kênh bất cứ khi nào phát hiện sự gián đoạn ánh sáng tại cổng thu (receiver port). Do hầu hết các kênh sợi quang song công (duplex - hai chiều) bao gồm hai sợi quang (một sợi cho mỗi chiều truyền ánh sáng), sự đứt gãy ở bất kỳ sợi nào trong hai sợi sẽ làm mất tín hiệu sáng ở một bộ thu, và bộ thu đó sau đó sẽ ra lệnh cho cổng phát (transmitter port) trên thiết bị đó cũng tắt sáng theo nhằm ngăn ngừa nguy cơ bất kỳ ai bị thương do tia sáng gây ra. Cơ chế này cũng làm gián đoạn hoàn toàn hoạt động truyền thông trên kênh đó, đòi hỏi phải khởi tạo lại (re-initialization) kênh sau khi sợi quang được cắm kết nối trở lại.</p>
+
+<h3 id="s-8-4-6">8.4.6 Kiểm tra cáp quang (Fiber optic cable testing)</h3>
+
+<p>Cáp sợi quang (optical fibers), giống như cáp truyền thông điện, có thể cần được kiểm tra để đo lường một số đặc tính hiệu năng nhất định. Việc kiểm tra như vậy là thông lệ phổ biến đối với các hệ thống cáp quang mới lắp đặt nhằm đảm bảo tất cả các đoạn cáp và đầu nối (connectors) đã lắp đặt đều hoạt động bình thường. Các phép kiểm tra lặp lại theo thời gian, khi so sánh với phép kiểm tra lúc lắp đặt ban đầu, giúp định lượng mọi sự suy giảm chất lượng (degradation) của cáp hoặc đầu nối. Một quy trình kiểm tra phổ biến khác, được gọi là kiểm tra nghiệm thu (acceptance testing), sẽ kiểm tra cáp quang khi cáp vẫn còn nằm trên cuộn (spool) trước khi tiến hành lắp đặt.</p>
+
+<p>Hai loại phép kiểm tra sợi quang cơ bản được trình bày tại đây: một loại trong đó mức công suất ánh sáng được đo ở đầu xa của sợi quang từ một nguồn có công suất quang đã biết, và một loại khác trong đó một xung ánh sáng (pulse of light) được gửi dọc theo sợi quang rồi ánh sáng phản hồi thu được tại chính đầu phát đó sẽ được phân tích. Phép kiểm tra đầu tiên đơn giản là phép đo công suất quang (optical power), trong khi phép kiểm tra thứ hai là một phép phân tích tinh vi đối với ánh sáng trong những khoảng thời gian cực ngắn (phản xạ miền thời gian – time domain reflectometry).</p>
+
+<a class="page-marker" id="p646" href="../liii.pdf#page=673" target="_blank" rel="noopener" title="Mở trang gốc PDF 673 (Trang sách 646) trong liii.pdf">Trang 646 ↗ PDF</a>
+
+<h4>Kiểm tra suy hao công suất quang (Optical power loss testing)</h4>
+
+<p>Có lẽ phép kiểm tra định lượng đơn giản nhất đối với một sợi quang bao gồm việc chiếu một nguồn sáng (light source) có công suất quang đã biết vào một đầu của sợi quang và theo dõi lượng công suất quang thu được ở đầu kia của sợi quang. Loại phép kiểm tra này thường được thực hiện bằng hai thiết bị: nguồn sáng và đồng hồ đo công suất quang (power meter).</p>
+
+<p>Trước tiên, đồng hồ đo công suất quang và nguồn sáng được nối trực tiếp (short-coupled) với nhau bằng một cặp dây nhảy quang (patch cables) và một đầu nối đối đầu (butt connector) duy nhất:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0673_f01"><img src="../assets/images/ch08/p0673_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 646" /><figcaption>Hình minh họa — Trang sách 646</figcaption></figure>
+
+<p>Ngay khi đồng hồ đo công suất quang nhận được ánh sáng, kỹ thuật viên nhấn nút “zero” để thiết lập đường cơ sở (baseline) hay điểm tham chiếu (reference point) cho tất cả các phép đo công suất về sau. Mặc dù một lượng ánh sáng nhất định sẽ bị suy hao trong hai dây nhảy quang và đầu nối, nhưng mức suy hao này cũng sẽ hiện diện trong phép kiểm tra cuối cùng và do đó cần được bỏ qua.</p>
+
+<a class="page-marker" id="p647" href="../liii.pdf#page=674" target="_blank" rel="noopener" title="Mở trang gốc PDF 674 (Trang sách 647) trong liii.pdf">Trang 647 ↗ PDF</a>
+
+<p>Sau khi đã đưa đồng hồ đo công suất quang về “zero”, sợi quang thực tế cần kiểm tra sẽ được đấu nối vào giữa nguồn sáng và đồng hồ đo công suất. Mọi lượng ánh sáng bị suy hao thêm bên trong sợi quang được kiểm tra<sup>30</sup> sẽ được đồng hồ đo công suất ghi nhận dưới dạng một giá trị decibel âm:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0674_f01"><img src="../assets/images/ch08/p0674_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 647" /><figcaption>Hình minh họa — Trang sách 647</figcaption></figure>
+
+<p>Hãy nhớ lại rằng định nghĩa của “decibel” (dB) bằng 10 lần logarit thập phân (common logarithm) của tỷ số công suất giữa đầu ra và đầu vào đối với bất kỳ hệ thống nào:</p>
+
+\[\text{dB} = 10 \log\left(\frac{P_{\text{out}}}{P_{\text{in}}}\right)\]
+
+<p>Do đó, mức suy hao công suất −0.6 dB thể hiện trong hình minh họa tương ứng với 87.1% công suất nguồn quang được đồng hồ đo công suất quang thu nhận. Decibel rất thường được sử dụng làm đại lượng biểu thị độ lợi công suất (power gain) và suy hao công suất (power loss) trong kiểm tra hệ thống truyền thông, bởi vì các giá trị dB được cộng trực tiếp với nhau khi các phần tử được đấu nối tiếp (connected in series) với nhau. Ví dụ, nếu chúng ta biết một loại đầu nối đối đầu (butt connector) nào đó dành cho sợi quang có mức suy hao công suất điển hình là −1.2 dB và sẽ dùng ba đầu nối như vậy để ghép một tuyến sợi quang đơn, thì chúng ta có thể dự đoán tổng suy hao qua các đầu nối là −3.6 dB (tức 3 × −1.2 dB).</p>
+
+<aside class="footnote"><sup>30</sup> Không chỉ ánh sáng bị suy hao dọc theo chiều dài sợi quang, mà còn tại mỗi đầu nối trên sợi quang, vì việc đặt sợi quang cần kiểm tra vào đường truyền quang giữa nguồn sáng và đồng hồ đo công suất quang tất yếu sẽ đưa thêm một cặp đầu nối nữa vào hệ thống, nơi ánh sáng có thể bị suy hao.</aside>
+
+<a class="page-marker" id="p648" href="../liii.pdf#page=675" target="_blank" rel="noopener" title="Mở trang gốc PDF 675 (Trang sách 648) trong liii.pdf">Trang 648 ↗ PDF</a>
+
+<p>Suy hao công suất quang quá mức có thể do nhiều nguyên nhân khác nhau gây ra, bao gồm:</p>
+
+<ul>
+  <li>Độ đồng trục kém (poor alignment) giữa các sợi quang trong một đầu nối
+    <ul>
+      <li>Lỗi đầu nối khiến các sợi quang bị lệch trục (mis-aligned) (ví dụ: lệch góc – angular misalignment)</li>
+      <li>Lỗi sợi quang gây lệch trục trong một đầu nối tốt (ví dụ: các lõi sợi không đồng tâm – cores not concentric)</li>
+    </ul>
+  </li>
+  <li>Kích thước sợi quang không tương thích (ví dụ: lõi 62.5 micron truyền ánh sáng vào lõi 50 micron)</li>
+  <li>Dầu mỡ hoặc bụi bẩn bám trên bề mặt đầu nối</li>
+  <li>Đầu sợi quang thô ráp (được đánh bóng không đạt chuẩn) ở một hoặc nhiều sợi</li>
+  <li>Vi phạm bán kính uốn cong tối thiểu (minimum bend radius) tại bất kỳ điểm nào dọc theo chiều dài sợi quang</li>
+  <li>Lõi sợi quang (fiber core) bị nứt gãy</li>
+</ul>
+
+<p>Đáng tiếc là phép kiểm tra bằng đồng hồ đo công suất không cho biết loại khuyết tật nào đang gây ra suy hao công suất quá mức, cũng như vị trí của khuyết tật đó. Nếu tuyến cáp đang xét có các đầu nối có thể tháo rời ở khoảng giữa chiều dài cáp, có thể di dời đồng hồ đo công suất và/hoặc nguồn sáng để kiểm tra từng phân đoạn của cáp nhằm xác định đoạn nào đóng góp nhiều hơn vào tổn hao công suất, nhưng phép kiểm tra công suất từ đầu này đến đầu kia (end-to-end) không thể định vị chính xác vị trí hay chủng loại sự cố.</p>
+
+<a class="page-marker" id="p649" href="../liii.pdf#page=676" target="_blank" rel="noopener" title="Mở trang gốc PDF 676 (Trang sách 649) trong liii.pdf">Trang 649 ↗ PDF</a>
+
+<h4>Kiểm tra bằng OTDR (OTDR testing)</h4>
+
+<p>Máy đo phản xạ miền thời gian quang học (Optical Time-Domain Reflectometer – OTDR) là một thiết bị đo lường tinh vi dùng để thăm dò đặc tính của các sợi quang đường dài. Thiết bị hoạt động bằng cách bơm một xung ánh sáng cực ngắn vào một đầu của sợi quang dài, sau đó theo dõi mọi ánh sáng thu nhận lại tại chính đầu sợi quang đó. Khi xung ánh sáng truyền dọc theo chiều dài sợi quang, nó liên tục mất đi một phần cường độ do hiện tượng tán xạ (scattering) trong thủy tinh. Một phần ánh sáng bị tán xạ này quay ngược trở lại đầu phát của sợi quang, tạo ra một dạng “tiếng vọng liên tục” (continuous echo) của xung đang di chuyển. Tiếng vọng liên tục này tương tự như âm thanh nghe được từ một vật thể đang chuyển động ra xa người nghe. Khi xung ánh sáng gặp phải các khuyết tật (flaws) và những điểm gián đoạn khác (discontinuities) trên sợi quang và/hoặc các đầu nối dọc theo chiều dài của nó, tín hiệu phản hồi sẽ thay đổi về biên độ. Tín hiệu thu nhận này được hiển thị dưới dạng đồ thị miền thời gian (time-domain plot) trên màn hình quan sát của OTDR, và sẽ có dạng gần giống như sau:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0676_f01"><img src="../assets/images/ch08/p0676_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 649" /><figcaption>Hình minh họa — Trang sách 649</figcaption></figure>
+
+<p>Đồ thị vết đo (“trace”) hiển thị trên màn hình của OTDR là biểu đồ cường độ tín hiệu quang thu được theo thời gian. Một “đỉnh nhọn” (spike) lớn ở phía bên trái của vết đo này đánh dấu xung ánh sáng tới (incident pulse) được OTDR bơm vào sợi quang từ xung truyền đi khi nó lan truyền dọc theo chiều dài sợi quang. Tất cả các tín hiệu sau đó (nằm bên phải “đỉnh nhọn” ban đầu đó) biểu thị ánh sáng thu nhận được từ chính đầu đó của sợi quang. Trong một sợi quang hoàn toàn đồng nhất, “tiếng vọng” thu được sẽ vẽ thành một đường thẳng dốc xuống khi xung ánh sáng truyền đi suy yếu dần. Trong một sợi quang không hoàn hảo, mọi điểm gián đoạn như mối hàn nối (splices), khớp đầu nối (connector joints), chỗ uốn gắt (sharp bends), vết nứt (cracks), v.v. sẽ khiến xung ánh sáng truyền đi mất nhiều photon hơn bình thường tại vị trí gián đoạn: đôi khi phản xạ lại một tiếng vọng mạnh về phía OTDR và những lúc khác thì không. Một điểm gián đoạn như đầu nối sợi quang bị lệch trục sẽ có xu hướng trả về một tiếng vọng mạnh do một phần xung ánh sáng đang truyền đi bị phản xạ từ mặt đầu nối lệch trục quay trở lại OTDR. Một điểm gián đoạn như mối hàn nhiệt tạo hình lỗi (mal-formed fusion splice) chỉ đơn thuần tán xạ một lượng ánh sáng lớn hơn bình thường thoát ra ngoài qua lớp vỏ phản xạ (cladding) của sợi quang; trong trường hợp đó không có “xung” tiếng vọng nào quay về OTDR mà chỉ là sự suy giảm mạnh hơn của tín hiệu tiếng vọng.</p>
+
+<a class="page-marker" id="p650" href="../liii.pdf#page=677" target="_blank" rel="noopener" title="Mở trang gốc PDF 677 (Trang sách 650) trong liii.pdf">Trang 650 ↗ PDF</a>
+
+<p>Vết đo OTDR (OTDR trace) trong hình minh họa trước cần được giải thích chi tiết hơn. Dưới đây là hình ảnh phóng đại của vết đo đó, kèm theo các số đánh dấu để nhận diện từng sự kiện đáng chú ý:</p>
+
+<figure class="ebook-figure" data-fig-id="ch08_p0677_f01"><img src="../assets/images/ch08/p0677_f01.png" loading="lazy" alt="Hình minh họa — Trang sách 650" /><figcaption>Hình minh họa — Trang sách 650</figcaption></figure>
+
+<ol>
+  <li>Xung tới (incident pulse) do OTDR phát ra và được bơm vào sợi quang mồi (launch fiber)</li>
+  <li>Phản xạ từ bề mặt kết nối đầu gần (near-end connection) giữa sợi quang mồi và sợi quang cần kiểm tra (fiber under test)</li>
+  <li>Suy hao ánh sáng do điểm gián đoạn không phản xạ (non-reflective discontinuity) (ví dụ: uốn gắt, mối hàn nối)</li>
+  <li>Suy hao ánh sáng do điểm gián đoạn có phản xạ (reflective discontinuity) (ví dụ: đầu nối lệch trục)</li>
+  <li>Phản xạ từ bề mặt kết nối đầu xa (far-end connection) ở cuối sợi quang cần kiểm tra</li>
+  <li>Mức nhiễu nền (“noise floor”)</li>
+</ol>
+
+<p>Như có thể thấy, một vết đo OTDR cung cấp nhiều thông tin về hiệu năng của sợi quang hơn hẳn so với phép kiểm tra công suất đơn giản. Mỗi khuyết tật trong cáp hoặc các đầu nối đi kèm xuất hiện dưới dạng một độ lệch khỏi đường dốc xuống bình thường của vết đo, với vị trí theo trục thời gian cho biết khoảng cách giữa OTDR và khuyết tật. Như vậy, OTDR không chỉ chỉ ra bản chất của từng khuyết tật và mức công suất quang bị suy hao tại mỗi khuyết tật, mà còn xác định được vị trí<sup>31</sup> của từng khuyết tật dọc theo chiều dài sợi quang. Có một lưu ý quan trọng đối với phép tính khoảng cách này, đó là thực tế chiều dài của một sợi quang bên trong cáp nhiều sợi (multi-fiber cable) luôn dài hơn đôi chút so với chiều dài của chính sợi cáp đó, vì các sợi quang riêng lẻ bên trong cáp thường được “quấn” theo cấu hình xoắn ốc (spiral configuration) hoặc đi lệch khỏi đường tâm thẳng của cáp. Chẳng hạn, cáp “ống lỏng” (loose tube cables) thường có chiều dài sợi quang lớn hơn từ 5% đến 10% so với chiều dài vật lý của bản thân sợi cáp.</p>
+
+<aside class="footnote"><sup>31</sup> Vì khoảng cách dọc theo bất kỳ đường truyền nào đơn giản là tích của vận tốc và thời gian (\(x = vt\)), và tốc độ ánh sáng truyền qua sợi quang là một đại lượng xác định rõ (\(v = \frac{c}{n}\) trong đó \(n\) là chiết suất của lõi), nên việc tính khoảng cách giữa OTDR và khuyết tật là hết sức đơn giản.</aside>
+
+<a class="page-marker" id="p651" href="../liii.pdf#page=678" target="_blank" rel="noopener" title="Mở trang gốc PDF 678 (Trang sách 651) trong liii.pdf">Trang 651 ↗ PDF</a>
+
+<h2 id="s-8-5">8.5 Ôn tập các nguyên lý cơ bản (Review of fundamental principles)</h2>
+
+<p>Dưới đây là danh sách tóm tắt một phần các nguyên lý được áp dụng trong nội dung của chương này, nhằm mở rộng góc nhìn của người đọc về các khái niệm trong chương cũng như mối liên hệ tổng quát của chúng với các khái niệm ở những phần khác trong sách. Năng lực giải quyết vấn đề và khả năng học tập suốt đời của bạn sẽ được nâng cao vượt bậc khi làm chủ việc vận dụng các nguyên lý này vào nhiều chủ đề đa dạng, càng phong phú càng tốt.</p>
+
+<ul>
+  <li><strong>Ứng dụng vệ sinh (Sanitary applications):</strong> Trong các quy trình không thể dung thứ sự phát triển của vi khuẩn, tuyệt đối không được tồn tại các vùng đọng tù (stagnant pockets) trong hệ thống đường ống để vi sinh vật cư trú và sinh sôi.</li>
+  <li><strong>Làm kín chất lưu (Fluid seals):</strong> Được thực hiện bằng cách duy trì sự tiếp xúc chặt chẽ giữa các bề mặt rắn. Hình dạng của các bề mặt này thường có dạng côn (conical) (ví dụ: ren ống côn – tapered pipe threads, vòng ép hạt bắp ống – tubing ferrules).</li>
+  <li><strong>Tính toàn vẹn của kết nối điện (Electrical connection integrity):</strong> Tính toàn vẹn của các kết nối điện là yếu tố tối quan trọng đối với độ tin cậy của hệ thống. Cần duy trì sự tiếp xúc chắc chắn, sạch sẽ giữa các bề mặt dẫn điện ghép nối với nhau để đảm bảo điều này.</li>
+  <li><strong>Tín hiệu tương tự so với tín hiệu số (Analog vs. digital signals):</strong> Tín hiệu tương tự (analog signals) có độ phân giải vô hạn (infinite resolution) nhưng dễ bị nhiễu làm sai lệch. Tín hiệu số (digital signals) có độ phân giải hữu hạn nhưng có khả năng chống chịu mọi nhiễu có biên độ nhỏ hơn hiệu số giữa các ngưỡng của trạng thái cao và trạng thái thấp.</li>
+  <li><strong>Cảm ứng điện từ (Electromagnetic induction):</strong> Chỉ xảy ra khi các từ trường (magnetic fields) vuông góc với dây dẫn. Liên quan đến hiện tượng ghép nối tín hiệu (signal coupling) trong cáp, được giảm thiểu bằng cách xoắn các lõi dây dẫn lại để tạo thành các vòng ngược chiều nhau xét theo góc nhìn của từ trường bên ngoài.</li>
+  <li><strong>Ghép nối tĩnh điện (Electrostatic coupling):</strong> Xảy ra khi các điện trường (electric fields) bắc cầu giữa các dây dẫn, và không thể xảy ra ở “phía sau” một dây dẫn đã được nối đất. Liên quan đến ghép nối tín hiệu trong cáp, được giảm thiểu bằng cách chế tạo cáp có lớp vỏ bọc chống nhiễu (shield conductors) và nối đất lớp bọc chống nhiễu tại một đầu cáp.</li>
+  <li><strong>Định luật Lenz (Lenz’s Law):</strong> Bất kỳ từ trường nào sinh ra từ hiện tượng cảm ứng điện từ đều chống lại từ trường gây ra nó. Liên quan đến việc xác định chiều của dòng điện cảm ứng trong cáp đôi dây xoắn (twisted-pair cable) khi chịu tác động của từ trường xoay chiều (AC magnetic field).</li>
+  <li><strong>Điện dung (Capacitance):</strong> \(C = \frac{\epsilon A}{d}\), điện dung tỷ lệ với diện tích chồng lấp của hai vật dẫn (\(A\)), hằng số điện môi (permittivity) của chất cách điện (dielectric) ở giữa chúng (\(\epsilon\)), và khoảng cách (\(d\)) ngăn cách hai vật dẫn. Liên quan đến ghép nối tĩnh điện, trong đó mức độ ghép nối giữa hai dây dẫn điện tỷ lệ thuận với diện tích chồng lấp và tỷ lệ nghịch với khoảng cách giữa hai dây dẫn.</li>
+  <li><strong>Đường dây truyền dẫn (Transmission lines):</strong> Các tín hiệu điện thời gian ngắn (dạng xung) truyền dọc theo cáp với tốc độ gần bằng tốc độ ánh sáng, và sẽ phản xạ tại đầu cuối của cáp nếu không được phối hợp trở kháng cuối đường dây (properly terminated) đúng cách. Liên quan đến các cáp tín hiệu mang tín hiệu tần số cao.</li>
+  <li><strong>Decibel:</strong> Dùng để biểu thị tỷ số của một công suất này so với một công suất khác dưới dạng logarit, sao cho tổng các giá trị dB của từng phần tử tương đương với tích của các tỷ số độ lợi/suy hao của chính các phần tử đó. Decibel cũng có thể dùng để biểu thị một đại lượng công suất tương đối so với một giá trị công suất tham chiếu nào đó như 1 milliwatt (dBm) hoặc 1 watt (dBW). Decibel là một ví dụ về hàm biến đổi toán học (mathematical transform function), qua đó một dạng bài toán toán học (nhân/chia) được biến đổi thành dạng bài toán dễ hơn (cộng/trừ).</li>
+</ul>
+
+<a class="page-marker" id="p652" href="../liii.pdf#page=679" target="_blank" rel="noopener" title="Mở trang gốc PDF 679 (Trang sách 652) trong liii.pdf">Trang 652 ↗ PDF</a>
+
+<ul>
+  <li><strong>Đo phản xạ miền thời gian (Time-Domain Reflectometry):</strong> Kỹ thuật phân tích bằng cách gửi một tín hiệu xung dọc theo đường dây truyền dẫn hoặc ống dẫn sóng (waveguide) và phân tích các đặc tính của đường dây truyền dẫn hay ống dẫn sóng đó dựa trên tín hiệu phản xạ. Liên quan đến việc kiểm tra cáp điện cũng như cáp sợi quang.</li>
+  <li><strong>Định luật Snell (Snell’s Law):</strong> Liên hệ góc của một tia sáng khúc xạ tại bề mặt phân cách giữa hai chất trong suốt với tốc độ truyền ánh sáng tương đối trong hai chất đó. Liên quan đến vật liệu lõi (core) và vỏ phản xạ (cladding) của sợi quang, trong đó tốc độ ánh sáng ở hai chất này được lựa chọn thay đổi sao cho tạo ra hiện tượng phản xạ toàn phần (total internal reflection) đối với các tia sáng bên trong lõi. Điều này giữ ánh sáng ở lại trong sợi quang, ngăn chặn sự rò rỉ và suy hao tín hiệu đi kèm.</li>
+</ul>
+
+<a class="page-marker" id="p653" href="../liii.pdf#page=680" target="_blank" rel="noopener" title="Mở trang gốc PDF 680 (Trang sách 653) trong liii.pdf">Trang 653 ↗ PDF</a>
+
+<h2 id="references">Tài liệu tham khảo (References)</h2>
+
+<p>“An Overview of Fiber Optic Technology” whitepaper BB-WP13-r0-0305, B&amp;B Electronics Manufacturing Company.</p>
+
+<p>Austin, George T., Shreve’s Chemical Process Industries, McGraw-Hill Book Company, New York, NY, 1984.</p>
+
+<p>“Connections” report FL-01 2-94, EBAA Iron Sales, Inc., 1994.</p>
+
+<p>“CPIT M Tube Fittings”, catalog 4230, Parker Hannifin Corporation, Cleveland, OH, 2000.</p>
+
+<p>Croft, Terrell and Summers, Wilford I., American Electrician’s Handbook, Eleventh Edition, McGraw-Hill Book Company, New York, NY, 1987.</p>
+
+<p>Dutton, Harry J.R., Understanding Optical Communications, First Edition, document SG24-5230-00, International Business Machines Corporation, September 1998.</p>
+
+<p>“Fitting Installation Manual”, Hoke Incorporated, Spartanburg, SC, 1999.</p>
+
+<p>“Gaugeable Tube Fittings and Adapter Fittings”, document MS-01-140, revision 7, Swagelok Company, MI, 2004.</p>
+
+<p>Graves, W.V., The Pipe Fitters Blue Book, W.V. Graves Publisher, Webster, TX, 1973.</p>
+
+<p>“Industrial Pipe Fittings and Adapters”, catalog 4300, Parker Hannifin Corporation, Columbus, OH, 2000.</p>
+
+<p>Ivanov, Georgi, Fabry-Perot Sapphire Temperature Sensor for use in Coal Gasification, Master of Science thesis paper in Electrical Engineering, Blacksburg, VA, 3 May 2011.</p>
+
+<p>Morrison, Ralph, Grounding and Shielding Techniques in Instrumentation, John Wiley and Sons, Inc., NY, 1967.</p>
+
+<p>“Oxymax COS61D dissolved oxygen sensor with Memosens protocol operating instructions”, BA00460C/07/EN13.12, Endress+Hauser.</p>
+
+<p>“Pipe Fittings”, document MS-01-147, revision 3, Swagelok Company, MI, 2002.</p>
+
+<p>“Piping Joints Handbook”, document D/UTG/054/00, BP Amoco, 2000.</p>
+
+<p>“Thread and End Connection Identification Guide”, document MS-13-77, revision 3, Swagelok Company, 2005.</p>
+
+<a class="page-marker" id="p654" href="../liii.pdf#page=681" target="_blank" rel="noopener" title="Mở trang gốc PDF 681 (Trang sách 654) trong liii.pdf">Trang 654 ↗ PDF</a></div><div class="chapter-nav"><a class="btn" href="ch07.html">← Chương 7: Tài liệu Kỹ thuật Đo lường</a><a class="btn" href="ch09.html">Chương 9: Đo lường Quá trình Rời rạc →</a></div></article>
+  </main>
+</body>
+</html>
