@@ -14,6 +14,7 @@
   <script defer src="../assets/sims/sims_part2.js"></script>
   <script defer src="../assets/sims/sims_part3.js"></script>
   <script defer src="../assets/ebook.js"></script>
+  <script defer src="../assets/notes.js"></script>
 </head>
 <body data-root-prefix="../" data-unit-id="labs" data-unit-file="labs.html" data-unit-title="Phòng Lab mô phỏng (20)">
   <header class="topbar">
@@ -27,7 +28,7 @@
         <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
       </form>
       <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
-      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Highlight, Ghi chú & Bookmark">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
       <form class="page-jump-form" id="pageJumpForm">
         <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
         <button class="btn" type="submit">Đi</button>
@@ -137,10 +138,22 @@
   <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
     <div class="drawer-header">
-      <h3>🔖 Đánh dấu & Tự học</h3>
+      <h3>🔖 Ghi chú & Đánh dấu</h3>
       <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
     </div>
     <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Highlight & Ghi chú</h4>
+        <div class="hl-filter-row">
+          <select id="hlScopeSel" title="Phạm vi hiển thị">
+            <option value="all">Tất cả chương</option>
+            <option value="current">Chỉ chương này</option>
+          </select>
+          <input id="hlSearchInput" type="search" placeholder="Lọc ghi chú..." />
+        </div>
+        <button class="btn" id="btnExportMd" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">⬇ Xuất Ghi chú (.md cho Notion/Obsidian)</button>
+        <ul class="bm-list" id="hlList"></ul>
+      </div>
       <div class="drawer-section">
         <h4>Bookmark vị trí đọc</h4>
         <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>

@@ -265,9 +265,16 @@
 
     if (btnAdd && !isContentUnit) btnAdd.style.display = "none";
 
+    function updateStudyBadge() {
+      const bms = loadJson(BOOKMARKS_KEY, []);
+      const hls = loadJson("liii_vi_highlights", []);
+      if (badge) badge.textContent = String((Array.isArray(bms) ? bms.length : 0) + (Array.isArray(hls) ? hls.length : 0));
+    }
+    window.LIII_updateStudyBadge = updateStudyBadge;
+
     function renderBookmarks() {
       const bms = loadJson(BOOKMARKS_KEY, []);
-      if (badge) badge.textContent = String(bms.length);
+      updateStudyBadge();
       if (!listEl) return;
       if (!bms.length) {
         listEl.innerHTML = '<li style="font-size:0.84rem;color:var(--text-muted);">Chưa có đánh dấu nào. Mở một chương bất kỳ và bấm "+ Lưu vị trí hiện tại".</li>';
@@ -350,6 +357,7 @@
         lastRead: loadJson(LAST_READ_KEY, null),
         doneUnits: loadJson(DONE_UNITS_KEY, []),
         bookmarks: loadJson(BOOKMARKS_KEY, []),
+        highlights: loadJson("liii_vi_highlights", []),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -372,8 +380,10 @@
           if (data.lastRead) saveJson(LAST_READ_KEY, data.lastRead);
           if (Array.isArray(data.doneUnits)) saveJson(DONE_UNITS_KEY, data.doneUnits);
           if (Array.isArray(data.bookmarks)) saveJson(BOOKMARKS_KEY, data.bookmarks);
+          if (Array.isArray(data.highlights)) saveJson("liii_vi_highlights", data.highlights);
           renderBookmarks();
           if (typeof window.LIII_refreshDoneUI === "function") window.LIII_refreshDoneUI();
+          if (typeof window.LIII_refreshHighlightsUI === "function") window.LIII_refreshHighlightsUI();
           alert("Đã nhập dữ liệu tiến độ học tập thành công!");
         } catch {
           alert("File JSON không hợp lệ.");
