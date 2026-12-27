@@ -9,6 +9,8 @@
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/sims/sim_core.js"></script>
+  <script defer src="../assets/sims/sims_part2.js"></script>
   <script defer src="../assets/ebook.js"></script>
 </head>
 <body data-root-prefix="../" data-unit-id="ch15" data-unit-file="ch15.html" data-unit-title="Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông">
@@ -38,6 +40,7 @@
   <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
   <nav class="toc-scroll"><ul class="toc-list">
 <li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/labs.html"><span>🧪 Phòng Lab mô phỏng (20)</span></a></li>
 <li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
 <li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
 <li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
@@ -207,6 +210,7 @@
       <div class="drawer-section" style="border-bottom:none;">
         <h4>Công cụ tra cứu</h4>
         <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/labs.html">🧪 Phòng Lab mô phỏng (20)</a>
           <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
           <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
           <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
@@ -690,6 +694,8 @@
 <p>Và không đâu, tôi sẽ không đưa vào một bảng hiển thị toàn bộ các ký tự Unicode đâu!</p>
 
 <h2 id="s-15-3">15.3 Chuyển đổi tương tự – số (Analog-digital conversion)</h2>
+<div class="sim-widget" data-sim="adc_aliasing">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Lấy mẫu ADC, Lượng tử hóa &amp; Aliasing (Nyquist)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="labs.html">Xem tất cả 20 Lab →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+
 <p>Để cung cấp một giao diện giữa thế giới bên trong (dạng số - digital) của máy tính và thế giới bên ngoài (dạng tương tự - analog) của đo lường và điều khiển quá trình (process measurement and control), bắt buộc phải có một hình thức chuyển đổi nào đó diễn ra giữa hai loại dữ liệu này. Các thiết bị tạo ra biểu diễn số của các phép đo tương tự được gọi là bộ chuyển đổi tương tự sang số (analog-to-digital converters), viết tắt là ADC. Bạn sẽ thấy các mạch ADC bên trong các bộ truyền tín hiệu quá trình (process transmitters), nơi một phép đo biến quá trình (process variable) nào đó (ví dụ: áp suất, nhiệt độ, lưu lượng, v.v.) phải được chuyển đổi sang dạng số để máy tính có thể diễn giải. Các thiết bị tạo ra biểu diễn tương tự của các đại lượng số được gọi là bộ chuyển đổi số sang tương tự (digital-to-analog converters), viết tắt là DAC. Chúng được tìm thấy trong các kênh đầu ra của hệ thống điều khiển số, nơi bộ điều khiển phải điều khiển một thiết bị hiện trường nào đó (ví dụ: bộ chuyển đổi dòng-khí I/P transducer) bằng tín hiệu điện tử tương tự 4-20 mA dựa trên một phép tính toán số (ví dụ: PID).</p>
 <aside class="footnote">
 <p><sup>12</sup>Để minh họa, 128 ký tự Unicode đầu tiên (từ 0000 đến 007F hệ thập lục phân) hoàn toàn giống hệt 128 ký tự của ASCII (từ 00 đến 7F hệ thập lục phân).</p>

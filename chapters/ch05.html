@@ -9,6 +9,8 @@
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/sims/sim_core.js"></script>
+  <script defer src="../assets/sims/sims_part1.js"></script>
   <script defer src="../assets/ebook.js"></script>
 </head>
 <body data-root-prefix="../" data-unit-id="ch05" data-unit-file="ch05.html" data-unit-title="Chương 5: Điện xoay chiều (AC)">
@@ -38,6 +40,7 @@
   <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
   <nav class="toc-scroll"><ul class="toc-list">
 <li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/labs.html"><span>🧪 Phòng Lab mô phỏng (20)</span></a></li>
 <li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
 <li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
 <li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
@@ -198,6 +201,7 @@
       <div class="drawer-section" style="border-bottom:none;">
         <h4>Công cụ tra cứu</h4>
         <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/labs.html">🧪 Phòng Lab mô phỏng (20)</a>
           <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
           <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
           <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
@@ -524,6 +528,8 @@
 <p>Trở kháng máy biến áp cũng hữu ích để tính toán mức độ mà điện áp đầu ra của một máy biến áp lực sẽ bị “sụt” (sag) xuống dưới giá trị lý tưởng của nó khi cấp nguồn cho tải. Giả sử chúng ta có một máy biến áp lực với tỷ số vòng dây (turns ratio) 5:1, được thiết kế để nhận 120 VAC ở cuộn sơ cấp và xuất ra 24 VAC. Trong điều kiện không tải (no-load conditions), trở kháng nội tại của máy biến áp sẽ không có tác dụng, và máy biến áp sẽ xuất ra chính xác 24 VAC. Tuy nhiên, khi một tải được kết nối vào các đầu cực thứ cấp và dòng điện bắt đầu chạy để cấp nguồn cho tải này, trở kháng nội tại của máy biến áp sẽ làm cho điện áp thứ cấp giảm đi một lượng nhỏ. Ví dụ, nếu máy biến áp này tình cờ có trở kháng là 5.5%, điều đó có nghĩa là điện áp thứ cấp (đầu ra) sẽ sụt 5.5% xuống dưới mức 24 VAC ở mức toàn tải, giả sử điện áp sơ cấp được duy trì ở mức tiêu chuẩn 120 VAC. 5.5% của 24 V là 1.32 V, và do đó điện áp thứ cấp của máy biến áp này sẽ “sụt” từ 24 V xuống còn 22.68 V (tức là thấp hơn 24 V đúng 1.32 V) khi dòng tải tăng từ 0 lên đến giá trị định mức toàn phần của nó.</p>
 
 <h2 id="s-5-5">5.5 Vectơ pha / Phasor (Phasors)</h2>
+<div class="sim-widget" data-sim="phasor_rlc">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Giản đồ Pha-zơ &amp; Cộng hưởng RLC (Phasor &amp; RLC)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="labs.html">Xem tất cả 20 Lab →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+
 
 <p>Vectơ pha (phasors) đối với các đại lượng mạch xoay chiều (AC circuit quantities) cũng giống như cực tính (polarity) đối với các đại lượng mạch một chiều (DC circuit quantities): một cách để biểu thị “chiều hướng” của các dạng sóng điện áp và dòng điện. Vì vậy, rất khó để phân tích sâu các mạch điện xoay chiều mà không sử dụng dạng biểu diễn toán học này. Phasor dựa trên khái niệm số phức (complex numbers): sự kết hợp giữa các đại lượng “thực” (real) và “ảo” (imaginary). Mục đích của phần này là khám phá cách số phức liên hệ với các dạng sóng hình sin (sinusoidal waveforms), và chỉ ra phần nào sự đối xứng và vẻ đẹp toán học của cách tiếp cận này.</p>
 

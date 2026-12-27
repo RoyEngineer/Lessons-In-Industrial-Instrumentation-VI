@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Lab mô phỏng — Bài học về Đo lường &amp; Điều khiển Công nghiệp</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/sims/sim_core.js"></script>
+  <script defer src="../assets/sims/sims_part1.js"></script>
+  <script defer src="../assets/sims/sims_part2.js"></script>
+  <script defer src="../assets/sims/sims_part3.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="labs" data-unit-file="labs.html" data-unit-title="Phòng Lab mô phỏng (20)">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">Bài học về Đo lường & Điều khiển Công nghiệp</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <form class="page-jump-form" id="pageJumpForm">
+        <input id="pageJumpInput" type="number" min="1" max="3284" placeholder="Trang..." title="Đi tới trang sách gốc (1-3284)" />
+        <button class="btn" type="submit">Đi</button>
+      </form>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+  <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
+  <nav class="toc-scroll"><ul class="toc-list">
+<li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit active"><a href="../chapters/labs.html"><span>🧪 Phòng Lab mô phỏng (20)</span></a></li>
+<li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
+<li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
+<li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
+<li class="toc-unit" data-unit-id="frontmatter"><a href="../chapters/frontmatter.html"><span>Bìa &amp; Thông tin xuất bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch00"><a href="../chapters/ch00_preface.html"><span>Lời nói đầu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch01"><a href="../chapters/ch01.html"><span>Chương 1: Giải tích</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch02"><a href="../chapters/ch02.html"><span>Chương 2: Vật lý</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch03"><a href="../chapters/ch03.html"><span>Chương 3: Hóa học</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch04"><a href="../chapters/ch04.html"><span>Chương 4: Điện một chiều (DC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch05"><a href="../chapters/ch05.html"><span>Chương 5: Điện xoay chiều (AC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch06"><a href="../chapters/ch06.html"><span>Chương 6: Nhập môn Đo lường &amp; Điều khiển Công nghiệp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch07"><a href="../chapters/ch07.html"><span>Chương 7: Tài liệu Kỹ thuật Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch08"><a href="../chapters/ch08.html"><span>Chương 8: Kết nối Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch09"><a href="../chapters/ch09.html"><span>Chương 9: Đo lường Quá trình Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch10"><a href="../chapters/ch10.html"><span>Chương 10: Phần tử Điều khiển Rời rạc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch11"><a href="../chapters/ch11.html"><span>Chương 11: Hệ thống Điều khiển Rơ-le</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch12"><a href="../chapters/ch12.html"><span>Chương 12: Bộ điều khiển Logic Khả trình (PLC)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch13"><a href="../chapters/ch13.html"><span>Chương 13: Thiết bị Đo lường Điện tử Tương tự</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch14"><a href="../chapters/ch14.html"><span>Chương 14: Thiết bị Đo lường Khí nén</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch15"><a href="../chapters/ch15.html"><span>Chương 15: Thu thập Dữ liệu Số và Mạng Truyền thông</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch16"><a href="../chapters/ch16.html"><span>Chương 16: Thiết bị Đo lường FOUNDATION Fieldbus</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch17"><a href="../chapters/ch17.html"><span>Chương 17: Thiết bị Đo lường Không dây</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch18"><a href="../chapters/ch18.html"><span>Chương 18: Hiệu chuẩn Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch19"><a href="../chapters/ch19.html"><span>Chương 19: Đo Áp suất Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch20"><a href="../chapters/ch20.html"><span>Chương 20: Đo Mức Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch21"><a href="../chapters/ch21.html"><span>Chương 21: Đo Nhiệt độ Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch22"><a href="../chapters/ch22.html"><span>Chương 22: Đo Lưu lượng Chất lưu Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch23"><a href="../chapters/ch23.html"><span>Chương 23: Đo lường Phân tích Liên tục</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch24"><a href="../chapters/ch24.html"><span>Chương 24: Đo Độ rung Máy móc</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch25"><a href="../chapters/ch25.html"><span>Chương 25: Đo lường và Điều khiển Công suất Điện</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch26"><a href="../chapters/ch26.html"><span>Chương 26: Đặc tính hóa Tín hiệu</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch27"><a href="../chapters/ch27.html"><span>Chương 27: Van Điều khiển</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch28"><a href="../chapters/ch28.html"><span>Chương 28: Điều khiển Động cơ Tốc độ Biến đổi</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch29"><a href="../chapters/ch29.html"><span>Chương 29: Điều khiển Vòng kín</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch30"><a href="../chapters/ch30.html"><span>Chương 30: Động lực học Quá trình và Chỉnh định PID</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch31"><a href="../chapters/ch31.html"><span>Chương 31: Các Chiến lược Điều khiển Quá trình Cơ bản</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch32"><a href="../chapters/ch32.html"><span>Chương 32: An toàn Quá trình và Thiết bị Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch33"><a href="../chapters/ch33.html"><span>Chương 33: An ninh mạng trong Hệ thống Đo lường</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="ch34"><a href="../chapters/ch34.html"><span>Chương 34: Chiến lược Giải quyết Vấn đề và Chẩn đoán</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appA"><a href="../chapters/appA.html"><span>Phụ lục A: Hoạt hình lật trang (Flip-book)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appB"><a href="../chapters/appB.html"><span>Phụ lục B: Doctor Strangeflow &amp; Số Reynolds</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appC"><a href="../chapters/appC.html"><span>Phụ lục C: Tháo lắp Van Điều khiển Ty trượt</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appD"><a href="../chapters/appD.html"><span>Phụ lục D: Hướng dẫn Sử dụng Sách (cho Giảng viên)</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appE"><a href="../chapters/appE.html"><span>Phụ lục E: Những người Đóng góp</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="appF"><a href="../chapters/appF.html"><span>Phụ lục F: Giấy phép Creative Commons Attribution</span><span class="toc-badge done">✓</span></a>
+</li>
+<li class="toc-unit" data-unit-id="book_index"><a href="../chapters/book_index.html"><span>Chỉ mục (Index)</span><span class="toc-badge done">✓</span></a>
+</li>
+</ul></nav></aside>
+  
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/labs.html">🧪 Phòng Lab mô phỏng (20)</a>
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
+          <a class="btn" href="../chapters/book_index.html">🗂 Chỉ mục gốc (A–Z)</a>
+          <a class="btn" href="../Lessons_In_Industrial_Instrumentation_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    
+    <article class="reader-card" style="max-width:1080px;">
+      <div class="chapter-header">
+        <div class="chapter-kicker">20 mô phỏng HTML5 Canvas chạy 100% offline</div>
+        <h1>🧪 Phòng thí nghiệm mô phỏng (Virtual Lab)</h1>
+        <p class="chapter-subtitle">Trực quan hóa toàn bộ khái niệm cốt lõi từ Giải tích, Điện DC/AC, PLC Ladder, 4–20 mA, Hiệu chuẩn, Cảm biến P/L/T/F cho tới Van, Biến tần, PID thời gian thực và SIS/SIL.</p>
+      </div>
+      <div class="labs-filter" id="labsFilter">
+        <button class="btn active" type="button" data-cat="all">Tất cả (20)</button>
+        <button class="btn" type="button" data-cat="foundation">Nền tảng Toán / Lý / Điện (5)</button>
+        <button class="btn" type="button" data-cat="plc">Công tắc / Rơ-le / PLC / Tín hiệu (6)</button>
+        <button class="btn" type="button" data-cat="sensor">Cảm biến & Hiệu chuẩn (5)</button>
+        <button class="btn" type="button" data-cat="control">Van / Biến tần / PID / An toàn (4)</button>
+      </div>
+      <div><div class="lab-item" data-cat="foundation">
+<div class="sim-widget" data-sim="calculus">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Đạo hàm &amp; Tích phân (Differentiation &amp; Integration)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch01.html#s-1-4">Mở Ch.1 Giải tích →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="foundation">
+<div class="sim-widget" data-sim="hydrostatic">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Áp suất thủy tĩnh &amp; Lực đẩy nổi (Hydrostatic &amp; Buoyancy)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch02.html#s-2-11">Mở Ch.2 Vật lý →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="foundation">
+<div class="sim-widget" data-sim="wheatstone">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Mạch cầu Wheatstone (Wheatstone Bridge)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch04.html#s-4-9">Mở Ch.4 Điện DC →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="foundation">
+<div class="sim-widget" data-sim="phasor_rlc">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Giản đồ Pha-zơ &amp; Cộng hưởng RLC (Phasor &amp; RLC)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch05.html#s-5-5">Mở Ch.5 Điện AC →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="foundation">
+<div class="sim-widget" data-sim="control_loop">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Tác động Thuận / Nghịch (Direct vs Reverse Action)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch06.html#s-6-3">Mở Ch.6 Nhập môn →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="plc">
+<div class="sim-widget" data-sim="switch_hysteresis">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Công tắc quá trình &amp; Dải chết (Hysteresis / Deadband)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch09.html#s-9-5">Mở Ch.9 Đo rời rạc →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="plc">
+<div class="sim-widget" data-sim="relay_seal_in">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Mạch Rơ-le tự giữ Start/Stop/Overload (Seal-in Relay)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch11.html#s-11-3">Mở Ch.11 Rơ-le →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="plc">
+<div class="sim-widget" data-sim="plc_ladder">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: PLC Ladder Logic + TON Timer &amp; CTU Counter</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch12.html#s-12-4">Mở Ch.12 PLC →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="plc">
+<div class="sim-widget" data-sim="loop_4_20ma">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Vòng dòng 4–20 mA &amp; Sụt áp tải (Current Loop)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch13.html#s-13-2">Mở Ch.13 Analog →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="plc">
+<div class="sim-widget" data-sim="baffle_nozzle">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Cánh chắn – Vòi phun &amp; Cân bằng lực (Baffle/Nozzle)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch14.html#s-14-2">Mở Ch.14 Khí nén →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="plc">
+<div class="sim-widget" data-sim="adc_aliasing">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Lấy mẫu ADC, Lượng tử hóa &amp; Aliasing (Nyquist)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch15.html#s-15-3">Mở Ch.15 Mạng &amp; ADC →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="sensor">
+<div class="sim-widget" data-sim="calibration_err">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Hiệu chuẩn 5 điểm (Zero / Span / Linearity / Hysteresis)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch18.html#s-18-3">Mở Ch.18 Hiệu chuẩn →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="sensor">
+<div class="sim-widget" data-sim="level_dp">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Đo mức thủy tĩnh: Bồn hở / Dry Leg / Wet Leg</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch20.html#s-20-3">Mở Ch.20 Đo mức →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="sensor">
+<div class="sim-widget" data-sim="temp_rtd_tc">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Cặp nhiệt điện (CJC) &amp; RTD Pt100 (2/3 dây)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch21.html#s-21-4">Mở Ch.21 Nhiệt độ →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="sensor">
+<div class="sim-widget" data-sim="orifice_flow">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Tấm tiết lưu Orifice Plate &amp; Trích căn bậc hai</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch22.html#s-22-1">Mở Ch.22 Lưu lượng →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="sensor">
+<div class="sim-widget" data-sim="vibration_fft">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Phân tích rung động: Sóng thời gian &amp; Phổ FFT</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch24.html#s-24-1">Mở Ch.24 Độ rung →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="control">
+<div class="sim-widget" data-sim="valve_char">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Đặc tính Van điều khiển: Nội tại vs Lắp đặt</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch27.html#s-27-13">Mở Ch.27 Van ĐK →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="control">
+<div class="sim-widget" data-sim="vfd_pwm">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Biến tần VFD: Điều chế xung PWM &amp; V/Hz</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch28.html#s-28-2">Mở Ch.28 Biến tần →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="control">
+<div class="sim-widget" data-sim="pid_loop">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Điều khiển vòng kín PID thời gian thực (FOPDT)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch29.html#s-29-8">Mở Ch.29 Vòng kín →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div><div class="lab-item" data-cat="control">
+<div class="sim-widget" data-sim="sis_voting">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Kiến trúc bỏ phiếu an toàn SIS (1oo1/1oo2/2oo2/2oo3)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="ch32.html#s-32-6">Mở Ch.32 An toàn SIS →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+</div></div>
+    </article>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const btns = Array.from(document.querySelectorAll("#labsFilter .btn"));
+      const items = Array.from(document.querySelectorAll(".lab-item"));
+      btns.forEach(b => b.addEventListener("click", () => {
+        const cat = b.dataset.cat;
+        btns.forEach(x => x.classList.toggle("active", x === b));
+        items.forEach(it => { it.style.display = (cat === "all" || it.dataset.cat === cat) ? "" : "none"; });
+      }));
+    });
+    </script>
+    
+  </main>
+</body>
+</html>

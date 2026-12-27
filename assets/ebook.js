@@ -46,6 +46,7 @@
     const btn = document.getElementById("btnTheme");
     if (btn) btn.textContent = t === "light" ? "☀ Sáng" : t === "sepia" ? "📜 Sepia" : "🌙 Tối";
     localStorage.setItem(THEME_KEY, t);
+    window.dispatchEvent(new Event("liii-theme-change"));
   }
 
   function applyFont(px) {
@@ -63,13 +64,13 @@
 
   function annotateKeywords() {
     const container = document.querySelector(".reader-content");
-    if (!container || ["search", "glossary", "roadmap"].includes(document.body.dataset.unitId || "")) return;
+    if (!container || ["search", "glossary", "roadmap", "labs"].includes(document.body.dataset.unitId || "")) return;
     const kwRegex = /\(([A-Za-z][A-Za-z0-9\s\-/,.&]{1,68})\)/g;
     const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const p = node.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
-        if (p.closest(".katex, pre, code, .anim-player, figcaption, .page-marker, table")) {
+        if (p.closest(".katex, pre, code, .anim-player, figcaption, .page-marker, table, .sim-widget")) {
           return NodeFilter.FILTER_REJECT;
         }
         if (!node.nodeValue || !node.nodeValue.includes("(")) return NodeFilter.FILTER_REJECT;
@@ -120,7 +121,7 @@
     const uid = document.body.dataset.unitId || "";
     const file = document.body.dataset.unitFile || "";
     const title = document.body.dataset.unitTitle || "";
-    const isContentUnit = uid && !["__home__", "search", "glossary", "roadmap"].includes(uid);
+    const isContentUnit = uid && !["__home__", "search", "glossary", "roadmap", "labs"].includes(uid);
 
     // Populate resume banner on home page
     const resumeBanner = document.getElementById("resumeBanner");
@@ -260,7 +261,7 @@
     const uid = document.body.dataset.unitId || "";
     const file = document.body.dataset.unitFile || "";
     const title = document.body.dataset.unitTitle || "";
-    const isContentUnit = uid && !["__home__", "search", "glossary", "roadmap"].includes(uid);
+    const isContentUnit = uid && !["__home__", "search", "glossary", "roadmap", "labs"].includes(uid);
 
     if (btnAdd && !isContentUnit) btnAdd.style.display = "none";
 

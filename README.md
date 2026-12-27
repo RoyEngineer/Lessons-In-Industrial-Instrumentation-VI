@@ -4,6 +4,7 @@
 
 ## Đọc trực tuyến (GitHub Pages)
 - 🌐 **Link web:** https://royengineer.github.io/Lessons-In-Industrial-Instrumentation-VI/
+- 🧪 **Phòng Lab mô phỏng (20 mô phỏng tương tác):** https://royengineer.github.io/Lessons-In-Industrial-Instrumentation-VI/chapters/labs.html
 - 🧭 **Lộ trình học & Bảng công thức:** https://royengineer.github.io/Lessons-In-Industrial-Instrumentation-VI/chapters/roadmap.html
 - 🔍 **Tìm kiếm toàn văn:** https://royengineer.github.io/Lessons-In-Industrial-Instrumentation-VI/chapters/search.html
 - 📖 **Từ điển Anh–Việt (12.008 thuật ngữ):** https://royengineer.github.io/Lessons-In-Industrial-Instrumentation-VI/chapters/glossary.html

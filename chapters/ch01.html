@@ -9,6 +9,8 @@
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="../assets/page_map.js"></script>
+  <script defer src="../assets/sims/sim_core.js"></script>
+  <script defer src="../assets/sims/sims_part1.js"></script>
   <script defer src="../assets/ebook.js"></script>
 </head>
 <body data-root-prefix="../" data-unit-id="ch01" data-unit-file="ch01.html" data-unit-title="Chương 1: Giải tích">
@@ -38,6 +40,7 @@
   <div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div>
   <nav class="toc-scroll"><ul class="toc-list">
 <li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Mục lục</span></a></li>
+<li class="toc-unit"><a href="../chapters/labs.html"><span>🧪 Phòng Lab mô phỏng (20)</span></a></li>
 <li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Bảng công thức</span></a></li>
 <li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li>
 <li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển thuật ngữ Anh–Việt</span></a></li>
@@ -163,6 +166,7 @@
       <div class="drawer-section" style="border-bottom:none;">
         <h4>Công cụ tra cứu</h4>
         <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/labs.html">🧪 Phòng Lab mô phỏng (20)</a>
           <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
           <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
           <a class="btn" href="../chapters/glossary.html">📖 Từ điển thuật ngữ Anh–Việt</a>
@@ -451,6 +455,8 @@
 </aside>
 <a class="page-marker" id="p23" href="../liii.pdf#page=50" target="_blank" rel="noopener" title="Mở trang gốc PDF 50 (Trang sách 23) trong liii.pdf">Trang 23 ↗ PDF</a>
 <h2 id="s-1-4">1.4 Mối liên hệ giữa đạo hàm và tích phân (How derivatives and integrals relate to one another)</h2>
+<div class="sim-widget" data-sim="calculus">  <div class="sim-header">    <div class="sim-title">🧪 Mô phỏng tương tác: Đạo hàm &amp; Tích phân (Differentiation &amp; Integration)</div>    <div style="display:flex;gap:8px;align-items:center;"><a href="labs.html">Xem tất cả 20 Lab →</a><span class="sim-badge">Offline Lab</span></div>  </div>  <div class="sim-body"><p class="sim-note">Đang khởi tạo mô phỏng…</p></div></div>
+
 <p>Trước tiên, hãy cùng ôn lại một số tính chất của vi phân (differentials) và đạo hàm (derivatives), tham chiếu đến biểu thức và đồ thị minh họa dưới đây:</p>
 <ul>
 <li>Vi phân (differential) là một gia số biến thiên vô cùng bé (hay độ sai phân - difference) của một biến số thay đổi liên tục nào đó, được ký hiệu bằng chữ cái La-tinh thường \(d\) hoặc chữ cái Hy Lạp thường “delta” (\(\delta\)). Một sự thay đổi như vậy theo thời gian được biểu diễn là \(dt\); một sự thay đổi tương tự về nhiệt độ là \(dT\); một sự thay đổi tương tự ở biến số \(x\) là \(dx\).</li>
