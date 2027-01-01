@@ -5,6 +5,7 @@
   const SWAP_KEY = "liii_vi_split_swap";
   const HIDE_IMG_KEY = "liii_vi_en_hide_imgs";
   const SYNC_KEY = "liii_vi_split_sync";
+  const FOCUS_OFFSET = 120; // reading line ~120px below top of pane (below sticky bar)
 
   let initialized = false;
   let viPane = null;
@@ -18,7 +19,14 @@
   let loading = false;
   let syncScroll = false;
   let ignoreScrollSource = "";
-  let lastSyncTs = 0;
+  let ignoreUntilTs = 0;
+
+  // Landmark-based piecewise-linear scroll sync cache
+  let anchorTable = [];
+  let anchorsDirty = true;
+  let lastViH = 0;
+  let lastEnH = 0;
+  let lastHideImgs = false;
 
   function isContentUnit() {
     const uid = document.body.dataset.unitId || "";
@@ -30,6 +38,7 @@
     if (viPane && enPane && document.body.classList.contains("bilingual-mode")) {
       viPane.style.flex = `0 0 calc(${clamped}% - 4.5px)`;
       enPane.style.flex = "1 1 0";
+      anchorsDirty = true;
     }
     try { localStorage.setItem(RATIO_KEY, String(clamped)); } catch {}
   }
@@ -43,7 +52,11 @@
     if (enPane) enPane.classList.toggle("hide-imgs", !!hide);
     const btn = document.getElementById("btnEnImgs");
     if (btn) btn.textContent = hide ? "🖼 Hiện ảnh" : "🖼 Ẩn ảnh";
+    anchorsDirty = true;
     try { localStorage.setItem(HIDE_IMG_KEY, hide ? "1" : "0"); } catch {}
+    if (syncScroll && document.body.classList.contains("bilingual-mode") && viPane && enPane) {
+      requestAnimationFrame(() => syncByAnchors(viPane, enPane, "vi", "en", true));
+    }
   }
 
   function applySyncScroll(on) {
@@ -81,6 +94,141 @@
     return best;
   }
 
+  function collectAnchors(pane, isEn) {
+    const map = new Map();
+    if (!pane) return map;
+    const seen = new Map();
+    const paneRect = pane.getBoundingClientRect();
+    const maxScroll = Math.max(0, pane.scrollHeight - pane.clientHeight);
+    const hideImgs = enPane && enPane.classList.contains("hide-imgs");
+
+    function add(baseKey, el) {
+      if (!baseKey || !el) return;
+      const count = (seen.get(baseKey) || 0) + 1;
+      seen.set(baseKey, count);
+      const key = count === 1 ? baseKey : `${baseKey}#${count}`;
+      const elDocY = (el.getBoundingClientRect().top - paneRect.top) + pane.scrollTop;
+      const scrollY = Math.max(0, Math.min(maxScroll, elDocY - FOCUS_OFFSET));
+      map.set(key, scrollY);
+    }
+
+    // 1. Page markers
+    if (isEn) {
+      pane.querySelectorAll("[data-en-page]").forEach((el) => {
+        if (el.dataset.enPage) add("page:" + el.dataset.enPage, el);
+      });
+    } else {
+      pane.querySelectorAll('.page-marker[id^="p"]').forEach((el) => {
+        const p = el.id.slice(1);
+        if (p) add("page:" + p, el);
+      });
+    }
+
+    // 2. Numbered section headings (e.g., 1.1, 1.2.3, A.1)
+    pane.querySelectorAll(isEn ? ".en-content h2, .en-content h3" : ".reader-content h2, .reader-content h3").forEach((el) => {
+      const m = el.textContent.trim().match(/^(\d+(?:\.\d+)+|[A-F](?:\.\d+)+)\b/);
+      if (m) add("sec:" + m[1], el);
+    });
+
+    // 3. Figures (skip when English figures are hidden)
+    if (!hideImgs) {
+      pane.querySelectorAll(isEn ? "figure.en-figure img[src]" : "figure.ebook-figure img[src]").forEach((img) => {
+        const src = img.getAttribute("src");
+        if (src) add("fig:" + src, img.closest("figure") || img);
+      });
+    }
+
+    return map;
+  }
+
+  function buildAnchorTable() {
+    if (!viPane || !enPane) return;
+    const viMax = Math.max(0, viPane.scrollHeight - viPane.clientHeight);
+    const enMax = Math.max(0, enPane.scrollHeight - enPane.clientHeight);
+    const viMap = collectAnchors(viPane, false);
+    const enMap = collectAnchors(enPane, true);
+
+    const matched = [];
+    for (const [key, viY] of viMap.entries()) {
+      if (enMap.has(key)) {
+        matched.push({ vi: viY, en: enMap.get(key) });
+      }
+    }
+    matched.sort((a, b) => a.vi - b.vi || a.en - b.en);
+
+    const table = [{ vi: 0, en: 0 }];
+    for (const p of matched) {
+      const prev = table[table.length - 1];
+      if (p.vi > prev.vi + 4 && p.en > prev.en + 4 && p.vi < viMax - 4 && p.en < enMax - 4) {
+        table.push(p);
+      }
+    }
+    if (viMax > 0 && enMax > 0) {
+      table.push({ vi: viMax, en: enMax });
+    }
+
+    anchorTable = table;
+    lastViH = viPane.scrollHeight;
+    lastEnH = enPane.scrollHeight;
+    lastHideImgs = enPane.classList.contains("hide-imgs");
+    anchorsDirty = false;
+  }
+
+  function ensureFreshAnchors() {
+    if (!viPane || !enPane) return;
+    const hideImgs = enPane.classList.contains("hide-imgs");
+    if (
+      anchorsDirty ||
+      anchorTable.length < 2 ||
+      viPane.scrollHeight !== lastViH ||
+      enPane.scrollHeight !== lastEnH ||
+      hideImgs !== lastHideImgs
+    ) {
+      buildAnchorTable();
+    }
+  }
+
+  function mapScrollPos(srcScroll, fromKey, toKey) {
+    if (anchorTable.length < 2) {
+      const srcPane = fromKey === "vi" ? viPane : enPane;
+      const dstPane = toKey === "vi" ? viPane : enPane;
+      const srcMax = Math.max(0, srcPane.scrollHeight - srcPane.clientHeight);
+      const dstMax = Math.max(0, dstPane.scrollHeight - dstPane.clientHeight);
+      return srcMax > 0 ? (srcScroll / srcMax) * dstMax : 0;
+    }
+    if (srcScroll <= 1) return 0;
+    const last = anchorTable[anchorTable.length - 1];
+    if (srcScroll >= last[fromKey] - 1) return last[toKey];
+
+    // Binary search for segment [a, b] containing srcScroll
+    let lo = 0;
+    let hi = anchorTable.length - 1;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1;
+      if (anchorTable[mid][fromKey] <= srcScroll) lo = mid;
+      else hi = mid;
+    }
+    const a = anchorTable[lo];
+    const b = anchorTable[hi];
+    const span = b[fromKey] - a[fromKey];
+    const t = span > 0 ? (srcScroll - a[fromKey]) / span : 0;
+    return a[toKey] + t * (b[toKey] - a[toKey]);
+  }
+
+  function syncByAnchors(srcPane, dstPane, srcName, dstName, force) {
+    if (!syncScroll || !document.body.classList.contains("bilingual-mode")) return;
+    if (!srcPane || !dstPane) return;
+    const now = Date.now();
+    if (!force && ignoreScrollSource === srcName && now < ignoreUntilTs) return;
+    ensureFreshAnchors();
+    const target = Math.round(mapScrollPos(srcPane.scrollTop, srcName, dstName));
+    if (force || Math.abs(dstPane.scrollTop - target) >= 1) {
+      ignoreScrollSource = dstName;
+      ignoreUntilTs = now + 140;
+      dstPane.scrollTop = target;
+    }
+  }
+
   function findEnPageTarget(pageNum) {
     if (!enPane || !pageNum) return null;
     const exact = enPane.querySelector(`[data-en-page="${pageNum}"]`);
@@ -106,6 +254,10 @@
     const paneRect = enPane.getBoundingClientRect();
     const tRect = target.getBoundingClientRect();
     const offset = tRect.top - paneRect.top + enPane.scrollTop - 58;
+    if (!instant && syncScroll) {
+      ignoreScrollSource = "en";
+      ignoreUntilTs = Date.now() + 650;
+    }
     enPane.scrollTo({ top: Math.max(0, offset), behavior: instant ? "auto" : "smooth" });
     if (!instant) {
       target.classList.add("en-page-flash");
@@ -121,24 +273,15 @@
       const paneRect = viPane.getBoundingClientRect();
       const tRect = target.getBoundingClientRect();
       const offset = tRect.top - paneRect.top + viPane.scrollTop - 58;
+      if (!instant && syncScroll) {
+        ignoreScrollSource = "vi";
+        ignoreUntilTs = Date.now() + 650;
+      }
       viPane.scrollTo({ top: Math.max(0, offset), behavior: instant ? "auto" : "smooth" });
     } else {
       const top = target.getBoundingClientRect().top + window.scrollY - 72;
       window.scrollTo({ top: Math.max(0, top), behavior: instant ? "auto" : "smooth" });
     }
-  }
-
-  function syncProportional(srcPane, dstPane, srcName, dstName) {
-    if (!syncScroll || !document.body.classList.contains("bilingual-mode")) return;
-    const now = Date.now();
-    if (ignoreScrollSource === srcName && now - lastSyncTs < 120) return;
-    const srcMax = srcPane.scrollHeight - srcPane.clientHeight;
-    const dstMax = dstPane.scrollHeight - dstPane.clientHeight;
-    if (srcMax <= 0 || dstMax <= 0) return;
-    const ratio = srcPane.scrollTop / srcMax;
-    ignoreScrollSource = dstName;
-    lastSyncTs = now;
-    dstPane.scrollTop = Math.round(ratio * dstMax);
   }
 
   function ensureSplitDOM() {
@@ -153,7 +296,7 @@
       '<div class="vi-pane-bar">' +
       '  <div class="pane-bar-title"><span id="viPaneTitleText">🇻🇳 Tiếng Việt (Cuộn độc lập)</span><span class="vi-page-badge" id="viPageBadge">Trang —</span></div>' +
       '  <div class="pane-bar-actions">' +
-      '    <button class="btn" id="btnViSyncScroll" type="button" title="Tùy chọn: đồng bộ thanh cuộn tương đối giữa 2 khung (mặc định Tắt để cuộn độc lập)">🔗 Đồng bộ cuộn</button>' +
+      '    <button class="btn" id="btnViSyncScroll" type="button" title="Đồng bộ cuộn theo mốc Trang / Mục / Hình minh họa giữa 2 khung (mặc định Tắt để cuộn độc lập)">🔗 Đồng bộ cuộn</button>' +
       '  </div>' +
       '</div>';
     main.insertBefore(viPane, card);
@@ -187,6 +330,10 @@
     // Wire toolbar controls
     viPane.querySelector("#btnViSyncScroll")?.addEventListener("click", () => {
       applySyncScroll(!syncScroll);
+      if (syncScroll) {
+        anchorsDirty = true;
+        syncByAnchors(viPane, enPane, "vi", "en", true);
+      }
     });
     enPane.querySelector("#btnEnSync")?.addEventListener("click", () => {
       const p = getCurrentViPage();
@@ -208,11 +355,11 @@
       }
     });
 
-    // Notify listeners & update live page badge when viPane scrolls
+    // Notify listeners, sync by landmarks, & update live page badge when viPane scrolls
     let badgeTimer = null;
     viPane.addEventListener("scroll", () => {
       window.dispatchEvent(new Event("liii-pane-scroll"));
-      syncProportional(viPane, enPane, "vi", "en");
+      syncByAnchors(viPane, enPane, "vi", "en", false);
       if (!badgeTimer) {
         badgeTimer = setTimeout(() => {
           badgeTimer = null;
@@ -222,7 +369,11 @@
     }, { passive: true });
 
     enPane.addEventListener("scroll", () => {
-      syncProportional(enPane, viPane, "en", "vi");
+      syncByAnchors(enPane, viPane, "en", "vi", false);
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      anchorsDirty = true;
     }, { passive: true });
 
     // Draggable resizer (mouse + touch)
@@ -319,21 +470,33 @@
       loadEnglishData(uid, (html) => {
         enContent.innerHTML = html;
         loadedUid = uid;
-        if (curPage) {
-          requestAnimationFrame(() => scrollEnToPage(curPage, true));
-        }
+        anchorsDirty = true;
+        requestAnimationFrame(() => {
+          if (syncScroll) {
+            syncByAnchors(viPane, enPane, "vi", "en", true);
+          } else if (curPage) {
+            scrollEnToPage(curPage, true);
+          }
+        });
       });
-    } else if (curPage) {
-      requestAnimationFrame(() => scrollEnToPage(curPage, true));
+    } else {
+      anchorsDirty = true;
     }
 
-    // Align VI pane instantaneously to the page it was showing
-    if (curPage) {
-      requestAnimationFrame(() => {
+    // Align VI pane instantaneously to the page it was showing, then sync EN if already loaded
+    requestAnimationFrame(() => {
+      if (curPage) {
         scrollViToPage(curPage, true);
         updateViPageBadge(curPage);
-      });
-    }
+      }
+      if (loadedUid === uid) {
+        if (syncScroll) {
+          syncByAnchors(viPane, enPane, "vi", "en", true);
+        } else if (curPage) {
+          scrollEnToPage(curPage, true);
+        }
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
