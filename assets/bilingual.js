@@ -28,8 +28,8 @@
   function applyRatio(pct) {
     const clamped = Math.max(25, Math.min(75, parseFloat(pct) || 50));
     if (viPane && enPane && document.body.classList.contains("bilingual-mode")) {
-      viPane.style.flex = `0 0 ${clamped}%`;
-      enPane.style.flex = `0 0 ${100 - clamped}%`;
+      viPane.style.flex = `0 0 calc(${clamped}% - 4.5px)`;
+      enPane.style.flex = "1 1 0";
     }
     try { localStorage.setItem(RATIO_KEY, String(clamped)); } catch {}
   }
