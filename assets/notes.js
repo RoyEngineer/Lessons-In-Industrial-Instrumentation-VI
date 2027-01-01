@@ -516,6 +516,9 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") hidePopover();
     });
+    window.addEventListener("liii-pane-scroll", () => {
+      if (popover && popover.classList.contains("open") && !noteOpen) hidePopover();
+    });
 
     document.getElementById("hlScopeSel")?.addEventListener("change", renderDrawerList);
     document.getElementById("hlSearchInput")?.addEventListener("input", renderDrawerList);

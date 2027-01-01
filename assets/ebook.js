@@ -170,6 +170,10 @@
       if (timer) return;
       timer = setTimeout(() => { timer = null; savePos(); }, 700);
     }, { passive: true });
+    window.addEventListener("liii-pane-scroll", () => {
+      if (timer) return;
+      timer = setTimeout(() => { timer = null; savePos(); }, 700);
+    });
     savePos();
   }
 
